@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
+import { AdSlot } from '@/components/common/AdSlot';
 import { buildCanonicalUrl, SITE_CONFIG } from '@/lib/seo/metadata';
 import { Compass, ShieldCheck, Sparkles, MapPin } from 'lucide-react';
 
@@ -123,6 +124,7 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+      <AdSlot variant="native" />
     </div>
   );
 }

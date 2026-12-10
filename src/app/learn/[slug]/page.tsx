@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
+import { AdSlot } from '@/components/common/AdSlot';
 import { buildCanonicalUrl, buildSeoDescription, buildSeoTitle, SITE_CONFIG } from '@/lib/seo/metadata';
 import { Ruler, Compass, FileCode, MapPin, Sun, ArrowRight, BookOpen, Layers, CheckCircle2 } from 'lucide-react';
 
@@ -466,6 +467,8 @@ export default async function PillarHubPage(props: { params: Promise<{ slug: str
         </div>
       </section>
 
+      <AdSlot variant="responsive" />
+
       {/* Key Definitions */}
       <section className="rounded-3xl border border-navy-200 bg-white p-6 sm:p-8 shadow-xs space-y-4">
         <h2 className="text-xl font-bold text-navy-900">Essential Technical Definitions</h2>
@@ -478,6 +481,8 @@ export default async function PillarHubPage(props: { params: Promise<{ slug: str
           ))}
         </div>
       </section>
+
+      <AdSlot variant="banner300x250" />
 
       {/* Featured Tools Grid */}
       <section className="space-y-4">
@@ -521,6 +526,8 @@ export default async function PillarHubPage(props: { params: Promise<{ slug: str
           ))}
         </ul>
       </section>
+
+      <AdSlot variant="native" />
 
       {/* People Also Ask FAQ Section */}
       {(() => {

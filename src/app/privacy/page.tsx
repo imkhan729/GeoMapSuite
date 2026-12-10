@@ -6,7 +6,7 @@ import { ShieldCheck, Lock, CheckCircle2 } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: `Privacy Policy & Location Data Practices | ${SITE_CONFIG.name}`,
-  description: 'How GeoMap Suite handles coordinates, local file processing, third-party map and geocoding requests, analytics, and user privacy.',
+  description: 'How GeoMap Suite handles coordinates, local file processing, third-party map and geocoding requests, analytics, advertising, and user privacy.',
   alternates: { canonical: buildCanonicalUrl('/privacy') },
 };
 
@@ -25,11 +25,11 @@ const privacyFaqs = [
   },
   {
     question: 'Does GeoMap Suite sell user location data or telemetry to advertisers?',
-    answer: 'Never. We do not collect personal location profiles, sell location telemetry to data brokers, or monetize user spatial queries. We believe geographic coordinates are sensitive personal information that must remain private.',
+    answer: 'Never. We do not collect personal location profiles, sell location telemetry to data brokers, or monetize user spatial queries. Advertising on this site (see below) never receives your coordinates, addresses, or map data from us. We believe geographic coordinates are sensitive personal information that must remain private.',
   },
   {
-    question: 'How does GeoMap Suite handle browser cookies and analytics?',
-    answer: 'We utilize privacy-respecting, aggregated website analytics to measure aggregate page traffic and performance. We do not use cross-site tracking cookies, device fingerprinting, or behavioral surveillance trackers.',
+    question: 'How does GeoMap Suite handle browser cookies, analytics, and advertising?',
+    answer: 'We use Google Analytics to measure aggregate page traffic and tool usage, and Adsterra, a third-party advertising network, to display ads that keep the tools free. Both load only after you accept on our consent banner; if you decline, no analytics or advertising scripts run and every tool still works. Adsterra and its advertising partners may set cookies or use similar technologies to serve and measure ads, including ads based on your visits to this and other websites, subject to their own privacy policies. You can change your choice at any time via Cookie Settings in the footer. Your coordinates, addresses, uploaded files, and map data are never sent to Google Analytics or Adsterra by us.',
   },
   {
     question: 'Can I use GeoMap Suite offline or in restricted corporate networks?',
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
           Privacy Policy & Location Data Practices
         </h1>
         <p className="text-sm leading-relaxed text-navy-600">
-          Geographic coordinates are sensitive personal data. We built our platform with a privacy-by-design architecture ensuring your location data never enters our analytics or server databases.
+          Geographic coordinates are sensitive personal data. We built our platform with a privacy-by-design architecture ensuring your location data never enters our analytics, advertising, or server databases. Analytics and ads load only with your consent.
         </p>
       </div>
 
@@ -91,6 +91,10 @@ export default function PrivacyPage() {
             <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
             <span><strong>No Location Telemetry Selling:</strong> We do not sell or monetize user location data to ad brokers or third parties.</span>
           </li>
+          <li className="flex items-start gap-2">
+            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+            <span><strong>Consent-Gated Analytics &amp; Ads:</strong> Google Analytics and Adsterra advertising load only after you accept on the consent banner. Declining keeps every tool fully usable, and you can change your choice anytime via Cookie Settings in the footer.</span>
+          </li>
         </ul>
       </div>
 
@@ -104,7 +108,7 @@ export default function PrivacyPage() {
             People Also Ask About Our Privacy & Data Protection
           </h2>
           <p className="text-sm text-[#5a5955]">
-            Essential answers concerning GPS telemetry, local file processing security, and zero-tracking infrastructure.
+            Essential answers concerning GPS telemetry, local file processing security, and consent-gated analytics and advertising.
           </p>
         </div>
 

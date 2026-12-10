@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
+import { AdSlot } from '@/components/common/AdSlot';
 import { buildCanonicalUrl, buildSeoDescription, buildSeoTitle, SITE_CONFIG } from '@/lib/seo/metadata';
 import { BookOpen, Compass, ArrowRight } from 'lucide-react';
 
@@ -85,6 +86,8 @@ export default async function GlossaryDetailPage(props: { params: Promise<{ slug
         </div>
       </div>
 
+      <AdSlot variant="responsive" />
+
       <div className="rounded-3xl border border-navy-200 bg-white p-6 sm:p-8 shadow-xs space-y-6 text-xs sm:text-sm text-navy-700 leading-relaxed">
         <section className="space-y-2">
           <h2 className="text-base font-bold text-navy-900">Technical Details & Mathematical Formulation</h2>
@@ -129,6 +132,8 @@ export default async function GlossaryDetailPage(props: { params: Promise<{ slug
           </section>
         )}
 
+        <AdSlot variant="banner300x250" />
+
         {term.relatedToolSlug && (
           <div className="rounded-2xl border border-brand-200 bg-brand-50/60 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
@@ -163,6 +168,8 @@ export default async function GlossaryDetailPage(props: { params: Promise<{ slug
           </div>
         )}
       </div>
+
+      <AdSlot variant="native" />
 
       {/* People Also Ask FAQ Section */}
       {(() => {

@@ -7,6 +7,7 @@ import { BlankMapViewer } from '@/features/maps/BlankMapViewer';
 import { MapFaqAccordion } from '@/components/maps/MapFaqAccordion';
 import { buildCanonicalUrl, buildSeoDescription, SITE_CONFIG } from '@/lib/seo/metadata';
 import { AmazonRecommendations } from '@/components/common/AmazonRecommendations';
+import { AdSlot } from '@/components/common/AdSlot';
 import { PrintButton } from '@/components/maps/PrintButton';
 import type { BlankMapEntry } from '@/data/maps/blank-maps-registry';
 
@@ -335,6 +336,8 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
       <section className="space-y-4">
         <BlankMapViewer mapItem={mapItem} />
       </section>
+
+      <AdSlot variant="banner300x250" />
 
       {/* "On this page" Jump Nav */}
       <nav className="bg-[#f5f3ee] rounded-xl p-4 text-sm">
@@ -683,6 +686,8 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
             </div>
           </div>
         </section>
+
+        <AdSlot variant="native" />
 
         {/* 10. FAQ Accordion */}
         <MapFaqAccordion

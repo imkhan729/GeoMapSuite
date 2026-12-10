@@ -9,6 +9,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { WorkedExample } from '@/components/tools/WorkedExample';
 import { MethodologySection } from '@/components/tools/MethodologySection';
 import { FaqSection } from '@/components/tools/FaqSection';
+import { AdSlot } from '@/components/common/AdSlot';
 import { RelatedTools } from '@/components/tools/RelatedTools';
 import { getToolContent, ALIAS_MAP } from '@/data/tools/content-registry';
 import { GEOGRAPHY_LINES } from '@/data/tools/geography-lines';
@@ -202,6 +203,8 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
       <div id="tool" className="rounded-3xl border border-[#e8e6e1] bg-white p-4 sm:p-6 shadow-xs scroll-mt-20">
         {renderToolComponent(tool.slug)}
       </div>
+
+      <AdSlot variant="responsive" />
 
       {/* Fast In-Page Anchor Jump Bar */}
       <nav aria-label="Tool sections jump navigation" className="py-2 overflow-x-auto no-scrollbar border-y border-[#f0eee8]">
@@ -429,6 +432,8 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
           </div>
         </section>
       )}
+
+      <AdSlot variant="native" />
 
       {/* FAQ Section */}
       {content.faqs.length > 0 && (

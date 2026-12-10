@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { buildCanonicalUrl, SITE_CONFIG } from '@/lib/seo/metadata';
 import { ToolsDirectoryClient, ToolCategorySection } from './ToolsDirectoryClient';
 import { getAllTools, TOOL_CATEGORIES } from '@/lib/tools/registry';
+import { AdSlot } from '@/components/common/AdSlot';
 import { generateFaqJsonLd, generateBreadcrumbJsonLd } from '@/lib/seo/jsonld';
 
 export const metadata: Metadata = {
@@ -211,6 +212,7 @@ export default function ToolsDirectoryPage() {
           ))}
         </div>
       </section>
+      <AdSlot variant="native" />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { getAllStates } from '@/data/states/states-registry';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
+import { AdSlot } from '@/components/common/AdSlot';
 import { buildCanonicalUrl, buildSeoDescription, buildSeoTitle, SITE_CONFIG } from '@/lib/seo/metadata';
 import { StatesDirectoryClient } from './StatesDirectoryClient';
 import {
@@ -529,6 +530,7 @@ export default function StatesHubPage() {
           ))}
         </div>
       </div>
+      <AdSlot variant="native" />
     </div>
   );
 }

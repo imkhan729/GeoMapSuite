@@ -31,6 +31,7 @@ import { buildCanonicalUrl, buildSeoDescription, buildSeoTitle, SITE_CONFIG } fr
 import { getAllBlogPosts, getBlogPost, BlogPost, BlogSection } from '@/data/blog/posts';
 import { DownloadDatasetButton } from '@/components/blog/DownloadDatasetButton';
 import { BlogFaqAccordion } from '@/components/blog/BlogFaqAccordion';
+import { AdSlot } from '@/components/common/AdSlot';
 
 export async function generateStaticParams() {
   return getAllBlogPosts().map((post) => ({ slug: post.slug }));
@@ -458,6 +459,7 @@ export default async function BlogPostPage(props: {
           {/* Article Sections */}
           <div className="space-y-12 divide-y divide-[#f0eee8]">
             {post.sections.map((section, sIdx) => (
+              <React.Fragment key={section.id}>
               <section
                 key={section.id}
                 id={section.id}
@@ -568,6 +570,11 @@ export default async function BlogPostPage(props: {
                   </div>
                 )}
               </section>
+              {sIdx === 0 && <AdSlot variant="responsive" />}
+              {sIdx === Math.floor(post.sections.length / 2) && post.sections.length > 2 && (
+                <AdSlot variant="banner300x250" />
+              )}
+              </React.Fragment>
             ))}
           </div>
 
@@ -605,6 +612,8 @@ export default async function BlogPostPage(props: {
               </div>
             </section>
           )}
+
+          <AdSlot variant="native" />
 
           {/* People Also Ask FAQ Section (Guaranteed >= 5 FAQs) */}
           <BlogFaqAccordion

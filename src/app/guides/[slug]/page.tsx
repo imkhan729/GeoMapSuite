@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
+import { AdSlot } from '@/components/common/AdSlot';
 import { buildCanonicalUrl, buildSeoDescription, buildSeoTitle, SITE_CONFIG } from '@/lib/seo/metadata';
 import { BookOpen, Compass, ArrowRight, CheckCircle2 } from 'lucide-react';
 
@@ -119,12 +120,20 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
       {/* Guide Content Sections */}
       <div className="rounded-3xl border border-navy-200 bg-white p-6 sm:p-8 shadow-xs space-y-8 text-xs sm:text-sm text-navy-700 leading-relaxed">
         {guide.sections.map((sec, idx) => (
-          <section key={idx} className="space-y-2">
-            <h3 className="text-base sm:text-lg font-bold text-navy-900">{sec.title}</h3>
-            <p>{sec.content}</p>
-          </section>
+          <React.Fragment key={idx}>
+            <section className="space-y-2">
+              <h3 className="text-base sm:text-lg font-bold text-navy-900">{sec.title}</h3>
+              <p>{sec.content}</p>
+            </section>
+            {idx === 0 && <AdSlot variant="responsive" />}
+            {idx === Math.floor(guide.sections.length / 2) && guide.sections.length > 2 && (
+              <AdSlot variant="banner300x250" />
+            )}
+          </React.Fragment>
         ))}
       </div>
+
+      <AdSlot variant="native" />
 
       {/* People Also Ask FAQ Section */}
       {(() => {

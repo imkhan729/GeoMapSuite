@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { AdSlot } from '@/components/common/AdSlot';
 import { 
   Printer, 
   Sparkles, 
@@ -296,6 +297,7 @@ export default function BlankMapsDirectoryPage() {
           ))}
         </div>
       </section>
+      <AdSlot variant="native" />
     </div>
   );
 }

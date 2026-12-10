@@ -2,6 +2,7 @@ import React from 'react';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
+import { AdSlot } from '@/components/common/AdSlot';
 import { buildCanonicalUrl, buildSeoDescription, buildSeoTitle, SITE_CONFIG } from '@/lib/seo/metadata';
 import { Globe2, Compass, CheckCircle2 } from 'lucide-react';
 import { GeographyMapView } from '@/features/tools/geography/GeographyMapView';
@@ -107,6 +108,8 @@ export default async function GeographyLinePage(props: { params: Promise<{ slug:
           </div>
         </div>
       </div>
+
+      <AdSlot variant="native" />
 
       {/* People Also Ask FAQ Section */}
       {(() => {

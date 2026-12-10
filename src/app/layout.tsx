@@ -5,6 +5,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { GlobalErrorHandler } from '@/components/common/GlobalErrorHandler';
 import { ConsentBanner } from '@/components/common/ConsentBanner';
+import { AdsterraPopunder } from '@/components/common/AdsterraPopunder';
 import { SITE_CONFIG } from '@/lib/seo/metadata';
 import { generateSiteJsonLd } from '@/lib/seo/jsonld';
 
@@ -80,7 +81,7 @@ export default function RootLayout({
             // Consent Mode: everything denied by default BEFORE config.
             // A previously stored choice (ConsentBanner) is re-applied
             // synchronously so returning visitors keep their setting.
-            // No ads run on this site, so ad consent is never granted.
+            // Advertising (Adsterra) is consent-gated the same way.
             __html: [
               'window.dataLayer = window.dataLayer || [];',
               'function gtag(){dataLayer.push(arguments);}',
@@ -92,7 +93,9 @@ export default function RootLayout({
               '  wait_for_update: 500,',
               '});',
               'try {',
-              "  if (window.localStorage.getItem('gms-analytics-consent') === 'granted') {",
+              "  if (window.localStorage.getItem('gms-consent-v2') === 'granted') {",
+              "    gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });",
+              "  } else if (window.localStorage.getItem('gms-analytics-consent') === 'granted') {",
               "    gtag('consent', 'update', { analytics_storage: 'granted' });",
               '  }',
               '} catch (e) {}',
@@ -111,6 +114,7 @@ export default function RootLayout({
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
+        <AdsterraPopunder />
         <ConsentBanner />
       </body>
     </html>

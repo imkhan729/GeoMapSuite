@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { PrintButton } from './PrintButton';
 import { AmazonRecommendations } from '@/components/common/AmazonRecommendations';
+import { AdSlot } from '@/components/common/AdSlot';
 import { SITE_CONFIG } from '@/lib/seo/metadata';
 
 export interface WorksheetItem {
@@ -194,6 +195,8 @@ export function WorksheetPage({
         ))}
       </section>
 
+      <AdSlot variant="banner300x250" />
+
       <AmazonRecommendations context={amazonContext} heading="Maps and geography gear for the classroom" />
 
       <section className="print-hidden space-y-3 border-t border-[#e0ddd6] pt-6">
@@ -219,6 +222,8 @@ export function WorksheetPage({
           </Link>
         </div>
       </section>
+
+      <AdSlot variant="native" />
     </div>
   );
 }

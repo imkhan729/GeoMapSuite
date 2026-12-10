@@ -5,9 +5,10 @@ import Link from 'next/link';
 import { getStoredConsent, storeConsent, type ConsentChoice } from '@/lib/analytics';
 
 /**
- * Analytics consent banner. Consent Mode defaults (set in layout.tsx before
- * gtag config) deny everything; this banner is the only way analytics_storage
- * becomes granted. Accept and Decline have equal prominence — no dark
+ * Consent banner. Consent Mode defaults (set in layout.tsx before
+ * gtag config) deny everything; this banner is the only way analytics
+ * and advertising (Adsterra) consent become granted. No ad script loads
+ * before acceptance (see components/common/AdSlot.tsx). Accept and Decline have equal prominence — no dark
  * patterns. The choice is stored in localStorage and re-applied on later
  * visits by the inline script in layout.tsx.
  *
@@ -38,13 +39,14 @@ export function ConsentBanner() {
   return (
     <div
       role="region"
-      aria-label="Analytics consent"
+      aria-label="Analytics and advertising consent"
       className="fixed inset-x-0 bottom-0 z-50 border-t border-[#e8e6e1] bg-white/95 shadow-[0_-4px_24px_rgba(0,0,0,0.08)] backdrop-blur"
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <p className="text-sm leading-relaxed text-[#1a1a18]">
-          We use Google Analytics to understand which tools people use. Your
-          coordinates and map data are never sent. You can accept or decline —
+          We use Google Analytics to understand which tools people use, and
+          Adsterra advertising to keep the tools free. Your coordinates and
+          map data are never sent to either. You can accept or decline —
           every tool works either way.{' '}
           <Link href="/privacy/" className="font-semibold underline underline-offset-2">
             Privacy policy
@@ -56,7 +58,7 @@ export function ConsentBanner() {
             onClick={() => choose('granted')}
             className={`${buttonClass} bg-[#1a1a18] text-white hover:bg-[#2a6e4e]`}
           >
-            Accept analytics
+            Accept
           </button>
           <button
             type="button"

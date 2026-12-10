@@ -32,6 +32,7 @@ import { getAllBlankMaps, getPopularBlankMaps } from '@/data/maps/blank-maps-reg
 import { SITE_CONFIG, buildCanonicalUrl } from '@/lib/seo/metadata';
 import { generateFaqJsonLd } from '@/lib/seo/jsonld';
 import { HomeFaqAccordion } from '@/components/home/HomeFaqAccordion';
+import { AdSlot } from '@/components/common/AdSlot';
 import { HomeToolDirectory } from '@/components/home/HomeToolDirectory';
 
 export const metadata: Metadata = {
@@ -512,6 +513,8 @@ export default function HomePage() {
           </div>
         </section>
 
+        <AdSlot variant="responsive" />
+
         {/* Section 2: Interactive Live Tool Search & Category Directory */}
         <section className="space-y-6">
           <div className="border-b border-[#e8e6e1] pb-4">
@@ -724,6 +727,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <AdSlot variant="native" />
 
         {/* Section 6: High Search Intent FAQ Section */}
         <section id="faq" className="space-y-6">

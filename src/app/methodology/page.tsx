@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
+import { AdSlot } from '@/components/common/AdSlot';
 import { buildCanonicalUrl, SITE_CONFIG } from '@/lib/seo/metadata';
 import { BookOpen, ShieldCheck, CheckCircle2, ExternalLink } from 'lucide-react';
 
@@ -144,6 +145,7 @@ export default function MethodologyPage() {
           ))}
         </div>
       </section>
+      <AdSlot variant="native" />
     </div>
   );
 }

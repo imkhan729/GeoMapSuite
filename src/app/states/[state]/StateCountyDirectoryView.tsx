@@ -4,6 +4,7 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { StateInfo } from '@/data/states/states-registry';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
+import { AdSlot } from '@/components/common/AdSlot';
 import {
   Search,
   MapPin,
@@ -503,6 +504,8 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
           </div>
         </div>
       </div>
+
+      <AdSlot variant="native" />
 
       {/* Frequently Asked Questions */}
       <div className="space-y-4">

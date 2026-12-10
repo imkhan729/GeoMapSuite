@@ -16,7 +16,10 @@ declare global {
   }
 }
 
-export const CONSENT_STORAGE_KEY = 'gms-analytics-consent';
+export const CONSENT_STORAGE_KEY = 'gms-consent-v2';
+/** Pre-advertising consent key (analytics-only wording). */
+export const LEGACY_CONSENT_STORAGE_KEY = 'gms-analytics-consent';
+export const CONSENT_CHANGED_EVENT = 'gms:consent-changed';
 export type ConsentChoice = 'granted' | 'denied';
 
 function track(eventName: string, params: Record<string, string>): void {
@@ -42,7 +45,14 @@ export function trackExport(format: string): void {
 export function getStoredConsent(): ConsentChoice | null {
   try {
     const value = window.localStorage.getItem(CONSENT_STORAGE_KEY);
-    return value === 'granted' || value === 'denied' ? value : null;
+    if (value === 'granted' || value === 'denied') return value;
+    // Migration: a legacy "denied" stays denied. A legacy "granted" was
+    // analytics-only consent, so it does NOT carry over to advertising —
+    // those visitors are asked once more with the updated wording.
+    if (window.localStorage.getItem(LEGACY_CONSENT_STORAGE_KEY) === 'denied') {
+      return 'denied';
+    }
+    return null;
   } catch {
     return null;
   }
@@ -51,17 +61,22 @@ export function getStoredConsent(): ConsentChoice | null {
 export function storeConsent(choice: ConsentChoice): void {
   try {
     window.localStorage.setItem(CONSENT_STORAGE_KEY, choice);
+    window.localStorage.removeItem(LEGACY_CONSENT_STORAGE_KEY);
   } catch {
     // Storage unavailable (private mode etc.) — consent still applies
     // for this page view via the gtag update below.
   }
   if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
     window.gtag('consent', 'update', {
-      // No ads run on this site, so ad consent stays denied either way.
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
+      ad_storage: choice,
+      ad_user_data: choice,
+      ad_personalization: choice,
       analytics_storage: choice,
     });
+  }
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(
+      new CustomEvent<ConsentChoice>(CONSENT_CHANGED_EVENT, { detail: choice }),
+    );
   }
 }

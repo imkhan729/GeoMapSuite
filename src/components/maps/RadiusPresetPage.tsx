@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { RADIUS_PRESETS, RadiusPreset } from './radius-presets';
 import { RadiusPresetView } from './RadiusPresetView';
+import { AdSlot } from '@/components/common/AdSlot';
 import { buildCanonicalUrl, SITE_CONFIG } from '@/lib/seo/metadata';
 
 export function buildRadiusPresetMetadata(preset: RadiusPreset): Metadata {
@@ -108,6 +109,8 @@ export function RadiusPresetPage({ preset }: { preset: RadiusPreset }) {
         unitLabel={preset.unitLabel}
       />
 
+      <AdSlot variant="responsive" />
+
       <section className="max-w-[860px] space-y-3">
         <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#1a1a18]">
           How to draw a {preset.radius} {preset.unitLabel} radius
@@ -187,6 +190,8 @@ export function RadiusPresetPage({ preset }: { preset: RadiusPreset }) {
           </div>
         ))}
       </section>
+
+      <AdSlot variant="native" />
 
       <section className="space-y-3 border-t border-[#e0ddd6] pt-6">
         <h2 className="font-serif text-xl font-semibold text-[#1a1a18]">Other radius presets</h2>
