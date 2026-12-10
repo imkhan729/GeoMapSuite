@@ -1,23 +1,49 @@
 Options -Indexes
 DirectoryIndex index.html
 
+# Canonical host: HTTPS + non-www (must stay first).
 RewriteEngine On
 RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^ https://geomapsuite.com%{REQUEST_URI} [R=301,L]
 
-Redirect 301 /my-elevation /tools/what-is-my-elevation/
-Redirect 301 /elevation-profile /tools/elevation-finder/
+# Legacy / alias 301s.
+# All rules use anchored RedirectMatch (^/slug/?$) instead of plain Redirect:
+# plain `Redirect 301 /old /new/` is a PREFIX match in mod_alias, so it also
+# matches /old-anything and appends the remainder to the target, which can
+# create wrong targets/chains. Anchored RedirectMatch matches only the exact
+# slug with an optional trailing slash. Every target below is a final
+# canonical URL (trailing slash), so no redirect chains.
+#
+# Old blank-map URLs (e.g. /blank-maps/germany/, /blank-maps/world/) that
+# still earn Search Console impressions. Target path differs from source,
+# so no loop. Nested paths (e.g. /blank-maps/united-states/worksheet/)
+# are carried across intact.
+RedirectMatch 301 ^/blank-maps/?$ /maps/blank/
+RedirectMatch 301 ^/blank-maps/(.+?)/?$ /maps/blank/$1/
+# Old top-level time-zone URLs (were sitewide 404 internal links).
+RedirectMatch 301 ^/us-time-zone-map/?$ /tools/us-time-zone-map/
+RedirectMatch 301 ^/world-time-zone-map/?$ /tools/world-time-zone-map/
+# Short legacy slugs.
+RedirectMatch 301 ^/my-elevation/?$ /tools/what-is-my-elevation/
+RedirectMatch 301 ^/elevation-profile/?$ /tools/elevation-finder/
+# /maps/<slug>/ shorthand -> canonical blank-map URL (but never /maps/blank/...).
 RedirectMatch 301 ^/maps/?$ /maps/blank/
-RedirectMatch 301 ^/maps/(?!blank/?$)([^/]+)/?$ /maps/blank/$1/
-Redirect 301 /tools/map-radius-tool /tools/map-radius/
-Redirect 301 /tools/distance-between-two-places /tools/distance-between-places/
-Redirect 301 /tools/crow-flies-distance /tools/distance-between-places/
-Redirect 301 /tools/halfway-between-two-places /tools/midpoint-calculator/
-Redirect 301 /tools/latitude-longitude-map /tools/latitude-longitude-finder/
-Redirect 301 /tools/utm-to-lat-long /tools/utm-converter/
-Redirect 301 /tools/map-tunnel /tools/earth-tunnel-map/
-Redirect 301 /tools/address-to-county-lookup /tools/what-county-am-i-in/
+RedirectMatch 301 ^/maps/(?!blank(?:/|$))([^/]+)/?$ /maps/blank/$1/
+# Renamed tool slugs (mirrors ALIAS_MAP in src/data/tools/content-registry.ts).
+RedirectMatch 301 ^/tools/map-radius-tool/?$ /tools/map-radius/
+RedirectMatch 301 ^/tools/distance-between-two-places/?$ /tools/distance-between-places/
+RedirectMatch 301 ^/tools/crow-flies-distance/?$ /tools/distance-between-places/
+RedirectMatch 301 ^/tools/halfway-between-two-places/?$ /tools/midpoint-calculator/
+RedirectMatch 301 ^/tools/latitude-longitude-map/?$ /tools/latitude-longitude-finder/
+RedirectMatch 301 ^/tools/utm-to-lat-long/?$ /tools/utm-converter/
+RedirectMatch 301 ^/tools/map-tunnel/?$ /tools/earth-tunnel-map/
+RedirectMatch 301 ^/tools/address-to-county-lookup/?$ /tools/what-county-am-i-in/
+RedirectMatch 301 ^/tools/embed-map/?$ /tools/google-maps-embed-code-generator/
+RedirectMatch 301 ^/tools/map-with-legend/?$ /tools/map-with-legend-maker/
+# Dead slugs still linked from blog/glossary data; nearest real tool/hub.
+RedirectMatch 301 ^/tools/bulk-distance-matrix/?$ /tools/distance-matrix-calculator/
+RedirectMatch 301 ^/tools/gis-format-converter/?$ /tools/kml-tools/
 
 ErrorDocument 404 /404.html
 
@@ -26,6 +52,9 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(self)"
+  # Next.js static assets are content-hashed, so they can be cached forever.
+  SetEnvIf Request_URI "^/_next/static/" IS_NEXT_STATIC=1
+  Header set Cache-Control "public, max-age=31536000, immutable" env=IS_NEXT_STATIC
 </IfModule>
 
 <IfModule mod_expires.c>

@@ -1,19 +1,36 @@
 User-Agent: *
 Allow: /
 Disallow: /api/
+Disallow: /admin/
 Disallow: /private/
+Disallow: /*?
 
 User-Agent: Googlebot
-Allow: /
-Disallow: /api/
-
 User-Agent: Bingbot
 Allow: /
 Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*?
 
+User-Agent: GPTBot
 User-Agent: OAI-SearchBot
+User-Agent: ChatGPT-User
+User-Agent: ClaudeBot
+User-Agent: anthropic-ai
+User-Agent: Claude-Web
+User-Agent: CCBot
+User-Agent: Google-Extended
+User-Agent: PerplexityBot
+User-Agent: Perplexity-User
+User-Agent: Bytespider
+User-Agent: Applebot-Extended
+User-Agent: cohere-ai
+User-Agent: Meta-ExternalAgent
 Allow: /
 Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /*?
 
-Host: https://geomapsuite.com
 Sitemap: https://geomapsuite.com/sitemap.xml
