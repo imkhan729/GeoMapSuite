@@ -349,7 +349,7 @@ export function ColorAMapView() {
             >
               {POPULAR_MAP_TEMPLATES.map((tmpl) => (
                 <option key={tmpl.slug} value={tmpl.slug}>
-                  {tmpl.name} ({tmpl.adminUnitsCount} {tmpl.adminUnitsName.split(' ')[0]})
+                  {tmpl.name}{tmpl.slug === 'united-states' ? '' : ` (${tmpl.adminUnitsCount} ${tmpl.adminUnitsName.split(' ')[0]})`}
                 </option>
               ))}
             </select>

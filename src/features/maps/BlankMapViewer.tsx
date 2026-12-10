@@ -333,8 +333,8 @@ export function BlankMapViewer({ mapItem }: BlankMapViewerProps) {
         {/* Bottom Metadata & Privacy Assurance Line */}
         <div className="mt-5 pt-4 border-t border-[#f0eee8] flex flex-wrap gap-4 justify-between items-center text-xs text-[#6b6860]">
           <div className="flex flex-wrap gap-2 items-center">
-            <strong className="text-[#1e293b]">{mapItem.adminUnitsCount}</strong>
-            <span>{mapItem.adminUnitsName.toLowerCase()}</span>
+            <strong className="text-[#1e293b]">{mapItem.slug === 'united-states' ? '50' : mapItem.adminUnitsCount}</strong>
+            <span>{mapItem.slug === 'united-states' ? 'states + DC' : mapItem.adminUnitsName.toLowerCase()}</span>
             <span>·</span>
             <span>No watermark</span>
             <span>·</span>

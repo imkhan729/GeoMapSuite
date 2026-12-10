@@ -61,7 +61,7 @@ export default function ContactPage() {
       </div>
 
       <section className="rounded-3xl border border-navy-200 bg-white p-6 shadow-xs space-y-3">
-        <h2 className="text-base font-bold text-navy-900">Email</h2>
+        <h2 className="text-base font-bold text-navy-900">Email — corrections &amp; feedback</h2>
         <p className="text-sm leading-relaxed text-navy-600">
           <a
             href="mailto:corrections@geomapsuite.com"

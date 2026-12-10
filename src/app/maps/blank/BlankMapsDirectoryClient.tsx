@@ -180,7 +180,7 @@ export function BlankMapsDirectoryClient({ initialMaps }: BlankMapsDirectoryClie
                     {mapItem.category.replace('-', ' ')}
                   </span>
                   <span className="text-navy-500 font-medium">
-                    {mapItem.adminUnitsCount} {mapItem.adminUnitsName.split(' ')[0]}
+                    {mapItem.slug === 'united-states' ? '50 States + DC' : `${mapItem.adminUnitsCount} ${mapItem.adminUnitsName.split(' ')[0]}`}
                   </span>
                 </div>
 

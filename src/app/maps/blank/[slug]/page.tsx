@@ -314,10 +314,10 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
 
         <div>
           <div className="text-[11px] font-semibold text-[#6b6860] tracking-wider uppercase mb-1">
-            {subType.toLowerCase()}
+            {mapItem.slug === 'united-states' ? 'states + DC' : subType.toLowerCase()}
           </div>
           <div className="font-serif text-lg font-semibold text-[#1a1a18]">
-            {mapItem.adminUnitsCount}
+            {mapItem.slug === 'united-states' ? '50 + DC' : mapItem.adminUnitsCount}
           </div>
         </div>
 
@@ -407,8 +407,8 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
                   <td className="py-3 px-4 font-medium text-[#1a1a18]">{densityFormatted}</td>
                 </tr>
                 <tr>
-                  <td className="py-3 px-4 text-[#6b6860]">{subType}</td>
-                  <td className="py-3 px-4 font-medium text-[#1a1a18]">{mapItem.adminUnitsCount}</td>
+                  <td className="py-3 px-4 text-[#6b6860]">{mapItem.slug === 'united-states' ? 'States + DC' : subType}</td>
+                  <td className="py-3 px-4 font-medium text-[#1a1a18]">{mapItem.slug === 'united-states' ? '50 + DC' : mapItem.adminUnitsCount}</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-4 text-[#6b6860]">Recommended Projection</td>

@@ -167,7 +167,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
           <span className="text-[#d4d1c9]">·</span>
           <div className="inline-flex items-center gap-1.5 text-[#54524b]">
             <ShieldCheck className="h-3.5 w-3.5 text-[#2a6e4e]" />
-          <span>{['equator', 'tropic-of-cancer', 'tropic-of-capricorn', 'arctic-circle', 'antarctic-circle'].includes(tool.slug) ? 'No account or API key required' : 'Zero Sign-Up &amp; Client-Side Privacy'}</span>
+          <span>{['equator', 'tropic-of-cancer', 'tropic-of-capricorn', 'arctic-circle', 'antarctic-circle'].includes(tool.slug) ? 'No account or API key required' : 'Zero Sign-Up & Client-Side Privacy'}</span>
           </div>
           <span className="text-[#d4d1c9]">·</span>
           <div className="inline-flex items-center gap-1.5 text-[#54524b]">
