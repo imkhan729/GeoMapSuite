@@ -16,14 +16,14 @@ function toDateTimeLocal(date: Date): string {
 }
 
 function formatEvent(date: Date | null): string {
-  return date ? date.toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : 'No event in next 48 hours';
+  return date ? date.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' }) : 'No event in next 48 hours';
 }
 
 export function MoonPositionMapView() {
-  const [latitude, setLatitude] = useState(25.2854);
-  const [longitude, setLongitude] = useState(51.5310);
+  const [latitude, setLatitude] = useState(40.7128);
+  const [longitude, setLongitude] = useState(-74.0060);
   const [dateInput, setDateInput] = useState(() => toDateTimeLocal(new Date()));
-  const [locationStatus, setLocationStatus] = useState('Observer preset: Doha, Qatar');
+  const [locationStatus, setLocationStatus] = useState('Observer preset: New York, NY, USA');
 
   const date = useMemo(() => {
     const parsed = new Date(dateInput);
@@ -82,7 +82,7 @@ export function MoonPositionMapView() {
             <ResultCard label="Altitude" value={`${result.altitudeDeg.toFixed(2)}°`} detail={result.altitudeDeg >= 0 ? 'Above horizon' : 'Below horizon'} />
             <ResultCard label="Azimuth" value={`${result.azimuthDeg.toFixed(2)}°`} detail="Clockwise from north" />
             <ResultCard label="Illumination" value={`${(result.illuminationFraction * 100).toFixed(1)}%`} detail={result.phaseName} />
-            <ResultCard label="Distance" value={`${result.distanceKm.toLocaleString()} km`} detail="Observer to Moon" />
+            <ResultCard label="Distance" value={`${result.distanceKm.toLocaleString('en-US')} km`} detail="Observer to Moon" />
           </div>
           <div className="rounded-xl bg-slate-50 p-3 text-xs leading-6 text-slate-700"><div><strong>Next moonrise:</strong> {formatEvent(result.nextRise)}</div><div><strong>Next moonset:</strong> {formatEvent(result.nextSet)}</div></div>
         </section>

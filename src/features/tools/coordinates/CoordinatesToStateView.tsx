@@ -423,14 +423,14 @@ export function CoordinatesToStateView() {
                   <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#f8f7f4] border border-[#e5e4e0]">
                     <span className="text-[#737067]">Land Area:</span>
                     <span className="font-semibold text-[#1a1915]">
-                      {result.stateDetails?.landAreaSqMiles.toLocaleString() || 'N/A'} sq mi
+                      {result.stateDetails?.landAreaSqMiles.toLocaleString('en-US') || 'N/A'} sq mi
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#f8f7f4] border border-[#e5e4e0]">
                     <span className="text-[#737067]">Population Density:</span>
                     <span className="font-semibold text-[#1a1915]">
-                      {result.stateDetails?.densityPerSqMile.toLocaleString() || 'N/A'} / sq mi
+                      {result.stateDetails?.densityPerSqMile.toLocaleString('en-US') || 'N/A'} / sq mi
                     </span>
                   </div>
 
@@ -446,7 +446,7 @@ export function CoordinatesToStateView() {
                     <span className="text-[#737067]">Elevation:</span>
                     <span className="font-semibold text-[#1a1915] flex items-center gap-1">
                       <Mountain className="w-3.5 h-3.5 text-[#737067]" />
-                      {result.elevation ? `${result.elevation.feet.toLocaleString()} ft (${result.elevation.meters} m)` : 'Sea level'}
+                      {result.elevation ? `${result.elevation.feet.toLocaleString('en-US')} ft (${result.elevation.meters} m)` : 'Sea level'}
                     </span>
                   </div>
                 </div>

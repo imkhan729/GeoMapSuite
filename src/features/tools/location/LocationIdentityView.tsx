@@ -100,8 +100,8 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
           );
           // If no coordinates yet, set a neutral international point
           if (!coords) {
-            setCoords({ lat: 25.2867, lng: 51.5333 }); // Doha default fallback if user in Qatar
-            fetchAddress(25.2867, 51.5333);
+            setCoords({ lat: 39.8283, lng: -98.5795 }); // Continental US fallback
+            fetchAddress(39.8283, -98.5795);
           }
         },
         { enableHighAccuracy: true, timeout: 8000, maximumAge: 30000 }
@@ -184,7 +184,6 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
 
       case 'zip':
         if (addressData.postcode) return addressData.postcode;
-        if (addressData.countryCode === 'QA') return 'No Postal Code Required (Qatar)';
         return 'No Postal / ZIP Code Found';
 
       case 'county': {
@@ -200,7 +199,7 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
             return countyMatch[1].trim();
           }
         }
-        // In international countries without US counties (e.g. Qatar, UAE, Europe)
+        // In international countries without US counties
         const isUS = addressData.countryCode === 'US' || addressData.country === 'United States';
         if (isUS) {
           return 'No County Detected';
@@ -218,7 +217,7 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
     }
   };
 
-  const mapCenter: [number, number] = coords ? [coords.lat, coords.lng] : [25.2867, 51.5333];
+  const mapCenter: [number, number] = coords ? [coords.lat, coords.lng] : [39.8283, -98.5795];
   const mapZoom = coords
     ? type === 'country'
       ? 5
@@ -357,8 +356,7 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
             <div className="flex justify-between items-center">
               <span className="text-stone-500">Postal / ZIP Code</span>
               <span className="font-semibold text-stone-900 text-right">
-                {addressData?.postcode ||
-                  (addressData?.countryCode === 'QA' ? 'Not used in Qatar' : '--')}
+                {addressData?.postcode || '--'}
               </span>
             </div>
           </div>

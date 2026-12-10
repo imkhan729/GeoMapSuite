@@ -42,6 +42,7 @@ export const metadata: Metadata = {
     canonical: buildCanonicalUrl('/states'),
   },
   openGraph: {
+    locale: 'en_US',
     images: [{ url: 'https://geomapsuite.com/og-image.png', width: 1200, height: 630, alt: 'GeoMap Suite — Free Map Tools & Printable Blank Maps' }],
     title: buildSeoTitle('US States and Counties: Interactive Maps'),
     description:
@@ -61,7 +62,7 @@ export default function StatesHubPage() {
   const faqs = [
     {
       q: 'How many counties and county equivalents are in the United States?',
-      a: `The 50 United States and the District of Columbia contain ${totalCounties.toLocaleString()} counties and county-equivalent administrative subdivisions in this directory, following US Census Bureau county-equivalent definitions (for example Louisiana parishes, Alaska boroughs and census areas, Virginia independent cities, and Connecticut planning regions).`,
+      a: `The 50 United States and the District of Columbia contain ${totalCounties.toLocaleString('en-US')} counties and county-equivalent administrative subdivisions in this directory, following US Census Bureau county-equivalent definitions (for example Louisiana parishes, Alaska boroughs and census areas, Virginia independent cities, and Connecticut planning regions).`,
     },
     {
       q: 'What is a "county equivalent" in the US Census Bureau system?',
@@ -129,7 +130,7 @@ export default function StatesHubPage() {
         <p className="text-sm sm:text-base leading-relaxed text-[#54524b] max-w-4xl">
           Complete demographic reference, FIPS identifiers, and administrative directory for all{' '}
           <strong>50 US States</strong> and the <strong>District of Columbia</strong>. Compare{' '}
-          <strong>{totalCounties.toLocaleString()} counties</strong> and county equivalents, 2024
+          <strong>{totalCounties.toLocaleString('en-US')} counties</strong> and county equivalents, 2024
           Census populations, state capitals, land areas, and interactive boundary maps.
         </p>
         <p className="text-xs text-[#737067]">
@@ -160,7 +161,7 @@ export default function StatesHubPage() {
             <span>Total Counties</span>
           </div>
           <span className="text-2xl font-bold font-serif text-[#1a1a18] mt-1 block">
-            {totalCounties.toLocaleString()}
+            {totalCounties.toLocaleString('en-US')}
           </span>
           <span className="text-[11px] text-[#737067] mt-0.5 block">Counties & county equivalents</span>
         </div>
@@ -182,7 +183,7 @@ export default function StatesHubPage() {
             <span>Total Land Area</span>
           </div>
           <span className="text-2xl font-bold font-serif text-[#1a1a18] mt-1 block">
-            {totalLandArea.toLocaleString()}
+            {totalLandArea.toLocaleString('en-US')}
           </span>
           <span className="text-[11px] text-[#737067] mt-0.5 block">Square miles (50 states + DC)</span>
         </div>

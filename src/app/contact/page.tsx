@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     'Contact the GeoMap Suite team about calculation errors, map boundary issues, tool requests, and feedback. Corrections are reviewed against authoritative sources.',
   alternates: { canonical: buildCanonicalUrl('/contact') },
   openGraph: {
+    locale: 'en_US',
     title: `Contact ${SITE_CONFIG.name}`,
     description:
       'Report a calculation or boundary error, request a tool, or send feedback to the GeoMap Suite team.',

@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: buildCanonicalUrl('/maps/blank/united-states/worksheet') },
   openGraph: {
+    locale: 'en_US',
     images: [{ url: 'https://geomapsuite.com/og-image.png', width: 1200, height: 630, alt: 'GeoMap Suite — Free Map Tools & Printable Blank Maps' }],
     title: `${TITLE} | ${SITE_CONFIG.name}`,
     description:

@@ -38,7 +38,7 @@ export function buildRadiusPresetMetadata(preset: RadiusPreset): Metadata {
 }
 
 function fmt(value: number, digits = 1): string {
-  return value.toLocaleString(undefined, {
+  return value.toLocaleString('en-US', {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   });

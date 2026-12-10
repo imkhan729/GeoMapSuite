@@ -300,7 +300,7 @@ export function MapWithCountiesView() {
             </div>
             <div className="rounded-xl bg-white p-3.5 border border-[#e8e6e1] shadow-2xs">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#737067] block">State Population</span>
-              <p className="text-base sm:text-lg font-bold text-[#235c41]">{stateStats.totalPopulation.toLocaleString()}</p>
+              <p className="text-base sm:text-lg font-bold text-[#235c41]">{stateStats.totalPopulation.toLocaleString('en-US')}</p>
               <p className="text-[11px] text-[#737067]">US Census</p>
             </div>
             <div className="rounded-xl bg-white p-3.5 border border-[#e8e6e1] shadow-2xs">
@@ -311,7 +311,7 @@ export function MapWithCountiesView() {
             <div className="rounded-xl bg-white p-3.5 border border-[#e8e6e1] shadow-2xs">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#737067] block">Largest Land Area</span>
               <p className="text-xs sm:text-sm font-bold text-[#1a1a18] truncate">{stateStats.largestCountyByArea?.name || 'N/A'}</p>
-              <p className="text-[11px] text-[#737067]">{stateStats.largestCountyByArea?.areaSqMi.toLocaleString()} sq mi</p>
+              <p className="text-[11px] text-[#737067]">{stateStats.largestCountyByArea?.areaSqMi.toLocaleString('en-US')} sq mi</p>
             </div>
             <div className="rounded-xl bg-white p-3.5 border border-[#e8e6e1] shadow-2xs col-span-2 sm:col-span-1">
               <span className="text-[10px] font-bold uppercase tracking-wider text-[#737067] block">State Capital</span>
@@ -395,7 +395,7 @@ export function MapWithCountiesView() {
                   <div className="flex items-center justify-between py-1.5 border-b border-[#e8e6e1]">
                     <span className="font-semibold text-[#1a1a18]">Land Area:</span>
                     <span className="font-medium text-[#1a1a18]">
-                      {selectedCounty.areaSqMi.toLocaleString()} sq mi ({selectedCounty.areaSqKm.toLocaleString()} km²)
+                      {selectedCounty.areaSqMi.toLocaleString('en-US')} sq mi ({selectedCounty.areaSqKm.toLocaleString('en-US')} km²)
                     </span>
                   </div>
 
@@ -439,7 +439,7 @@ export function MapWithCountiesView() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8e6e1] pb-3">
           <div>
             <h3 className="text-lg font-serif font-semibold text-[#1a1a18]">
-              US Counties Directory &amp; Dataset Table ({filteredCounties.length.toLocaleString()} matching)
+              US Counties Directory &amp; Dataset Table ({filteredCounties.length.toLocaleString('en-US')} matching)
             </h3>
             <p className="text-xs text-[#54524b]">
               Click any county row to spotlight its boundary, centroid, and FIPS code on the interactive map.
@@ -488,7 +488,7 @@ export function MapWithCountiesView() {
                       {county.population}
                     </td>
                     <td className="py-3 px-4">
-                      {county.areaSqMi.toLocaleString()} sq mi
+                      {county.areaSqMi.toLocaleString('en-US')} sq mi
                     </td>
                     <td className="py-3 px-4 text-xs">
                       {county.densityPerSqMi} / sq mi

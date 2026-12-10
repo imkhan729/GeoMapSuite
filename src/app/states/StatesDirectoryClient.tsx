@@ -245,7 +245,7 @@ export function StatesDirectoryClient({ states }: Props) {
                   <div className="flex justify-between">
                     <span className="text-[#737067]">Land Area:</span>
                     <span className="font-semibold text-[#1a1a18] font-mono">
-                      {st.landAreaSqMiles.toLocaleString()} sq mi
+                      {st.landAreaSqMiles.toLocaleString('en-US')} sq mi
                     </span>
                   </div>
                   <div className="flex justify-between">
@@ -363,7 +363,7 @@ export function StatesDirectoryClient({ states }: Props) {
                       {st.population}
                     </td>
                     <td className="px-4 py-3 font-mono">
-                      {st.landAreaSqMiles.toLocaleString()} sq mi
+                      {st.landAreaSqMiles.toLocaleString('en-US')} sq mi
                     </td>
                     <td className="px-4 py-3 text-right space-x-2">
                       <Link

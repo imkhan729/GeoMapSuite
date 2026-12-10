@@ -157,7 +157,7 @@ export function BlankMapViewer({ mapItem }: BlankMapViewerProps) {
         {/* Top-Right Resolution Badge */}
         <div className="absolute top-2.5 right-2.5 bg-[#1a1a18]/85 text-[#f5f1e6] px-2.5 py-1.5 rounded-md text-[11px] font-semibold tracking-wider uppercase backdrop-blur-sm flex items-center gap-2 shadow-sm">
           <span className="tabular-nums">
-            {currentResObj.pxText.replace(' px', '')} × {currentResObj.calcHeight.toLocaleString()} px
+            {currentResObj.pxText.replace(' px', '')} × {currentResObj.calcHeight.toLocaleString('en-US')} px
           </span>
           <span className="text-[#a8a39a] font-normal">·</span>
           <span className="text-[#ff9500]">SVG · PNG · PDF</span>

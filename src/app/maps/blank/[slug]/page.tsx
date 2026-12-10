@@ -59,6 +59,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     ],
     alternates: { canonical },
     openGraph: {
+    locale: 'en_US',
       title,
       description,
       url: canonical,
@@ -100,7 +101,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
 
   const subType = mapItem.adminUnitsName.split(' ')[0] || 'Subdivisions';
   const density = (mapItem.areaSqKm > 0 ? (parseFloat(mapItem.population) * (mapItem.population.includes('Million') ? 1000000 : mapItem.population.includes('Billion') ? 1000000000 : 1)) / mapItem.areaSqKm : 0);
-  const densityFormatted = density > 0 ? `${Math.round(density)} / km²` : '—';
+  const densityFormatted = density > 0 ? `${Math.round(density / 0.386102).toLocaleString('en-US')} / mi² (${Math.round(density).toLocaleString('en-US')} / km²)` : '—';
 
   // Specific FAQs for this territory/state/country
   const specificFaqs = (mapItem.faqs || []).map((f) => ({
@@ -368,7 +369,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
             This is a free, high-resolution blank outline map of {mapItem.name}, showing {unitsPhrase(mapItem)}. It is rendered fresh from public-domain boundary data (US Census Bureau via us-atlas or Natural Earth 1:50m) and exported as clean vector paths — no watermark, no signup, and no attribution required.
           </p>
           <p className="text-sm sm:text-base text-[#5c5a55] leading-relaxed">
-            {mapItem.name} is home to approximately {mapItem.population} and covers {mapItem.areaSqKm.toLocaleString()} km² ({(mapItem.areaSqKm * 0.386102).toLocaleString(undefined, { maximumFractionDigits: 0 })} mi²). {mapItem.capital && `The capital is ${mapItem.capital}.`}
+            {mapItem.name} is home to approximately {mapItem.population} and covers {(mapItem.areaSqKm * 0.386102).toLocaleString('en-US', { maximumFractionDigits: 0 })} mi² ({mapItem.areaSqKm.toLocaleString('en-US')} km²). {mapItem.capital && `The capital is ${mapItem.capital}.`}
           </p>
           <p className="text-sm sm:text-base text-[#5c5a55] leading-relaxed">
             All four variants are generated from the exact same source geometry, so the borders align exactly between them. You can download the blank version for student worksheets, then print the labeled version as the grading answer key — knowing each polygon will sit in the identical position on paper.
@@ -403,7 +404,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
                 </tr>
                 <tr>
                   <td className="py-3 px-4 text-[#6b6860]">Surface Area</td>
-                  <td className="py-3 px-4 font-medium text-[#1a1a18]">{mapItem.areaSqKm.toLocaleString()} km² ({(mapItem.areaSqKm * 0.386102).toLocaleString(undefined, { maximumFractionDigits: 0 })} mi²)</td>
+                  <td className="py-3 px-4 font-medium text-[#1a1a18]">{(mapItem.areaSqKm * 0.386102).toLocaleString('en-US', { maximumFractionDigits: 0 })} mi² ({mapItem.areaSqKm.toLocaleString('en-US')} km²)</td>
                 </tr>
                 <tr>
                   <td className="py-3 px-4 text-[#6b6860]">Population Density</td>

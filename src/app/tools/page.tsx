@@ -33,6 +33,7 @@ export const metadata: Metadata = {
     canonical: buildCanonicalUrl('/tools'),
   },
   openGraph: {
+    locale: 'en_US',
     images: [{ url: 'https://geomapsuite.com/og-image.png', width: 1200, height: 630, alt: 'GeoMap Suite — Free Map Tools & Printable Blank Maps' }],
     title: 'Free Map Tools: Radius, Distance & GPS | GeoMap Suite',
     description:

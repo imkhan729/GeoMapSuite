@@ -199,7 +199,7 @@ export const dayNightMapContent: ToolContent = {
   limitations: ['Does not display real-time weather satellite cloud cover.'],
   useCases: [
     { title: 'Global Operations Centers', description: 'Monitor daylight working hours across international branch offices.', audience: 'Operations Managers' },
-    { title: 'Ham Radio Propagation', description: 'Track the "greyline" twilight boundary for enhanced high-frequency radio skip.', audience: 'Amateur Radio Operators' }
+    { title: 'Ham Radio Propagation', description: 'Track the "grayline" twilight boundary for enhanced high-frequency radio skip.', audience: 'Amateur Radio Operators' }
   ],
   troubleshooting: [{ question: 'Why does the day/night line look curved on a flat map?', answer: 'The solar terminator is a straight great-circle circle on a 3D globe. When projected onto a 2D cylindrical Mercator map, it renders as a sinusoidal sine curve.' }],
   faqs: [
@@ -220,8 +220,8 @@ export const dayNightMapContent: ToolContent = {
       answer: 'At the equator, the terminator moves westward at approximately 1,670 km/h (1,037 mph), matching Earth\'s rotational speed. The speed decreases at higher latitudes, reaching zero at the poles.'
     },
     {
-      question: 'What is the "grey line" in amateur radio communications?',
-      answer: 'The grey line is the twilight transition band along the solar terminator. In ham radio, the D-layer of the ionosphere rapidly decays at sunset, creating exceptional low-absorption conditions for long-distance high-frequency radio signals.'
+      question: 'What is the "gray line" in amateur radio communications?',
+      answer: 'The gray line is the twilight transition band along the solar terminator. In ham radio, the D-layer of the ionosphere rapidly decays at sunset, creating exceptional low-absorption conditions for long-distance high-frequency radio signals.'
     },
     {
       question: 'Why is there 24 hours of daylight at the poles during summer?',

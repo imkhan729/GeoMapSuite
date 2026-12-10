@@ -172,11 +172,11 @@ export function UtmConverterView() {
                 </div>
                 <div className="bg-navy-50 p-3 rounded-xl border border-navy-100">
                   <span className="text-[10px] font-bold uppercase text-navy-400 block">Easting (X)</span>
-                  <span className="text-base font-extrabold font-mono text-navy-900">{forwardResult.easting.toLocaleString()} m</span>
+                  <span className="text-base font-extrabold font-mono text-navy-900">{forwardResult.easting.toLocaleString('en-US')} m</span>
                 </div>
                 <div className="bg-navy-50 p-3 rounded-xl border border-navy-100">
                   <span className="text-[10px] font-bold uppercase text-navy-400 block">Northing (Y)</span>
-                  <span className="text-base font-extrabold font-mono text-navy-900">{forwardResult.northing.toLocaleString()} m</span>
+                  <span className="text-base font-extrabold font-mono text-navy-900">{forwardResult.northing.toLocaleString('en-US')} m</span>
                 </div>
                 <div className="bg-navy-50 p-3 rounded-xl border border-navy-100">
                   <span className="text-[10px] font-bold uppercase text-navy-400 block">Central Meridian</span>

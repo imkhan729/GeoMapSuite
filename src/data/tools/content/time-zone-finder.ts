@@ -113,7 +113,7 @@ export const timeZoneFinderContent: ToolContent = {
     precision:
       'UTC offsets are exact to the minute (some historical time zones had half-minute offsets; modern zones use whole minutes or 30/45-minute steps). DST transitions are accurate to the second according to TZDB rules.',
     limitations: [
-      'IANA zone resolution from raw coordinates requires a server-side database or external API call. This tool uses the Open-Meteo free API, which may occasionally return a neighbouring zone for locations near boundaries.',
+      'IANA zone resolution from raw coordinates requires a server-side database or external API call. This tool uses the Open-Meteo free API, which may occasionally return a neighboring zone for locations near boundaries.',
       'Historical time zone data before 1970 may be incomplete or approximate in some browser TZDB implementations.',
       'DST rules change by government decree, sometimes with short notice. The browser\'s TZDB may lag behind very recent changes until the next browser update.',
       'Ocean and Antarctic coordinates have no official civilian time zone; the tool returns the nearest landmass zone as an approximation.',

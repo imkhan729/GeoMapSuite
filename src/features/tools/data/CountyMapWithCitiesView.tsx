@@ -108,7 +108,7 @@ export function CountyMapWithCitiesView() {
           id: city.id,
           lat: city.lat,
           lng: city.lng,
-          title: `${city.name} (${city.isCountySeat ? 'Official County Seat' : 'Incorporated City'}, Pop. ${city.population.toLocaleString()})`,
+          title: `${city.name} (${city.isCountySeat ? 'Official County Seat' : 'Incorporated City'}, Pop. ${city.population.toLocaleString('en-US')})`,
           color: city.isCountySeat ? '#d97706' : '#2563eb', // Gold for Seat, Blue for City
         });
       });
@@ -119,7 +119,7 @@ export function CountyMapWithCitiesView() {
           id: county.fullFips,
           lat: county.approxLat,
           lng: county.approxLng,
-          title: `${county.name} (Seat: ${county.seat}, Pop. ${county.populationNumber.toLocaleString()})`,
+          title: `${county.name} (Seat: ${county.seat}, Pop. ${county.populationNumber.toLocaleString('en-US')})`,
           color: '#2563eb',
         });
       });
@@ -293,7 +293,7 @@ export function CountyMapWithCitiesView() {
             Counties / Parishes
           </div>
           <div className="text-2xl sm:text-3xl font-black text-slate-900">
-            {metrics.totalCounties.toLocaleString()}
+            {metrics.totalCounties.toLocaleString('en-US')}
           </div>
           <p className="text-xs text-slate-500 mt-0.5">In current filter view</p>
         </div>
@@ -304,7 +304,7 @@ export function CountyMapWithCitiesView() {
             Cities &amp; County Seats
           </div>
           <div className="text-2xl sm:text-3xl font-black text-indigo-700">
-            {metrics.totalCities.toLocaleString()}
+            {metrics.totalCities.toLocaleString('en-US')}
           </div>
           <p className="text-xs text-slate-500 mt-0.5">Incorporated municipal centers</p>
         </div>
@@ -315,7 +315,7 @@ export function CountyMapWithCitiesView() {
             Total Population
           </div>
           <div className="text-2xl sm:text-3xl font-black text-emerald-700">
-            {metrics.totalPopulation.toLocaleString()}
+            {metrics.totalPopulation.toLocaleString('en-US')}
           </div>
           <p className="text-xs text-slate-500 mt-0.5">Sum of constituent counties</p>
         </div>
@@ -326,7 +326,7 @@ export function CountyMapWithCitiesView() {
             Avg County Size
           </div>
           <div className="text-2xl sm:text-3xl font-black text-slate-900">
-            {metrics.averageCountyPopulation.toLocaleString()}
+            {metrics.averageCountyPopulation.toLocaleString('en-US')}
           </div>
           <p className="text-xs text-slate-500 mt-0.5">residents per county</p>
         </div>
@@ -386,21 +386,21 @@ export function CountyMapWithCitiesView() {
                 <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-100">
                   <span className="text-slate-500 block">Total Population</span>
                   <strong className="text-emerald-700 text-sm block mt-0.5">
-                    {selectedCounty.populationNumber.toLocaleString()}
+                    {selectedCounty.populationNumber.toLocaleString('en-US')}
                   </strong>
                 </div>
 
                 <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-100">
                   <span className="text-slate-500 block">Land Area</span>
                   <strong className="text-slate-900 block mt-0.5">
-                    {selectedCounty.areaSqMi.toLocaleString()} sq mi
+                    {selectedCounty.areaSqMi.toLocaleString('en-US')} sq mi
                   </strong>
                 </div>
 
                 <div className="bg-slate-50 p-2.5 rounded-lg border border-slate-100">
                   <span className="text-slate-500 block">Population Density</span>
                   <strong className="text-slate-900 block mt-0.5">
-                    {selectedCounty.densityPerSqMi.toLocaleString()} / sq mi
+                    {selectedCounty.densityPerSqMi.toLocaleString('en-US')} / sq mi
                   </strong>
                 </div>
               </div>
@@ -429,7 +429,7 @@ export function CountyMapWithCitiesView() {
                         )}
                       </div>
                       <span className="text-slate-500 font-mono">
-                        {city.population.toLocaleString()}
+                        {city.population.toLocaleString('en-US')}
                       </span>
                     </div>
                   ))}
@@ -521,10 +521,10 @@ export function CountyMapWithCitiesView() {
                       </div>
                     </td>
                     <td className="px-4 py-3 font-bold text-emerald-700">
-                      {county.populationNumber.toLocaleString()}
+                      {county.populationNumber.toLocaleString('en-US')}
                     </td>
                     <td className="px-4 py-3 text-xs text-slate-600">
-                      {county.areaSqMi.toLocaleString()} sq mi
+                      {county.areaSqMi.toLocaleString('en-US')} sq mi
                     </td>
                     <td className="px-4 py-3 text-xs">
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold">

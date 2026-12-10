@@ -168,7 +168,7 @@ export const timeDifferenceCalculatorContent: ToolContent = {
     },
     {
       title: 'Global Event Broadcasting',
-      audience: 'Event producers, Webinar hosts, Conference organisers',
+      audience: 'Event producers, Webinar hosts, Conference organizers',
       description:
         'Convert a planned broadcast time to every major region\'s local time to publish accurate schedules for Asia-Pacific, Europe, and Americas audiences simultaneously.',
     },

@@ -165,7 +165,7 @@ export function DistanceBetweenPlacesView() {
 
             <div className="rounded-xl bg-white p-4 border border-brand-100 text-center">
               <span className="text-2xl sm:text-3xl font-extrabold font-mono text-brand-700">
-                {geodesicDist.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                {geodesicDist.toLocaleString('en-US', { maximumFractionDigits: 2 })}
               </span>
               <span className="text-xs font-bold text-navy-700 block mt-0.5">
                 {getUnitLabel(distanceUnit)}

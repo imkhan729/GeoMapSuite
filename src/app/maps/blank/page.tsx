@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     canonical: buildCanonicalUrl('/maps/blank'),
   },
   openGraph: {
+    locale: 'en_US',
     images: [{ url: 'https://geomapsuite.com/og-image.png', width: 1200, height: 630, alt: 'GeoMap Suite — Free Map Tools & Printable Blank Maps' }],
     title: buildSeoTitle('Printable Blank Maps: Free World & US Outlines'),
     description: buildSeoDescription('Browse printable blank maps of the world, continents, US states, and countries. Download outline maps in SVG, PDF, or PNG for school and study.'),
@@ -135,7 +136,7 @@ export default function BlankMapsDirectoryPage() {
       <div className="space-y-4">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1 text-xs font-semibold text-brand-800 shadow-2xs">
           <Printer className="h-3.5 w-3.5" />
-          <span>{totalMaps} Free Vector Outlines • Print-Ready A4 & US Letter • Public Domain CC0</span>
+          <span>{totalMaps} Free Vector Outlines • Print-Ready US Letter & A4 • Public Domain CC0</span>
         </div>
 
         <h1 className="text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl lg:text-5xl">

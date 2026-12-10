@@ -445,7 +445,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
       {/* Editorial Attribution & Review Metadata */}
       <div className="rounded-xl border border-[#e8e6e1] bg-[#fcfbf9] p-4 flex flex-col sm:flex-row items-center justify-between text-xs text-[#737067] gap-2">
         <span>Reviewed by: <strong className="text-[#1a1a18]">{content.reviewer.name}</strong> ({content.reviewer.role})</span>
-        <span>Last Reviewed: {content.reviewedAt} • Revision {content.contentHash}</span>
+        <span>Last Reviewed: {formatUsDate(content.reviewedAt)} • Revision {content.contentHash}</span>
       </div>
 
       {/* Related Tools Internal Links */}
@@ -454,6 +454,12 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
       </div>
     </div>
   );
+}
+
+/** Display ISO dates in US format (MM/DD/YYYY). */
+function formatUsDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso);
+  return m ? `${m[2]}/${m[3]}/${m[1]}` : iso;
 }
 
 function SpecCard({ label, value, detail }: { label: string; value: string; detail: string }) {

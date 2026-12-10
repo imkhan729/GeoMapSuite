@@ -124,7 +124,7 @@ export function CoordinateDistanceCalculatorView() {
           <div className="bg-navy-50 p-3 rounded-xl border border-navy-100 relative group">
             <span className="text-[10px] font-bold uppercase text-navy-400 block">Kilometers</span>
             <span className="text-sm sm:text-base font-extrabold font-mono text-navy-900">
-              {calculations.karney.distanceKilometers.toLocaleString(undefined, { maximumFractionDigits: 3 })}
+              {calculations.karney.distanceKilometers.toLocaleString('en-US', { maximumFractionDigits: 3 })}
             </span>
             <button
               onClick={() => copyToClipboard(calculations.karney.distanceKilometers.toFixed(4), 'km')}
@@ -137,7 +137,7 @@ export function CoordinateDistanceCalculatorView() {
           <div className="bg-navy-50 p-3 rounded-xl border border-navy-100 relative group">
             <span className="text-[10px] font-bold uppercase text-navy-400 block">Statute Miles</span>
             <span className="text-sm sm:text-base font-extrabold font-mono text-navy-900">
-              {calculations.karney.distanceMiles.toLocaleString(undefined, { maximumFractionDigits: 3 })}
+              {calculations.karney.distanceMiles.toLocaleString('en-US', { maximumFractionDigits: 3 })}
             </span>
             <button
               onClick={() => copyToClipboard(calculations.karney.distanceMiles.toFixed(4), 'mi')}
@@ -150,7 +150,7 @@ export function CoordinateDistanceCalculatorView() {
           <div className="bg-navy-50 p-3 rounded-xl border border-navy-100 relative group">
             <span className="text-[10px] font-bold uppercase text-navy-400 block">Nautical Miles</span>
             <span className="text-sm sm:text-base font-extrabold font-mono text-navy-900">
-              {calculations.karney.distanceNauticalMiles.toLocaleString(undefined, { maximumFractionDigits: 3 })}
+              {calculations.karney.distanceNauticalMiles.toLocaleString('en-US', { maximumFractionDigits: 3 })}
             </span>
             <button
               onClick={() => copyToClipboard(calculations.karney.distanceNauticalMiles.toFixed(4), 'nm')}
@@ -163,7 +163,7 @@ export function CoordinateDistanceCalculatorView() {
           <div className="bg-navy-50 p-3 rounded-xl border border-navy-100 relative group">
             <span className="text-[10px] font-bold uppercase text-navy-400 block">Meters</span>
             <span className="text-sm sm:text-base font-extrabold font-mono text-navy-900">
-              {Math.round(calculations.karney.distanceMeters).toLocaleString()}
+              {Math.round(calculations.karney.distanceMeters).toLocaleString('en-US')}
             </span>
             <button
               onClick={() => copyToClipboard(calculations.karney.distanceMeters.toFixed(2), 'm')}
@@ -176,7 +176,7 @@ export function CoordinateDistanceCalculatorView() {
           <div className="bg-navy-50 p-3 rounded-xl border border-navy-100 relative group">
             <span className="text-[10px] font-bold uppercase text-navy-400 block">Feet</span>
             <span className="text-sm sm:text-base font-extrabold font-mono text-navy-900">
-              {Math.round(calculations.karney.distanceMeters * 3.28084).toLocaleString()}
+              {Math.round(calculations.karney.distanceMeters * 3.28084).toLocaleString('en-US')}
             </span>
             <button
               onClick={() => copyToClipboard((calculations.karney.distanceMeters * 3.28084).toFixed(1), 'ft')}
@@ -189,7 +189,7 @@ export function CoordinateDistanceCalculatorView() {
           <div className="bg-navy-50 p-3 rounded-xl border border-navy-100 relative group">
             <span className="text-[10px] font-bold uppercase text-navy-400 block">Yards</span>
             <span className="text-sm sm:text-base font-extrabold font-mono text-navy-900">
-              {Math.round(calculations.karney.distanceMeters * 1.09361).toLocaleString()}
+              {Math.round(calculations.karney.distanceMeters * 1.09361).toLocaleString('en-US')}
             </span>
             <button
               onClick={() => copyToClipboard((calculations.karney.distanceMeters * 1.09361).toFixed(1), 'yd')}

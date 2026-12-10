@@ -211,7 +211,7 @@ export function FindCitiesInRadiusView() {
 
   // Handle Single City Copy
   const handleCopySingle = useCallback((city: RadiusCityResultItem) => {
-    const text = `${city.name}, ${city.stateCode} — ${city.distanceMiles} mi (${city.distanceKm} km), Bearing ${city.bearingDeg}° ${city.compassDirection}, Pop. ${city.population.toLocaleString()}`;
+    const text = `${city.name}, ${city.stateCode} — ${city.distanceMiles} mi (${city.distanceKm} km), Bearing ${city.bearingDeg}° ${city.compassDirection}, Pop. ${city.population.toLocaleString('en-US')}`;
     navigator.clipboard.writeText(text);
     setCopiedCity(city.id);
     setTimeout(() => setCopiedCity(null), 2000);
@@ -340,7 +340,7 @@ export function FindCitiesInRadiusView() {
                       {c.name}, {c.stateCode}
                     </span>
                     <span className="text-slate-500">
-                      Pop. {c.population.toLocaleString()}
+                      Pop. {c.population.toLocaleString('en-US')}
                     </span>
                   </button>
                 ))}
@@ -488,7 +488,7 @@ export function FindCitiesInRadiusView() {
             Combined Population
           </div>
           <div className="text-2xl sm:text-3xl font-black text-emerald-700">
-            {querySummary.totalPopulation.toLocaleString()}
+            {querySummary.totalPopulation.toLocaleString('en-US')}
           </div>
           <p className="text-xs text-slate-500 mt-0.5">
             Sum of matched incorporated places
@@ -655,7 +655,7 @@ export function FindCitiesInRadiusView() {
                       </td>
                       <td className="px-4 py-3">
                         <span className="text-emerald-700 font-bold">
-                          {city.population.toLocaleString()}
+                          {city.population.toLocaleString('en-US')}
                         </span>
                       </td>
                       <td className="px-4 py-3 text-right">

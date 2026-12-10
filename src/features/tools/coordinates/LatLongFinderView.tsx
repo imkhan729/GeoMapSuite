@@ -13,7 +13,7 @@ const MapLibreView = dynamic(
 );
 
 export function LatLongFinderView() {
-  const [coords, setCoords] = useState<LatLng>({ lat: 25.2867, lng: 51.5333 }); // Doha default initial
+  const [coords, setCoords] = useState<LatLng>({ lat: 39.8283, lng: -98.5795 }); // Continental US default; geolocation overrides
   const [address, setAddress] = useState('Detecting your location...');
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);

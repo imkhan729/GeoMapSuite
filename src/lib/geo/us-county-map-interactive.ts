@@ -106,11 +106,11 @@ export function calculateChoropleth(
 
     let label = '';
     if (metric === 'population') {
-      label = `${minVal.toLocaleString()} - ${maxVal.toLocaleString()} residents`;
+      label = `${minVal.toLocaleString('en-US')} - ${maxVal.toLocaleString('en-US')} residents`;
     } else if (metric === 'area') {
-      label = `${minVal.toLocaleString()} - ${maxVal.toLocaleString()} sq mi`;
+      label = `${minVal.toLocaleString('en-US')} - ${maxVal.toLocaleString('en-US')} sq mi`;
     } else {
-      label = `${minVal.toLocaleString()} - ${maxVal.toLocaleString()} / sq mi`;
+      label = `${minVal.toLocaleString('en-US')} - ${maxVal.toLocaleString('en-US')} / sq mi`;
     }
 
     buckets.push({

@@ -374,14 +374,14 @@ export function MapWithZipCodesView() {
                   {selectedZip.population !== undefined && (
                     <div className="flex items-center justify-between py-1.5 border-b border-[#e8e6e1]">
                       <span className="font-semibold text-[#1a1a18]">Population:</span>
-                      <span className="font-bold text-[#235c41]">{selectedZip.population.toLocaleString()}</span>
+                      <span className="font-bold text-[#235c41]">{selectedZip.population.toLocaleString('en-US')}</span>
                     </div>
                   )}
 
                   {selectedZip.households !== undefined && (
                     <div className="flex items-center justify-between py-1.5 border-b border-[#e8e6e1]">
                       <span className="font-semibold text-[#1a1a18]">Households:</span>
-                      <span className="font-medium text-[#1a1a18]">{selectedZip.households.toLocaleString()}</span>
+                      <span className="font-medium text-[#1a1a18]">{selectedZip.households.toLocaleString('en-US')}</span>
                     </div>
                   )}
 
@@ -433,7 +433,7 @@ export function MapWithZipCodesView() {
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e8e6e1] pb-3">
           <div>
             <h3 className="text-lg font-serif font-semibold text-[#1a1a18]">
-              US ZIP Codes Directory &amp; Dataset Table ({filteredZips.length.toLocaleString()} matching)
+              US ZIP Codes Directory &amp; Dataset Table ({filteredZips.length.toLocaleString('en-US')} matching)
             </h3>
             <p className="text-xs text-[#54524b]">
               Click any ZIP code row to center and spotlight its geographic centroid on the interactive map.
@@ -479,10 +479,10 @@ export function MapWithZipCodesView() {
                       {item.county}
                     </td>
                     <td className="py-3 px-4 font-medium">
-                      {item.population ? item.population.toLocaleString() : 'N/A'}
+                      {item.population ? item.population.toLocaleString('en-US') : 'N/A'}
                     </td>
                     <td className="py-3 px-4">
-                      {item.households ? item.households.toLocaleString() : 'N/A'}
+                      {item.households ? item.households.toLocaleString('en-US') : 'N/A'}
                     </td>
                     <td className="py-3 px-4 font-mono text-xs text-[#737067]">
                       {item.lat.toFixed(3)}°, {item.lng.toFixed(3)}°

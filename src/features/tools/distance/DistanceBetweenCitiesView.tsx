@@ -457,7 +457,7 @@ export function DistanceBetweenCitiesView() {
           ) : drivingRoute ? (
             <div className="space-y-1">
               <div className="text-3xl sm:text-4xl font-serif font-bold text-navy-900 tracking-tight">
-                {unit === 'kilometers' ? `${drivingRoute.distanceKm.toLocaleString()} km` : `${drivingRoute.distanceMiles.toLocaleString()} miles`}
+                {unit === 'kilometers' ? `${drivingRoute.distanceKm.toLocaleString('en-US')} km` : `${drivingRoute.distanceMiles.toLocaleString('en-US')} miles`}
               </div>
               <p className="text-xs sm:text-sm text-navy-600 font-medium">
                 Approx. {drivingRoute.durationHours} hours driving time ({drivingRoute.detourRatio}x detour over straight line)

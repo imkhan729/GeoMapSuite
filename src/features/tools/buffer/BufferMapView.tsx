@@ -13,8 +13,8 @@ const MapLibreView = dynamic(
 );
 
 export function BufferMapView() {
-  const [bufferDistance, setBufferDistance] = useState<number>(500); // meters
-  const [unit, setUnit] = useState<'meters' | 'kilometers' | 'miles' | 'feet'>('meters');
+  const [bufferDistance, setBufferDistance] = useState<number>(1000); // feet
+  const [unit, setUnit] = useState<'feet' | 'miles' | 'meters' | 'kilometers'>('feet');
   const [geometryType, setGeometryType] = useState<'point' | 'line' | 'polygon'>('line');
   const [points, setPoints] = useState<LatLng[]>([
     { lat: 40.7580, lng: -73.9855 }, // Times Square
@@ -110,10 +110,10 @@ export function BufferMapView() {
             onChange={(e) => setUnit(e.target.value as any)}
             className="w-full text-xs font-semibold bg-white border border-navy-200 rounded-xl px-3 py-1.5 focus:ring-2 focus:ring-brand-500 focus:outline-none"
           >
-            <option value="meters">Meters (m)</option>
-            <option value="kilometers">Kilometers (km)</option>
             <option value="feet">Feet (ft)</option>
             <option value="miles">Miles (mi)</option>
+            <option value="meters">Meters (m)</option>
+            <option value="kilometers">Kilometers (km)</option>
           </select>
         </div>
 
@@ -139,15 +139,15 @@ export function BufferMapView() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div className="bg-white p-3 rounded-xl border border-navy-200 text-center">
             <span className="text-[10px] font-bold uppercase text-navy-400 block">Total Buffer Area</span>
-            <span className="text-sm font-extrabold text-navy-900">{bufferResult.areaAcres.toLocaleString(undefined, { maximumFractionDigits: 2 })} acres</span>
-          </div>
-          <div className="bg-white p-3 rounded-xl border border-navy-200 text-center">
-            <span className="text-[10px] font-bold uppercase text-navy-400 block">Square Kilometers</span>
-            <span className="text-sm font-extrabold text-navy-900">{bufferResult.areaSqKm.toFixed(3)} km²</span>
+            <span className="text-sm font-extrabold text-navy-900">{bufferResult.areaAcres.toLocaleString('en-US', { maximumFractionDigits: 2 })} acres</span>
           </div>
           <div className="bg-white p-3 rounded-xl border border-navy-200 text-center">
             <span className="text-[10px] font-bold uppercase text-navy-400 block">Square Miles</span>
             <span className="text-sm font-extrabold text-navy-900">{bufferResult.areaSqMiles.toFixed(3)} sq mi</span>
+          </div>
+          <div className="bg-white p-3 rounded-xl border border-navy-200 text-center">
+            <span className="text-[10px] font-bold uppercase text-navy-400 block">Square Kilometers</span>
+            <span className="text-sm font-extrabold text-navy-900">{bufferResult.areaSqKm.toFixed(3)} km²</span>
           </div>
           <div className="bg-white p-3 rounded-xl border border-navy-200 text-center">
             <span className="text-[10px] font-bold uppercase text-navy-400 block">Source Vertices</span>

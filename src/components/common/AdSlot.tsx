@@ -26,7 +26,7 @@ export type AdSlotVariant = 'responsive' | 'banner300x250' | 'native';
  *   (IntersectionObserver), with reserved height to avoid CLS.
  * - Collapses if no creative rendered within 8 seconds, so no-fill
  *   never leaves an empty box.
- * - Always print-hidden; labelled "Advertisement".
+ * - Always print-hidden; labeled "Advertisement".
  *
  * Banner units read a global `atOptions`, so each banner runs inside
  * its own same-origin srcdoc iframe. Native uses Adsterra's issued

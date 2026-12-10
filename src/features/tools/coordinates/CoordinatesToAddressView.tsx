@@ -13,18 +13,17 @@ const MapLibreView = dynamic(
 );
 
 export function CoordinatesToAddressView() {
-  const [latInput, setLatInput] = useState('25.2867');
-  const [lngInput, setLngInput] = useState('51.5333');
+  const [latInput, setLatInput] = useState('39.8283');
+  const [lngInput, setLngInput] = useState('-98.5795');
   const [loading, setLoading] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
   const [addressData, setAddressData] = useState<any>({
-    displayName: 'ساحة يوسف أحمد الجمال, الجسرة, الدوحة, الدوحة, Qatar',
-    road: 'ساحة يوسف أحمد الجمال',
-    city: 'الدوحة',
-    district: 'الجسرة',
-    state: 'الدوحة',
-    country: 'قطر',
-    countryEn: 'Qatar',
+    displayName: 'Near Lebanon, Smith County, Kansas, United States',
+    city: 'Lebanon',
+    district: 'Smith County',
+    state: 'Kansas',
+    country: 'United States',
+    countryEn: 'United States',
   });
   const [copied, setCopied] = useState(false);
 
@@ -74,8 +73,8 @@ export function CoordinatesToAddressView() {
     }
   };
 
-  const currentLat = parseFloat(latInput) || 25.2867;
-  const currentLng = parseFloat(lngInput) || 51.5333;
+  const currentLat = parseFloat(latInput) || 39.8283;
+  const currentLng = parseFloat(lngInput) || -98.5795;
 
   return (
     <div className="space-y-6">
@@ -108,7 +107,7 @@ export function CoordinatesToAddressView() {
               type="text"
               value={latInput}
               onChange={(e) => setLatInput(e.target.value)}
-              placeholder="e.g. 25.2867"
+              placeholder="e.g. 39.8283"
               className="w-full rounded-xl border border-stone-200 bg-stone-50/50 px-3.5 py-2 text-sm font-mono text-stone-900 focus:border-[#2a6e4e] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
             />
           </div>
@@ -118,7 +117,7 @@ export function CoordinatesToAddressView() {
               type="text"
               value={lngInput}
               onChange={(e) => setLngInput(e.target.value)}
-              placeholder="e.g. 51.5333"
+              placeholder="e.g. -98.5795"
               className="w-full rounded-xl border border-stone-200 bg-stone-50/50 px-3.5 py-2 text-sm font-mono text-stone-900 focus:border-[#2a6e4e] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
             />
           </div>

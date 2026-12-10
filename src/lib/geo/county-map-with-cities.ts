@@ -254,7 +254,7 @@ export function generateCountyWithCitiesCsv(counties: CountyWithCitiesRecord[]):
  */
 export function formatCountyWithCitiesBriefing(county: CountyWithCitiesRecord): string {
   const citiesStr = county.cities
-    .map((c) => `${c.name}${c.isCountySeat ? ' [County Seat]' : ''} (pop. ${c.population.toLocaleString()})`)
+    .map((c) => `${c.name}${c.isCountySeat ? ' [County Seat]' : ''} (pop. ${c.population.toLocaleString('en-US')})`)
     .join('\n  - ');
 
   return `COUNTY PROFILE & INCORPORATED CITIES
@@ -263,9 +263,9 @@ FIPS Code: ${county.fullFips}
 Official County Seat: ${county.seat}
 
 Demographics:
-  - Total Population: ${county.populationNumber.toLocaleString()} residents
-  - Land Area: ${county.areaSqMi.toLocaleString()} sq miles (${county.areaSqKm.toLocaleString()} sq km)
-  - Population Density: ${county.densityPerSqMi.toLocaleString()} people / sq mi
+  - Total Population: ${county.populationNumber.toLocaleString('en-US')} residents
+  - Land Area: ${county.areaSqMi.toLocaleString('en-US')} sq miles (${county.areaSqKm.toLocaleString('en-US')} sq km)
+  - Population Density: ${county.densityPerSqMi.toLocaleString('en-US')} people / sq mi
 
 Incorporated Cities & Towns (${county.totalCitiesCount}):
   - ${citiesStr || 'None listed'}

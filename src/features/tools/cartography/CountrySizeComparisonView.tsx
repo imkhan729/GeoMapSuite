@@ -51,7 +51,7 @@ const MapLibreView = dynamic(
 export function CountrySizeComparisonView() {
   const [primaryId, setPrimaryId] = useState('united-states');
   const [secondaryId, setSecondaryId] = useState('australia');
-  const [unit, setUnit] = useState<'km' | 'miles'>('km');
+  const [unit, setUnit] = useState<'miles' | 'km'>('miles');
 
   // Modals
   const [isExportOpen, setIsExportOpen] = useState(false);
@@ -113,14 +113,14 @@ export function CountrySizeComparisonView() {
         id: 'primary-marker',
         lat: primaryEntity.approxLat,
         lng: primaryEntity.approxLng,
-        title: `${primaryEntity.flagEmoji || '📍'} ${primaryEntity.name} (${primaryEntity.areaSqKm.toLocaleString()} km²)`,
+        title: `${primaryEntity.flagEmoji || '📍'} ${primaryEntity.name} (${primaryEntity.areaSqMiles.toLocaleString('en-US')} sq mi)`,
         color: '#0d9488',
       },
       {
         id: 'secondary-marker',
         lat: secondaryEntity.approxLat,
         lng: secondaryEntity.approxLng,
-        title: `${secondaryEntity.flagEmoji || '📍'} ${secondaryEntity.name} (${secondaryEntity.areaSqKm.toLocaleString()} km²)`,
+        title: `${secondaryEntity.flagEmoji || '📍'} ${secondaryEntity.name} (${secondaryEntity.areaSqMiles.toLocaleString('en-US')} sq mi)`,
         color: '#d97706',
       },
     ];
@@ -178,7 +178,7 @@ export function CountrySizeComparisonView() {
             >
               {allEntities.map((e) => (
                 <option key={e.id} value={e.id}>
-                  {e.flagEmoji ? `${e.flagEmoji} ` : ''}{e.name} ({e.areaSqKm.toLocaleString()} km²)
+                  {e.flagEmoji ? `${e.flagEmoji} ` : ''}{e.name} ({e.areaSqMiles.toLocaleString('en-US')} sq mi)
                 </option>
               ))}
             </select>
@@ -209,7 +209,7 @@ export function CountrySizeComparisonView() {
             >
               {allEntities.map((e) => (
                 <option key={e.id} value={e.id}>
-                  {e.flagEmoji ? `${e.flagEmoji} ` : ''}{e.name} ({e.areaSqKm.toLocaleString()} km²)
+                  {e.flagEmoji ? `${e.flagEmoji} ` : ''}{e.name} ({e.areaSqMiles.toLocaleString('en-US')} sq mi)
                 </option>
               ))}
             </select>
@@ -219,15 +219,6 @@ export function CountrySizeComparisonView() {
           <div className="pt-2 md:pt-4 flex rounded-lg border border-[#e5e4e0] bg-[#f8f7f4] p-0.5 self-end">
             <button
               type="button"
-              onClick={() => setUnit('km')}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
-                unit === 'km' ? 'bg-white text-[#1a1915] shadow-xs' : 'text-[#737067] hover:text-[#1a1915]'
-              }`}
-            >
-              km²
-            </button>
-            <button
-              type="button"
               onClick={() => setUnit('miles')}
               className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
                 unit === 'miles' ? 'bg-white text-[#1a1915] shadow-xs' : 'text-[#737067] hover:text-[#1a1915]'
@@ -235,6 +226,16 @@ export function CountrySizeComparisonView() {
             >
               sq mi
             </button>
+            <button
+              type="button"
+              onClick={() => setUnit('km')}
+              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors ${
+                unit === 'km' ? 'bg-white text-[#1a1915] shadow-xs' : 'text-[#737067] hover:text-[#1a1915]'
+              }`}
+            >
+              km²
+            </button>
+
           </div>
         </div>
 
@@ -287,8 +288,8 @@ export function CountrySizeComparisonView() {
               <div className="text-[10px] uppercase font-bold text-[#737067]">Difference</div>
               <div className="text-lg font-black text-teal-800">
                 {unit === 'km'
-                  ? `${Math.abs(comparison.areaDifferenceSqKm).toLocaleString()} km²`
-                  : `${Math.abs(comparison.areaDifferenceSqMiles).toLocaleString()} sq mi`}
+                  ? `${Math.abs(comparison.areaDifferenceSqKm).toLocaleString('en-US')} km²`
+                  : `${Math.abs(comparison.areaDifferenceSqMiles).toLocaleString('en-US')} sq mi`}
               </div>
             </div>
           </div>
@@ -299,11 +300,11 @@ export function CountrySizeComparisonView() {
           <div className="flex justify-between text-xs font-semibold text-[#1a1915]">
             <span className="flex items-center gap-1.5 text-teal-800">
               <span className="w-3 h-3 rounded-full bg-teal-600" />
-              {primaryEntity.name} ({unit === 'km' ? `${primaryEntity.areaSqKm.toLocaleString()} km²` : `${primaryEntity.areaSqMiles.toLocaleString()} sq mi`})
+              {primaryEntity.name} ({unit === 'km' ? `${primaryEntity.areaSqKm.toLocaleString('en-US')} km²` : `${primaryEntity.areaSqMiles.toLocaleString('en-US')} sq mi`})
             </span>
             <span className="flex items-center gap-1.5 text-amber-800">
               <span className="w-3 h-3 rounded-full bg-amber-600" />
-              {secondaryEntity.name} ({unit === 'km' ? `${secondaryEntity.areaSqKm.toLocaleString()} km²` : `${secondaryEntity.areaSqMiles.toLocaleString()} sq mi`})
+              {secondaryEntity.name} ({unit === 'km' ? `${secondaryEntity.areaSqKm.toLocaleString('en-US')} km²` : `${secondaryEntity.areaSqMiles.toLocaleString('en-US')} sq mi`})
             </span>
           </div>
 
@@ -355,21 +356,22 @@ export function CountrySizeComparisonView() {
             </thead>
             <tbody className="divide-y divide-[#f0eee8] text-[#54524b]">
               <tr>
+                <td className="py-3 px-4 font-semibold text-[#1a1915]">Land Area (Square Miles)</td>
+                <td className="py-3 px-4 font-mono">{primaryEntity.areaSqMiles.toLocaleString('en-US')} sq mi</td>
+                <td className="py-3 px-4 font-mono">{secondaryEntity.areaSqMiles.toLocaleString('en-US')} sq mi</td>
+                <td className="py-3 px-4 text-[#737067]">{comparison.areaRatio}× ratio</td>
+              </tr>
+              <tr>
                 <td className="py-3 px-4 font-semibold text-[#1a1915]">Land Area (Square Kilometers)</td>
-                <td className="py-3 px-4 font-mono font-bold text-teal-900">{primaryEntity.areaSqKm.toLocaleString()} km²</td>
-                <td className="py-3 px-4 font-mono font-bold text-amber-900">{secondaryEntity.areaSqKm.toLocaleString()} km²</td>
+                <td className="py-3 px-4 font-mono font-bold text-teal-900">{primaryEntity.areaSqKm.toLocaleString('en-US')} km²</td>
+                <td className="py-3 px-4 font-mono font-bold text-amber-900">{secondaryEntity.areaSqKm.toLocaleString('en-US')} km²</td>
                 <td className="py-3 px-4 font-semibold">
                   {comparison.areaRatio > 1
                     ? `+${((comparison.areaRatio - 1) * 100).toFixed(1)}% larger`
                     : `${((1 - comparison.areaRatio) * 100).toFixed(1)}% smaller`}
                 </td>
               </tr>
-              <tr>
-                <td className="py-3 px-4 font-semibold text-[#1a1915]">Land Area (Square Miles)</td>
-                <td className="py-3 px-4 font-mono">{primaryEntity.areaSqMiles.toLocaleString()} sq mi</td>
-                <td className="py-3 px-4 font-mono">{secondaryEntity.areaSqMiles.toLocaleString()} sq mi</td>
-                <td className="py-3 px-4 text-[#737067]">{comparison.areaRatio}× ratio</td>
-              </tr>
+
               <tr>
                 <td className="py-3 px-4 font-semibold text-[#1a1915]">Total Population</td>
                 <td className="py-3 px-4 font-mono font-semibold">{primaryEntity.population}</td>

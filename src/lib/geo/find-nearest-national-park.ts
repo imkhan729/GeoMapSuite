@@ -1429,10 +1429,10 @@ export function formatParkBriefing(
   const p = result.park;
   return `🌲 Rank #${rank}: ${p.fullName} (${p.state})
 📍 From: ${originLabel}
-📏 Direct Distance: ${result.distanceMiles.toLocaleString()} miles (${result.distanceKm.toLocaleString()} km)
+📏 Direct Distance: ${result.distanceMiles.toLocaleString('en-US')} miles (${result.distanceKm.toLocaleString('en-US')} km)
 🧭 Direction: ${result.bearingDegrees}° (${result.cardinalBearing})
-🚗 Est. Drive: ~${result.estimatedDriveMiles.toLocaleString()} miles (~${result.estimatedDriveHours} hrs driving)
-📅 Established: ${p.establishedYear} | 📐 Area: ${p.areaAcres.toLocaleString()} acres (${p.areaSqKm.toLocaleString()} km²)
+🚗 Est. Drive: ~${result.estimatedDriveMiles.toLocaleString('en-US')} miles (~${result.estimatedDriveHours} hrs driving)
+📅 Established: ${p.establishedYear} | 📐 Area: ${p.areaAcres.toLocaleString('en-US')} acres (${p.areaSqKm.toLocaleString('en-US')} km²)
 👥 Annual Visitors: ~${(p.annualVisitors / 1000000).toFixed(2)}M
 ⭐ Highlights: ${p.highlights.join(', ')}
 🔗 Official NPS Website: ${p.npsUrl}`;

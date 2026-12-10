@@ -142,7 +142,7 @@ export function MapAreaView() {
 
             <div className="rounded-xl bg-white p-4 border border-brand-100 text-center">
               <span className="text-2xl sm:text-3xl font-extrabold font-mono text-brand-700">
-                {areaValue.toLocaleString(undefined, { maximumFractionDigits: 2 })}
+                {areaValue.toLocaleString('en-US', { maximumFractionDigits: 2 })}
               </span>
               <span className="text-xs font-bold text-navy-700 block mt-0.5">
                 {getUnitLabel(areaUnit)}
@@ -153,7 +153,7 @@ export function MapAreaView() {
               <div className="bg-white/90 p-3.5 rounded-xl border border-brand-100">
                 <dt className="text-navy-500 text-[11px]">Square Feet</dt>
                 <dd className="font-bold text-navy-950 font-mono mt-0.5">
-                  {convertArea(areaResult.areaSqMeters, 'sq-feet').toLocaleString(undefined, { maximumFractionDigits: 0 })} sq ft
+                  {convertArea(areaResult.areaSqMeters, 'sq-feet').toLocaleString('en-US', { maximumFractionDigits: 0 })} sq ft
                 </dd>
               </div>
               <div className="bg-white/90 p-3.5 rounded-xl border border-brand-100">
@@ -171,7 +171,7 @@ export function MapAreaView() {
               <div className="bg-white/90 p-3.5 rounded-xl border border-brand-100">
                 <dt className="text-navy-500 text-[11px]">Perimeter (Feet)</dt>
                 <dd className="font-bold text-navy-950 font-mono mt-0.5">
-                  {perimeterFeet.toLocaleString(undefined, { maximumFractionDigits: 0 })} ft
+                  {perimeterFeet.toLocaleString('en-US', { maximumFractionDigits: 0 })} ft
                 </dd>
               </div>
             </dl>

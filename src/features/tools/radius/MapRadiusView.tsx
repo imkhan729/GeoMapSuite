@@ -16,7 +16,7 @@ const MapLibreView = dynamic(
 );
 
 export function MapRadiusView() {
-  const [center, setCenter] = useState<LatLng>({ lat: 25.2867, lng: 51.5333 }); // Doha default
+  const [center, setCenter] = useState<LatLng>({ lat: 39.8283, lng: -98.5795 }); // Continental US default; geolocation overrides
   const [radiusValue, setRadiusValue] = useState<number>(5);
   const [distanceUnit, setDistanceUnit] = useState<DistanceUnit>('miles');
   const [searchQuery, setSearchQuery] = useState('');
@@ -190,19 +190,19 @@ export function MapRadiusView() {
               <div className="bg-white/90 p-3.5 rounded-xl border border-brand-100">
                 <dt className="text-navy-500 text-[11px]">Enclosed Area</dt>
                 <dd className="font-bold text-navy-950 font-mono mt-0.5">
-                  {areaSqMiles.toLocaleString(undefined, { maximumFractionDigits: 2 })} sq mi
+                  {areaSqMiles.toLocaleString('en-US', { maximumFractionDigits: 2 })} sq mi
                 </dd>
                 <span className="text-[10px] text-navy-500 block">
-                  ({areaAcres.toLocaleString(undefined, { maximumFractionDigits: 0 })} acres)
+                  ({areaAcres.toLocaleString('en-US', { maximumFractionDigits: 0 })} acres)
                 </span>
               </div>
               <div className="bg-white/90 p-3.5 rounded-xl border border-brand-100">
                 <dt className="text-navy-500 text-[11px]">Metric Area</dt>
                 <dd className="font-bold text-navy-950 font-mono mt-0.5">
-                  {areaSqKm.toLocaleString(undefined, { maximumFractionDigits: 2 })} km²
+                  {areaSqKm.toLocaleString('en-US', { maximumFractionDigits: 2 })} km²
                 </dd>
                 <span className="text-[10px] text-navy-500 block">
-                  ({areaHectares.toLocaleString(undefined, { maximumFractionDigits: 0 })} ha)
+                  ({areaHectares.toLocaleString('en-US', { maximumFractionDigits: 0 })} ha)
                 </span>
               </div>
               <div className="bg-white/90 p-3.5 rounded-xl border border-brand-100">

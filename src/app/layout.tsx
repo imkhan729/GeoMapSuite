@@ -73,7 +73,7 @@ export default function RootLayout({
   const siteSchema = generateSiteJsonLd();
 
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en-US" className={inter.variable}>
       <head>
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-1GTRYQ05CC" />
         <script

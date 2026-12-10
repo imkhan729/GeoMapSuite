@@ -63,6 +63,7 @@ export const metadata: Metadata = {
     canonical: buildCanonicalUrl('/'),
   },
   openGraph: {
+    locale: 'en_US',
     images: [{ url: 'https://geomapsuite.com/og-image.png', width: 1200, height: 630, alt: 'GeoMap Suite — Free Map Tools & Printable Blank Maps' }],
     title: 'Free Map Tools & Printable Blank Maps (No Sign-Up) | GeoMap Suite',
     description:

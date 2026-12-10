@@ -110,8 +110,8 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
     {
       q: `What is the largest county in ${stateData.name} by land area?`,
       a: largestByArea
-        ? `${largestByArea.name} covers the largest land territory in ${stateData.name} spanning ${largestByArea.areaSqMi.toLocaleString()} square miles.`
-        : `${stateData.name} spans a total land area of ${stateData.landAreaSqMiles.toLocaleString()} square miles.`,
+        ? `${largestByArea.name} covers the largest land territory in ${stateData.name} spanning ${largestByArea.areaSqMi.toLocaleString('en-US')} square miles.`
+        : `${stateData.name} spans a total land area of ${stateData.landAreaSqMiles.toLocaleString('en-US')} square miles.`,
     },
     {
       q: `What is the least populated county in ${stateData.name}?`,
@@ -248,7 +248,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
             <span>Land Area</span>
           </div>
           <span className="text-base font-bold text-[#1a1a18] mt-1 block">
-            {stateData.landAreaSqMiles.toLocaleString()} sq mi
+            {stateData.landAreaSqMiles.toLocaleString('en-US')} sq mi
           </span>
         </div>
 
@@ -427,7 +427,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
                       {c.population}
                     </td>
                     <td className="px-4 py-3 font-mono">
-                      {c.areaSqMi.toLocaleString()} sq mi
+                      {c.areaSqMi.toLocaleString('en-US')} sq mi
                     </td>
                     <td className="px-4 py-3 text-right">
                       <Link
@@ -485,7 +485,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
               <li className="flex items-start gap-2">
                 <span className="font-bold text-[#1a1a18] min-w-[140px]">Largest by Land Area:</span>
                 <span>
-                  {largestByArea ? `${largestByArea.name} (${largestByArea.areaSqMi.toLocaleString()} sq mi)` : 'N/A'}
+                  {largestByArea ? `${largestByArea.name} (${largestByArea.areaSqMi.toLocaleString('en-US')} sq mi)` : 'N/A'}
                 </span>
               </li>
               <li className="flex items-start gap-2">

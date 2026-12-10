@@ -357,7 +357,7 @@ export function FindZipCodesInRadiusView() {
           </div>
           <div className="rounded-xl bg-white p-3.5 border border-[#e8e6e1] shadow-2xs">
             <span className="text-[10px] font-bold uppercase tracking-wider text-[#737067] block">Aggregate Population</span>
-            <p className="text-lg sm:text-xl font-bold text-[#235c41]">{querySummary.totalPopulation.toLocaleString()}</p>
+            <p className="text-lg sm:text-xl font-bold text-[#235c41]">{querySummary.totalPopulation.toLocaleString('en-US')}</p>
             <p className="text-[11px] text-[#737067]">Sum of Census ZCTA populations</p>
           </div>
           <div className="rounded-xl bg-white p-3.5 border border-[#e8e6e1] shadow-2xs">
@@ -457,7 +457,7 @@ export function FindZipCodesInRadiusView() {
                   <div className="flex items-center justify-between py-1.5 border-b border-[#e8e6e1]">
                     <span className="font-semibold text-[#1a1a18]">Population:</span>
                     <span className="font-medium text-[#1a1a18]">
-                      {selectedResult.population ? selectedResult.population.toLocaleString() : 'N/A'}
+                      {selectedResult.population ? selectedResult.population.toLocaleString('en-US') : 'N/A'}
                     </span>
                   </div>
 
@@ -565,7 +565,7 @@ export function FindZipCodesInRadiusView() {
                       {item.compassDirection} ({item.bearingDeg}°)
                     </td>
                     <td className="py-3 px-4 font-medium">
-                      {item.population ? item.population.toLocaleString() : 'N/A'}
+                      {item.population ? item.population.toLocaleString('en-US') : 'N/A'}
                     </td>
                     <td className="py-3 px-4 text-right">
                       <button

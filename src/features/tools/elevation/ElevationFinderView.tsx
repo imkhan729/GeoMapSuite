@@ -17,10 +17,10 @@ interface ElevationFinderProps {
 }
 
 export function ElevationFinderView({ autoLocate = true }: ElevationFinderProps) {
-  const [coords, setCoords] = useState<LatLng>({ lat: 25.2867, lng: 51.5333 }); // Neutral initial
+  const [coords, setCoords] = useState<LatLng>({ lat: 39.8283, lng: -98.5795 }); // Continental US default; geolocation overrides
   const [address, setAddress] = useState('Detecting location elevation...');
-  const [elevationMeters, setElevationMeters] = useState<number>(10);
-  const [elevationFeet, setElevationFeet] = useState<number>(33);
+  const [elevationMeters, setElevationMeters] = useState<number>(0);
+  const [elevationFeet, setElevationFeet] = useState<number>(0);
   const [loading, setLoading] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -169,12 +169,12 @@ export function ElevationFinderView({ autoLocate = true }: ElevationFinderProps)
               </span>
               <div className="mt-1 flex items-baseline justify-center gap-2">
                 <span className="text-4xl font-extrabold font-mono text-stone-900">
-                  {elevationFeet.toLocaleString()}
+                  {elevationFeet.toLocaleString('en-US')}
                 </span>
                 <span className="text-sm font-bold text-stone-600">feet (ft)</span>
               </div>
               <span className="text-sm font-semibold font-mono text-[#2a6e4e] block mt-0.5">
-                {elevationMeters.toLocaleString()} meters (m)
+                {elevationMeters.toLocaleString('en-US')} meters (m)
               </span>
             </div>
 

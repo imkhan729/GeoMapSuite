@@ -126,7 +126,7 @@ export function PopulationWithinRadiusView() {
           id: c.id,
           lat: cityRec.lat,
           lng: cityRec.lng,
-          title: `${c.name}, ${c.stateCode} (${c.population.toLocaleString()} residents, ${c.distanceMiles} mi ${c.compassDirection})`,
+          title: `${c.name}, ${c.stateCode} (${c.population.toLocaleString('en-US')} residents, ${c.distanceMiles} mi ${c.compassDirection})`,
           color: '#0284c7', // Cyan
         });
       }
@@ -314,7 +314,7 @@ export function PopulationWithinRadiusView() {
                       {c.name}, {c.stateCode}
                     </span>
                     <span className="text-slate-500">
-                      Pop. {c.population.toLocaleString()}
+                      Pop. {c.population.toLocaleString('en-US')}
                     </span>
                   </button>
                 ))}
@@ -418,7 +418,7 @@ export function PopulationWithinRadiusView() {
             Estimated Population
           </div>
           <div className="text-2xl sm:text-3xl font-black text-purple-700">
-            {summary.totalEstimatedPopulation.toLocaleString()}
+            {summary.totalEstimatedPopulation.toLocaleString('en-US')}
           </div>
           <p className="text-xs text-slate-500 mt-0.5">
             Inside {summary.radiusMiles} mi ({summary.radiusKm} km) radius
@@ -431,10 +431,10 @@ export function PopulationWithinRadiusView() {
             Land Buffer Area
           </div>
           <div className="text-2xl sm:text-3xl font-black text-slate-900">
-            {summary.areaSqMiles.toLocaleString()}
+            {summary.areaSqMiles.toLocaleString('en-US')}
           </div>
           <p className="text-xs text-slate-500 mt-0.5">
-            sq miles ({summary.areaSqKm.toLocaleString()} sq km)
+            sq miles ({summary.areaSqKm.toLocaleString('en-US')} sq km)
           </p>
         </div>
 
@@ -444,7 +444,7 @@ export function PopulationWithinRadiusView() {
             Population Density
           </div>
           <div className="text-2xl sm:text-3xl font-black text-emerald-700">
-            {summary.grossDensityPerSqMi.toLocaleString()}
+            {summary.grossDensityPerSqMi.toLocaleString('en-US')}
           </div>
           <p className="text-xs text-slate-500 mt-0.5">
             residents per sq mi ({summary.nationalDensityRatio}x US avg)
@@ -581,7 +581,7 @@ export function PopulationWithinRadiusView() {
                         </span>
                       </td>
                       <td className="px-4 py-3 font-bold text-purple-700">
-                        {city.population.toLocaleString()}
+                        {city.population.toLocaleString('en-US')}
                       </td>
                       <td className="px-4 py-3 text-right font-mono text-slate-600">
                         {city.percentOfTotal}%
@@ -622,8 +622,8 @@ export function PopulationWithinRadiusView() {
                     <tr key={`${county.name}-${idx}`} className="hover:bg-purple-50/50 transition-colors">
                       <td className="px-4 py-3 font-bold text-slate-900">{county.name}</td>
                       <td className="px-4 py-3 text-xs text-slate-600">{county.stateCode}</td>
-                      <td className="px-4 py-3 text-slate-800">{county.totalPopulation.toLocaleString()}</td>
-                      <td className="px-4 py-3 text-xs text-slate-600">{county.areaSqMi.toLocaleString()}</td>
+                      <td className="px-4 py-3 text-slate-800">{county.totalPopulation.toLocaleString('en-US')}</td>
+                      <td className="px-4 py-3 text-xs text-slate-600">{county.areaSqMi.toLocaleString('en-US')}</td>
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-2">
                           <div className="w-16 h-2 bg-slate-100 rounded-full overflow-hidden">
@@ -638,7 +638,7 @@ export function PopulationWithinRadiusView() {
                         </div>
                       </td>
                       <td className="px-4 py-3 text-right font-bold text-purple-700">
-                        {county.estimatedContributingPopulation.toLocaleString()}
+                        {county.estimatedContributingPopulation.toLocaleString('en-US')}
                       </td>
                     </tr>
                   ))}
@@ -662,12 +662,12 @@ export function PopulationWithinRadiusView() {
                   National Population Density Index
                 </h3>
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  The US national average population density is <strong>94 people per square mile</strong> (US Census Bureau). Your {summary.radiusMiles}-mile buffer zone has a gross density of <strong>{summary.grossDensityPerSqMi.toLocaleString()} people/sq mi</strong> ({summary.nationalDensityRatio}x national benchmark).
+                  The US national average population density is <strong>94 people per square mile</strong> (US Census Bureau). Your {summary.radiusMiles}-mile buffer zone has a gross density of <strong>{summary.grossDensityPerSqMi.toLocaleString('en-US')} people/sq mi</strong> ({summary.nationalDensityRatio}x national benchmark).
                 </p>
                 <div className="space-y-1">
                   <div className="flex justify-between text-xs text-slate-600">
                     <span>US Baseline (94/sq mi)</span>
-                    <span className="font-bold text-purple-700">{summary.grossDensityPerSqMi.toLocaleString()} / sq mi</span>
+                    <span className="font-bold text-purple-700">{summary.grossDensityPerSqMi.toLocaleString('en-US')} / sq mi</span>
                   </div>
                   <div className="w-full h-3 bg-slate-200 rounded-full overflow-hidden">
                     <div

@@ -37,7 +37,7 @@ function zoomForRadius(radiusMeters: number): number {
 }
 
 function format(value: number, digits = 2): string {
-  return value.toLocaleString(undefined, { maximumFractionDigits: digits });
+  return value.toLocaleString('en-US', { maximumFractionDigits: digits });
 }
 
 /**

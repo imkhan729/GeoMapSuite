@@ -482,7 +482,7 @@ export function UsCountyMapInteractiveView() {
 
                   <div className="flex items-center justify-between py-1.5 border-b border-[#e8e6e1]">
                     <span className="font-semibold text-[#1a1a18]">Land Area:</span>
-                    <span className="font-medium text-[#1a1a18]">{selectedCounty.areaSqMi.toLocaleString()} sq mi</span>
+                    <span className="font-medium text-[#1a1a18]">{selectedCounty.areaSqMi.toLocaleString('en-US')} sq mi</span>
                   </div>
 
                   <div className="flex items-center justify-between py-1.5 border-b border-[#e8e6e1]">
@@ -584,7 +584,7 @@ export function UsCountyMapInteractiveView() {
                       {county.population}
                     </td>
                     <td className="py-3 px-4">
-                      {county.areaSqMi.toLocaleString()} sq mi
+                      {county.areaSqMi.toLocaleString('en-US')} sq mi
                     </td>
                     <td className="py-3 px-4 text-xs">
                       {county.densityPerSqMi} / sq mi

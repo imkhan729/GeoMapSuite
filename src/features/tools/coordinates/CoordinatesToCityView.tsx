@@ -466,7 +466,7 @@ export function CoordinatesToCityView() {
                 <div className="mt-0.5 font-semibold text-[#1a1a18]">
                   {result?.elevation ? (
                     <span>
-                      {result.elevation.feet.toLocaleString()} ft ({result.elevation.meters.toLocaleString()} m)
+                      {result.elevation.feet.toLocaleString('en-US')} ft ({result.elevation.meters.toLocaleString('en-US')} m)
                     </span>
                   ) : (
                     <span className="text-[#a09e97]">Available online</span>

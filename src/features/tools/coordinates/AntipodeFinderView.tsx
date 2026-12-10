@@ -119,7 +119,7 @@ export function AntipodeFinderView() {
           <div className="bg-navy-800/60 p-3 rounded-xl border border-navy-700 space-y-1">
             <span className="text-navy-400 block text-[11px]">Direct Tunnel Distance through Earth Core:</span>
             <span className="text-base font-extrabold font-mono text-white">
-              {tunnelDiameterKm.toLocaleString()} km ({tunnelDiameterMiles.toLocaleString()} miles)
+              {tunnelDiameterKm.toLocaleString('en-US')} km ({tunnelDiameterMiles.toLocaleString('en-US')} miles)
             </span>
           </div>
           <div className="bg-navy-800/60 p-3 rounded-xl border border-navy-700 space-y-1">

@@ -340,15 +340,15 @@ export function generatePopulationRadiusCsv(summary: PopulationRadiusSummary): s
  * Formats a clean executive briefing summary string for copy action.
  */
 export function formatPopulationRadiusBriefing(summary: PopulationRadiusSummary): string {
-  const topCitiesStr = summary.citiesInRadius.slice(0, 5).map((c) => `${c.name}, ${c.stateCode} (${c.population.toLocaleString()})`).join(', ');
+  const topCitiesStr = summary.citiesInRadius.slice(0, 5).map((c) => `${c.name}, ${c.stateCode} (${c.population.toLocaleString('en-US')})`).join(', ');
 
   return `POPULATION WITHIN RADIUS DEMOGRAPHIC REPORT
 Origin: ${summary.origin.label} (${summary.origin.lat.toFixed(4)}, ${summary.origin.lng.toFixed(4)})
 Search Radius: ${summary.radiusMiles} Miles (${summary.radiusKm} km)
-Land Buffer Area: ${summary.areaSqMiles.toLocaleString()} sq miles (${summary.areaSqKm.toLocaleString()} sq km)
+Land Buffer Area: ${summary.areaSqMiles.toLocaleString('en-US')} sq miles (${summary.areaSqKm.toLocaleString('en-US')} sq km)
 
-Estimated Resident Population: ${summary.totalEstimatedPopulation.toLocaleString()}
-Gross Population Density: ${summary.grossDensityPerSqMi.toLocaleString()} people / sq mi
+Estimated Resident Population: ${summary.totalEstimatedPopulation.toLocaleString('en-US')}
+Gross Population Density: ${summary.grossDensityPerSqMi.toLocaleString('en-US')} people / sq mi
 Demographic Classification: ${summary.densityTier} (${summary.nationalDensityRatio}x US national average)
 
 Key Incorporated Cities in Zone: ${topCitiesStr || 'None indexed in local catalog'}

@@ -12,6 +12,7 @@ export function organizationJsonLd() {
     '@id': `${SITE_CONFIG.domain}/#organization`,
     name: SITE_CONFIG.name,
     url: SITE_CONFIG.domain,
+    areaServed: { '@type': 'Country', name: 'United States' },
   };
 }
 
@@ -43,6 +44,7 @@ export function generateSiteJsonLd() {
         url: SITE_CONFIG.domain,
         name: SITE_CONFIG.name,
         description: SITE_CONFIG.description,
+        inLanguage: 'en-US',
         publisher: {
           '@id': `${SITE_CONFIG.domain}/#organization`,
         },
@@ -69,6 +71,8 @@ export function generateToolJsonLd(tool: ToolRegistryItem) {
     applicationCategory: 'GeographicApplication',
     operatingSystem: 'All',
     isAccessibleForFree: true,
+    inLanguage: 'en-US',
+    areaServed: { '@type': 'Country', name: 'United States' },
     description: tool.description,
     offers: {
       '@type': 'Offer',
@@ -132,6 +136,7 @@ export function generateFaqJsonLd(
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    inLanguage: 'en-US',
     mainEntity: faqs.map((f) => ({
       '@type': 'Question',
       name: f.question,
@@ -151,6 +156,7 @@ export function generateHowToJsonLd(name: string, description: string, steps: { 
   return {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
+    inLanguage: 'en-US',
     name: `How to use ${name}`,
     description,
     step: steps.map((s, idx) => ({
@@ -186,6 +192,7 @@ export function generateBlankMapImageJsonLd(input: BlankMapImageJsonLdInput) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ImageObject',
+    inLanguage: 'en-US',
     name: input.name,
     description: input.description,
     contentUrl: imageUrl,

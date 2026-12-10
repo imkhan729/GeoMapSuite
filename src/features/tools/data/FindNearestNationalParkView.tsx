@@ -586,10 +586,10 @@ export function FindNearestNationalParkView() {
             <div className="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
               <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Direct Distance</div>
               <div className="text-lg font-black text-emerald-400 mt-0.5">
-                {activeSpotlight.distanceMiles.toLocaleString()} mi
+                {activeSpotlight.distanceMiles.toLocaleString('en-US')} mi
               </div>
               <div className="text-[11px] text-slate-400 font-mono">
-                {activeSpotlight.distanceKm.toLocaleString()} km
+                {activeSpotlight.distanceKm.toLocaleString('en-US')} km
               </div>
             </div>
 
@@ -604,7 +604,7 @@ export function FindNearestNationalParkView() {
             <div className="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
               <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Est. Driving Dist.</div>
               <div className="text-lg font-black text-amber-400 mt-0.5">
-                ~{activeSpotlight.estimatedDriveMiles.toLocaleString()} mi
+                ~{activeSpotlight.estimatedDriveMiles.toLocaleString('en-US')} mi
               </div>
               <div className="text-[11px] text-slate-400 font-mono">~1.28x road factor</div>
             </div>
@@ -620,9 +620,9 @@ export function FindNearestNationalParkView() {
             <div className="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
               <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Park Land Area</div>
               <div className="text-lg font-black text-slate-200 mt-0.5">
-                {activeSpotlight.park.areaAcres.toLocaleString()}
+                {activeSpotlight.park.areaAcres.toLocaleString('en-US')}
               </div>
-              <div className="text-[11px] text-slate-400">Acres ({activeSpotlight.park.areaSqKm.toLocaleString()} km²)</div>
+              <div className="text-[11px] text-slate-400">Acres ({activeSpotlight.park.areaSqKm.toLocaleString('en-US')} km²)</div>
             </div>
 
             <div className="bg-slate-800/80 rounded-xl p-3 border border-slate-700/60">
@@ -716,7 +716,7 @@ export function FindNearestNationalParkView() {
                       </div>
                     </div>
                     <span className="px-2 py-1 bg-slate-100 text-slate-700 text-xs font-semibold rounded-md shrink-0">
-                      {res.distanceMiles.toLocaleString()} mi
+                      {res.distanceMiles.toLocaleString('en-US')} mi
                     </span>
                   </div>
 
@@ -731,7 +731,7 @@ export function FindNearestNationalParkView() {
                     </div>
                     <div>
                       <span className="text-slate-400 block text-[10px]">LAND AREA</span>
-                      <span className="font-semibold text-slate-800">{res.park.areaAcres.toLocaleString()} ac</span>
+                      <span className="font-semibold text-slate-800">{res.park.areaAcres.toLocaleString('en-US')} ac</span>
                     </div>
                   </div>
 
@@ -868,7 +868,7 @@ export function FindNearestNationalParkView() {
                   }`}
                 >
                   <td className="px-3 py-2.5 font-bold text-emerald-700 whitespace-nowrap">
-                    {r.distanceMiles.toLocaleString()} mi
+                    {r.distanceMiles.toLocaleString('en-US')} mi
                   </td>
                   <td className="px-4 py-2.5 font-medium text-slate-900 whitespace-nowrap">
                     {r.park.fullName}
@@ -886,7 +886,7 @@ export function FindNearestNationalParkView() {
                     {r.park.establishedYear}
                   </td>
                   <td className="px-3 py-2.5 text-slate-700 text-right font-mono whitespace-nowrap">
-                    {r.park.areaAcres.toLocaleString()}
+                    {r.park.areaAcres.toLocaleString('en-US')}
                   </td>
                   <td className="px-3 py-2.5 text-slate-700 text-right font-mono whitespace-nowrap">
                     {(r.park.annualVisitors / 1000000).toFixed(2)}M

@@ -332,7 +332,7 @@ export function generateRadiusCitiesCsv(summary: RadiusCitiesQuerySummary): stri
  */
 export function formatRadiusCitiesTextList(results: RadiusCityResultItem[]): string {
   return results
-    .map((c) => `${c.name}, ${c.stateCode} (${c.distanceMiles} mi ${c.compassDirection}, pop. ${c.population.toLocaleString()})`)
+    .map((c) => `${c.name}, ${c.stateCode} (${c.distanceMiles} mi ${c.compassDirection}, pop. ${c.population.toLocaleString('en-US')})`)
     .join('\n');
 }
 
