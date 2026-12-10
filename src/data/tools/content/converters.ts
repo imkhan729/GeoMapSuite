@@ -4,7 +4,7 @@ export const utmConverterContent: ToolContent = {
   slug: 'utm-converter',
   primaryKeyword: 'utm converter',
   searchIntent: 'Convert between Universal Transverse Mercator (UTM) coordinates and Decimal / DMS Latitude and Longitude.',
-  directAnswer: 'The UTM Converter translates standard geographic latitude and longitude into Universal Transverse Mercator (UTM) Grid Zone, Easting, and Northing coordinates and vice versa. It automatically determines the correct 6-degree longitudinal zone, central meridian, and grid convergence with sub-millimeter precision on the WGS84 datum.',
+  directAnswer: 'The UTM Converter translates standard geographic latitude and longitude into Universal Transverse Mercator (UTM) Grid Zone, Easting, and Northing coordinates and vice versa. It automatically determines the correct 6-degree longitudinal zone, central meridian, and grid convergence on the WGS84 datum.',
   howTo: [
     { title: 'Select conversion direction', description: 'Choose Latitude/Longitude to UTM or UTM to Latitude/Longitude.' },
     { title: 'Enter coordinates', description: 'Provide geographic coordinates or UTM Zone, Hemisphere, Easting, and Northing.' },
@@ -38,7 +38,7 @@ export const utmConverterContent: ToolContent = {
     formulaDescription: 'Transforms ellipsoidal coordinates (φ, λ) to conformal Cartesian grid coordinates (x, y) using Gauss-Krüger / Karney series.',
     mathFormula: 'x = k0 · N · (A + (1 - T + C)A³/6 + ...), y = k0 · (M + N·tan(φ)·(A²/2 + ...))',
     datum: 'WGS84 / GRS80 (EPSG:32601 - EPSG:32760)',
-    precision: 'Sub-millimeter metric precision',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision',
     limitations: ['UTM is strictly valid between 80°S and 84°N. Polar regions use the Universal Polar Stereographic (UPS) system.'],
     sources: [{ name: 'Defense Mapping Agency Technical Report 8358.1', url: 'https://earth-info.nga.mil/' }]
   },
@@ -54,10 +54,10 @@ export const utmConverterContent: ToolContent = {
     { question: 'Why do UTM coordinates have Easting and Northing values?', answer: 'UTM uses Cartesian planar coordinates measured in meters. Easting represents distance east from the central meridian (offset by a 500,000m false easting), and Northing represents distance north from the Equator (or from a 10,000,000m false northing in the Southern Hemisphere) to avoid negative numbers.' },
     { question: 'Can UTM coordinates be used worldwide?', answer: 'UTM covers all land between 80° South and 84° North latitude. Polar regions above 84°N and below 80°S use the Universal Polar Stereographic (UPS) coordinate system instead.' },
     { question: 'What is the difference between UTM and standard GPS coordinates?', answer: 'GPS coordinates use angular degrees (latitude and longitude) on a curved ellipsoid, whereas UTM projects coordinates onto a flat 2D metric grid, allowing surveyors to calculate direct planar distances using standard Euclidean math.' },
-    { question: 'How accurate are UTM coordinates compared to Decimal Degrees?', answer: 'UTM coordinates provide sub-millimeter metric precision when computed with the Karney Transverse Mercator algorithm, with scale distortion kept under 0.1% within any given 6-degree zone.' }
+    { question: 'How accurate are UTM coordinates compared to Decimal Degrees?', answer: 'UTM conversion math is numerically precise for exact inputs; practical accuracy is limited by the coordinates you enter, and UTM scale distortion stays under 0.1% within any given 6-degree zone.' }
   ],
   sources: [{ name: 'USGS National Geospatial Program', url: 'https://www.usgs.gov/programs/national-geospatial-program' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'utm-conv-20260917'
 };
@@ -119,7 +119,7 @@ export const mgrsConverterContent: ToolContent = {
     { question: 'What is an MGRS Grid Zone Designation (GZD)?', answer: 'A GZD consists of a number (1–60) representing the 6° UTM longitudinal zone, followed by a letter (C through X, omitting I and O) representing an 8° latitudinal band.' }
   ],
   sources: [{ name: 'National Geospatial-Intelligence Agency', url: 'https://earth-info.nga.mil/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'mgrs-conv-20260917'
 };
@@ -180,7 +180,7 @@ export const geohashConverterContent: ToolContent = {
     { question: 'What characters are used in a Geohash string?', answer: 'Geohash uses a 32-character alphabet consisting of digits 0–9 and lowercase letters b through z, strictly omitting the characters "a", "i", "l", and "o" to prevent visual confusion with 1 and 0.' }
   ],
   sources: [{ name: 'Geohash Technical Overview', url: 'https://en.wikipedia.org/wiki/Geohash' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'geohash-conv-20260917'
 };
@@ -243,7 +243,7 @@ export const plusCodeConverterContent: ToolContent = {
     { question: 'Are Plus Codes free to use for commercial deliveries and addresses?', answer: 'Yes. Google Open Location Code is free, open-source (Apache 2.0 license), and public domain without licensing fees or proprietary software dependencies.' }
   ],
   sources: [{ name: 'Open Location Code Specification', url: 'https://plus.codes/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'plus-code-20260917'
 };
@@ -305,7 +305,7 @@ export const coordinateParserContent: ToolContent = {
     { question: 'How does the parser distinguish coordinates from phone numbers or serial codes?', answer: 'The engine applies strict heuristic boundary filters: latitude values must fall between -90 and +90, longitude values must fall between -180 and +180, and coordinate delimiters are matched against standard cartographic symbols.' }
   ],
   sources: [{ name: 'GeoJSON Specification', url: 'https://tools.ietf.org/html/rfc7946' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'coord-parser-20260917'
 };
@@ -348,7 +348,7 @@ export const coordinateDistanceContent: ToolContent = {
     formulaDescription: 'Solves the differential equations of geodesics on an oblate spheroid with rigorous convergence across all antipodal and near-antipodal points.',
     mathFormula: 's12 = ∫ √(E + 2F(dη/dξ) + G(dη/dξ)²) dξ',
     datum: 'WGS84 (EPSG:4326)',
-    precision: 'Sub-millimeter (< 0.1 mm precision)',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision',
     limitations: ['Measures straight-line geodesic path through surface curvature; does not account for vertical terrain topography.'],
     sources: [{ name: 'Charles F. F. Karney, Algorithms for geodesics (2013)', url: 'https://geographiclib.sourceforge.io/' }]
   },
@@ -359,7 +359,7 @@ export const coordinateDistanceContent: ToolContent = {
   ],
   troubleshooting: [{ question: 'How is this different from driving distance?', answer: 'This calculates direct "as the crow flies" geodesic distance across the Earth curve, which is always shorter than driving distance along roads.' }],
   faqs: [
-    { question: 'What is the most accurate formula to calculate distance between coordinates?', answer: 'Charles Karney\'s geodesic inverse algorithm evaluated on the WGS84 reference ellipsoid is the gold standard for geodetic calculation, achieving exact sub-millimeter precision across all distances.' },
+    { question: 'What is the most accurate formula to calculate distance between coordinates?', answer: 'Charles Karney\'s geodesic inverse algorithm evaluated on the WGS84 reference ellipsoid is the gold standard for geodetic calculation, with very small numerical error for exact input coordinates (real-world accuracy still depends on GPS/address precision).' },
     { question: 'Why is geodesic distance different from driving distance?', answer: 'Geodesic distance measures the shortest direct curve across the surface of the Earth ("as the crow flies"). Driving distance follows physical roads, intersections, terrain contours, and highway detours, typically adding 20% to 40% more distance.' },
     { question: 'What is the difference between Haversine distance and Karney ellipsoidal distance?', answer: 'Haversine assumes the Earth is a perfect sphere of radius 6,371 km. Because Earth is actually an oblate spheroid flattened at the poles, Haversine can introduce errors up to 0.5% (several miles on transcontinental routes) compared to Karney\'s ellipsoidal calculations.' },
     { question: 'How do I calculate the initial compass bearing between two coordinates?', answer: 'Our calculator automatically computes the initial forward azimuth (departure bearing) and final arrival azimuth in degrees clockwise from True North, displaying both numerical degrees and 16-point cardinal compass directions.' },
@@ -367,7 +367,7 @@ export const coordinateDistanceContent: ToolContent = {
     { question: 'How do I convert coordinate distance between miles, kilometers, and nautical miles?', answer: 'The calculator provides simultaneous conversions: 1 statute mile = 1.609344 km; 1 nautical mile = 1.852 km; 1 kilometer = 0.621371 miles = 0.539957 nautical miles.' }
   ],
   sources: [{ name: 'GeographicLib Geodesic Engine', url: 'https://geographiclib.sourceforge.io/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'coord-dist-20260917'
 };

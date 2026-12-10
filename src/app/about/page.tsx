@@ -14,7 +14,7 @@ export default function AboutPage() {
   const aboutFaqs = [
     {
       question: 'What is GeoMap Suite and what does it do?',
-      answer: 'GeoMap Suite is an open cartographic and geodetic web platform providing over 68 browser-based geospatial calculators, blank printable outline maps, coordinate converters, GIS file viewers (KML, GPX, Shapefile, GeoJSON), and administrative boundary directories.'
+      answer: 'GeoMap Suite is an open cartographic and geodetic web platform providing 88 browser-based geospatial calculators, blank printable outline maps, coordinate converters, GIS file viewers (KML, GPX, Shapefile, GeoJSON), and administrative boundary directories.'
     },
     {
       question: 'Are all geographic tools on GeoMap Suite completely free to use?',

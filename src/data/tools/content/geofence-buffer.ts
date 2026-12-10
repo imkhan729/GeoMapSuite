@@ -56,7 +56,7 @@ export const geofenceGeneratorContent: ToolContent = {
     { question: 'How many boundary points should a circular geofence polygon have?', answer: 'Between 32 and 64 vertices is optimal. 64 vertices yields a virtually smooth circle on high-zoom satellite maps while maintaining low payload size and fast spatial indexing.' }
   ],
   sources: [{ name: 'Android Geofencing API Documentation', url: 'https://developer.android.com/training/location/geofencing' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'geofence-gen-20260917'
 };
@@ -99,7 +99,7 @@ export const bufferMapContent: ToolContent = {
     formulaDescription: 'Uses constructive solid geometry algorithms to compute the morphological dilation of input vector geometries on a sphere.',
     mathFormula: 'Buffer(G, d) = { p | min_{q ∈ G} dist(p, q) ≤ d }',
     datum: 'WGS84 (EPSG:4326)',
-    precision: 'Millimeter precision with smooth 64-step circular joins',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision',
     limitations: ['Large buffer distances (> 1,000 km) will exhibit map projection distortion if visualized on Web Mercator without geodesic tessellation.'],
     sources: [{ name: 'Turf.js Advanced Geospatial Analysis', url: 'https://turfjs.org/' }]
   },
@@ -118,7 +118,7 @@ export const bufferMapContent: ToolContent = {
     { question: 'Can I export buffered polygons into GeoJSON or KML?', answer: 'Yes. You can download the resulting buffer geometry as standard RFC 7946 GeoJSON or KML with one click for use in QGIS, ArcGIS Pro, or Google Earth.' }
   ],
   sources: [{ name: 'OGC Simple Features Standard', url: 'https://www.ogc.org/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'buffer-map-20260917'
 };

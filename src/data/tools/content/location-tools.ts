@@ -150,8 +150,9 @@ export const whatCountyContent: ToolContent = {
     { name: 'USGS Geographic Names Information System (GNIS)', url: 'https://www.usgs.gov' }
   ],
   reviewer: {
-    name: 'Dr. Evelyn Vance',
-    role: 'Lead Geodetic Engineer & Cartographer'
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-17',
   contentHash: 'county-v2-20260917'
@@ -224,7 +225,7 @@ export const whatStateContent: ToolContent = {
     }
   ],
   sources: [{ name: 'US Census Bureau', url: 'https://www.census.gov/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'state-v2-20260917'
 };
@@ -293,11 +294,11 @@ export const whatCityContent: ToolContent = {
     },
     {
       question: 'Does checking my city on GeoMap Suite store or share my location?',
-      answer: 'No. GeoMap Suite processes your coordinates client-side in your web browser. We never log, store, track, or resell your personal GPS coordinates.'
+      answer: 'Calculations run in your browser and GeoMap Suite does not store your coordinates on its servers. Address searches are sent to the geocoding provider, map tiles and elevation lookups may query third-party services, and the site uses Google Analytics (GA4) for aggregate usage statistics.'
     }
   ],
   sources: [{ name: 'OpenStreetMap Nominatim', url: 'https://nominatim.org/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'city-v2-20260917'
 };
@@ -369,7 +370,7 @@ export const whatZipCodeContent: ToolContent = {
     }
   ],
   sources: [{ name: 'US Census Bureau ZCTAs', url: 'https://www.census.gov/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'zip-v2-20260917'
 };
@@ -442,7 +443,7 @@ export const whatCountryContent: ToolContent = {
     }
   ],
   sources: [{ name: 'United Nations Statistics Division', url: 'https://unstats.un.org/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'country-v2-20260917'
 };
@@ -527,7 +528,7 @@ export const whatIsMyElevationContent: ToolContent = {
     { name: 'NASA Shuttle Radar Topography Mission (SRTM)', url: 'https://www.earthdata.nasa.gov/' },
     { name: 'European Space Agency Copernicus GLO-30 DEM', url: 'https://spacedata.copernicus.eu/' }
   ],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'elevation-my-20260917'
 };
@@ -542,7 +543,7 @@ export const driveTimeMapContent: ToolContent = {
     { title: 'Select travel mode', description: 'Choose between Driving (passenger car), Cycling (bicycle), or Walking (pedestrian paths).' },
     { title: 'Choose travel time intervals', description: 'Select 15, 30, 45, or 60-minute travel time bands to visualize concentric commute rings.' },
     { title: 'Inspect reachable land area', description: 'Review the total square miles and acreage enclosed within each travel time zone.' },
-    { title: 'Export isochrone boundaries', description: 'Click "Export Data" to download the travel polygons as GeoJSON or KML for GIS spatial analysis.' }
+    { title: 'Export approximate ring boundaries', description: 'Click "Export Data" to download the approximate travel rings as GeoJSON or KML for GIS spatial analysis.' }
   ],
   examples: [
     {
@@ -559,7 +560,7 @@ export const driveTimeMapContent: ToolContent = {
         'Inspect the ring as a broad screening area, then verify real routes separately.'
       ],
       output: [
-        { label: 'Isochrone Time', value: '30 Minutes Driving' },
+        { label: 'Approximate Ring', value: '30 Minutes Driving (average-speed estimate)' },
         { label: 'Result Type', value: 'Approximate geodesic planning ring' },
         { label: 'Road and Traffic Detail', value: 'Not included' }
       ],
@@ -567,7 +568,7 @@ export const driveTimeMapContent: ToolContent = {
     },
     {
       title: 'Worked Example 2: 15-Minute Urban Delivery Zone for a Distribution Hub',
-      scenario: 'A courier logistics service defines its guaranteed 15-minute express delivery perimeter in central Chicago.',
+      scenario: 'A courier logistics service sketches a preliminary 15-minute express delivery perimeter in central Chicago before checking real routes.',
       inputs: [
         { label: 'Hub Location', value: 'West Loop, Chicago, IL' },
         { label: 'Travel Mode', value: 'Urban Driving / Courier' },
@@ -588,7 +589,7 @@ export const driveTimeMapContent: ToolContent = {
   ],
   resultExplanation: [
     {
-      heading: 'Distance Radius Circle vs. Road Isochrone Polygon',
+      heading: 'Approximate Average-Speed Ring vs. True Road Isochrone',
       body: 'This tool converts time and a representative speed into an approximate distance ring. A true road-network isochrone requires a routing engine and can be irregular because it accounts for streets, barriers, and turn restrictions; this free static tool does not model those details.'
     },
     {
@@ -612,8 +613,8 @@ export const driveTimeMapContent: ToolContent = {
     ]
   },
   limitations: [
-    'Isochrone models assume posted speed limits and typical free-flow conditions; extreme peak-hour rush traffic will reduce range.',
-    'Pedestrian and bicycle modes reflect accessible public pathways and multi-use trails.'
+    'These approximate rings use a representative average speed, not posted speed limits, road routing, or live traffic; peak-hour congestion will reduce real range.',
+    'Pedestrian and bicycle modes use representative average speeds; they do not check whether a path or trail actually exists.'
   ],
   useCases: [
     {
@@ -623,7 +624,7 @@ export const driveTimeMapContent: ToolContent = {
     },
     {
       title: 'Commercial Retail Catchment & Site Selection',
-      description: 'Analyze potential customer density and demographics within a 15-minute drive of a prospective retail or restaurant location.',
+      description: 'Screen customer density and demographics within an approximate 15-minute drive ring of a prospective retail or restaurant location.',
       audience: 'Franchisees, Site Selectors, Commercial Brokers'
     },
     {
@@ -633,7 +634,7 @@ export const driveTimeMapContent: ToolContent = {
     },
     {
       title: 'Mobile Service & Delivery Dispatch',
-      description: 'Establish fair delivery fee tiers and technician dispatch boundaries based on travel time rather than straight miles.',
+      description: 'Sketch preliminary delivery fee tiers and dispatch boundaries from approximate travel time, then verify with a routing service before committing.',
       audience: 'HVAC Technicians, Plumbers, Food Delivery Fleets'
     }
   ],
@@ -643,8 +644,8 @@ export const driveTimeMapContent: ToolContent = {
       answer: 'This tool draws smooth geodesic estimate rings. It does not follow roads or create cutouts for rivers, bays, mountains, or limited bridge crossings.'
     },
     {
-      question: 'Can I generate isochrones for walking and bicycling?',
-      answer: 'Yes. Toggle the "Mode" selector between Car, Bicycle, and Walking. Walking isochrones use an average pedestrian speed of 3 mph (4.8 km/h), while cycling uses 10–12 mph (16–19 km/h).'
+      question: 'Can I generate approximate travel rings for walking and bicycling?',
+      answer: 'Yes. Toggle the "Mode" selector between Car, Bicycle, and Walking. Walking rings use an average pedestrian speed of 3 mph (4.8 km/h), while cycling uses 10–12 mph (16–19 km/h); neither follows actual paths or roads.'
     }
   ],
   faqs: [
@@ -657,15 +658,15 @@ export const driveTimeMapContent: ToolContent = {
       answer: 'Under free-flow highway conditions at 60–70 mph, you can travel 25 to 35 miles in 30 minutes. In dense urban areas with traffic lights and lower speed limits (25–35 mph), a 30-minute drive typically covers 8 to 15 miles.'
     },
     {
-      question: 'Why is a drive time isochrone better than a distance radius map?',
+      question: 'Why use an approximate drive-time ring instead of a distance radius map?',
       answer: 'Time-based planning rings can be easier to interpret than entering a distance manually, but this tool does not factor in actual roads, traffic, water, mountains, or cul-de-sacs.'
     },
     {
       question: 'Can I export drive time maps to Google Earth or GIS software?',
-      answer: 'Yes. Click "Export Data" to download the isochrone boundary polygons as standard GeoJSON or KML files, which can be imported directly into Google Earth, QGIS, ArcGIS, or Mapbox.'
+      answer: 'Yes. Click "Export Data" to download the approximate ring boundaries as standard GeoJSON or KML files, which can be imported directly into Google Earth, QGIS, ArcGIS, or Mapbox.'
     },
     {
-      question: 'Does GeoMap Suite require an API key or account to generate isochrones?',
+      question: 'Does GeoMap Suite require an API key or account to generate approximate drive-time rings?',
       answer: 'No account, credit card, or API key is required. Address search uses a public geocoding provider, so fair-use limits and temporary availability restrictions may apply.'
     }
   ],
@@ -674,8 +675,9 @@ export const driveTimeMapContent: ToolContent = {
     { name: 'OpenStreetMap Foundation Geographic Data', url: 'https://www.openstreetmap.org' }
   ],
   reviewer: {
-    name: 'Dr. Evelyn Vance',
-    role: 'Lead Geodetic Engineer & Cartographer'
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-17',
   contentHash: 'drive-time-v2-20260917'

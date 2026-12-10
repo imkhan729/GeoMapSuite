@@ -41,7 +41,7 @@ export const colorAMapContent: ToolContent = {
         'Select green (#16a34a) and click on California, New York, Texas, Florida, and Washington to mark visited states.',
         'Select blue (#2563eb) and click Colorado and Illinois to mark previous places of residence.',
         'Select amber (#f59e0b) and mark Alaska and Hawaii as future vacation destinations.',
-        'Review coverage metrics: 9 of 51 states/districts colored (17.6% coverage).',
+        'Review coverage metrics: 9 of the 50 states and DC colored (17.6% of 51 areas).',
       ],
       output: [
         { label: 'States Visited', value: '5 states (9.8%)' },
@@ -83,7 +83,7 @@ export const colorAMapContent: ToolContent = {
         { label: 'Categories', value: 'Founding Members (#5eead4), Later Accession (#93c5fd), Candidate (#fcd34d)' },
       ],
       steps: [
-        'Select the Europe continental outline map featuring 44 sovereign European nations.',
+        'Select the Europe continental outline map featuring the 44 sovereign European nations shown on the map.',
         'Paint Western European nations with the primary cyan category.',
         'Paint Central and Eastern European nations with subsequent accession categories.',
         'Toggle region name labels to ON for classroom projection.',
@@ -200,8 +200,9 @@ export const colorAMapContent: ToolContent = {
     { name: 'World Wide Web Consortium (W3C) — Scalable Vector Graphics 2.0', url: 'https://www.w3.org/TR/SVG2/' },
   ],
   reviewer: {
-    name: 'Geospatial Engineering & Cartography Team',
-    role: 'Lead Cartographer & Vector Data Specialist',
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-21',
   contentHash: 'color-a-map-v1.0',

@@ -438,7 +438,7 @@ export function DistanceBetweenCitiesView() {
             </p>
           </div>
           <p className="text-xs text-navy-500 leading-relaxed pt-1 border-t border-brand-200/60">
-            Computed along the curved WGS84 ellipsoid ("as the crow flies"). Represents the absolute shortest geographic distance.
+            Computed along the curved WGS84 ellipsoid (&ldquo;as the crow flies&rdquo;). Represents the absolute shortest geographic distance.
           </p>
         </div>
 

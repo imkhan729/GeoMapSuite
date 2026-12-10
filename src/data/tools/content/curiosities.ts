@@ -73,7 +73,7 @@ export const antipodeFinderContent: ToolContent = {
     }
   ],
   sources: [{ name: 'NOAA National Geophysical Data Center', url: 'https://www.ngdc.noaa.gov/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'antipode-20260917'
 };
@@ -151,7 +151,7 @@ export const earthTunnelContent: ToolContent = {
     }
   ],
   sources: [{ name: 'USGS Deep Earth Structure', url: 'https://www.usgs.gov/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'tunnel-map-20260917'
 };
@@ -230,7 +230,7 @@ export const randomLocationContent: ToolContent = {
     }
   ],
   sources: [{ name: 'Wolfram MathWorld', url: 'https://mathworld.wolfram.com/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'rand-loc-20260917'
 };
@@ -310,7 +310,7 @@ export const geographicCenterContent: ToolContent = {
     }
   ],
   sources: [{ name: 'US Census Bureau Center Methodology', url: 'https://www.census.gov/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'center-finder-20260917'
 };

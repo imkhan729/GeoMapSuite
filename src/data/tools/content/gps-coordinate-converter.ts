@@ -44,7 +44,7 @@ export const gpsCoordinateConverterContent: ToolContent = {
     formulaDescription: 'Conversion between angular spherical coordinates (DD, DMS, DDM) is performed deterministically. UTM conversions utilize standard Transverse Mercator projections referenced to the WGS84 ellipsoid.',
     mathFormula: 'DD = Degrees + (Minutes / 60) + (Seconds / 3600); Proj4.forward("EPSG:326XX", [lng, lat])',
     datum: 'WGS84 (EPSG:4326) / UTM Zones 1-60',
-    precision: 'Sub-millimeter conversion accuracy',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision',
     limitations: [
       'UTM projections become distorted in polar regions beyond 84° N and 80° S (where UPS - Universal Polar Stereographic is standard).'
     ],
@@ -79,8 +79,9 @@ export const gpsCoordinateConverterContent: ToolContent = {
     { name: 'Defense Mapping Agency Geodetic Definitions', url: 'https://earth-info.nga.mil/' }
   ],
   reviewer: {
-    name: 'Dr. Evelyn Vance',
-    role: 'Lead Geodetic Engineer & Cartographer'
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-17',
   contentHash: 'converter-v2-20260917'

@@ -85,8 +85,9 @@ export const elevationFinderContent: ToolContent = {
     { name: 'NASA Shuttle Radar Topography Mission (SRTM)', url: 'https://www.earthdata.nasa.gov/' }
   ],
   reviewer: {
-    name: 'Dr. Evelyn Vance',
-    role: 'Lead Geodetic Engineer & Cartographer'
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-17',
   contentHash: 'elevation-v2-20260917'

@@ -7,6 +7,14 @@ export interface BreadcrumbItem {
   href?: string;
 }
 
+function canonicalHref(href: string): string {
+  // Internal links always use the canonical trailing-slash form.
+  if (href.startsWith('/') && href !== '/' && !href.endsWith('/') && !href.includes('?') && !href.includes('#')) {
+    return `${href}/`;
+  }
+  return href;
+}
+
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
     <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs text-navy-500 mb-4">
@@ -24,7 +32,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
                 {item.label}
               </span>
             ) : (
-              <Link href={item.href} className="hover:text-navy-900 transition-colors truncate max-w-[150px] sm:max-w-none">
+              <Link href={canonicalHref(item.href)} className="hover:text-navy-900 transition-colors truncate max-w-[150px] sm:max-w-none">
                 {item.label}
               </Link>
             )}

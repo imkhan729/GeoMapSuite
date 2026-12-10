@@ -76,7 +76,7 @@ export const kmlViewerContent: ToolContent = {
     { question: 'Are my uploaded KML and KMZ files kept private and secure?', answer: 'Yes. The KML Viewer parses files 100% locally in browser memory via client-side Web Workers. Your geographic files are never uploaded, stored, or shared with any external server.' }
   ],
   sources: [{ name: 'OGC KML Specification', url: 'https://www.ogc.org' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'kml-v2-20260917'
 };
@@ -153,7 +153,7 @@ export const gpxViewerContent: ToolContent = {
     { question: 'Does the GPX viewer compute moving time and average pace?', answer: 'Yes. If your GPX file contains timestamp tags (<time>), the tool calculates total elapsed time, active moving time (filtering out stationary rests), and average moving speed in mph or km/h.' }
   ],
   sources: [{ name: 'Topografix GPX Standard', url: 'http://www.topografix.com' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'gpx-v2-20260917'
 };
@@ -229,7 +229,7 @@ export const geojsonViewerContent: ToolContent = {
     { question: 'What are the most common syntax errors in GeoJSON files?', answer: 'The most frequent errors are inverted coordinates ([lat, lng] instead of [lng, lat]), unclosed polygon rings (where the first and last coordinates do not match), and trailing commas in JSON arrays.' }
   ],
   sources: [{ name: 'RFC 7946 GeoJSON Standard', url: 'https://datatracker.ietf.org/doc/html/rfc7946' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'geojson-v2-20260917'
 };
@@ -305,7 +305,7 @@ export const csvToMapContent: ToolContent = {
     { question: 'Can I export my mapped CSV points as a GeoJSON or KML file?', answer: 'Yes. Click "Export GeoJSON" or "Export KML" to download your plotted points and attributes for use in Google Earth, ArcGIS, or QGIS.' }
   ],
   sources: [{ name: 'PapaParse CSV Standards', url: 'https://www.papaparse.com' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'csv2map-v2-20260917'
 };
@@ -355,7 +355,7 @@ export const mapDrawerContent: ToolContent = {
     formulaDescription: 'Drawn geometries are stored in GeoJSON FeatureCollection structures with real-time Karney ellipsoidal geodesic distance and area calculations.',
     mathFormula: 'FeatureCollection: [Polygon(Karney_Area), LineString(Karney_Length), Point]',
     datum: 'WGS84 (EPSG:4326)',
-    precision: 'Sub-millimeter calculation accuracy',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision',
     limitations: ['Drawings are saved locally in browser localStorage until exported.'],
     sources: [{ name: 'MapLibre GL Draw Architecture', url: 'https://maplibre.org' }]
   },
@@ -382,7 +382,7 @@ export const mapDrawerContent: ToolContent = {
     { question: 'Can I customize line colors, fill opacity, and border widths?', answer: 'Yes. The styling palette allows you to customize stroke color, border thickness, fill color, and fill opacity (0% to 100%) for individual shapes or the entire layer.' }
   ],
   sources: [{ name: 'MapLibre GL Vector Engine', url: 'https://maplibre.org' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'drawer-v2-20260917'
 };
@@ -458,7 +458,7 @@ export const pinDropMapContent: ToolContent = {
     { question: 'Can I drag pins to adjust their exact location after placing them?', answer: 'Yes. Click and drag any marker pin on the map to fine-tune its position to an exact building entrance, trail junction, or parking spot.' }
   ],
   sources: [{ name: 'OpenStreetMap Cartography', url: 'https://www.openstreetmap.org' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'pindrop-v2-20260917'
 };

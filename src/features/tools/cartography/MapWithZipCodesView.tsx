@@ -56,7 +56,7 @@ export function MapWithZipCodesView() {
 
   // Filtered and sorted ZIP codes
   const filteredZips = useMemo(() => {
-    let list = searchZipDirectory(searchQuery, selectedState, selectedScf);
+    const list = searchZipDirectory(searchQuery, selectedState, selectedScf);
 
     switch (sortBy) {
       case 'zip-asc':

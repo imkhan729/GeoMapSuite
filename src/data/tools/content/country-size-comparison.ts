@@ -98,7 +98,7 @@ export const countrySizeComparisonContent: ToolContent = {
   resultExplanation: [
     {
       heading: 'True Ellipsoidal Geodesic Surface Area vs. Planar Projections',
-      body: 'All surface areas are computed using geodesic polygon calculus on the WGS84 reference ellipsoid (GRS80/WGS84 datum). This guarantees millimeter-level mathematical rigor that remains completely invariant regardless of which cartographic projection or map visualization is viewed.',
+      body: 'All surface areas are computed using geodesic polygon calculus on the WGS84 reference ellipsoid (GRS80/WGS84 datum). The computed area therefore does not depend on which cartographic projection or map visualization is viewed.',
     },
     {
       heading: 'Web Mercator Projection Distortion Multiplier',
@@ -199,8 +199,9 @@ export const countrySizeComparisonContent: ToolContent = {
     { name: 'National Geospatial-Intelligence Agency — Geodesy and Geophysics Publications', url: 'https://earth-info.nga.mil/' },
   ],
   reviewer: {
-    name: 'Geospatial Engineering & Cartography Team',
-    role: 'Lead Geodesist & Cartographic Analyst',
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-21',
   contentHash: 'country-size-comparison-v1.0',

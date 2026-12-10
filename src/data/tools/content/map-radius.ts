@@ -71,7 +71,7 @@ export const mapRadiusContent: ToolContent = {
     formulaDescription: 'To construct a true geodesic circle, the tool computes 64 discrete perimeter vertices by evaluating the Karney direct geodesic problem on the WGS84 reference ellipsoid from the center point (lat1, lon1) across azimuth angles α = 0°, 5.625°, 11.25°, ..., 360° at geodesic distance s12.',
     mathFormula: '(lat2, lon2, α2) = Geodesic.WGS84.Direct(lat1, lon1, α1, s12)',
     datum: 'WGS84 (EPSG:4326), Semi-major axis a = 6,378,137.0 m, Flattening f = 1/298.257223563',
-    precision: 'Sub-millimeter numerical accuracy on the ellipsoid (< 15 nanometers precision error)',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision',
     limitations: [
       'Does not account for terrain topography elevation changes (measures ellipsoid surface area, not 3D terrain surface).',
       'Assumes unobstructed line-of-sight across water, private boundaries, and political borders.',
@@ -139,7 +139,7 @@ export const mapRadiusContent: ToolContent = {
     },
     {
       question: 'What is the difference between a radius map and a drive-time map?',
-      answer: 'A radius map draws a geometric straight-line "as the crow flies" circle based on Euclidean/geodesic distance. A drive-time map (isochrone) computes an irregular travel polygon based on actual road networks, speed limits, traffic patterns, and turn restrictions.'
+      answer: 'A radius map draws a geometric straight-line "as the crow flies" circle based on Euclidean/geodesic distance. A true drive-time isochrone is an irregular travel polygon computed from road networks, speed limits, traffic, and turn restrictions; GeoMap Suite\'s Drive Time Map is an approximate average-speed planning ring, not road routing.'
     },
     {
       question: 'Can I export the radius polygon to Google Earth, ArcGIS, or QGIS?',
@@ -160,8 +160,9 @@ export const mapRadiusContent: ToolContent = {
     { name: 'OpenStreetMap Foundation Open Data', url: 'https://www.openstreetmap.org' }
   ],
   reviewer: {
-    name: 'Dr. Evelyn Vance',
-    role: 'Lead Geodetic Engineer & Cartographer'
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-17',
   contentHash: 'radius-v2-20260917'

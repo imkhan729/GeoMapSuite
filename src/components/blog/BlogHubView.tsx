@@ -186,7 +186,7 @@ export function BlogHubView({ posts, featuredPost }: BlogHubViewProps) {
                     </div>
                   </div>
                   <div className="text-[11px] text-[#235c41] bg-[#f4f8f5] px-2.5 py-1 rounded-md border border-[#c7ded2] inline-block mt-1">
-                    ✓ Verified by {featuredPost.reviewer.name}
+                    Edited by {featuredPost.reviewer.name}
                   </div>
                 </div>
               </div>

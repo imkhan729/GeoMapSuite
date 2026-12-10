@@ -114,7 +114,7 @@ export const distanceMatrixContent: ToolContent = {
     formulaDescription: 'Straight-line pairwise distances solve the inverse geodetic problem on the WGS84 ellipsoid for every unique pair combination using Charles Karney\'s algorithm. Highway driving distances query OpenStreetMap network routing graphs.',
     mathFormula: 'M_{ij} = Geodesic(loc_i, loc_j), where M_{ii} = 0 and M_{ij} = M_{ji} (geodesic)',
     datum: 'WGS84 Reference Ellipsoid (EPSG:4326), a = 6,378,137.0 m, f = 1/298.257223563',
-    precision: 'Sub-millimeter mathematical accuracy per geodesic pair; +/- 1% highway network edge precision',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision; +/- 1% highway network edge precision',
     limitations: [
       'Highway table queries support up to 25 simultaneous points to prevent open service throttling.',
       'Straight-line matrices do not account for terrain topography, elevation gradients, or bodies of water.',
@@ -203,8 +203,9 @@ export const distanceMatrixContent: ToolContent = {
     { name: 'National Geospatial-Intelligence Agency (NGA) Standardization Document: WGS 84', url: 'https://earth-info.nga.mil/' },
   ],
   reviewer: {
-    name: 'Geospatial Engineering & Geodesy Team',
-    role: 'GIS & Spatial Analytics Lead',
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-21',
   contentHash: 'dist-matrix-wgs84-v1.0',

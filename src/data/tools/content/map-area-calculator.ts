@@ -73,7 +73,7 @@ export const mapAreaContent: ToolContent = {
     formulaDescription: 'Surface area is evaluated by computing the geodetic line integral around the closed polygon on the WGS84 reference ellipsoid. The algorithm uses an arbitrary reference origin and sums geodesic segment trapezoids with third-order ellipsoidal series expansions.',
     mathFormula: 'Area = ∮ (x dy - y dx) on WGS84 via GeographicLib.PolygonArea',
     datum: 'WGS84 (EPSG:4326), Semi-major axis a = 6,378,137 m, Flattening f = 1/298.257223563',
-    precision: 'Sub-millimeter numerical precision (< 15 nm numerical error per vertex)',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision',
     limitations: [
       'Measures horizontal ellipsoidal surface area, not 3D slope-adjusted terrain surface area.',
       'Does not account for legal easement carve-outs or survey monument discrepancies.',
@@ -150,8 +150,9 @@ export const mapAreaContent: ToolContent = {
     { name: 'OpenFreeMap Cartography Project', url: 'https://openfreemap.org' }
   ],
   reviewer: {
-    name: 'Dr. Evelyn Vance',
-    role: 'Lead Geodetic Engineer & Cartographer'
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-17',
   contentHash: 'area-v2-20260917'

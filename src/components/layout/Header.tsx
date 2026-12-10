@@ -5,8 +5,11 @@ import Link from 'next/link';
 import { Search, Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
 import { CommandPalette } from './CommandPalette';
 import { TOOLS_MENU, MAPS_MENU } from '@/data/navigation';
+import { getAllTools } from '@/lib/tools/registry';
+import { BLANK_MAP_COUNT } from '@/data/maps/blank-map-count';
 
 export function Header() {
+  const toolCount = getAllTools().length;
   const [activeDropdown, setActiveDropdown] = useState<'tools' | 'maps' | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -47,13 +50,13 @@ export function Header() {
           {/* Left: Logo & Brand */}
           <Link
             href="/"
-            className="flex items-baseline gap-1 no-underline transition-opacity hover:opacity-90"
+            className="flex shrink-0 items-baseline gap-1 whitespace-nowrap overflow-visible px-0.5 no-underline transition-opacity hover:opacity-90"
             onClick={() => setActiveDropdown(null)}
           >
-            <span className="font-serif text-[22px] font-bold tracking-tight text-[#1a1a18]">
+            <span className="font-serif text-[22px] font-bold text-[#1a1a18]">
               GeoMap
             </span>
-            <span className="font-serif text-[22px] font-medium tracking-tight text-[#2a6e4e]">
+            <span className="font-serif text-[22px] font-medium text-[#2a6e4e]">
               Suite
             </span>
           </Link>
@@ -69,7 +72,7 @@ export function Header() {
                 className="relative"
               >
                 <Link
-                  href="/tools"
+                  href="/tools/"
                   onClick={() => setActiveDropdown(null)}
                   className={`inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                     activeDropdown === 'tools'
@@ -93,7 +96,7 @@ export function Header() {
                 className="relative"
               >
                 <Link
-                  href="/maps/blank"
+                  href="/maps/blank/"
                   onClick={() => setActiveDropdown(null)}
                   className={`inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                     activeDropdown === 'maps'
@@ -112,7 +115,7 @@ export function Header() {
 
               {/* US States Reference */}
               <Link
-                href="/states"
+                href="/states/"
                 onClick={() => setActiveDropdown(null)}
                 className="rounded-md px-3 py-1.5 text-sm font-medium text-[#4a4843] hover:text-[#1a1a18] hover:bg-[#f0eee8]/50 transition-colors"
               >
@@ -121,7 +124,7 @@ export function Header() {
 
               {/* Blog Link */}
               <Link
-                href="/blog"
+                href="/blog/"
                 onClick={() => setActiveDropdown(null)}
                 className="rounded-md px-3 py-1.5 text-sm font-medium text-[#4a4843] hover:text-[#1a1a18] hover:bg-[#f0eee8]/50 transition-colors"
               >
@@ -192,14 +195,14 @@ export function Header() {
               {/* Bottom row banner */}
               <div className="mt-6 pt-4 border-t border-[#f0eee8] flex items-center justify-between">
                 <p className="text-xs text-[#8a8880]">
-                  Over 64 free in-browser geographic calculators, converters, and cartography tools.
+                  {toolCount} free in-browser geographic calculators, converters, and cartography tools.
                 </p>
                 <Link
-                  href="/tools"
+                  href="/tools/"
                   onClick={() => setActiveDropdown(null)}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2a6e4e] hover:underline"
                 >
-                  <span>View directory with all 68 tools</span>
+                  <span>View directory with all {toolCount} tools</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -248,11 +251,11 @@ export function Header() {
                   Printable blank map outlines in vector SVG, PNG, and PDF formats for classroom and cartography.
                 </p>
                 <Link
-                  href="/maps/blank"
+                  href="/maps/blank/"
                   onClick={() => setActiveDropdown(null)}
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2a6e4e] hover:underline"
                 >
-                  <span>Browse all 110 blank maps</span>
+                  <span>Browse all {BLANK_MAP_COUNT} blank maps</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
@@ -291,7 +294,7 @@ export function Header() {
             {mobileExpandedSection === 'tools' && (
               <div className="space-y-4">
                 <Link
-                  href="/tools"
+                  href="/tools/"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="block text-xs font-bold text-[#2a6e4e] pb-1 border-b border-[#f0eee8]"
                 >
@@ -324,7 +327,7 @@ export function Header() {
             {mobileExpandedSection === 'maps' && (
               <div className="space-y-4">
                 <Link
-                  href="/maps/blank"
+                  href="/maps/blank/"
                   onClick={() => setIsMobileMenuOpen(false)}
                   className="block text-xs font-bold text-[#2a6e4e] pb-1 border-b border-[#f0eee8]"
                 >
@@ -359,16 +362,16 @@ export function Header() {
 
             {/* Additional Nav Links */}
             <div className="pt-3 border-t border-[#f0eee8] flex flex-wrap gap-4 text-xs font-medium text-[#6b6860]">
-              <Link href="/states" onClick={() => setIsMobileMenuOpen(false)}>
+              <Link href="/states/" onClick={() => setIsMobileMenuOpen(false)}>
                 US States
               </Link>
-              <Link href="/blog" onClick={() => setIsMobileMenuOpen(false)}>
+              <Link href="/blog/" onClick={() => setIsMobileMenuOpen(false)}>
                 Blog
               </Link>
-              <Link href="/guides" onClick={() => setIsMobileMenuOpen(false)}>
+              <Link href="/guides/" onClick={() => setIsMobileMenuOpen(false)}>
                 Guides
               </Link>
-              <Link href="/about" onClick={() => setIsMobileMenuOpen(false)}>
+              <Link href="/about/" onClick={() => setIsMobileMenuOpen(false)}>
                 About
               </Link>
             </div>

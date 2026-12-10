@@ -104,7 +104,7 @@ export function HomeToolDirectory({ tools }: Props) {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search 68 tools (e.g. radius, what county am i in, drive time, elevation)..."
+              placeholder={`Search ${tools.length} tools (e.g. radius, what county am i in, drive time, elevation)...`}
               className="w-full rounded-2xl border border-[#d8d5cc] bg-[#fcfbf9] py-3 pl-11 pr-10 text-xs sm:text-sm text-[#1a1a18] placeholder-[#9c9990] focus:border-[#2a6e4e] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#2a6e4e] transition-all shadow-2xs"
             />
             {searchQuery && (
@@ -226,7 +226,7 @@ export function HomeToolDirectory({ tools }: Props) {
             No map tools found matching &quot;{searchQuery}&quot;.
           </p>
           <p className="text-xs text-[#737067] max-w-sm mx-auto">
-            Try searching for a different keyword like &quot;radius&quot;, &quot;county&quot;, &quot;elevation&quot;, or browse all 68 tools by category.
+            Try searching for a different keyword like &quot;radius&quot;, &quot;county&quot;, &quot;elevation&quot;, or browse all {tools.length} tools by category.
           </p>
           <button
             onClick={() => {
@@ -235,7 +235,7 @@ export function HomeToolDirectory({ tools }: Props) {
             }}
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#2a6e4e] px-4 py-2 text-xs font-semibold text-white hover:bg-[#235c41] transition-all shadow-xs"
           >
-            View All 68 Tools
+            View All {tools.length} Tools
           </button>
         </div>
       )}
@@ -246,7 +246,7 @@ export function HomeToolDirectory({ tools }: Props) {
           {filteredTools.map((t) => (
             <Link
               key={t.slug}
-              href={`/tools/${t.slug}`}
+              href={`/tools/${t.slug}/`}
               className="group rounded-3xl border border-[#e8e6e1] bg-white p-5 sm:p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div className="space-y-3">
@@ -307,7 +307,7 @@ export function HomeToolDirectory({ tools }: Props) {
             {filteredTools.map((t) => (
               <Link
                 key={t.slug}
-                href={`/tools/${t.slug}`}
+                href={`/tools/${t.slug}/`}
                 className="group flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3.5 px-3 rounded-xl hover:bg-[#fbfaf7] transition-colors"
               >
                 <div className="space-y-1 sm:space-y-0 sm:flex sm:items-center sm:gap-4">

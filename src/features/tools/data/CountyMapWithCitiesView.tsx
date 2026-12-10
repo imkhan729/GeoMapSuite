@@ -63,7 +63,7 @@ export function CountyMapWithCitiesView() {
 
   // Aggregate Metrics for Active Selection
   const metrics = useMemo(() => {
-    let totalCounties = countiesList.length;
+    const totalCounties = countiesList.length;
     let totalCities = 0;
     let totalPop = 0;
 

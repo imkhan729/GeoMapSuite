@@ -25,6 +25,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     description,
     alternates: { canonical },
     openGraph: {
+      images: [{ url: 'https://geomapsuite.com/og-image.png', width: 1200, height: 630, alt: 'GeoMap Suite — Free Map Tools & Printable Blank Maps' }],
       title,
       description,
       url: canonical,
@@ -186,7 +187,7 @@ export default async function GlossaryDetailPage(props: { params: Promise<{ slug
             question: `Can I test or calculate ${term.term} on GeoMap Suite?`,
             answer: term.relatedToolSlug
               ? `Yes. You can test live coordinates and see practical examples using our companion ${term.relatedToolName} tool.`
-              : 'Yes. Explore our collection of 68+ interactive calculators and conversion tools across the platform.'
+              : 'Yes. Explore our collection of 88 interactive calculators and conversion tools across the platform.'
           },
           {
             question: `What are key concepts related to ${term.term}?`,
@@ -196,25 +197,9 @@ export default async function GlossaryDetailPage(props: { params: Promise<{ slug
           }
         ];
 
-        const faqSchema = {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          mainEntity: termFaqs.map((faq) => ({
-            '@type': 'Question',
-            name: faq.question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: faq.answer,
-            },
-          })),
-        };
 
         return (
           <>
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-            />
             <section className="rounded-3xl border border-[#e8e6e1] bg-[#fcfbf9] p-6 sm:p-8 space-y-6">
               <div className="space-y-1">
                 <span className="text-xs font-semibold uppercase tracking-wider text-[#2a6e4e]">

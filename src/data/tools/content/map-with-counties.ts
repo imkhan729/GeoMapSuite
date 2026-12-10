@@ -205,8 +205,9 @@ export const mapWithCountiesContent: ToolContent = {
     },
   ],
   reviewer: {
-    name: 'GeoMapSuite Cartographic & Geodesy Team',
-    role: 'Lead GIS Specialist',
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-20',
   contentHash: 'mwc-tiger-fips-2026',

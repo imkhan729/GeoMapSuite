@@ -30,13 +30,14 @@ import {
 import { getAllTools } from '@/lib/tools/registry';
 import { getAllBlankMaps, getPopularBlankMaps } from '@/data/maps/blank-maps-registry';
 import { SITE_CONFIG, buildCanonicalUrl } from '@/lib/seo/metadata';
+import { generateFaqJsonLd } from '@/lib/seo/jsonld';
 import { HomeFaqAccordion } from '@/components/home/HomeFaqAccordion';
 import { HomeToolDirectory } from '@/components/home/HomeToolDirectory';
 
 export const metadata: Metadata = {
-  title: 'Free Map Tools & Printable Blank Maps | GeoMap Suite',
+  title: 'Free Map Tools & Printable Blank Maps (No Sign-Up) | GeoMap Suite',
   description:
-    'Use free online map tools to draw radius circles, measure distance and land area, convert GPS coordinates, find elevation, and download printable blank maps.',
+    'Free map tools and printable blank maps: draw radius circles, measure distance and land area, convert GPS coordinates, find your county and elevation. No sign-up.',
   keywords: [
     'free interactive map tools',
     'printable blank maps',
@@ -61,7 +62,8 @@ export const metadata: Metadata = {
     canonical: buildCanonicalUrl('/'),
   },
   openGraph: {
-    title: 'Free Map Tools & Printable Blank Maps | GeoMap Suite',
+    images: [{ url: 'https://geomapsuite.com/og-image.png', width: 1200, height: 630, alt: 'GeoMap Suite — Free Map Tools & Printable Blank Maps' }],
+    title: 'Free Map Tools & Printable Blank Maps (No Sign-Up) | GeoMap Suite',
     description:
       'Draw a map radius, measure distance and area, convert coordinates, find locations, and download free printable blank maps.',
     url: SITE_CONFIG.domain,
@@ -72,6 +74,8 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   const allTools = getAllTools();
+  const toolCount = allTools.length;
+  const blankMapCount = getAllBlankMaps().length;
   const popularBlankMaps = getPopularBlankMaps().slice(0, 8);
 
   const homeFaqs = [
@@ -109,7 +113,7 @@ export default function HomePage() {
     },
     {
       q: 'Can I print or edit the blank outline maps for classroom or commercial use?',
-      a: 'Yes. All 110 vector blank maps are released under the Creative Commons CC0 1.0 Universal Public Domain Dedication. You have complete legal freedom to print, modify, and publish them in classroom worksheets, school quizzes, textbooks, commercial publications, and digital products without paying licensing fees or requesting permission.',
+      a: `Yes. All ${blankMapCount} vector blank maps are released under the Creative Commons CC0 1.0 Universal Public Domain Dedication. You have complete legal freedom to print, modify, and publish them in classroom worksheets, school quizzes, textbooks, commercial publications, and digital products without paying licensing fees or requesting permission.`,
     },
     {
       q: 'Can I export map calculations and geometries into GIS software like QGIS or ArcGIS?',
@@ -117,59 +121,22 @@ export default function HomePage() {
     },
   ];
 
-  // Schema.org Structured Data
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebSite',
-        '@id': `${SITE_CONFIG.domain}/#website`,
-        'url': SITE_CONFIG.domain,
-        'name': SITE_CONFIG.name,
-        'description':
-          'Free interactive map tools, distance calculators, and printable blank maps built on open data.',
-        'potentialAction': {
-          '@type': 'SearchAction',
-          'target': `${SITE_CONFIG.domain}/tools?q={search_term_string}`,
-          'query-input': 'required name=search_term_string',
-        },
-      },
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_CONFIG.domain}/#organization`,
-        'name': SITE_CONFIG.name,
-        'url': SITE_CONFIG.domain,
-        'logo': `${SITE_CONFIG.domain}/favicon.ico`,
-        'knowsAbout': [
-          'Geodesy',
-          'Cartography',
-          'Geographic Information Systems',
-          'Map Projections',
-          'US Census Geography',
-          'OpenStreetMap',
-        ],
-      },
-      {
-        '@type': 'FAQPage',
-        'mainEntity': homeFaqs.map((faq) => ({
-          '@type': 'Question',
-          'name': faq.q,
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': faq.a,
-          },
-        })),
-      },
-    ],
-  };
+  // FAQPage schema only: these FAQs are written for this page.
+  // Organization/WebSite schema is emitted once by the root layout.
+  const faqJsonLd = generateFaqJsonLd(
+    homeFaqs.map((faq) => ({ question: faq.q, answer: faq.a })),
+    { pageSpecific: true }
+  );
 
   return (
     <div className="space-y-16 pb-20">
       {/* Schema.org Structured Data */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
 
       {/* Hero Section: Clean, Authoritative & Adjusted for Viewport */}
       <section className="relative overflow-hidden border-b border-[#e8e6e1] bg-[#fcfbf9] py-10 sm:py-14 lg:py-16 text-center">
@@ -197,26 +164,26 @@ export default function HomePage() {
 
           {/* Readable Subtitle with High-Volume Keywords */}
           <p className="text-[15px] sm:text-[17px] text-[#6b6860] leading-[1.65] max-w-[640px] mx-auto mt-4 sm:mt-5">
-            68 interactive geographic tools and 110 printable blank maps. Drive time maps, radius circles,
+            {toolCount} interactive geographic tools and {blankMapCount} printable blank maps. Approximate drive-time rings, radius circles,
             distance calculators, county finders, elevation lookup, and more. All free, no sign-up required.
           </p>
 
           {/* Action Buttons */}
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
             <Link
-              href="/tools"
+              href="/tools/"
               className="inline-flex items-center justify-center px-7 py-3 sm:py-3.5 bg-[#2a6e4e] hover:bg-[#235c41] text-white text-[15px] font-semibold rounded-[10px] transition-colors shadow-xs"
             >
               Explore All Tools
             </Link>
             <Link
-              href="/maps/blank"
+              href="/maps/blank/"
               className="inline-flex items-center justify-center px-7 py-3 sm:py-3.5 bg-transparent hover:bg-[#f7f6f2] text-[#2a6e4e] border-[1.5px] border-[#2a6e4e] text-[15px] font-semibold rounded-[10px] transition-colors"
             >
               Browse Blank Maps
             </Link>
             <Link
-              href="/states"
+              href="/states/"
               className="inline-flex items-center justify-center px-6 py-3 sm:py-3.5 bg-white hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] text-[15px] font-medium rounded-[10px] transition-colors shadow-2xs"
             >
               US States &amp; Counties
@@ -227,7 +194,7 @@ export default function HomePage() {
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#737067]">
             <div className="inline-flex items-center gap-1.5">
               <ShieldCheck className="h-3.5 w-3.5 text-[#2a6e4e]" />
-              <span>100% Free &amp; Private</span>
+              <span>100% Free, No Sign-Up</span>
             </div>
             <span className="hidden sm:inline text-[#d4d1c9]">·</span>
             <div className="inline-flex items-center gap-1.5">
@@ -269,7 +236,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Tool 1: What County Am I In? */}
             <Link
-              href="/tools/what-county-am-i-in"
+              href="/tools/what-county-am-i-in/"
               className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
             >
               <div>
@@ -278,7 +245,7 @@ export default function HomePage() {
                     <MapPin className="h-6 w-6" />
                   </div>
                   <span className="px-2.5 py-1 text-[11px] font-bold rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-                    300k+ Monthly Searches
+                    GPS or Address
                   </span>
                 </div>
 
@@ -288,7 +255,7 @@ export default function HomePage() {
 
                 <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed mt-2">
                   Instantly detects your governing US county, 5-digit FIPS code, and county seat using
-                  private browser GPS or street address search across all 3,143 US county equivalents.
+                  browser GPS or street address search across all 3,143 US county equivalents.
                 </p>
 
                 <div className="flex flex-wrap gap-1.5 pt-3">
@@ -299,7 +266,7 @@ export default function HomePage() {
                     5-Digit FIPS
                   </span>
                   <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    Zero Tracking
+                    Census Boundaries
                   </span>
                 </div>
               </div>
@@ -315,7 +282,7 @@ export default function HomePage() {
 
             {/* Tool 2: Drive Time Map */}
             <Link
-              href="/tools/drive-time-map"
+              href="/tools/drive-time-map/"
               className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
             >
               <div>
@@ -329,7 +296,7 @@ export default function HomePage() {
                 </div>
 
                 <h3 className="font-serif text-xl font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors leading-snug">
-                  Drive Time Map &amp; Isochrones
+                  Drive Time Map (Approximate Rings)
                 </h3>
 
                 <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed mt-2">
@@ -361,7 +328,7 @@ export default function HomePage() {
 
             {/* Tool 3: Map Radius Tool */}
             <Link
-              href="/tools/map-radius-tool"
+              href="/tools/map-radius/"
               className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
             >
               <div>
@@ -407,7 +374,7 @@ export default function HomePage() {
 
             {/* Tool 4: Distance Between Two Places */}
             <Link
-              href="/tools/distance-between-two-places"
+              href="/tools/distance-between-places/"
               className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
             >
               <div>
@@ -453,7 +420,7 @@ export default function HomePage() {
 
             {/* Tool 5: Map Area Calculator */}
             <Link
-              href="/tools/map-area-calculator"
+              href="/tools/map-area-calculator/"
               className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
             >
               <div>
@@ -499,7 +466,7 @@ export default function HomePage() {
 
             {/* Tool 6: Elevation Finder */}
             <Link
-              href="/tools/elevation-finder"
+              href="/tools/elevation-finder/"
               className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
             >
               <div>
@@ -553,7 +520,7 @@ export default function HomePage() {
               <span>Full Geographic Software Catalog</span>
             </div>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1a1a18]">
-              Search All 68 Interactive Map Tools
+              Search All {toolCount} Interactive Map Tools
             </h2>
             <p className="text-xs sm:text-sm text-[#54524b] mt-1 max-w-3xl">
               Filter by category, search by primary keyword, or switch between detailed cards and a compact
@@ -574,7 +541,7 @@ export default function HomePage() {
                 <span>Printable Cartographic Outlines</span>
               </div>
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1a1a18]">
-                Printable Blank Maps Library (110 Maps)
+                Printable Blank Maps Library ({blankMapCount} Maps)
               </h2>
               <p className="text-xs sm:text-sm text-[#54524b] mt-1 max-w-2xl">
                 High-resolution vector SVG, print-ready PDF, and PNG maps for classroom quizzes,
@@ -583,10 +550,10 @@ export default function HomePage() {
             </div>
 
             <Link
-              href="/maps/blank"
+              href="/maps/blank/"
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#2a6e4e] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#235c41] transition-all shadow-xs shrink-0"
             >
-              <span>Explore All 110 Blank Maps</span>
+              <span>Explore All {blankMapCount} Blank Maps</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -599,12 +566,12 @@ export default function HomePage() {
               { name: 'Texas', slug: 'texas', desc: 'All 254 Texas counties detailed', tag: 'US County Map' },
               { name: 'Florida', slug: 'florida', desc: '67 Florida counties and coastlines', tag: 'US County Map' },
               { name: 'New York', slug: 'new-york', desc: '62 counties & NYC 5 boroughs', tag: 'US County Map' },
-              { name: 'Europe', slug: 'europe', desc: '44 European sovereign nations', tag: 'Continent' },
+              { name: 'Europe', slug: 'europe', desc: '44 sovereign nations shown, with borders', tag: 'Continent' },
               { name: 'Japan', slug: 'japan', desc: '47 prefectures and islands', tag: 'Country' },
             ].map((map) => (
               <Link
                 key={map.slug}
-                href={`/maps/blank/${map.slug}`}
+                href={`/maps/blank/${map.slug}/`}
                 className="group rounded-2xl border border-[#e8e6e1] bg-white p-4 shadow-xs hover:border-[#2a6e4e] hover:shadow-sm transition-all flex flex-col justify-between"
               >
                 <div>
@@ -645,7 +612,7 @@ export default function HomePage() {
             </div>
 
             <Link
-              href="/states"
+              href="/states/"
               className="inline-flex items-center gap-1.5 rounded-xl bg-[#2a6e4e] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#235c41] transition-all shadow-xs shrink-0"
             >
               <span>Explore All 50 States</span>
@@ -668,7 +635,7 @@ export default function HomePage() {
             ].map((st) => (
               <Link
                 key={st.slug}
-                href={`/states/${st.slug}/counties`}
+                href={`/states/${st.slug}/counties/`}
                 className="group rounded-2xl border border-[#e8e6e1] bg-white p-3.5 shadow-2xs hover:border-[#2a6e4e] hover:shadow-xs transition-all"
               >
                 <div className="flex items-center justify-between text-[11px] mb-1">
@@ -712,7 +679,7 @@ export default function HomePage() {
               </h3>
               <p>
                 Flat Web Mercator maps distort distance and area by over 400% near the poles. GeoMap Suite
-                implements Karney algorithms on the WGS84 ellipsoid for sub-millimeter geodesy.
+                implements Karney algorithms on the WGS84 ellipsoid, so distance and area math is numerically precise for exact input coordinates (GPS and address inputs are typically accurate to meters).
               </p>
             </div>
 
@@ -721,11 +688,12 @@ export default function HomePage() {
                 <Lock className="h-5 w-5" />
               </div>
               <h3 className="font-serif text-base font-bold text-[#1a1a18]">
-                Zero Tracking Client-Side Execution
+                Browser-Based Calculations, Honest Privacy
               </h3>
               <p>
                 Point-in-polygon checks, coordinate conversions, and buffer calculations run in your
-                device’s memory. Your location, addresses, and files are never stored on tracking servers.
+                browser, and we do not store your coordinates. Address search is sent to the geocoding
+                provider, and the site uses Google Analytics (GA4) for aggregate usage statistics.
               </p>
             </div>
 

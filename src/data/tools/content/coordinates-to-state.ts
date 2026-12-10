@@ -196,8 +196,9 @@ export const coordinatesToStateContent: ToolContent = {
     { name: 'National Geodetic Survey (NGS) — Geodetic Coordinate Conversion Standards', url: 'https://geodesy.noaa.gov/NCAT/' },
   ],
   reviewer: {
-    name: 'Geospatial Engineering & Geodesy Team',
-    role: 'Lead Cartographer & US Administrative Boundary Specialist',
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-21',
   contentHash: 'coords-to-state-v1.0',

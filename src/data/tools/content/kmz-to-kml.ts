@@ -17,5 +17,5 @@ export const kmzToKmlContent: ToolContent = {
     { question: 'Can I validate the extracted KML?', answer: 'Yes. Open the downloaded file in the GeoMap Suite KML Validator.' },
     { question: 'Can I convert the extracted KML to GeoJSON or CSV?', answer: 'Yes. Use the KML to GeoJSON or KML to CSV tools after extraction.' }
   ],
-  limitations: ['Encrypted or unusual ZIP archives may not be supported.', 'Bundled non-KML assets remain in the original KMZ.'], sources: [{ name: 'Google KMZ files', url: 'https://developers.google.cn/kml/documentation/kmzarchives' }], reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' }, reviewedAt: '2026-09-22', contentHash: 'kmz-kml-20260922'
+  limitations: ['Encrypted or unusual ZIP archives may not be supported.', 'Bundled non-KML assets remain in the original KMZ.'], sources: [{ name: 'Google KMZ files', url: 'https://developers.google.cn/kml/documentation/kmzarchives' }], reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' }, reviewedAt: '2026-09-22', contentHash: 'kmz-kml-20260922'
 };

@@ -130,8 +130,9 @@ export const latLongFinderContent: ToolContent = {
     { name: 'Google Open Location Code Standard', url: 'https://github.com/google/open-location-code' }
   ],
   reviewer: {
-    name: 'Dr. Evelyn Vance',
-    role: 'Lead Geodetic Engineer & Cartographer'
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-17',
   contentHash: 'latlong-v2-20260917'

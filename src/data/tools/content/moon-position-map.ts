@@ -50,7 +50,7 @@ export const moonPositionMapContent: ToolContent = {
   ],
   limitations: ['Not a substitute for professional navigation or occultation timing.', 'No terrain-horizon or live weather model is included.', 'Dates far outside the supported ephemeris range may have reduced accuracy.', 'Map imagery and labels come from third-party tile providers and require network access.'],
   sources: [{ name: 'Astronomy Engine', url: 'https://github.com/cosinekitty/astronomy' }, { name: 'US Naval Observatory', url: 'https://aa.usno.navy.mil/' }, { name: 'NASA Moon Facts', url: 'https://science.nasa.gov/moon/facts/' }, { name: 'OpenStreetMap contributors', url: 'https://www.openstreetmap.org/copyright' }],
-  reviewer: { name: 'GeoMapSuite Editorial Team', role: 'Geography & Cartography Review' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-21',
   contentHash: 'moon-position-map-v1',
 };

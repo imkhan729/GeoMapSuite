@@ -68,7 +68,7 @@ export const tropicOfCapricornContent: ToolContent = {
     { name: 'Tropic of Capricorn country-crossing reference', url: 'https://en.wikipedia.org/wiki/Tropic_of_Capricorn' },
     { name: 'OpenStreetMap copyright and attribution', url: 'https://www.openstreetmap.org/copyright' },
   ],
-  reviewer: { name: 'GeoMapSuite Editorial Team', role: 'Geography reference review' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-21',
   contentHash: 'tropic-of-capricorn-reference-v1',
 };

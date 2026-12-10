@@ -73,7 +73,7 @@ export const distanceBetweenPlacesContent: ToolContent = {
     formulaDescription: 'Evaluates the exact ellipsoidal distance s12 and initial/final azimuths (α1, α2) between two latitude/longitude points on the WGS84 ellipsoid using Newton method convergence of elliptic integrals.',
     mathFormula: '(s12, α1, α2) = Geodesic.WGS84.Inverse(lat1, lon1, lat2, lon2)',
     datum: 'WGS84 (EPSG:4326), a = 6378137 m, f = 1/298.257223563',
-    precision: 'Sub-millimeter numerical accuracy (< 15 nm error)',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision',
     limitations: [
       'Measures straight-line geodesic distance along the reference ellipsoid, not driving road distance.',
       'Does not account for terrain topography (elevation ascents and descents).',
@@ -138,8 +138,9 @@ export const distanceBetweenPlacesContent: ToolContent = {
     { name: 'OpenStreetMap Nominatim Geocoding Service', url: 'https://nominatim.openstreetmap.org' }
   ],
   reviewer: {
-    name: 'Dr. Evelyn Vance',
-    role: 'Lead Geodetic Engineer & Cartographer'
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-17',
   contentHash: 'distance-v2-20260917'

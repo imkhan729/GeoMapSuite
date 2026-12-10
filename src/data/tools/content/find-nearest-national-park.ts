@@ -105,7 +105,7 @@ export const findNearestNationalParkContent: ToolContent = {
       'Proximity rankings are calculated by evaluating the geodesic great-circle arc between the user\'s coordinates (lat₁, lng₁) and the geographic coordinates (lat₂, lng₂) of each of the 63 official US National Parks on the WGS84 reference ellipsoid using Charles Karney\'s geodesic formulation. Compass bearings are computed as the initial forward azimuth α₁, and estimated road driving distances incorporate a standard highway tortuosity factor (~1.28x) with an average travel speed of 58 mph (93 km/h).',
     mathFormula: 's_{12} = b \\int_{\\sigma_1}^{\\sigma_2} \\sqrt{1 + k^2 \\sin^2 \\sigma} \\, d\\sigma \\quad \\text{and} \\quad d_{\\text{road}} \\approx 1.28 \\times d_{\\text{geodesic}}',
     datum: 'WGS84 (EPSG:4326) Reference Ellipsoid (Semimajor axis a = 6,378,137.0 m, flattening f = 1/298.257223563).',
-    precision: 'Geodesic distances are calculated to sub-millimeter mathematical accuracy, displayed to one-tenth of a mile (0.1 mi / 0.1 km). Driving distances and times represent travel planning benchmarks.',
+    precision: 'Geodesic math (Karney/WGS84) is numerically precise for exact inputs and results are displayed to one-tenth of a mile (0.1 mi / 0.1 km); practical accuracy is limited by input and centroid precision. Driving distances and times are planning estimates.',
     limitations: [
       'Geodesic distance measures the straight-line "as the crow flies" spherical arc; actual road driving distances vary based on mountain passes, highway alignments, and road closures.',
       'Winter seasonal closures (such as Tioga Pass in Yosemite, Trail Ridge Road in Rocky Mountain, and Going-to-the-Sun Road in Glacier) significantly alter driving distances during winter/spring months.',
@@ -225,8 +225,9 @@ export const findNearestNationalParkContent: ToolContent = {
     { name: 'USGS National Geospatial Program', url: 'https://www.usgs.gov' },
   ],
   reviewer: {
-    name: 'Cartography & Geodesy Review Board',
-    role: 'GIS & Geodesy Specialists',
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-21',
   contentHash: 'np-63-catalog-karney-wgs84-v1',

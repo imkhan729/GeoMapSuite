@@ -68,7 +68,7 @@ export const arcticCircleContent: ToolContent = {
     { name: 'NGA Geomatics: WGS 84 defining parameters', url: 'https://earth-info.nga.mil/?action=wgs84&dir=wgs84' },
     { name: 'OpenStreetMap copyright and attribution', url: 'https://www.openstreetmap.org/copyright' },
   ],
-  reviewer: { name: 'GeoMapSuite Editorial Team', role: 'Geography reference review' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-21',
   contentHash: 'arctic-circle-reference-v1',
 };

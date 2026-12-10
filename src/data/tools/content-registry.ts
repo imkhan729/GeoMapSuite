@@ -299,7 +299,7 @@ export function getToolContent(slug: string): ToolContent | null {
         formulaDescription: 'Calculated using high-precision ellipsoidal geographic coordinates referenced to the WGS84 datum.',
         mathFormula: line.latitudeLongitude,
         datum: 'WGS84 Ellipsoid',
-        precision: 'Sub-millimeter cartographic boundary coordinates',
+        precision: 'Defined by latitude/longitude on the WGS84 ellipsoid; the drawn line is a reference guide, not a surveyed boundary',
         limitations: [
           'Earth axial precession and polar motion cause minor annual shifts of several meters.',
           'Local political boundaries may deviate from strictly mathematical astronomical lines.',
@@ -360,7 +360,7 @@ export function getToolContent(slug: string): ToolContent | null {
         { name: 'IERS Conventions', url: 'https://www.iers.org' },
         { name: 'US Naval Observatory Astronomical Applications', url: 'https://aa.usno.navy.mil' },
       ],
-      reviewer: { name: 'Dr. Arthur Sterling', role: 'Chief Geodesist' },
+      reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
       reviewedAt: '2026-09-19',
       contentHash: `geoline-${slug}`,
     };
@@ -397,7 +397,7 @@ export function getToolContent(slug: string): ToolContent | null {
         },
         {
           title: 'Calculate Instantly',
-          description: `The calculator automatically evaluates exact WGS84 geodesic algorithms client-side.`,
+          description: `The calculator runs in your browser using WGS84-based geographic math where applicable.`,
         },
         {
           title: 'Export and Share Results',
@@ -473,7 +473,7 @@ export function getToolContent(slug: string): ToolContent | null {
         },
         {
           question: `How do I use the ${toolRegistryItem.shortName} online?`,
-          answer: `Enter your address or coordinate values into the input fields, or click directly on the interactive map. The ${toolRegistryItem.name} evaluates calculations instantly in your browser with zero latency.`,
+          answer: `Enter your address or coordinate values into the input fields, or click directly on the interactive map. The ${toolRegistryItem.name} runs the calculation in your browser.`,
         },
         {
           question: `Is the ${toolRegistryItem.shortName} completely free to use?`,
@@ -481,7 +481,7 @@ export function getToolContent(slug: string): ToolContent | null {
         },
         {
           question: `What coordinate datum and precision does the ${toolRegistryItem.shortName} use?`,
-          answer: `All calculations are referenced to the international standard WGS84 (EPSG:4326) datum, delivering millimeter-to-sub-meter mathematical precision.`,
+          answer: `All calculations are referenced to the international standard WGS84 (EPSG:4326) datum, so results are as accurate as the coordinates you enter (GPS and address inputs are typically accurate to meters, not millimeters).`,
         },
         {
           question: `Can I export or download data calculated by the ${toolRegistryItem.shortName}?`,
@@ -489,14 +489,14 @@ export function getToolContent(slug: string): ToolContent | null {
         },
         {
           question: `Does GeoMap Suite save or track my personal location data?`,
-          answer: `No. All mathematical operations execute locally in your web browser. GeoMap Suite never logs, stores, or sells your private coordinates or search history.`,
+          answer: `Calculations run in your browser and GeoMap Suite does not store your coordinates on its servers. Address searches are sent to the geocoding provider, map tiles and elevation lookups may query third-party services, and the site uses Google Analytics (GA4) for aggregate usage statistics.`,
         },
       ],
       sources: [
         { name: 'USGS National Map', url: 'https://www.usgs.gov' },
         { name: 'National Oceanic and Atmospheric Administration (NOAA)', url: 'https://www.noaa.gov' },
       ],
-      reviewer: { name: 'Dr. Arthur Sterling', role: 'Chief Geodesist' },
+      reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
       reviewedAt: toolRegistryItem.updatedAt,
       contentHash: `reg-${slug}`,
     };
@@ -536,11 +536,11 @@ function enforceMinimumPaaFaqs(content: ToolContent, tool?: ToolRegistryItem): T
     const candidatePaa = [
       {
         question: `How do I use the ${toolShort} online?`,
-        answer: `Enter your address or coordinate values into the input fields, or click directly on the interactive map. The ${toolName} evaluates calculations instantly in your browser with zero latency.`,
+        answer: `Enter your address or coordinate values into the input fields, or click directly on the interactive map. The ${toolName} runs the calculation in your browser.`,
       },
       {
         question: `How accurate are the results calculated by the ${toolShort}?`,
-        answer: `Calculations are powered by high-precision ${formulaTitle} on the ${datum} datum, delivering millimeter-to-sub-meter mathematical precision.`,
+        answer: `Calculations are powered by high-precision ${formulaTitle} on the ${datum} datum, so results are as accurate as the coordinates you enter (GPS and address inputs are typically accurate to meters, not millimeters).`,
       },
       {
         question: `Can I export or download data from the ${toolShort}?`,
@@ -552,7 +552,7 @@ function enforceMinimumPaaFaqs(content: ToolContent, tool?: ToolRegistryItem): T
       },
       {
         question: `Does GeoMap Suite store or log my location data?`,
-        answer: `No. All mathematical operations execute client-side in your web browser. We never log, store, or sell your private coordinates or search history.`,
+        answer: `Calculations run in your browser and GeoMap Suite does not store your coordinates on its servers. Address searches are sent to the geocoding provider, map tiles and elevation lookups may query third-party services, and the site uses Google Analytics (GA4) for aggregate usage statistics.`,
       },
     ];
 

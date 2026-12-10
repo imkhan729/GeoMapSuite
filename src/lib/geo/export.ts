@@ -13,7 +13,7 @@ export interface ExportGeometry {
  */
 export function exportToGeoJSON(geometries: ExportGeometry[]): string {
   const features = geometries.map((geom) => {
-    let geojsonGeom: any = {
+    const geojsonGeom: any = {
       type: geom.type === 'Circle' ? 'Polygon' : geom.type,
       coordinates: geom.coordinates,
     };
@@ -171,6 +171,9 @@ function escapeXml(unsafe: string): string {
  */
 export function downloadFile(content: string, filename: string, mimeType: string = 'text/plain') {
   if (typeof window === 'undefined') return;
+  // Aggregated analytics only: file format, never filename or contents.
+  const ext = filename.includes('.') ? filename.split('.').pop()!.toLowerCase() : 'file';
+  (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.('event', 'download', { format: ext });
   const blob = new Blob([content], { type: mimeType });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');

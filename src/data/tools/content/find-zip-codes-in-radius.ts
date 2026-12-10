@@ -81,7 +81,7 @@ export const findZipCodesInRadiusContent: ToolContent = {
       'Distances from the origin point to all US postal centroids are calculated using Charles Karney’s exact ellipsoidal geodesic algorithms on the WGS84 reference ellipsoid (EPSG:4326). Candidate ZIP codes are filtered where the ellipsoidal geodesic arc length $s_{12} \\le r$.',
     mathFormula: 's_{12} = a \\int_{\\sigma_1}^{\\sigma_2} \\sqrt{1 - k^2 \\sin^2 \\sigma} \\, d\\sigma \\quad \\text{where } s_{12} \\le R_{\\text{radius}}',
     datum: 'WGS84 (EPSG:4326), US Census Bureau ZCTA Centroids',
-    precision: 'Sub-millimeter mathematical geodesic precision; centroids accurate to official US Census ZCTA points',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision; centroids accurate to official US Census ZCTA points',
     limitations: [
       'Calculates straight-line "as the crow flies" geodesic distance, which may differ from actual road driving travel distances.',
       'ZIP codes without fixed geographic centroids (such as overseas military APO/FPO codes) are excluded from spatial radius queries.',
@@ -167,7 +167,7 @@ export const findZipCodesInRadiusContent: ToolContent = {
     {
       question: 'How are the distances between ZIP codes calculated?',
       answer:
-        'Distances are computed between official US Census Bureau ZIP Code Tabulation Area (ZCTA) centroid coordinates using WGS84 ellipsoidal geodesics (Charles Karney algorithm), providing sub-millimeter mathematical accuracy.',
+        'Distances are computed between official US Census Bureau ZIP Code Tabulation Area (ZCTA) centroid coordinates using WGS84 ellipsoidal geodesics (Charles Karney algorithm), so results are limited mainly by centroid accuracy, not the distance math.',
     },
     {
       question: 'Can I export the radius results as a CSV file?',
@@ -210,8 +210,9 @@ export const findZipCodesInRadiusContent: ToolContent = {
     },
   ],
   reviewer: {
-    name: 'GeoMapSuite Cartographic & Geodesy Team',
-    role: 'Lead GIS Specialist',
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-20',
   contentHash: 'fzr-wgs84-geodesic-2026',

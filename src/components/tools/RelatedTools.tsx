@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { Compass, ArrowRight } from 'lucide-react';
-import { getToolBySlug } from '@/lib/tools/registry';
+import { getToolBySlug, getAllTools } from '@/lib/tools/registry';
 
 export function RelatedTools({ toolSlugs }: { toolSlugs: string[] }) {
   const tools = toolSlugs.map((slug) => getToolBySlug(slug)).filter(Boolean);
@@ -15,10 +15,10 @@ export function RelatedTools({ toolSlugs }: { toolSlugs: string[] }) {
           Related Geographic Utilities
         </h3>
         <Link
-          href="/tools"
+          href="/tools/"
           className="text-xs font-semibold text-[#2a6e4e] hover:text-[#235c41] flex items-center gap-1 transition-colors"
         >
-          View all 68 tools <ArrowRight className="h-3.5 w-3.5" />
+          View all {getAllTools().length} tools <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>
 
@@ -26,7 +26,7 @@ export function RelatedTools({ toolSlugs }: { toolSlugs: string[] }) {
         {tools.map((tool) => (
           <Link
             key={tool!.slug}
-            href={`/tools/${tool!.slug}`}
+            href={`/tools/${tool!.slug}/`}
             className="group flex flex-col justify-between rounded-2xl border border-[#e8e6e1] bg-white p-5 transition-all hover:border-[#2a6e4e] hover:shadow-md"
           >
             <div className="space-y-3">

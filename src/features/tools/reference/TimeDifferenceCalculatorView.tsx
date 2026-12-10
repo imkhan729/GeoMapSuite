@@ -404,7 +404,7 @@ export function TimeDifferenceCalculatorView() {
               <div>
                 <div className="text-sm font-bold text-red-800">No business hours overlap</div>
                 <div className="text-xs text-red-700 mt-0.5">
-                  With {formatHour(workStart)}–{formatHour(workEnd)} working hours, these two time zones don't share a common window. Try extended hours or adjust the preset.
+                  With {formatHour(workStart)}–{formatHour(workEnd)} working hours, these two time zones don&apos;t share a common window. Try extended hours or adjust the preset.
                 </div>
               </div>
             </div>
@@ -716,7 +716,7 @@ function HourRow({ label, offsetMin, workStart, workEnd, overlapStart, overlapEn
   );
 }
 
-// Meeting time converter: "If it's X in A, what time is it in B?"
+// Meeting time converter: "If it&apos;s X in A, what time is it in B?"
 function MeetingTimeFinder({ zoneA, zoneB, zoneALabel, zoneBLabel }: { zoneA: TimeZoneResult; zoneB: TimeZoneResult; zoneALabel: string; zoneBLabel: string }) {
   const [inputHour, setInputHour]   = useState(10);
   const [inputMinute, setInputMinute] = useState(0);
@@ -747,7 +747,7 @@ function MeetingTimeFinder({ zoneA, zoneB, zoneALabel, zoneBLabel }: { zoneA: Ti
 
       <div className="flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-medium text-slate-600 whitespace-nowrap">If it's</span>
+          <span className="text-xs font-medium text-slate-600 whitespace-nowrap">If it&apos;s</span>
           <select
             value={inputHour}
             onChange={(e) => setInputHour(Number(e.target.value))}

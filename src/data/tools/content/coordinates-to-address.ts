@@ -79,8 +79,9 @@ export const coordinatesToAddressContent: ToolContent = {
     { name: 'OpenStreetMap Reverse Geocoding Guidelines', url: 'https://www.openstreetmap.org' }
   ],
   reviewer: {
-    name: 'Dr. Evelyn Vance',
-    role: 'Lead Geodetic Engineer & Cartographer'
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-17',
   contentHash: 'coords2addr-v2-20260917'

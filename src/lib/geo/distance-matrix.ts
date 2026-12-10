@@ -209,7 +209,7 @@ export async function calculateDrivingMatrix(locations: MatrixLocation[]): Promi
         const toLoc = locations[j];
         const isDiagonal = i === j;
 
-        let distanceMeters = distances[i]?.[j] ?? fallback.matrix[i][j].distanceMeters;
+        const distanceMeters = distances[i]?.[j] ?? fallback.matrix[i][j].distanceMeters;
         const durationSeconds = durations[i]?.[j] ?? 0;
 
         if (!isDiagonal) {

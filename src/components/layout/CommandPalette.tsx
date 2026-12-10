@@ -48,7 +48,7 @@ export function CommandPalette({ isOpen, onClose }: CommandPaletteProps) {
 
   const handleSelect = (tool: ToolRegistryItem) => {
     onClose();
-    router.push(`/tools/${tool.slug}`);
+    router.push(`/tools/${tool.slug}/`);
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {

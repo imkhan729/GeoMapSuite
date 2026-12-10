@@ -83,7 +83,7 @@ export const findCitiesInRadiusContent: ToolContent = {
       'Distances between the center origin coordinates and candidate city centroids are computed along the WGS84 reference ellipsoid (semi-major axis $a = 6,378,137\\text{ m}$, flattening $f = 1/298.257223563$) using Charles Karney’s exact geodesic algorithms. Azimuth bearings are calculated as initial forward geodesics.',
     mathFormula: 's_{12} = a \\int_{\\sigma_1}^{\\sigma_2} \\sqrt{1 - k^2 \\sin^2 \\sigma} \\, d\\sigma \\quad \\text{where } s_{12} \\le R_{\\text{radius}}',
     datum: 'WGS84 (EPSG:4326), US Census Bureau Incorporated Places Database',
-    precision: 'Sub-millimeter mathematical geodesic precision; city centroids accurate to official municipal municipal geographic centers',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision; city centroids accurate to official municipal municipal geographic centers',
     limitations: [
       'Calculates straight-line "as the crow flies" geodesic distance, which does not account for road driving network routing or traffic.',
       'Reflects incorporated municipal boundaries and census designated places; unincorporated rural areas are represented by their nearest municipal administrative seat.',
@@ -169,7 +169,7 @@ export const findCitiesInRadiusContent: ToolContent = {
     {
       question: 'How does the tool calculate distance between cities?',
       answer:
-        'Distances are calculated between official municipal geographic center coordinates using Charles Karney’s exact ellipsoidal geodesic equations on the WGS84 reference ellipsoid, ensuring sub-millimeter mathematical precision without planar map distortion.',
+        'Distances are calculated between official municipal geographic center coordinates using Charles Karney’s exact ellipsoidal geodesic equations on the WGS84 reference ellipsoid, avoiding planar map distortion; results are limited mainly by centroid accuracy.',
     },
     {
       question: 'Can I export the list of cities within the radius to a CSV file?',
@@ -217,8 +217,9 @@ export const findCitiesInRadiusContent: ToolContent = {
     },
   ],
   reviewer: {
-    name: 'GeoMapSuite Cartographic & Geodesy Team',
-    role: 'Lead GIS Specialist',
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-20',
   contentHash: 'fcr-wgs84-geodesic-2026',

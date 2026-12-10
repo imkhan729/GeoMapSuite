@@ -17,5 +17,5 @@ export const kmlToKmzContent: ToolContent = {
     { question: 'Does the tool change coordinates?', answer: 'No. The source KML bytes are packaged without reprojection or coordinate edits.' },
     { question: 'Can I package images and 3D models?', answer: 'Use desktop GIS or Google Earth when the KMZ must include local images, models, or other referenced assets.' }
   ],
-  limitations: ['Only the main local KML document is packaged.', 'Remote resources and advanced assets are not fetched.'], sources: [{ name: 'Google KMZ files', url: 'https://developers.google.cn/kml/documentation/kmzarchives' }], reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' }, reviewedAt: '2026-09-22', contentHash: 'kml-kmz-20260922'
+  limitations: ['Only the main local KML document is packaged.', 'Remote resources and advanced assets are not fetched.'], sources: [{ name: 'Google KMZ files', url: 'https://developers.google.cn/kml/documentation/kmzarchives' }], reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' }, reviewedAt: '2026-09-22', contentHash: 'kml-kmz-20260922'
 };

@@ -1544,13 +1544,13 @@ export const US_STATES_PART_1: Record<string, BlankMapEntry> = {
   "title": "Printable Blank District of Columbia Map Outline",
   "region": "United States",
   "category": "us-state",
-  "description": "Download high-resolution blank District of Columbia state and county outline maps in vector SVG, print-ready PDF, and PNG formats. Includes county borders and major city anchors.",
-  "directAnswer": "This free printable blank map of District of Columbia (DC) details the official state boundary and 1 internal wards. Pre-formatted for US Letter and A4 printing, vector SVG editing, and high-DPI raster workflows.",
+  "description": "Download high-resolution blank District of Columbia district and county-equivalent outline maps in vector SVG, print-ready PDF, and PNG formats. Includes the district boundary and major city anchors.",
+  "directAnswer": "This free printable blank map of District of Columbia (DC) details the official district boundary (DC has 8 wards and no counties). Pre-formatted for US Letter and A4 printing, vector SVG editing, and high-DPI raster workflows.",
   "capital": "Washington",
   "areaSqKm": 177,
   "population": "712,000",
   "adminUnitsName": "Wards",
-  "adminUnitsCount": 1,
+  "adminUnitsCount": 8,
   "recommendedProjection": "District of Columbia State Plane Coordinate System (NAD83 / Lambert Conformal)",
   "aspectRatio": "4:3",
   "viewBox": "0 0 800 600",
@@ -1679,15 +1679,15 @@ export const US_STATES_PART_1: Record<string, BlankMapEntry> = {
     }
   ],
   "curriculumIdeas": [
-    "Practice identifying and labeling all 1 counties and county seats in District of Columbia.",
+    "Practice identifying and labeling the District of Columbia and its county-equivalent boundary.",
     "Color-code agricultural zones, metropolitan areas, and state park reservations.",
     "Map out primary transportation corridors including Interstate and US highways crossing District of Columbia.",
-    "Track legislative voting districts and congressional apportionment across the state."
+    "Track legislative voting districts and congressional apportionment across the district."
   ],
   "faqs": [
     {
-      "q": "Does this blank map of District of Columbia show all 1 counties?",
-      "a": "Yes. The map highlights the outer perimeter of District of Columbia and internal boundaries for all 1 administrative jurisdictions."
+      "q": "Does this blank map of District of Columbia show its county-equivalent boundary?",
+      "a": "Yes. The map highlights the outer perimeter of the District of Columbia, which is a single county equivalent (not a state and not divided into counties)."
     },
     {
       "q": "Can I print this District of Columbia map directly on US Letter paper?",

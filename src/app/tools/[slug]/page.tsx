@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Sparkles, ShieldCheck, CheckCircle2, Globe2 } from 'lucide-react';
 import { getAllTools, getToolBySlug, ToolRegistryItem } from '@/lib/tools/registry';
 import { generateToolMetadata, buildCanonicalUrl, SITE_CONFIG } from '@/lib/seo/metadata';
-import { generateToolJsonLd, generateBreadcrumbJsonLd, generateFaqJsonLd, generateHowToJsonLd } from '@/lib/seo/jsonld';
+import { generateToolJsonLd, generateBreadcrumbJsonLd, generateHowToJsonLd } from '@/lib/seo/jsonld';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { WorkedExample } from '@/components/tools/WorkedExample';
 import { MethodologySection } from '@/components/tools/MethodologySection';
@@ -137,12 +137,6 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      {content.faqs.length > 0 && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFaqJsonLd(content.faqs)) }}
-        />
-      )}
       {content.howTo && content.howTo.length > 0 && (
         <script
           type="application/ld+json"
@@ -157,7 +151,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
       {/* Breadcrumbs */}
       <Breadcrumbs
         items={[
-          { label: 'All Tools', href: '/tools' },
+          { label: 'All Tools', href: '/tools/' },
           { label: tool.shortName },
         ]}
       />

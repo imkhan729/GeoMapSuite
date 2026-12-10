@@ -71,7 +71,7 @@ export const sunriseSunsetContent: ToolContent = {
     }
   ],
   sources: [{ name: 'US Naval Observatory Astronomical Applications', url: 'https://aa.usno.navy.mil/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'sunrise-v2-20260917'
 };
@@ -150,7 +150,7 @@ export const sunPositionContent: ToolContent = {
     }
   ],
   sources: [{ name: 'NREL Solar Position Algorithm (SPA)', url: 'https://www.nrel.gov/midc/spa/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'sun-pos-20260917'
 };
@@ -229,7 +229,7 @@ export const dayNightMapContent: ToolContent = {
     }
   ],
   sources: [{ name: 'NOAA Earth System Research Laboratories', url: 'https://esrl.noaa.gov/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'day-night-20260917'
 };
@@ -308,7 +308,7 @@ export const moonPhaseContent: ToolContent = {
     }
   ],
   sources: [{ name: 'NASA Moon Phases and Lunar Ephemeris', url: 'https://moon.nasa.gov/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'moon-phase-20260917'
 };

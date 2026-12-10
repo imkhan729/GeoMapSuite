@@ -173,8 +173,8 @@ export function generateSolarTerminator(date: Date = new Date()): [number, numbe
     const lonRad = ((lon + gha) * Math.PI) / 180;
     
     // Terminator formula: tan(lat) = -cos(lon - subsolarLon) / tan(declination)
-    let latRad = -Math.atan(Math.cos(lonRad) / Math.tan(decRad));
-    let latDeg = (latRad * 180) / Math.PI;
+    const latRad = -Math.atan(Math.cos(lonRad) / Math.tan(decRad));
+    const latDeg = (latRad * 180) / Math.PI;
 
     coords.push([lon, Math.max(-85, Math.min(85, latDeg))]);
   }

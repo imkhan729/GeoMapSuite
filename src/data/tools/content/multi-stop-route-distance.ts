@@ -124,7 +124,7 @@ export const multiStopRouteDistanceContent: ToolContent = {
     formulaDescription: 'Straight-line multi-stop metrics sum sequential Karney inverse geodesic solutions. Highway routing submits multi-coordinate graph traversal queries to the Open Source Routing Machine (OSRM).',
     mathFormula: 'Total Distance = sum_{i=1}^{N-1} dist(Stop_i, Stop_{i+1})',
     datum: 'WGS84 Ellipsoid (EPSG:4326) / OpenStreetMap Road Network Topology',
-    precision: 'Sub-millimeter per geodesic segment; +/- 1% highway network edge weight accuracy',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision; +/- 1% highway network edge weight accuracy',
     limitations: [
       'Highway route estimates do not factor in real-time traffic jams, weather delays, or active construction detours.',
       'Stop order optimization solves intermediate waypoints and assumes standard vehicular routing constraints.',
@@ -214,8 +214,9 @@ export const multiStopRouteDistanceContent: ToolContent = {
     { name: 'National Geospatial-Intelligence Agency (NGA) Standardization Document: WGS 84', url: 'https://earth-info.nga.mil/' },
   ],
   reviewer: {
-    name: 'Geospatial Engineering & Logistics Team',
-    role: 'GIS & Route Optimization Lead',
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-21',
   contentHash: 'multi-stop-wgs84-v1.0',

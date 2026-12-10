@@ -5,7 +5,7 @@ export const SITE_CONFIG = {
   name: process.env.NEXT_PUBLIC_SITE_NAME || 'GeoMap Suite',
   domain: (process.env.NEXT_PUBLIC_SITE_URL || 'https://geomapsuite.com').replace(/\/$/, ''),
   description: 'Free online map tools for radius circles, land area, distance, GPS coordinates, elevation, GIS files, and printable blank maps. No account required.',
-  author: 'GeoMap Suite Cartography Team',
+  author: 'GeoMap Suite Team',
   twitterHandle: '@geomapsuite',
 };
 
@@ -47,16 +47,14 @@ export function buildSeoDescription(description: string, maxLength = 160): strin
 }
 
 const FLAGSHIP_TITLES: Record<string, string> = {
-  'map-radius': 'Map Radius Tool: Draw Circles on a Map',
-  'map-radius-tool': 'Map Radius Tool: Draw Circles on a Map',
-  'what-county-am-i-in': 'What County Am I In? — County Lookup by Address & GPS',
+  'map-radius': 'Map Radius Tool: Draw a Radius Circle Around Any Address',
+  'what-county-am-i-in': 'What County Am I In? Find Your County by GPS or Address',
   'distance-between-places': 'Distance Between Places — Straight Line & Geodesic Distance',
-  'distance-between-two-places': 'Distance Between Two Places — Measure Distance on Map',
-  'map-area-calculator': 'Map Area Calculator — Measure Acres & Land Area on Map',
-  'drive-time-map': 'Drive Time Map: Approximate Travel Rings',
+  'map-area-calculator': 'Map Area Calculator: Measure Land Area in Acres & Hectares',
+  'drive-time-map': 'Drive Time Map: Approximate Travel Rings by Average Speed',
   'elevation-finder': 'Elevation Finder — What Is My Elevation Above Sea Level?',
   'what-is-my-elevation': 'What Is My Elevation? — Check Elevation at My Location',
-  'latitude-longitude-finder': 'Latitude & Longitude Finder — GPS Coordinates on Map',
+  'latitude-longitude-finder': 'Latitude & Longitude Finder: GPS Coordinates, DMS & UTM',
   'address-to-coordinates': 'Address to Coordinates — Get GPS Lat Long from Address',
   'coordinates-to-address': 'Coordinates to Address — Reverse Geocoding Lookup',
   'gps-coordinate-converter': 'GPS Coordinate Converter — DD, DMS, DDM, UTM & MGRS',
@@ -82,8 +80,28 @@ const FLAGSHIP_TITLES: Record<string, string> = {
   'international-date-line': 'International Date Line Map — 180° & Date Changes',
   'google-maps-embed-code-generator': 'Google Maps Embed Code Generator — Free Iframe',
   'map-with-legend-maker': 'Map Legend Maker — Create a Custom Map Legend',
+  'color-a-map': 'Color a Map: Fill Countries & States, Export SVG/PNG',
   'us-time-zone-map': 'US Time Zone Map — Eastern to Pacific Clocks',
   'world-time-zone-map': 'World Time Zone Map — UTC Offsets & Date Line',
+};
+
+/**
+ * Curated meta descriptions for flagship tools. Drive-time wording must
+ * stay honest: approximate average-speed rings, not road routing.
+ */
+const FLAGSHIP_DESCRIPTIONS: Record<string, string> = {
+  'map-radius':
+    'Draw a radius circle around any address or point in miles or kilometers. See area and circumference, and export the boundary as GeoJSON or KML. Free, no sign-up.',
+  'what-county-am-i-in':
+    'Find what county you are in by GPS or street address, with the county name, FIPS code, and county seat for all 50 states and DC. Free, no sign-up.',
+  'drive-time-map':
+    'Create approximate 15–60 minute drive-time rings from average travel speeds for early planning. Rings do not follow roads or live traffic. Free, no sign-up.',
+  'latitude-longitude-finder':
+    'Find latitude and longitude for any address or map click, in decimal degrees, DMS, DMM, UTM, and Plus Codes. Free GPS coordinate finder, no sign-up.',
+  'map-area-calculator':
+    'Measure land and property area on a map by drawing a polygon. Get acres, hectares, square feet, and perimeter instantly. Free, no sign-up.',
+  'color-a-map':
+    'Color countries, US states, and regions on a blank map, group them by color, and export a high-resolution SVG or PNG. Free, no sign-up.',
 };
 
 /**
@@ -91,11 +109,15 @@ const FLAGSHIP_TITLES: Record<string, string> = {
  */
 export function generateToolMetadata(tool: ToolRegistryItem): Metadata {
   const canonical = buildCanonicalUrl(`/tools/${tool.slug}`);
-  const titleCore = FLAGSHIP_TITLES[tool.slug]
-    ? FLAGSHIP_TITLES[tool.slug]
-    : tool.name;
-  const title = buildSeoTitle(titleCore);
-  const description = buildSeoDescription(tool.description);
+  const flagshipTitle = FLAGSHIP_TITLES[tool.slug];
+  // Curated flagship titles are used verbatim (keyword-first, may run
+  // past the generic 65-char clip); other tools are clipped to fit.
+  const title = flagshipTitle
+    ? `${flagshipTitle} | ${SITE_CONFIG.name}`
+    : buildSeoTitle(tool.name);
+  const description = buildSeoDescription(
+    FLAGSHIP_DESCRIPTIONS[tool.slug] ?? tool.description
+  );
 
   const keywords = Array.from(
     new Set([
@@ -111,7 +133,9 @@ export function generateToolMetadata(tool: ToolRegistryItem): Metadata {
     title,
     description,
     keywords,
-    authors: [{ name: SITE_CONFIG.author, url: SITE_CONFIG.domain }],
+    authors: [{ name: SITE_CONFIG.author, url: `${SITE_CONFIG.domain}/editorial-policy/` }],
+    creator: SITE_CONFIG.author,
+    publisher: SITE_CONFIG.name,
     alternates: {
       canonical,
     },
@@ -122,11 +146,13 @@ export function generateToolMetadata(tool: ToolRegistryItem): Metadata {
       siteName: SITE_CONFIG.name,
       type: 'website',
       locale: 'en_US',
+      images: [{ url: `${SITE_CONFIG.domain}/og-image.png`, width: 1200, height: 630, alt: 'GeoMap Suite — Free Map Tools & Printable Blank Maps' }],
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
+      images: [`${SITE_CONFIG.domain}/og-image.png`],
       creator: SITE_CONFIG.twitterHandle,
     },
     robots: {

@@ -302,7 +302,7 @@ export async function resolveCoordinatesToState(lat: number, lng: number): Promi
   const isUS = countryCode === 'US' || country.toLowerCase().includes('united states');
 
   // Match state against US database
-  let stateDb = findStateInfo(rawState);
+  const stateDb = findStateInfo(rawState);
 
   // If geocoder gave us no state, or it is outside USA, check closest centroid or territories
   if (!stateDb && isUS && rawState) {

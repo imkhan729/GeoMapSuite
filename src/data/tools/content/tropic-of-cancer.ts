@@ -68,7 +68,7 @@ export const tropicOfCancerContent: ToolContent = {
     { name: 'Maps of World: Countries and waters along the Tropic', url: 'https://www.mapsofworld.com/answers/world/countries-tropic-of-cancer/' },
     { name: 'OpenStreetMap copyright and attribution', url: 'https://www.openstreetmap.org/copyright' },
   ],
-  reviewer: { name: 'GeoMapSuite Editorial Team', role: 'Geography reference review' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-21',
   contentHash: 'tropic-of-cancer-reference-v1',
 };

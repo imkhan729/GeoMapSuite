@@ -224,7 +224,7 @@ export const GUIDES_REGISTRY: Record<string, GuideItem> = {
       },
       {
         title: '3. Karney Ellipsoidal Line Integrals',
-        content: 'For sub-millimeter survey accuracy, Charles Karney\'s algorithm evaluates line integrals along geodesic segments on the WGS84 ellipsoid. GeoMap Suite implements this exact method via GeographicLib to calculate parcel, ranch, and national territory areas.',
+        content: 'For high numerical accuracy, Charles Karney\'s algorithm evaluates line integrals along geodesic segments on the WGS84 ellipsoid. GeoMap Suite implements this exact method via GeographicLib to calculate parcel, ranch, and national territory areas.',
       },
     ],
   },
@@ -320,7 +320,7 @@ export const GUIDES_REGISTRY: Record<string, GuideItem> = {
       },
       {
         title: '3. Charles Karney\'s Algorithm (2013)',
-        content: 'Charles Karney (GeographicLib) solved the antipodal convergence problem using elliptic integrals and Newton-Raphson iteration. Karney algorithms guarantee sub-millimeter precision worldwide and form the backbone of modern GIS (PROJ, PostGIS, GeoMap Suite).',
+        content: 'Charles Karney (GeographicLib) solved the antipodal convergence problem using elliptic integrals and Newton-Raphson iteration. Karney algorithms have very small numerical error worldwide for exact inputs and form the backbone of modern GIS (PROJ, PostGIS, GeoMap Suite).',
       },
     ],
   },
@@ -332,11 +332,11 @@ export const GUIDES_REGISTRY: Record<string, GuideItem> = {
     readTime: '6 min read',
     publishDate: '2026-09-17',
     relatedToolSlug: 'drive-time-map',
-    relatedToolName: 'Drive Time Map',
+    relatedToolName: 'Drive Time Map (Approximate)',
     sections: [
       {
         title: '1. What is an Isochrone?',
-        content: 'An isochrone is an isoline or polygon connecting all locations reachable from a starting point within a specified travel duration. Isochrones model real-world street topology, turn restrictions, and vehicle speed limits.',
+        content: 'An isochrone is an isoline or polygon connecting all locations reachable from a starting point within a specified travel duration. True isochrones model real-world street topology, turn restrictions, and vehicle speed limits. Note: GeoMap Suite\'s Drive Time Map does not do road routing — it draws approximate average-speed planning rings for early screening only.',
       },
       {
         title: '2. Graph Traversal and Contraction Hierarchies',

@@ -200,8 +200,9 @@ export const coordinatesToCityContent: ToolContent = {
     { name: 'National Geospatial-Intelligence Agency (NGA) Standardization Document: WGS 84', url: 'https://earth-info.nga.mil/' },
   ],
   reviewer: {
-    name: 'Geospatial Engineering & Geodesy Team',
-    role: 'Lead Geodesist & Boundary Cartographer',
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-21',
   contentHash: 'coords-to-city-v1.0',

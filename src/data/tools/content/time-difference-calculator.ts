@@ -279,7 +279,7 @@ export const timeDifferenceCalculatorContent: ToolContent = {
     { name: 'NIST Time and Frequency Division', url: 'https://www.nist.gov/time' },
   ],
 
-  reviewer: { name: 'GeoMapSuite Editorial Team', role: 'Geography & Cartography Review' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-21',
   contentHash: 'time-difference-calculator-v1',
 };

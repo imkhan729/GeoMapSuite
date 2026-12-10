@@ -38,7 +38,7 @@ export const bearingCalculatorContent: ToolContent = {
     formulaDescription: 'Solves the inverse geodesic problem on the WGS84 ellipsoid using elliptic integrals.',
     mathFormula: '(s12, α1, α2) = Geodesic.WGS84.Inverse(lat1, lon1, lat2, lon2)',
     datum: 'WGS84 (EPSG:4326)',
-    precision: 'Sub-millimeter angular precision (< 0.000001°)',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision',
     limitations: ['Measures true geodetic bearing relative to True North (not Magnetic North).'],
     sources: [{ name: 'Charles F. F. Karney Geodesic Algorithms', url: 'https://geographiclib.sourceforge.io/' }]
   },
@@ -54,7 +54,7 @@ export const bearingCalculatorContent: ToolContent = {
     { question: 'Does compass bearing stay constant on a great circle flight route?', answer: 'No. Only a rhumb line (loxodrome) maintains a constant compass heading, but it is longer than a geodesic great circle flight path.' }
   ],
   sources: [{ name: 'GeographicLib Documentation', url: 'https://geographiclib.sourceforge.io/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'bearing-v2-20260917'
 };
@@ -94,7 +94,7 @@ export const midpointCalculatorContent: ToolContent = {
     formulaDescription: 'The midpoint is determined by finding total distance s12 and initial azimuth α1 via Inverse problem, then evaluating Direct problem at distance s12 / 2.',
     mathFormula: 'Midpoint = Geodesic.WGS84.Direct(lat1, lon1, α1, s12 / 2)',
     datum: 'WGS84 (EPSG:4326)',
-    precision: 'Sub-millimeter accuracy',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision',
     limitations: ['For antipodal points on exact opposite sides of the planet, an infinite number of midpoints exist along the great circle equator.'],
     sources: [{ name: 'GeographicLib Geodesic Engine', url: 'https://geographiclib.sourceforge.io/' }]
   },
@@ -110,7 +110,7 @@ export const midpointCalculatorContent: ToolContent = {
     { question: 'What happens if two points are antipodal (exact opposite sides of the Earth)?', answer: 'Antipodal points are equidistant in all directions, meaning an infinite number of midpoints exist along the great-circle equator connecting them.' }
   ],
   sources: [{ name: 'Karney Geodesics', url: 'https://geographiclib.sourceforge.io/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'midpoint-v2-20260917'
 };
@@ -165,7 +165,7 @@ export const destinationPointContent: ToolContent = {
     { question: 'How does Earth oblateness affect projected destination coordinates?', answer: 'Because the Earth is flattened by 21.38 km at the poles, assuming a spherical Earth can introduce positioning errors of several kilometers over long flights compared to our WGS84 ellipsoidal solution.' }
   ],
   sources: [{ name: 'GeographicLib Direct Geodesic Engine', url: 'https://geographiclib.sourceforge.io/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'destination-v2-20260917'
 };
@@ -219,7 +219,7 @@ export const boundingBoxContent: ToolContent = {
     { question: 'How does the calculator handle bounding boxes crossing the 180th meridian?', answer: 'When a region crosses the 180th meridian (Antimeridian), minLon becomes greater than maxLon (e.g., 170° to -170°). Our tool highlights this boundary crossing and outputs valid split-box geometry.' }
   ],
   sources: [{ name: 'RFC 7946 Bounding Box Specification', url: 'https://datatracker.ietf.org/doc/html/rfc7946#section-5' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'bbox-v2-20260917'
 };

@@ -108,10 +108,10 @@ export const distanceBetweenZipCodesContent: ToolContent = {
   ],
   methodology: {
     formulaTitle: 'WGS84 Ellipsoidal Geodesic Inverse Solution (Karney Algorithm)',
-    formulaDescription: 'Evaluates the exact shortest surface distance between two ZIP code representative centroids on the WGS84 reference ellipsoid using Charles Karney\'s geodetic algorithm with sub-millimeter precision.',
+    formulaDescription: 'Evaluates the exact shortest surface distance between two ZIP code representative centroids on the WGS84 reference ellipsoid using Charles Karney\'s geodetic algorithm.',
     mathFormula: 's12 = Geodesic.WGS84.Inverse(lat1, lon1, lat2, lon2).s12',
     datum: 'WGS84 (EPSG:4326), Semi-major axis a = 6,378,137.0 m, Flattening f = 1/298.257223563',
-    precision: 'Sub-millimeter mathematical accuracy (< 15 nm numerical error) based on Census ZCTA internal point centroids',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision',
     limitations: [
       'Measures straight-line geodesic distance between representative centroids, not door-to-door driving distance.',
       'Does not account for terrain topography, elevation ascents, or detours around water bodies.',
@@ -170,7 +170,7 @@ export const distanceBetweenZipCodesContent: ToolContent = {
     },
     {
       question: 'Does this ZIP code calculator account for the curvature of the Earth?',
-      answer: 'Yes. GeoMap Suite uses ellipsoidal geodesics on the WGS84 reference ellipsoid (the international standard for GPS and GIS). Unlike flat-map planar calculations or simplified spherical formulas, ellipsoidal geodesics account for Earth\'s equatorial bulge and polar flattening, yielding sub-millimeter mathematical precision.',
+      answer: 'Yes. GeoMap Suite uses ellipsoidal geodesics on the WGS84 reference ellipsoid (the international standard for GPS and GIS). Unlike flat-map planar calculations or simplified spherical formulas, ellipsoidal geodesics account for Earth\'s equatorial bulge and polar flattening, yielding results limited mainly by centroid accuracy, not the distance math.',
     },
     {
       question: 'Can I calculate distance to Alaska, Hawaii, and Puerto Rico ZIP codes?',
@@ -178,7 +178,7 @@ export const distanceBetweenZipCodesContent: ToolContent = {
     },
     {
       question: 'Is this calculation performed client-side or sent to a server?',
-      answer: 'Calculations run client-side in your web browser. Centroid lookups utilize local cached datasets and public open Census APIs. Your search queries and location data are never stored, tracked, or shared.',
+      answer: 'Calculations run in your browser and GeoMap Suite does not store your coordinates on its servers. Address searches are sent to the geocoding provider, map tiles and elevation lookups may query third-party services, and the site uses Google Analytics (GA4) for aggregate usage statistics.',
     },
   ],
   sources: [
@@ -187,8 +187,9 @@ export const distanceBetweenZipCodesContent: ToolContent = {
     { name: 'Charles F. F. Karney (2013), Algorithms for geodesics, Journal of Geodesy', url: 'https://doi.org/10.1007/s00190-012-0578-z' },
   ],
   reviewer: {
-    name: 'Geospatial Engineering & Geodesy Team',
-    role: 'GIS & Geodetic Survey Lead',
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-21',
   contentHash: 'zcta-wgs84-v1.0',

@@ -51,6 +51,7 @@ export async function generateMetadata(props: {
     description,
     alternates: { canonical },
     openGraph: {
+      images: [{ url: 'https://geomapsuite.com/og-image.png', width: 1200, height: 630, alt: 'GeoMap Suite — Free Map Tools & Printable Blank Maps' }],
       title,
       description,
       url: canonical,
@@ -61,6 +62,7 @@ export async function generateMetadata(props: {
       tags: post.tags,
     },
     twitter: {
+      images: ['https://geomapsuite.com/og-image.png'],
       card: 'summary_large_image',
       title,
       description,
@@ -245,16 +247,16 @@ export default async function BlogPostPage(props: {
     datePublished: post.publishedAt,
     dateModified: post.updatedAt,
     author: {
-      '@type': 'Person',
-      name: post.author.name,
-      jobTitle: post.author.role,
+      '@type': 'Organization',
+      name: 'GeoMap Suite',
+      url: `${SITE_CONFIG.domain}/editorial-policy/`,
     },
     publisher: {
       '@type': 'Organization',
       name: SITE_CONFIG.name,
       logo: {
         '@type': 'ImageObject',
-        url: `${SITE_CONFIG.domain}/logo.png`,
+        url: `${SITE_CONFIG.domain}/apple-touch-icon.png`,
         creator: {
           '@type': 'Organization',
           name: SITE_CONFIG.name,
@@ -372,7 +374,7 @@ export default async function BlogPostPage(props: {
 
           <div className="inline-flex items-center gap-2 text-xs text-[#235c41] bg-[#f4f8f5] px-3.5 py-1.5 rounded-xl border border-[#c7ded2]">
             <ShieldCheck className="h-4 w-4 text-[#2a6e4e]" />
-            <span>Fact-checked & reviewed by <strong>{post.reviewer.name}</strong></span>
+            <span>Edited by <strong>{post.reviewer.name}</strong></span>
           </div>
         </div>
       </header>
@@ -641,7 +643,7 @@ export default async function BlogPostPage(props: {
               </div>
               <div className="space-y-1.5 text-xs text-[#54524b] border-t md:border-t-0 md:border-l border-[#f0eee8] md:pl-6 pt-4 md:pt-0">
                 <strong className="text-sm font-bold text-[#1a1a18] block">
-                  Peer-Reviewed by {post.reviewer.name}
+                  Editorial review by {post.reviewer.name}
                 </strong>
                 <p className="text-[#737067]">{post.reviewer.role}</p>
                 <p className="leading-relaxed pt-1">

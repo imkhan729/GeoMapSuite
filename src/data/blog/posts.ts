@@ -33,10 +33,12 @@ export interface BlogPost {
   author: {
     name: string;
     role: string;
+    profileUrl?: string;
   };
   reviewer: {
     name: string;
     role: string;
+    profileUrl?: string;
   };
   quickAnswer: string;
   summary: string;
@@ -69,12 +71,14 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     publishedAt: '2026-09-18',
     updatedAt: '2026-09-19',
     author: {
-      name: 'Dr. Marcus Vance',
-      role: 'Principal Cartographer & Geodetic Engineer',
+      name: 'GeoMap Suite Team',
+      role: 'Editorial review',
+      profileUrl: '/editorial-policy/',
     },
     reviewer: {
-      name: 'Elena Rostova',
-      role: 'Senior GIS Analyst',
+      name: 'GeoMap Suite Team',
+      role: 'Editorial review',
+      profileUrl: '/editorial-policy/',
     },
     quickAnswer: 'Google Maps does not feature a native one-click "draw radius" button on its consumer mobile or desktop app. To draw a radius on Google Maps, you must either create a custom map in Google My Maps and import a generated KML circle file, or use dedicated free web tools like the GeoMap Suite Radius Tool. With GeoMap Suite, you simply type an address, specify a distance in miles or kilometers, and instantly visualize geodesic radius circles with zero setup.',
     summary: 'A definitive guide on drawing 5-mile, 10-mile, or custom distance circles around addresses on Google Maps, overcoming Web Mercator distortion, and using free dedicated radius tools.',
@@ -182,7 +186,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
       },
       {
         question: 'What is the difference between a straight-line radius and a drive-time isochrone?',
-        answer: 'A straight-line radius is a geometric circle measuring "as the crow flies" distance in all directions, ignoring street networks and natural water barriers. A drive-time isochrone is an irregular polygon outlining the actual area reachable by car within a specified number of minutes (e.g., a 15-minute drive-time zone), accounting for speed limits, one-way streets, and traffic congestion.',
+        answer: 'A straight-line radius is a geometric circle measuring "as the crow flies" distance in all directions, ignoring street networks and natural water barriers. A true drive-time isochrone is an irregular polygon outlining the area reachable by car within a specified number of minutes, accounting for speed limits, one-way streets, and traffic congestion. GeoMap Suite\'s Drive Time Map is an approximate average-speed planning ring, not a road-network isochrone.',
       },
     ],
     tags: ['Google Maps Radius', 'Map Radius Tool', 'Distance Buffer', 'Geodesic Circle', 'Web Mercator', '5 Mile Radius'],
@@ -201,12 +205,14 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     publishedAt: '2026-09-17',
     updatedAt: '2026-09-19',
     author: {
-      name: 'Dr. Marcus Vance',
-      role: 'Principal Cartographer & Geodetic Engineer',
+      name: 'GeoMap Suite Team',
+      role: 'Editorial review',
+      profileUrl: '/editorial-policy/',
     },
     reviewer: {
-      name: 'Julian Thorne',
-      role: 'Spatial Computing Architect',
+      name: 'GeoMap Suite Team',
+      role: 'Editorial review',
+      profileUrl: '/editorial-policy/',
     },
     quickAnswer: 'Driving distance between two points is calculated by traversing an actual street network graph using shortest-path routing algorithms like Contraction Hierarchies or Dijkstra\'s algorithm. In contrast, straight-line distance is computed directly across the curved surface of the Earth using Karney\'s or Vincenty\'s ellipsoidal geodesic formulas. On average across the United States, driving distance is 1.34 times longer than straight-line distance due to urban street grids and physical terrain barriers.',
     summary: 'A comprehensive technical and practical guide to calculating road driving distance versus straight-line geodesic distance between addresses, coordinates, and cities.',
@@ -284,7 +290,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
       },
       {
         question: 'Which mathematical formula is used to calculate straight-line distance between coordinates?',
-        answer: 'The most accurate method is Karney\'s geodesic algorithm on the WGS84 ellipsoid, which accounts for the Earth\'s polar flattening and is accurate to within 15 nanometers. For simpler approximations where millimeter accuracy is unnecessary, the Haversine formula on a mean spherical radius (6,371 km) is frequently used.',
+        answer: 'The most accurate method is Karney\'s geodesic algorithm on the WGS84 ellipsoid, which accounts for the Earth\'s polar flattening and is numerically accurate to within about 15 nanometers for exact input coordinates (GPS/address inputs are far less precise). For simpler approximations where that numerical precision is unnecessary, the Haversine formula on a mean spherical radius (6,371 km) is frequently used.',
       },
       {
         question: 'How do navigation apps account for elevation changes in road mileage?',
@@ -314,12 +320,14 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     publishedAt: '2026-09-17',
     updatedAt: '2026-09-19',
     author: {
-      name: 'Elena Rostova',
-      role: 'Senior GIS Analyst & Remote Sensing Specialist',
+      name: 'GeoMap Suite Team',
+      role: 'Editorial review',
+      profileUrl: '/editorial-policy/',
     },
     reviewer: {
-      name: 'Dr. Marcus Vance',
-      role: 'Principal Cartographer',
+      name: 'GeoMap Suite Team',
+      role: 'Editorial review',
+      profileUrl: '/editorial-policy/',
     },
     quickAnswer: 'To find the exact elevation of an address or location above sea level, you can query high-resolution Digital Elevation Models (DEMs) derived from airborne LiDAR and satellite radar. In the United States, the USGS 3D Elevation Program (3DEP) provides 1-meter to 10-meter bare-earth models. Using the free GeoMap Suite Elevation Finder or "What is My Elevation" tool, you can search any street address, click anywhere on the topographic map, or use your device GPS to get instant elevation in both feet and meters.',
     summary: 'A complete guide to finding the exact elevation above sea level for any home address or coordinate point using USGS LiDAR, Copernicus 30m DEMs, and GPS sensors.',
@@ -423,12 +431,14 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     publishedAt: '2026-09-17',
     updatedAt: '2026-09-19',
     author: {
-      name: 'Julian Thorne',
-      role: 'Spatial Computing Architect & US Demographics Lead',
+      name: 'GeoMap Suite Team',
+      role: 'Editorial review',
+      profileUrl: '/editorial-policy/',
     },
     reviewer: {
-      name: 'Dr. Marcus Vance',
-      role: 'Principal Cartographer',
+      name: 'GeoMap Suite Team',
+      role: 'Editorial review',
+      profileUrl: '/editorial-policy/',
     },
     quickAnswer: 'To find out what county you are in right now, you can open the GeoMap Suite "What County Am I In" tool and allow location permissions for an instant GPS detection, or enter any US street address or ZIP code into the search box. Because over 20% of US postal ZIP codes cross county boundaries, looking up a county purely by a 5-digit ZIP code can be ambiguous; an exact street address is required to guarantee the correct municipal and county jurisdiction.',
     summary: 'An authoritative guide to determining your US county jurisdiction by address, GPS, or ZIP code, explaining why postal codes cross county borders and how FIPS codes work.',
@@ -439,7 +449,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
       ctaText: 'Lookup My County',
     },
     secondaryTools: [
-      { name: 'US States & Counties Directory', slug: 'states' },
+      { name: 'US County Map & States Directory', slug: 'us-county-map-interactive' },
       { name: 'Latitude & Longitude Finder', slug: 'latitude-longitude-finder' },
     ],
     sections: [
@@ -532,12 +542,14 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     publishedAt: '2026-09-17',
     updatedAt: '2026-09-19',
     author: {
-      name: 'Dr. Marcus Vance',
-      role: 'Principal Cartographer & Geodetic Engineer',
+      name: 'GeoMap Suite Team',
+      role: 'Editorial review',
+      profileUrl: '/editorial-policy/',
     },
     reviewer: {
-      name: 'Julian Thorne',
-      role: 'Spatial Computing Architect',
+      name: 'GeoMap Suite Team',
+      role: 'Editorial review',
+      profileUrl: '/editorial-policy/',
     },
     quickAnswer: 'A Great Circle route (orthodrome) is the absolute shortest path between any two points on the surface of a sphere or ellipsoid; however, its true compass heading continuously shifts as you travel. In contrast, a Rhumb Line (loxodrome) maintains a constant compass heading, plotting as a straight line on a standard Mercator projection map, but covers a physically longer distance. Modern commercial airliners fly great circle paths to minimize fuel burn and flight time, creating the visual illusion of a curved arc on flat 2D maps.',
     summary: 'An exploration of geodesy and maritime navigation comparing Great Circle routes (orthodromes) and Rhumb Lines (loxodromes), explaining map projection distortion and aviation paths.',
@@ -635,18 +647,20 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     publishedAt: '2026-09-17',
     updatedAt: '2026-09-19',
     author: {
-      name: 'Julian Thorne',
-      role: 'Spatial Computing Architect',
+      name: 'GeoMap Suite Team',
+      role: 'Editorial review',
+      profileUrl: '/editorial-policy/',
     },
     reviewer: {
-      name: 'Elena Rostova',
-      role: 'Senior GIS Analyst',
+      name: 'GeoMap Suite Team',
+      role: 'Editorial review',
+      profileUrl: '/editorial-policy/',
     },
     quickAnswer: 'To convert a CSV address list or Excel spreadsheet into an interactive map, organize your columns with clear headers (Address, City, State, ZIP or Latitude, Longitude), export your file as a comma-separated values (.csv) file, and upload it to a client-side mapping tool like GeoMap Suite. The tool processes your spreadsheet entirely inside your browser memory using Web Workers, geocodes each row, and displays customizable pins, clustering, and radius zones—without exposing sensitive customer data to cloud servers.',
     summary: 'A step-by-step tutorial on converting spreadsheet addresses into dynamic interactive maps with zero coding, total data privacy, and vector export options.',
     relatedTool: {
-      name: 'Bulk Distance Matrix Tool',
-      slug: 'bulk-distance-matrix',
+      name: 'Distance Matrix Calculator',
+      slug: 'distance-matrix-calculator',
       description: 'Upload CSV coordinates or addresses to calculate batch distance matrices and route pairs instantly.',
       ctaText: 'Batch Map CSV Data',
     },
@@ -732,12 +746,14 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     publishedAt: '2026-09-15',
     updatedAt: '2026-09-19',
     author: {
-      name: 'Dr. Marcus Vance',
-      role: 'Principal Cartographer & Geodetic Engineer',
+      name: 'GeoMap Suite Team',
+      role: 'Editorial review',
+      profileUrl: '/editorial-policy/',
     },
     reviewer: {
-      name: 'Elena Rostova',
-      role: 'Senior GIS Analyst',
+      name: 'GeoMap Suite Team',
+      role: 'Editorial review',
+      profileUrl: '/editorial-policy/',
     },
     quickAnswer: 'An empirical geospatial research study of 10,000 route pairs across 25 major US metropolitan areas reveals that the national average urban detour factor is 1.34x (meaning drivers travel 34% more road miles than straight-line geodesic distance). Indianapolis has the most direct grid at 1.22x, while San Francisco and Seattle exhibit the highest detour factors (1.54x and 1.48x) due to water barriers and bay bridge funnels.',
     summary: 'Empirical geospatial research study measuring street network circuity and the detour factor across 25 major US metropolitan areas, featuring downloadable CSV benchmark datasets.',
@@ -748,7 +764,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
       ctaText: 'Test Metro Distance Now',
     },
     secondaryTools: [
-      { name: 'Bulk Distance Matrix', slug: 'bulk-distance-matrix' },
+      { name: 'Distance Matrix Calculator', slug: 'distance-matrix-calculator' },
       { name: 'Map Radius Tool', slug: 'map-radius' },
     ],
     sections: [
@@ -833,35 +849,35 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     tags: ['Detour Factor Study', 'Urban Mobility', 'Straight Line vs Driving', 'Circuity Factor', 'OpenStreetMap', 'Transportation GIS'],
   },
   'kml-vs-kmz-google-earth-guide': {
-    slug: 'kml-vs-kmz-google-earth-guide', title: 'KML vs KMZ for Google Earth: Differences, Import Tips, and Troubleshooting', seoTitle: 'KML vs KMZ for Google Earth: Differences & Import Guide', metaDescription: 'KML vs KMZ explained for Google Earth. Learn which format to use, how ZIP assets work, and how to fix blank maps, invalid XML, and NetworkLinks.', targetKeyword: 'kml vs kmz', searchVolume: 'DATA_NOT_AVAILABLE', category: 'GIS & Mapping Data', readTime: '6 min read', publishedAt: '2026-09-22', updatedAt: '2026-09-22', author: { name: 'GeoMap Suite Editorial Team', role: 'Geospatial Content Team' }, reviewer: { name: 'Elena Rostova', role: 'Senior GIS Analyst' }, quickAnswer: 'KML is an XML map document; KMZ is a ZIP archive that contains a KML document and may bundle related assets. Use KML for debugging and readable data, and KMZ for compact sharing in Google Earth.', summary: 'A practical comparison of KML and KMZ for Google Earth, including import steps, asset behavior, coordinate mistakes, and browser-based checks.', relatedTool: { name: 'KML Tools Hub', slug: 'kml-tools', description: 'Browse free KML and KMZ viewers, converters, editors, validators, and extractors.', ctaText: 'Explore KML Tools' }, secondaryTools: [{ name: 'KML Validator', slug: 'kml-validator' }, { name: 'KMZ to KML', slug: 'kmz-to-kml' }], sections: [
+    slug: 'kml-vs-kmz-google-earth-guide', title: 'KML vs KMZ for Google Earth: Differences, Import Tips, and Troubleshooting', seoTitle: 'KML vs KMZ for Google Earth: Differences & Import Guide', metaDescription: 'KML vs KMZ explained for Google Earth. Learn which format to use, how ZIP assets work, and how to fix blank maps, invalid XML, and NetworkLinks.', targetKeyword: 'kml vs kmz', searchVolume: 'DATA_NOT_AVAILABLE', category: 'GIS & Mapping Data', readTime: '6 min read', publishedAt: '2026-09-22', updatedAt: '2026-09-22', author: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' }, reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' }, quickAnswer: 'KML is an XML map document; KMZ is a ZIP archive that contains a KML document and may bundle related assets. Use KML for debugging and readable data, and KMZ for compact sharing in Google Earth.', summary: 'A practical comparison of KML and KMZ for Google Earth, including import steps, asset behavior, coordinate mistakes, and browser-based checks.', relatedTool: { name: 'KML Tools Hub', slug: 'kml-tools', description: 'Browse free KML and KMZ viewers, converters, editors, validators, and extractors.', ctaText: 'Explore KML Tools' }, secondaryTools: [{ name: 'KML Validator', slug: 'kml-validator' }, { name: 'KMZ to KML', slug: 'kmz-to-kml' }], sections: [
       { id: 'format-difference', title: 'KML vs KMZ: What Is the Difference?', content: 'KML is readable XML containing geographic Features such as Placemarks, Points, paths, polygons, styles, and descriptions. KMZ is a ZIP archive that usually contains a main doc.kml and may include local images, icons, sound, or 3D models. Google Earth can open both formats.' },
       { id: 'which-to-use', title: 'Which Format Should You Use?', content: 'Use KML when you need to inspect or edit the XML, troubleshoot coordinates, or convert the geometry into GeoJSON, CSV, or GPX. Use KMZ when you want one compact file for sharing a KML layer with its local assets. Keep the original archive when asset fidelity matters.' },
       { id: 'troubleshooting', title: 'Why Does Google Earth Show a Blank Map?', content: 'Common causes include malformed XML, longitude and latitude reversed, coordinates outside valid ranges, missing referenced assets, or a NetworkLink that requires a remote server. Run the file through a KML Validator before importing again.', callout: { type: 'tip', title: 'Quick preflight', text: 'Check XML, namespace, Placemark content, and coordinate bounds before blaming the map viewer.' } },
     ], faqs: [{ question: 'Is KMZ better than KML?', answer: 'Neither is universally better. KML is easier to inspect; KMZ is convenient for compact sharing and bundled local assets.' }, { question: 'Can Google Earth open KML and KMZ?', answer: 'Yes. Google Earth supports both local KML documents and KMZ archives.' }, { question: 'Why is my KML in the wrong location?', answer: 'KML coordinate order is longitude, latitude, altitude. Swapping latitude and longitude is a common cause of misplaced features.' }, { question: 'Can I extract KML from KMZ?', answer: 'Yes. Use a KMZ-to-KML extractor or an archive tool to recover the main KML document.' }, { question: 'Are NetworkLinks included in KMZ?', answer: 'A NetworkLink is a reference to remote content; packaging the link does not guarantee that the remote service will be available.' }, { question: 'Can I convert KML to GeoJSON?', answer: 'Yes. GeoJSON is usually better for web maps and JavaScript GIS libraries.' }], tags: ['KML vs KMZ', 'Google Earth', 'KML files', 'KMZ files', 'GIS formats', 'Google Earth troubleshooting']
   },
   'how-to-convert-kml-to-geojson': {
-    slug: 'how-to-convert-kml-to-geojson', title: 'How to Convert KML to GeoJSON Online', seoTitle: 'How to Convert KML to GeoJSON Online (Free GIS Guide)', metaDescription: 'Convert KML to GeoJSON for Leaflet, MapLibre, QGIS, and web maps. Learn coordinate order, properties, geometry limits, and private browser processing.', targetKeyword: 'how to convert kml to geojson', searchVolume: 'DATA_NOT_AVAILABLE', category: 'GIS & Mapping Data', readTime: '7 min read', publishedAt: '2026-09-22', updatedAt: '2026-09-22', author: { name: 'GeoMap Suite Editorial Team', role: 'Geospatial Content Team' }, reviewer: { name: 'Elena Rostova', role: 'Senior GIS Analyst' }, quickAnswer: 'Upload a local KML file to a KML-to-GeoJSON converter, parse each Placemark into a GeoJSON Feature, then download a FeatureCollection. Check that coordinates remain longitude before latitude and remember that KML styles, tours, and NetworkLinks may not transfer.', summary: 'A practical KML-to-GeoJSON workflow for web developers and GIS analysts, with geometry mapping, property retention, coordinate checks, and conversion limits.', relatedTool: { name: 'KML to GeoJSON Converter', slug: 'kml-to-geojson', description: 'Convert KML geometry and properties to RFC 7946 GeoJSON locally in your browser.', ctaText: 'Convert KML to GeoJSON' }, secondaryTools: [{ name: 'KML Viewer', slug: 'kml-viewer' }, { name: 'GeoJSON Viewer', slug: 'geojson-viewer' }], sections: [
+    slug: 'how-to-convert-kml-to-geojson', title: 'How to Convert KML to GeoJSON Online', seoTitle: 'How to Convert KML to GeoJSON Online (Free GIS Guide)', metaDescription: 'Convert KML to GeoJSON for Leaflet, MapLibre, QGIS, and web maps. Learn coordinate order, properties, geometry limits, and private browser processing.', targetKeyword: 'how to convert kml to geojson', searchVolume: 'DATA_NOT_AVAILABLE', category: 'GIS & Mapping Data', readTime: '7 min read', publishedAt: '2026-09-22', updatedAt: '2026-09-22', author: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' }, reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' }, quickAnswer: 'Upload a local KML file to a KML-to-GeoJSON converter, parse each Placemark into a GeoJSON Feature, then download a FeatureCollection. Check that coordinates remain longitude before latitude and remember that KML styles, tours, and NetworkLinks may not transfer.', summary: 'A practical KML-to-GeoJSON workflow for web developers and GIS analysts, with geometry mapping, property retention, coordinate checks, and conversion limits.', relatedTool: { name: 'KML to GeoJSON Converter', slug: 'kml-to-geojson', description: 'Convert KML geometry and properties to RFC 7946 GeoJSON locally in your browser.', ctaText: 'Convert KML to GeoJSON' }, secondaryTools: [{ name: 'KML Viewer', slug: 'kml-viewer' }, { name: 'GeoJSON Viewer', slug: 'geojson-viewer' }], sections: [
       { id: 'why-convert', title: 'Why Convert KML to GeoJSON?', content: 'KML is excellent for Google Earth visualization, but GeoJSON is a natural fit for web maps, JavaScript libraries, APIs, and modern data pipelines. GeoJSON FeatureCollections are easy to consume in Leaflet, MapLibre, Python GeoPandas, and many browser GIS systems.' },
       { id: 'workflow', title: 'KML to GeoJSON Conversion Workflow', content: 'Open the converter, choose a local KML file or paste XML, parse the Placemark geometry, retain useful names and descriptions as properties, and download the resulting RFC 7946 FeatureCollection. Preview the source in the KML Viewer when you need to confirm folders or geometry before conversion.' },
       { id: 'limits', title: 'What Does Not Transfer Perfectly?', content: 'Geometry and basic attributes generally transfer well. Google Earth styles, camera views, tours, image overlays, 3D models, and remote NetworkLinks do not have direct GeoJSON equivalents. Keep the original KML when visual fidelity or Earth-specific behavior matters.', callout: { type: 'warning', title: 'Keep the original', text: 'A conversion is a new representation, not a lossless replacement for every KML feature.' } },
     ], faqs: [{ question: 'Is KML to GeoJSON free?', answer: 'GeoMap Suite provides a free browser-based KML-to-GeoJSON workflow without requiring an account.' }, { question: 'Does GeoJSON use latitude first?', answer: 'No. RFC 7946 GeoJSON coordinates use longitude first, then latitude, with optional elevation as a third value.' }, { question: 'Can polygons and lines be converted?', answer: 'Yes. Supported Point, LineString, and Polygon geometry can be represented as GeoJSON geometry objects.' }, { question: 'Are KML styles preserved?', answer: 'Not fully. Basic names and descriptions can become properties, but Google Earth styles and tours are not equivalent to GeoJSON.' }, { question: 'Are files uploaded?', answer: 'The GeoMap Suite converter processes supported local files in your browser.' }, { question: 'Can I inspect the output?', answer: 'Yes. Open the downloaded file in a GeoJSON Viewer or your web mapping library.' }], tags: ['KML to GeoJSON', 'GeoJSON converter', 'Web GIS', 'Leaflet', 'MapLibre', 'GIS formats']
   },
   'how-to-convert-kml-to-csv': {
-    slug: 'how-to-convert-kml-to-csv', title: 'How to Convert KML to CSV for Excel and Google Sheets', seoTitle: 'How to Convert KML to CSV for Excel (Free Guide)', metaDescription: 'Convert KML placemarks to CSV for Excel, Google Sheets, and GIS tables. Learn which columns to export, how coordinates work, and what CSV cannot preserve.', targetKeyword: 'how to convert kml to csv', searchVolume: 'DATA_NOT_AVAILABLE', category: 'GIS & Mapping Data', readTime: '6 min read', publishedAt: '2026-09-22', updatedAt: '2026-09-22', author: { name: 'GeoMap Suite Editorial Team', role: 'Geospatial Content Team' }, reviewer: { name: 'Elena Rostova', role: 'Senior GIS Analyst' }, quickAnswer: 'Upload a local KML file to a KML-to-CSV converter, extract one row per Placemark, review the coordinate and attribute columns, and download a UTF-8 CSV. Keep the original KML because CSV cannot preserve map styles, folders, tours, or 3D assets.', summary: 'A practical guide to exporting KML placemarks into clean spreadsheet rows for Excel, Google Sheets, reporting, and data workflows.', relatedTool: { name: 'KML to CSV Converter', slug: 'kml-to-csv', description: 'Export KML placemarks, coordinates, descriptions, and geometry data as a spreadsheet-ready CSV.', ctaText: 'Convert KML to CSV' }, secondaryTools: [{ name: 'KML Viewer', slug: 'kml-viewer' }, { name: 'CSV to Map', slug: 'csv-to-map' }], sections: [
+    slug: 'how-to-convert-kml-to-csv', title: 'How to Convert KML to CSV for Excel and Google Sheets', seoTitle: 'How to Convert KML to CSV for Excel (Free Guide)', metaDescription: 'Convert KML placemarks to CSV for Excel, Google Sheets, and GIS tables. Learn which columns to export, how coordinates work, and what CSV cannot preserve.', targetKeyword: 'how to convert kml to csv', searchVolume: 'DATA_NOT_AVAILABLE', category: 'GIS & Mapping Data', readTime: '6 min read', publishedAt: '2026-09-22', updatedAt: '2026-09-22', author: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' }, reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' }, quickAnswer: 'Upload a local KML file to a KML-to-CSV converter, extract one row per Placemark, review the coordinate and attribute columns, and download a UTF-8 CSV. Keep the original KML because CSV cannot preserve map styles, folders, tours, or 3D assets.', summary: 'A practical guide to exporting KML placemarks into clean spreadsheet rows for Excel, Google Sheets, reporting, and data workflows.', relatedTool: { name: 'KML to CSV Converter', slug: 'kml-to-csv', description: 'Export KML placemarks, coordinates, descriptions, and geometry data as a spreadsheet-ready CSV.', ctaText: 'Convert KML to CSV' }, secondaryTools: [{ name: 'KML Viewer', slug: 'kml-viewer' }, { name: 'CSV to Map', slug: 'csv-to-map' }], sections: [
       { id: 'columns', title: 'Which Columns Should a KML CSV Include?', content: 'A useful export includes name, geometry_type, longitude, latitude, altitude, description, and a complete coordinates column. Point features use the separate coordinate columns directly; lines and polygons need the complete coordinate sequence so their geometry is not silently discarded.' },
       { id: 'spreadsheet', title: 'Open the CSV in Excel or Google Sheets', content: 'Download a UTF-8 comma-separated file, open it in your spreadsheet application, and confirm that coordinates remain numeric and that long descriptions are quoted correctly. Use filters and sorting for names, geometry types, or attributes, then keep the source KML as the authoritative visual file.' },
       { id: 'limits', title: 'What CSV Cannot Preserve', content: 'CSV is a table, not a full map format. KML styles, folders, camera views, tours, image overlays, 3D models, and remote NetworkLinks do not map cleanly to rows and columns.', callout: { type: 'warning', title: 'Use the right output', text: 'Choose GeoJSON when geometry must remain web-ready; choose CSV when attribute analysis and spreadsheet workflows are the priority.' } },
     ], faqs: [{ question: 'Can I convert KML to CSV for Excel?', answer: 'Yes. The KML to CSV Converter creates a quoted UTF-8 CSV suitable for Excel and Google Sheets.' }, { question: 'Is there one CSV row per KML Placemark?', answer: 'Yes. Each supported Point, LineString, or Polygon Placemark becomes a row.' }, { question: 'Does CSV preserve polygon shape?', answer: 'The complete coordinate sequence can be retained in a coordinates column, but CSV does not provide a rich geometry model like GeoJSON.' }, { question: 'Are KML descriptions exported?', answer: 'Yes. Descriptions can be retained in a quoted description column.' }, { question: 'Are my KML files uploaded?', answer: 'The GeoMap Suite workflow processes supported local files in your browser.' }, { question: 'Can I map the resulting CSV?', answer: 'Yes. Use CSV to Map for point rows with longitude and latitude columns.' }], tags: ['KML to CSV', 'Excel GIS', 'Google Sheets maps', 'Placemark data', 'GIS formats', 'CSV converter']
   },
   'how-to-convert-kml-to-gpx': {
-    slug: 'how-to-convert-kml-to-gpx', title: 'How to Convert KML to GPX for GPS Devices and Outdoor Apps', seoTitle: 'How to Convert KML to GPX for GPS Devices (Free Guide)', metaDescription: 'Convert KML points and routes to GPX waypoints and tracks for Garmin, GPS apps, hiking, and cycling. Learn elevation limits and format mapping.', targetKeyword: 'how to convert kml to gpx', searchVolume: 'DATA_NOT_AVAILABLE', category: 'GIS & Mapping Data', readTime: '6 min read', publishedAt: '2026-09-22', updatedAt: '2026-09-22', author: { name: 'GeoMap Suite Editorial Team', role: 'Geospatial Content Team' }, reviewer: { name: 'Elena Rostova', role: 'Senior GIS Analyst' }, quickAnswer: 'Upload a local KML file to a KML-to-GPX converter. Point placemarks become GPX waypoints and LineString paths become GPX tracks. Check the result in a GPX viewer because KML styling, folders, polygons, and remote links do not transfer directly to GPX.', summary: 'A practical guide to converting Google Earth KML routes and points into GPX files for GPS devices and outdoor mapping apps.', relatedTool: { name: 'KML to GPX Converter', slug: 'kml-to-gpx', description: 'Convert KML Point and LineString features into GPX waypoints and tracks in your browser.', ctaText: 'Convert KML to GPX' }, secondaryTools: [{ name: 'GPX Viewer', slug: 'gpx-viewer' }, { name: 'KML Viewer', slug: 'kml-viewer' }], sections: [
+    slug: 'how-to-convert-kml-to-gpx', title: 'How to Convert KML to GPX for GPS Devices and Outdoor Apps', seoTitle: 'How to Convert KML to GPX for GPS Devices (Free Guide)', metaDescription: 'Convert KML points and routes to GPX waypoints and tracks for Garmin, GPS apps, hiking, and cycling. Learn elevation limits and format mapping.', targetKeyword: 'how to convert kml to gpx', searchVolume: 'DATA_NOT_AVAILABLE', category: 'GIS & Mapping Data', readTime: '6 min read', publishedAt: '2026-09-22', updatedAt: '2026-09-22', author: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' }, reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' }, quickAnswer: 'Upload a local KML file to a KML-to-GPX converter. Point placemarks become GPX waypoints and LineString paths become GPX tracks. Check the result in a GPX viewer because KML styling, folders, polygons, and remote links do not transfer directly to GPX.', summary: 'A practical guide to converting Google Earth KML routes and points into GPX files for GPS devices and outdoor mapping apps.', relatedTool: { name: 'KML to GPX Converter', slug: 'kml-to-gpx', description: 'Convert KML Point and LineString features into GPX waypoints and tracks in your browser.', ctaText: 'Convert KML to GPX' }, secondaryTools: [{ name: 'GPX Viewer', slug: 'gpx-viewer' }, { name: 'KML Viewer', slug: 'kml-viewer' }], sections: [
       { id: 'mapping', title: 'How KML Features Map to GPX', content: 'KML Point placemarks map naturally to GPX wpt waypoints. KML LineString coordinate sequences map to GPX trk and trkseg track elements. Polygon boundaries can be treated as lines only when your workflow explicitly needs a perimeter; GPX does not represent filled areas or Google Earth styling.' },
       { id: 'elevation', title: 'What Happens to Elevation?', content: 'When KML coordinates include a third value, a converter can write it to GPX ele elements. The numeric value is preserved, but KML altitude modes such as clamped to ground or relative to ground may not have an identical meaning in every GPS application.' },
       { id: 'verify', title: 'Verify the GPX Before Using It', content: 'Open the downloaded GPX in a viewer, check the route shape, inspect distance and elevation, and compare it with the original KML. Keep the source file because GPX does not preserve KML folders, colors, tours, image overlays, or NetworkLinks.', callout: { type: 'tip', title: 'Recommended workflow', text: 'Preview KML → convert → inspect GPX → import to your GPS app.' } },
     ], faqs: [{ question: 'Can I convert KML to GPX for free?', answer: 'Yes. GeoMap Suite provides a free browser-based KML-to-GPX converter.' }, { question: 'Do KML points become GPX waypoints?', answer: 'Yes. Supported Point placemarks become named GPX waypoints.' }, { question: 'Do KML routes become GPX tracks?', answer: 'Yes. LineString coordinate sequences become GPX track segments.' }, { question: 'Are KML colors and folders preserved?', answer: 'No. GPX does not provide equivalent structures for most Google Earth styling and organization.' }, { question: 'Does the conversion upload my route?', answer: 'The GeoMap Suite workflow processes supported local files in your browser.' }, { question: 'Can I check the result before importing it to Garmin?', answer: 'Yes. Open the downloaded GPX in the GPX Viewer and compare its shape and elevation profile.' }], tags: ['KML to GPX', 'GPS routes', 'Garmin GPX', 'Hiking routes', 'Cycling routes', 'GIS formats']
   },
   'how-to-validate-kml-file': {
-    slug: 'how-to-validate-kml-file', title: 'How to Validate and Fix a KML File Before Importing It', seoTitle: 'How to Validate a KML File Online and Fix Common Errors', metaDescription: 'Validate KML XML, namespaces, Placemarks, and coordinate ranges online. Fix blank Google Earth maps, swapped coordinates, and malformed KML safely.', targetKeyword: 'validate kml file', searchVolume: 'DATA_NOT_AVAILABLE', category: 'GIS & Mapping Data', readTime: '6 min read', publishedAt: '2026-09-22', updatedAt: '2026-09-22', author: { name: 'GeoMap Suite Editorial Team', role: 'Geospatial Content Team' }, reviewer: { name: 'Elena Rostova', role: 'Senior GIS Analyst' }, quickAnswer: 'Validate KML by checking that the XML is well-formed, the root uses the OGC KML namespace, Placemarks contain supported geometry, and coordinates stay within longitude −180 to 180 and latitude −90 to 90. Use a browser validator before importing the file into Google Earth.', summary: 'A practical KML troubleshooting guide for malformed XML, swapped coordinates, missing Placemarks, NetworkLinks, and blank map layers.', relatedTool: { name: 'KML Validator', slug: 'kml-validator', description: 'Check KML structure and coordinate bounds locally in your browser.', ctaText: 'Validate KML' }, secondaryTools: [{ name: 'KML Viewer', slug: 'kml-viewer' }, { name: 'KML Editor', slug: 'kml-editor' }], sections: [
+    slug: 'how-to-validate-kml-file', title: 'How to Validate and Fix a KML File Before Importing It', seoTitle: 'How to Validate a KML File Online and Fix Common Errors', metaDescription: 'Validate KML XML, namespaces, Placemarks, and coordinate ranges online. Fix blank Google Earth maps, swapped coordinates, and malformed KML safely.', targetKeyword: 'validate kml file', searchVolume: 'DATA_NOT_AVAILABLE', category: 'GIS & Mapping Data', readTime: '6 min read', publishedAt: '2026-09-22', updatedAt: '2026-09-22', author: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' }, reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' }, quickAnswer: 'Validate KML by checking that the XML is well-formed, the root uses the OGC KML namespace, Placemarks contain supported geometry, and coordinates stay within longitude −180 to 180 and latitude −90 to 90. Use a browser validator before importing the file into Google Earth.', summary: 'A practical KML troubleshooting guide for malformed XML, swapped coordinates, missing Placemarks, NetworkLinks, and blank map layers.', relatedTool: { name: 'KML Validator', slug: 'kml-validator', description: 'Check KML structure and coordinate bounds locally in your browser.', ctaText: 'Validate KML' }, secondaryTools: [{ name: 'KML Viewer', slug: 'kml-viewer' }, { name: 'KML Editor', slug: 'kml-editor' }], sections: [
       { id: 'checks', title: 'What a KML Validator Checks', content: 'A useful preflight separates XML parsing from geography checks. It verifies well-formed XML, the kml root and namespace, Placemark presence, names, and coordinate ranges. This catches common failures without pretending to implement every Google Earth extension or remote NetworkLink.' },
       { id: 'errors', title: 'Common KML Errors and Fixes', content: 'Swapped longitude and latitude can move a feature to the wrong continent. Unescaped ampersands or missing closing tags make XML invalid. Coordinates outside valid ranges are impossible on Earth. Missing names are usually warnings rather than fatal errors, but labels make map layers easier to manage.' },
       { id: 'after', title: 'After Validation', content: 'Open the corrected file in the KML Viewer, edit supported names or colors in the KML Editor, or convert it to GeoJSON, CSV, or GPX. Keep the original file and compare the output before sharing it.', callout: { type: 'tip', title: 'Privacy note', text: 'Browser-based validation keeps local geographic files on your device.' } },
@@ -878,8 +894,8 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     readTime: '6 min read',
     publishedAt: '2026-09-22',
     updatedAt: '2026-09-22',
-    author: { name: 'GeoMap Suite Editorial Team', role: 'Geospatial Content Team' },
-    reviewer: { name: 'Elena Rostova', role: 'Senior GIS Analyst' },
+    author: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
+    reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
     quickAnswer: 'To convert KML to KMZ, place the valid KML document in a ZIP archive and save the archive with a .kmz extension. Use a browser-based KML to KMZ converter when you want a quick download without installing GIS software, then open the result in Google Earth to confirm that the layer renders correctly.',
     summary: 'A practical guide to converting KML files into compact KMZ packages, understanding the difference between plain XML and bundled map assets, and checking the result before sharing it.',
     relatedTool: { name: 'KML to KMZ Converter', slug: 'kml-to-kmz', description: 'Package a KML document as a downloadable KMZ file locally in your browser.', ctaText: 'Convert KML to KMZ' },
@@ -911,8 +927,8 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     readTime: '7 min read',
     publishedAt: '2026-09-22',
     updatedAt: '2026-09-22',
-    author: { name: 'GeoMap Suite Editorial Team', role: 'Geospatial Content Team' },
-    reviewer: { name: 'Elena Rostova', role: 'Senior GIS Analyst' },
+    author: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
+    reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
     quickAnswer: 'You can edit a KML file by changing its XML directly or by using a browser-based KML editor. For common map updates, load the file, edit Placemark names, descriptions, coordinates, visibility, or supported colors, export a new KML, and validate it before opening it in Google Earth.',
     summary: 'A beginner-friendly KML editing workflow that explains safe changes, coordinate order, validation, Google Earth checks, and the limits of editing complex KML extensions.',
     relatedTool: { name: 'KML Editor', slug: 'kml-editor', description: 'Edit supported KML Placemarks and map properties locally in your browser, then export a new file.', ctaText: 'Open KML Editor' },
@@ -945,8 +961,8 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     readTime: '6 min read',
     publishedAt: '2026-09-22',
     updatedAt: '2026-09-22',
-    author: { name: 'GeoMap Suite Editorial Team', role: 'Geospatial Content Team' },
-    reviewer: { name: 'Elena Rostova', role: 'Senior GIS Analyst' },
+    author: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
+    reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
     quickAnswer: 'To convert KMZ to KML, extract the ZIP-based KMZ package and save its main document, usually named doc.kml, as a standalone KML file. Use a browser-based KMZ to KML converter for a quick local workflow, then validate and open the extracted KML before editing or sharing it.',
     summary: 'A clear KMZ extraction guide covering doc.kml, bundled icons and overlays, validation, editing, Google Earth checks, and common reasons an extracted map may look incomplete.',
     relatedTool: { name: 'KMZ to KML Converter', slug: 'kmz-to-kml', description: 'Extract the main KML document from a KMZ package locally in your browser.', ctaText: 'Convert KMZ to KML' },
@@ -979,8 +995,8 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     readTime: '7 min read',
     publishedAt: '2026-09-22',
     updatedAt: '2026-09-22',
-    author: { name: 'GeoMap Suite Editorial Team', role: 'Geospatial Content Team' },
-    reviewer: { name: 'Elena Rostova', role: 'Senior GIS Analyst' },
+    author: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
+    reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
     quickAnswer: 'When a KML is not showing in Google Earth, first validate the XML and KML namespace, then check longitude-latitude order, coordinate ranges, folder visibility, altitude mode, and NetworkLinks. Open the file in a second KML viewer to separate a broken file from a Google Earth display or asset issue.',
     summary: 'A practical troubleshooting checklist for blank KML layers, invisible Placemarks, missing KMZ icons, incorrect coordinates, and files that open but show no map features.',
     relatedTool: { name: 'KML Validator', slug: 'kml-validator', description: 'Check KML XML structure, namespaces, Placemarks, and coordinate bounds in your browser.', ctaText: 'Validate Your KML' },
@@ -1014,8 +1030,8 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     readTime: '7 min read',
     publishedAt: '2026-09-22',
     updatedAt: '2026-09-22',
-    author: { name: 'GeoMap Suite Editorial Team', role: 'Geospatial Content Team' },
-    reviewer: { name: 'Elena Rostova', role: 'Senior GIS Analyst' },
+    author: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
+    reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
     quickAnswer: 'Create a KML file by defining a valid KML document, adding Placemarks with longitude-latitude coordinates, and saving the XML with a .kml extension. For a no-code workflow, use a browser-based KML editor or convert an existing GeoJSON, CSV, or GPX file, then validate and preview the result.',
     summary: 'A beginner-friendly guide to creating KML points, paths, and polygons, choosing coordinate order, validating the XML, and preparing a file for Google Earth or Google My Maps.',
     relatedTool: { name: 'KML Editor', slug: 'kml-editor', description: 'Create and edit supported KML features locally in your browser, then export a KML file.', ctaText: 'Create a KML File' },
@@ -1048,8 +1064,8 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     readTime: '7 min read',
     publishedAt: '2026-09-22',
     updatedAt: '2026-09-22',
-    author: { name: 'GeoMap Suite Editorial Team', role: 'Geospatial Content Team' },
-    reviewer: { name: 'Elena Rostova', role: 'Senior GIS Analyst' },
+    author: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
+    reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
     quickAnswer: 'To import KML into Google My Maps, create or open a map, add a layer, choose Import, and upload the KML or KMZ file. Validate the file first, keep each layer focused, and check the imported features and styles before sharing the map.',
     summary: 'A practical Google My Maps import workflow covering KML and KMZ preparation, layer limits, coordinate errors, styling, troubleshooting, and sharing.',
     relatedTool: { name: 'KML Validator', slug: 'kml-validator', description: 'Check KML structure and coordinate bounds before importing the file into Google My Maps.', ctaText: 'Validate KML First' },
@@ -1082,8 +1098,8 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     readTime: '6 min read',
     publishedAt: '2026-09-22',
     updatedAt: '2026-09-22',
-    author: { name: 'GeoMap Suite Editorial Team', role: 'Geospatial Content Team' },
-    reviewer: { name: 'Elena Rostova', role: 'Senior GIS Analyst' },
+    author: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
+    reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
     quickAnswer: 'To open a KML file on Android or iPhone, save the file to your device or cloud storage, open a mobile-friendly KML viewer in your browser, and choose the file. If it fails to render, validate the XML, check coordinate order, or convert the file to GeoJSON or GPX for another mobile app.',
     summary: 'A mobile-first guide to opening KML files from downloads, email, and cloud storage, checking map layers on a small screen, and troubleshooting unsupported or blank files.',
     relatedTool: { name: 'KML Viewer', slug: 'kml-viewer', description: 'Open and preview supported KML map files in a mobile-friendly browser interface.', ctaText: 'Open KML Viewer' },
@@ -1116,8 +1132,8 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     readTime: '6 min read',
     publishedAt: '2026-09-22',
     updatedAt: '2026-09-22',
-    author: { name: 'GeoMap Suite Editorial Team', role: 'Geospatial Content Team' },
-    reviewer: { name: 'Elena Rostova', role: 'Senior GIS Analyst' },
+    author: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
+    reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
     quickAnswer: 'The most compatible way to convert KML to Excel is to export the KML features as CSV, then open the CSV in Microsoft Excel or Google Sheets. Each supported Placemark becomes a row with its name, geometry type, longitude, latitude, optional altitude, and description.',
     summary: 'A spreadsheet-focused guide to turning KML map features into rows and columns, preserving coordinate meaning, and checking the exported data before analysis.',
     relatedTool: { name: 'KML to CSV Converter', slug: 'kml-to-csv', description: 'Extract supported KML Placemarks and coordinates into a spreadsheet-ready CSV file.', ctaText: 'Convert KML to CSV' },
@@ -1150,8 +1166,8 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     readTime: '7 min read',
     publishedAt: '2026-09-22',
     updatedAt: '2026-09-22',
-    author: { name: 'GeoMap Suite Editorial Team', role: 'Geospatial Content Team' },
-    reviewer: { name: 'Elena Rostova', role: 'Senior GIS Analyst' },
+    author: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
+    reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
     quickAnswer: 'To merge KML files, combine their supported Placemarks and geometry into one KML document, organize features into clearly named folders, validate the resulting XML, and preview it before sharing. If the files are KMZ, extract the main KML documents first and preserve the original packages for bundled assets.',
     summary: 'A practical guide to combining KML layers without losing features, handling duplicate names and styles, checking coordinate consistency, and packaging the final map for Google Earth.',
     relatedTool: { name: 'KML Editor', slug: 'kml-editor', description: 'Review and organize supported KML features locally before exporting a combined map.', ctaText: 'Open KML Editor' },
@@ -1184,8 +1200,8 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     readTime: '7 min read',
     publishedAt: '2026-09-22',
     updatedAt: '2026-09-22',
-    author: { name: 'GeoMap Suite Editorial Team', role: 'Geospatial Content Team' },
-    reviewer: { name: 'Elena Rostova', role: 'Senior GIS Analyst' },
+    author: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
+    reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
     quickAnswer: 'Reduce KML size by removing duplicate or unnecessary features, shortening verbose descriptions, deleting unused styles and folders, simplifying overly dense lines, and avoiding repeated embedded data. Validate the cleaned KML and convert it to KMZ when you need ZIP compression for sharing.',
     summary: 'A practical cleanup workflow for large KML files that load slowly, fail to upload, or are difficult to share, while protecting the geometry and attributes that matter.',
     relatedTool: { name: 'KML Editor', slug: 'kml-editor', description: 'Review supported KML features and remove unnecessary names, descriptions, or styles locally in your browser.', ctaText: 'Clean Up KML' },
@@ -1218,8 +1234,8 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
     readTime: '7 min read',
     publishedAt: '2026-09-22',
     updatedAt: '2026-09-22',
-    author: { name: 'GeoMap Suite Editorial Team', role: 'Geospatial Content Team' },
-    reviewer: { name: 'Elena Rostova', role: 'Senior GIS Analyst' },
+    author: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
+    reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
     quickAnswer: 'KML coordinates can include a third altitude value, while altitudeMode controls how that value is interpreted. ClampToGround follows terrain, relativeToGround offsets from terrain, and absolute uses height relative to sea level. Choose the mode that matches your data and test it in a KML viewer.',
     summary: 'A plain-language guide to KML’s third coordinate value, altitudeMode behavior, terrain-relative features, and common 3D display problems in Google Earth.',
     relatedTool: { name: 'KML Viewer', slug: 'kml-viewer', description: 'Preview KML geometry and inspect whether altitude settings place features correctly.', ctaText: 'Preview KML' },

@@ -275,7 +275,7 @@ export const timeZoneFinderContent: ToolContent = {
     { name: 'timeanddate.com — DST reference', url: 'https://www.timeanddate.com/time/dst/' },
   ],
 
-  reviewer: { name: 'GeoMapSuite Editorial Team', role: 'Geography & Cartography Review' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-21',
   contentHash: 'timezone-finder-v1',
 };

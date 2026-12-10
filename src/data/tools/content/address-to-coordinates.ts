@@ -113,8 +113,9 @@ export const addressToCoordinatesContent: ToolContent = {
     { name: 'OpenStreetMap Nominatim Usage Policy & Guidelines', url: 'https://operations.osmfoundation.org/policies/nominatim/' }
   ],
   reviewer: {
-    name: 'Dr. Evelyn Vance',
-    role: 'Lead Geodetic Engineer & Cartographer'
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-17',
   contentHash: 'addr2coords-v2-20260917'

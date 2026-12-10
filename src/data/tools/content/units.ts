@@ -57,7 +57,7 @@ export const areaUnitConverterContent: ToolContent = {
     { question: 'What is a Cuerda, Rai, or Bigha in agricultural land measurement?', answer: 'A Cuerda (Puerto Rico) is approximately 0.971 acres; a Rai (Thailand) is exactly 1,600 m² (~0.395 acres); and a Bigha (India) varies regionally from 0.33 to 0.62 acres.' }
   ],
   sources: [{ name: 'NIST Standards Handbook', url: 'https://www.nist.gov/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'area-unit-20260917'
 };
@@ -119,7 +119,7 @@ export const distanceUnitConverterContent: ToolContent = {
     { question: 'What percentage of the Earth\'s circumference is 1,000 miles?', answer: 'Earth\'s equatorial circumference is 24,901 miles (40,075 km). 1,000 statute miles represents approximately 4.02% of a complete round-the-world journey.' }
   ],
   sources: [{ name: 'BIPM SI Units Brochure', url: 'https://www.bipm.org/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'dist-unit-20260917'
 };
@@ -180,7 +180,7 @@ export const speedDistanceTimeContent: ToolContent = {
     { question: 'How fast do commercial passenger airplanes fly?', answer: 'Commercial airliners (e.g. Boeing 737 or Airbus A320) cruise at roughly 500 to 575 mph (800 to 925 km/h / 435 to 500 knots) relative to the surrounding air.' }
   ],
   sources: [{ name: 'Physics Mechanics Handbook', url: 'https://www.nist.gov/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'sdt-calc-20260917'
 };

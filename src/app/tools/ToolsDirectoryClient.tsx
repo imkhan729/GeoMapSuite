@@ -7,7 +7,7 @@ import { Search, Compass, ChevronRight, X } from 'lucide-react';
 export interface ToolItem {
   name: string;
   href: string;
-  scope: 'us-only' | 'worldwide';
+  scope: 'us-only' | 'worldwide' | 'regional';
   desc: string;
   category: string;
 }
@@ -165,7 +165,7 @@ export function ToolsDirectoryClient({ sections }: ToolsDirectoryClientProps) {
                       </span>
                     ) : (
                       <span className="text-[11px] font-medium px-2 py-0.5 bg-[#E8F5E9] text-[#2E7D32] rounded whitespace-nowrap">
-                        🌍 Worldwide
+                        {tool.scope === 'regional' ? '🌍 Regional' : '🌍 Worldwide'}
                       </span>
                     )}
                   </div>

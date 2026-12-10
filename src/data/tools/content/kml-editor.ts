@@ -18,5 +18,5 @@ export const kmlEditorContent: ToolContent = {
     { question: 'Does the editor modify my original file?', answer: 'No. It creates a separate downloaded KML file and leaves the original on your device unchanged.' }
   ],
   limitations: ['Only supported local placemarks are edited; remote NetworkLinks are not fetched.', 'Always keep the original KML when advanced styles, imagery, tours, or 3D models matter.'],
-  sources: [{ name: 'OGC KML Standard', url: 'https://www.ogc.org/standards/kml' }], reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' }, reviewedAt: '2026-09-22', contentHash: 'kml-editor-20260922'
+  sources: [{ name: 'OGC KML Standard', url: 'https://www.ogc.org/standards/kml' }], reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' }, reviewedAt: '2026-09-22', contentHash: 'kml-editor-20260922'
 };

@@ -61,7 +61,7 @@ export function MapWithCountiesView() {
 
   // Filtered and sorted counties
   const filteredCounties = useMemo(() => {
-    let list = searchCounties(searchQuery, selectedState);
+    const list = searchCounties(searchQuery, selectedState);
 
     switch (sortBy) {
       case 'pop-desc':

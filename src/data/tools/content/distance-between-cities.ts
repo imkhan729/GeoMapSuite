@@ -120,7 +120,7 @@ export const distanceBetweenCitiesContent: ToolContent = {
     formulaDescription: 'Straight-line distance is computed using Charles Karney\'s geodesic inverse solution on the WGS84 ellipsoid. Highway driving distance and duration are resolved via OpenStreetMap highway network graph routing algorithms.',
     mathFormula: 'Straight Line: s12 = Geodesic.WGS84.Inverse(lat1, lon1, lat2, lon2).s12 | Road Distance: d = sum(edge_weights)',
     datum: 'WGS84 (EPSG:4326), a = 6,378,137.0 m, f = 1/298.257223563; Road Graph: OpenStreetMap highway topology',
-    precision: 'Sub-millimeter for straight-line geodesic calculations; +/- 1% for highway routing network accuracy',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision; +/- 1% for highway routing network accuracy',
     limitations: [
       'Driving estimates do not factor in real-time road closures, temporary detours, or construction zones.',
       'City coordinates represent standard downtown or civic center points rather than specific airport or street addresses.',
@@ -200,7 +200,7 @@ export const distanceBetweenCitiesContent: ToolContent = {
     },
     {
       question: 'Is my location data or city search query kept private?',
-      answer: 'Yes. All geodesic calculations, unit conversions, and export generation occur client-side in your web browser. City search and route queries use public open routing APIs and are never stored, logged, or associated with your personal identity.',
+      answer: 'Calculations run in your browser and GeoMap Suite does not store your coordinates on its servers. Address searches are sent to the geocoding provider, map tiles and elevation lookups may query third-party services, and the site uses Google Analytics (GA4) for aggregate usage statistics. City search and route queries use public open routing APIs.',
     },
   ],
   sources: [
@@ -210,8 +210,9 @@ export const distanceBetweenCitiesContent: ToolContent = {
     { name: 'National Geospatial-Intelligence Agency (NGA) Standardization Document: WGS 84', url: 'https://earth-info.nga.mil/' },
   ],
   reviewer: {
-    name: 'Geospatial Engineering & Geodesy Team',
-    role: 'GIS & Geodetic Survey Lead',
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-21',
   contentHash: 'city-dist-wgs84-v1.0',

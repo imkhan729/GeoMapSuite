@@ -57,7 +57,7 @@ export const shapefileViewerContent: ToolContent = {
     { question: 'Are my uploaded shapefile GIS datasets private and secure?', answer: 'Yes. The Shapefile Viewer parses binary records 100% client-side in browser Web Workers. Your spatial files are never uploaded, stored, or transmitted to any external server.' }
   ],
   sources: [{ name: 'ESRI Shapefile Specification', url: 'https://www.esri.com/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'shp-viewer-20260917'
 };
@@ -119,7 +119,7 @@ export const geoJsonValidatorContent: ToolContent = {
     { question: 'How do I fix self-intersecting or bow-tie GeoJSON polygons?', answer: 'Self-intersecting polygons violate OGC Simple Features rules. You can repair them by running union or dissolve operations in GIS tools (or Turf.js unkinkPolygon) to separate the overlapping segments into valid MultiPolygons.' }
   ],
   sources: [{ name: 'RFC 7946 Specification', url: 'https://tools.ietf.org/html/rfc7946' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'geojson-val-20260917'
 };
@@ -178,7 +178,7 @@ export const geojsonToKmlContent: ToolContent = {
     { question: 'Is there a file size limit for converting GeoJSON to KML online?', answer: 'Because all parsing and XML serialization run 100% locally in your browser memory, you can convert multi-megabyte GeoJSON datasets without hitting server upload limits.' }
   ],
   sources: [{ name: 'Open Geospatial Consortium KML Standard', url: 'https://www.ogc.org/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'geojson-kml-20260917'
 };
@@ -238,7 +238,7 @@ export const kmlToGeojsonContent: ToolContent = {
     { question: 'Can I open converted GeoJSON files in QGIS, ArcGIS, or Leaflet?', answer: 'Yes. RFC 7946 GeoJSON is universally recognized by QGIS, ArcGIS Pro, Leaflet, Mapbox GL, MapLibre GL, and spatial SQL databases like PostGIS.' }
   ],
   sources: [{ name: 'OGC KML Specification', url: 'https://www.ogc.org/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'kml-geojson-20260917'
 };
@@ -299,7 +299,7 @@ export const gpxToKmlContent: ToolContent = {
     { question: 'Can I convert multiple GPX waypoints into Google Earth placemarks?', answer: 'Yes. All standalone waypoints (<wpt>) defined in your GPX file are converted into individual Google Earth Placemark pins with their original names and notes.' }
   ],
   sources: [{ name: 'Topografix GPX Standard', url: 'https://www.topografix.com/' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-17',
   contentHash: 'gpx-kml-20260917'
 };
@@ -347,7 +347,7 @@ export const kmlToCsvContent: ToolContent = {
   ],
   limitations: ['Only local XML content is converted; private or dynamic NetworkLinks are not downloaded.', 'A CSV export is not a replacement for the original KML when styling or topology must be preserved.'],
   sources: [{ name: 'OGC KML Standard', url: 'https://www.ogc.org/standards/kml' }],
-  reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-22',
   contentHash: 'kml-csv-20260922'
 };
@@ -371,5 +371,5 @@ export const kmlToGpxContent: ToolContent = {
     { question: 'Does the converter support altitude?', answer: 'Yes. A third coordinate value is written as GPX elevation when the KML source includes it; otherwise elevation is zero.' }
   ],
   limitations: ['NetworkLinks and remote assets are not fetched.', 'Polygon styling and KML visual metadata cannot be represented in GPX.'],
-  sources: [{ name: 'Topografix GPX Standard', url: 'https://www.topografix.com/GPX/1/1/' }], reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' }, reviewedAt: '2026-09-22', contentHash: 'kml-gpx-20260922'
+  sources: [{ name: 'Topografix GPX Standard', url: 'https://www.topografix.com/GPX/1/1/' }], reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' }, reviewedAt: '2026-09-22', contentHash: 'kml-gpx-20260922'
 };

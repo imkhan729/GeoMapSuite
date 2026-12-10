@@ -82,7 +82,7 @@ export const populationWithinRadiusContent: ToolContent = {
       'The radius buffer polygon is constructed using Charles Karney’s exact geodesic equations on the WGS84 reference ellipsoid ($a = 6,378,137\\text{ m}$, $f = 1/298.257223563$). Demographic estimation uses areal-weighted geometric intersection with US Census Bureau county and municipal subdivisions: $\\text{Pop}_{\\text{contrib}} = \\sum (\\text{Pop}_i \\times w_i)$ where $w_i = \\frac{\\text{Area}(\\text{Circle} \\cap \\text{Subdivision}_i)}{\\text{Area}(\\text{Subdivision}_i)}$.',
     mathFormula: 'P_{\\text{est}} = \\sum_{i=1}^n P_i \\cdot \\frac{\\text{Area}(B_r(x_0) \\cap A_i)}{\\text{Area}(A_i)} \\quad \\text{where } B_r(x_0) = \\{x \\in S_{\\text{WGS84}} : s(x_0, x) \\le r\\}',
     datum: 'WGS84 (EPSG:4326), US Census Bureau Decennial Census & ACS 5-Year Estimates',
-    precision: 'Sub-millimeter geodesic perimeter accuracy; demographic counts calibrated to official US Census datasets',
+    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision; demographic counts calibrated to official US Census datasets',
     limitations: [
       'Assumes uniform population distribution within rural county polygons where tract-level sub-boundaries are not individually indexed.',
       'Coastal circles that overlap open water (e.g. Atlantic Ocean, Gulf of Mexico, Great Lakes) calculate gross density over total geometric buffer area.',
@@ -188,7 +188,7 @@ export const populationWithinRadiusContent: ToolContent = {
     {
       question: 'Does GeoMap Suite save or store my location queries?',
       answer:
-        'No. All calculations, demographic interpolations, and map renderings execute completely client-side in your web browser. We never log or store your coordinate searches.',
+        'Calculations run in your browser and GeoMap Suite does not store your coordinates on its servers. Address searches are sent to the geocoding provider, map tiles and elevation lookups may query third-party services, and the site uses Google Analytics (GA4) for aggregate usage statistics.',
     },
     {
       question: 'Can I use these population calculations for commercial feasibility studies?',
@@ -216,8 +216,9 @@ export const populationWithinRadiusContent: ToolContent = {
     },
   ],
   reviewer: {
-    name: 'GeoMapSuite Cartographic & Geodesy Team',
-    role: 'Lead GIS Specialist',
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-20',
   contentHash: 'pwr-wgs84-census-2026',

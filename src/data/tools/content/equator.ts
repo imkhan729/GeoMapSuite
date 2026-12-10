@@ -61,7 +61,7 @@ export const equatorContent: ToolContent = {
     { name: 'Time and Date: Equator and country crossings', url: 'https://www.timeanddate.com/geography/equator.html' },
     { name: 'OpenStreetMap copyright and attribution', url: 'https://www.openstreetmap.org/copyright' },
   ],
-  reviewer: { name: 'GeoMapSuite Editorial Team', role: 'Geography reference review' },
+  reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' },
   reviewedAt: '2026-09-21',
   contentHash: 'equator-reference-v1',
 };

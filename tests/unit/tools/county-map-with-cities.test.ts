@@ -70,7 +70,7 @@ describe('County Map with Cities Engine', () => {
 
   it('formats clean county profile briefing text', () => {
     const caSummary = getCountyWithCitiesByState('california');
-    const laCounty = caSummary?.counties.find((c) => c.fullFips === '06037')!;
+    const laCounty = caSummary!.counties.find((c) => c.fullFips === '06037')!;
 
     const text = formatCountyWithCitiesBriefing(laCounty);
     expect(text).toContain('COUNTY PROFILE & INCORPORATED CITIES');

@@ -17,5 +17,5 @@ export const kmlValidatorContent: ToolContent = {
     { question: 'Why is a missing Placemark name only a warning?', answer: 'Unnamed features can still be valid KML, but names make layers easier to identify in Google Earth and GIS software.' },
     { question: 'Does this replace Google Earth or an OGC schema validator?', answer: 'No. It is a fast browser preflight check. Advanced extensions, NetworkLinks, and full schema conformance may require specialized GIS software.' }
   ],
-  limitations: ['NetworkLinks and remote assets are not fetched.', 'Full conformance for every Google extension and 3D model is outside this lightweight validator.'], sources: [{ name: 'OGC KML Standard', url: 'https://www.ogc.org/standards/kml' }], reviewer: { name: 'Dr. Evelyn Vance', role: 'Lead Geodetic Engineer & Cartographer' }, reviewedAt: '2026-09-22', contentHash: 'kml-validator-20260922'
+  limitations: ['NetworkLinks and remote assets are not fetched.', 'Full conformance for every Google extension and 3D model is outside this lightweight validator.'], sources: [{ name: 'OGC KML Standard', url: 'https://www.ogc.org/standards/kml' }], reviewer: { name: 'GeoMap Suite Team', role: 'Editorial review', profileUrl: '/editorial-policy/' }, reviewedAt: '2026-09-22', contentHash: 'kml-validator-20260922'
 };

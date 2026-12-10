@@ -202,8 +202,9 @@ export const coordinatesToCountryContent: ToolContent = {
     { name: 'Secretariat of the Antarctic Treaty: The Antarctic Treaty (1959)', url: 'https://www.ats.aq/e/antarctictreaty.html' },
   ],
   reviewer: {
-    name: 'Geospatial Engineering & Geodesy Team',
-    role: 'Lead Geodesist & International Boundary Analyst',
+    name: 'GeoMap Suite Team',
+    role: 'Editorial review',
+    profileUrl: '/editorial-policy/',
   },
   reviewedAt: '2026-09-21',
   contentHash: 'coords-to-country-v1.0',
