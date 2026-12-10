@@ -55,3 +55,48 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+
+/* Print stylesheet: blank-map and worksheet pages print as clean handouts.
+   Hides site chrome (header/nav/footer), sticky download bars, and any
+   element marked .print-hidden; keeps map artwork and worksheet content. */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  header,
+  footer,
+  nav,
+  .print-hidden,
+  [data-print-hidden] {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  img,
+  svg {
+    max-width: 100% !important;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

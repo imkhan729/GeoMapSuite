@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     canonical: buildCanonicalUrl('/maps/blank'),
   },
   openGraph: {
+    images: [{ url: 'https://geomapsuite.com/og-image.png', width: 1200, height: 630, alt: 'GeoMap Suite — Free Map Tools & Printable Blank Maps' }],
     title: buildSeoTitle('Printable Blank Maps: Free World & US Outlines'),
     description: buildSeoDescription('Browse printable blank maps of the world, continents, US states, and countries. Download outline maps in SVG, PDF, or PNG for school and study.'),
     url: buildCanonicalUrl('/maps/blank'),
@@ -45,13 +46,19 @@ export const metadata: Metadata = {
 
 export default function BlankMapsDirectoryPage() {
   const allMaps = getAllBlankMaps();
+  const totalMaps = allMaps.length;
+  const countryCount = allMaps.filter((m) => m.category === 'country').length;
+  const continentCount = allMaps.filter((m) => m.category === 'continent').length;
+  const stateMaps = allMaps
+    .filter((m) => m.category === 'us-state')
+    .sort((a, b) => a.name.localeCompare(b.name));
   const popularMaps = getPopularBlankMaps();
 
   // Hub FAQs (People Also Ask format)
   const hubFaqs = [
     {
       q: 'Where can I download free printable blank maps without watermarks?',
-      a: 'All 110 blank outline maps in the GeoMap Suite library are 100% free to download without watermarks, login requirements, or subscriptions. You can download maps of the World, continents, all 50 US states, and major nations in scalable SVG, high-res PNG, and print-ready PDF.',
+      a: `All ${totalMaps} blank outline maps in the GeoMap Suite library are free to download without watermarks, login requirements, or subscriptions. You can download maps of the World, continents, all 50 US states plus Washington, DC, and major nations in scalable SVG, high-res PNG, and print-ready PDF.`,
     },
     {
       q: 'Can I use these blank maps for commercial projects and education?',
@@ -81,10 +88,10 @@ export default function BlankMapsDirectoryPage() {
     '@graph': [
       {
         '@type': 'CollectionPage',
-        '@id': `${SITE_CONFIG.domain}/maps/blank#webpage`,
-        'url': `${SITE_CONFIG.domain}/maps/blank`,
-        'name': 'Printable Blank Map Library (110 Free Outlines in PDF, SVG & PNG)',
-        'description': 'Comprehensive library of 110 projection-optimized blank and outline maps of the World, continents, 50 US states, and sovereign nations.',
+        '@id': `${SITE_CONFIG.domain}/maps/blank/#webpage`,
+        'url': `${SITE_CONFIG.domain}/maps/blank/`,
+        'name': `Printable Blank Map Library (${totalMaps} Free Outlines in PDF, SVG & PNG)`,
+        'description': `Comprehensive library of ${totalMaps} projection-optimized blank and outline maps of the World, continents, 50 US states plus Washington, DC, and sovereign nations.`,
         'isPartOf': {
           '@type': 'WebSite',
           '@id': `${SITE_CONFIG.domain}/#website`,
@@ -100,19 +107,15 @@ export default function BlankMapsDirectoryPage() {
           '@type': 'ListItem',
           'position': idx + 1,
           'name': m.title,
-          'url': `${SITE_CONFIG.domain}/maps/blank/${m.slug}`,
+          'url': `${SITE_CONFIG.domain}/maps/blank/${m.slug}/`,
         })),
       },
       {
-        '@type': 'FAQPage',
-        'mainEntity': hubFaqs.map((faq) => ({
-          '@type': 'Question',
-          'name': faq.q,
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': faq.a,
-          },
-        })),
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': `${SITE_CONFIG.domain}/` },
+          { '@type': 'ListItem', 'position': 2, 'name': 'Blank Maps', 'item': `${SITE_CONFIG.domain}/maps/blank/` },
+        ],
       },
     ],
   };
@@ -131,7 +134,7 @@ export default function BlankMapsDirectoryPage() {
       <div className="space-y-4">
         <div className="inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1 text-xs font-semibold text-brand-800 shadow-2xs">
           <Printer className="h-3.5 w-3.5" />
-          <span>110 Free Vector Outlines • Print-Ready A4 & US Letter • Public Domain CC0</span>
+          <span>{totalMaps} Free Vector Outlines • Print-Ready A4 & US Letter • Public Domain CC0</span>
         </div>
 
         <h1 className="text-3xl font-extrabold tracking-tight text-navy-950 sm:text-4xl lg:text-5xl">
@@ -139,9 +142,42 @@ export default function BlankMapsDirectoryPage() {
         </h1>
 
         <p className="text-sm sm:text-base text-navy-600 max-w-3xl leading-relaxed">
-          Explore our collection of 110 projection-optimized blank and outline maps covering the World, all 6 inhabited continents, 50 US states, and 51 sovereign nations. Every map is equipped with 4 interactive display variants and instant vector SVG, high-DPI PNG, and print-ready PDF downloads.
+          Explore our collection of {totalMaps} projection-optimized blank and outline maps covering the World, {continentCount} continents, the 50 US states plus Washington, DC, and {countryCount} countries. Every map has 4 display variants and instant vector SVG, high-DPI PNG, and print-ready PDF downloads.
         </p>
+        <p className="text-xs text-navy-500">
+          Prepared by the{' '}
+          <Link href="/methodology/" className="font-semibold text-brand-700 hover:underline">
+            GeoMap Suite Team
+          </Link>
+          .
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/maps/blank/united-states/worksheet/" className="rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-800 hover:border-brand-400">
+            US states worksheet: label the 50 states
+          </Link>
+          <Link href="/maps/blank/world/worksheet/" className="rounded-full border border-brand-200 bg-brand-50 px-4 py-2 text-sm font-semibold text-brand-800 hover:border-brand-400">
+            World worksheet: label 195 countries
+          </Link>
+        </div>
       </div>
+
+      {/* Clickable US state picker */}
+      <section className="space-y-3">
+        <h2 className="text-sm font-bold uppercase tracking-wider text-navy-500">
+          Blank map by US state
+        </h2>
+        <div className="flex flex-wrap gap-1.5">
+          {stateMaps.map((state) => (
+            <Link
+              key={state.slug}
+              href={`/maps/blank/${state.slug}/`}
+              className="rounded-full border border-navy-200 bg-white px-3 py-1.5 text-xs font-semibold text-navy-800 transition-colors hover:border-brand-400 hover:text-brand-700"
+            >
+              {state.name}
+            </Link>
+          ))}
+        </div>
+      </section>
 
       {/* Featured / Popular Maps Quick-Jump */}
       {popularMaps.length > 0 && (
@@ -157,7 +193,7 @@ export default function BlankMapsDirectoryPage() {
             {popularMaps.slice(0, 12).map((pop) => (
               <Link
                 key={pop.slug}
-                href={`/maps/blank/${pop.slug}`}
+                href={`/maps/blank/${pop.slug}/`}
                 className="group rounded-2xl border border-navy-200 bg-white p-3.5 shadow-2xs hover:border-brand-400 hover:shadow-md transition-all text-center flex flex-col items-center justify-between"
               >
                 <div className="aspect-[1.6] w-full bg-[#f0ede6] rounded-lg p-1 flex items-center justify-center overflow-hidden mb-2 border border-[#e0ddd6]">
@@ -226,7 +262,7 @@ export default function BlankMapsDirectoryPage() {
             </div>
             <h3 className="font-bold text-sm text-navy-950">3. CC0 Public Domain</h3>
             <p className="text-navy-600 leading-relaxed">
-              All map geometries and data tables across our 110-map catalog are dedicated to the public domain under CC0 1.0 Universal. You are legally free to integrate them into monetized YouTube videos, textbooks, mobile apps, or commercial client reports without legal friction.
+              All map geometries and data tables across our {totalMaps}-map catalog are dedicated to the public domain under CC0 1.0 Universal. You are legally free to integrate them into monetized YouTube videos, textbooks, mobile apps, or commercial client reports without legal friction.
             </p>
           </div>
         </div>

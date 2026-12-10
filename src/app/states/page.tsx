@@ -41,6 +41,7 @@ export const metadata: Metadata = {
     canonical: buildCanonicalUrl('/states'),
   },
   openGraph: {
+    images: [{ url: 'https://geomapsuite.com/og-image.png', width: 1200, height: 630, alt: 'GeoMap Suite — Free Map Tools & Printable Blank Maps' }],
     title: buildSeoTitle('US States and Counties: Interactive Maps'),
     description:
       'Browse US state and county maps, county lists, FIPS codes, seats, and population information.',
@@ -59,7 +60,7 @@ export default function StatesHubPage() {
   const faqs = [
     {
       q: 'How many counties and county equivalents are in the United States?',
-      a: 'The 50 United States and the District of Columbia contain 3,143 counties and county-equivalent administrative subdivisions. When including the unincorporated territories of Puerto Rico (78 municipios), the US Virgin Islands (3 island districts), Guam, American Samoa, and Northern Mariana Islands, the grand total is 3,243 county equivalents nationwide.',
+      a: `The 50 United States and the District of Columbia contain ${totalCounties.toLocaleString()} counties and county-equivalent administrative subdivisions in this directory, following US Census Bureau county-equivalent definitions (for example Louisiana parishes, Alaska boroughs and census areas, Virginia independent cities, and Connecticut planning regions).`,
     },
     {
       q: 'What is a "county equivalent" in the US Census Bureau system?',
@@ -91,36 +92,19 @@ export default function StatesHubPage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: faqs.map((f) => ({
-              '@type': 'Question',
-              name: f.q,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: f.a,
-              },
-            })),
-          }),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
               {
                 '@type': 'ListItem',
                 position: 1,
                 name: 'Home',
-                item: 'https://geomapsuite.com',
+                item: 'https://geomapsuite.com/',
               },
               {
                 '@type': 'ListItem',
                 position: 2,
                 name: 'US States Directory',
-                item: 'https://geomapsuite.com/states',
+                item: 'https://geomapsuite.com/states/',
               },
             ],
           }),
@@ -146,6 +130,13 @@ export default function StatesHubPage() {
           <strong>50 US States</strong> and the <strong>District of Columbia</strong>. Compare{' '}
           <strong>{totalCounties.toLocaleString()} counties</strong> and county equivalents, 2024
           Census populations, state capitals, land areas, and interactive boundary maps.
+        </p>
+        <p className="text-xs text-[#737067]">
+          Prepared by the{' '}
+          <Link href="/methodology/" className="font-semibold text-[#2a6e4e] hover:underline">
+            GeoMap Suite Team
+          </Link>
+          .
         </p>
       </div>
 
@@ -213,7 +204,7 @@ export default function StatesHubPage() {
         ].map((item) => (
           <Link
             key={item.slug}
-            href={`/states/${item.slug}/counties`}
+            href={`/states/${item.slug}/counties/`}
             className="rounded-lg border border-[#e8e6e1] bg-white px-2.5 py-1 text-[#54524b] hover:border-[#2a6e4e] hover:text-[#2a6e4e] transition-colors shadow-2xs"
           >
             {item.name} Counties
@@ -407,7 +398,7 @@ export default function StatesHubPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <Link
-            href="/tools/what-county-am-i-in"
+            href="/tools/what-county-am-i-in/"
             className="group rounded-3xl border border-[#e8e6e1] bg-white p-5 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all flex flex-col justify-between"
           >
             <div>
@@ -434,7 +425,7 @@ export default function StatesHubPage() {
           </Link>
 
           <Link
-            href="/tools/address-to-county-lookup"
+            href="/tools/what-county-am-i-in/"
             className="group rounded-3xl border border-[#e8e6e1] bg-white p-5 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all flex flex-col justify-between"
           >
             <div>
@@ -461,7 +452,7 @@ export default function StatesHubPage() {
           </Link>
 
           <Link
-            href="/tools/us-county-map-interactive"
+            href="/tools/us-county-map-interactive/"
             className="group rounded-3xl border border-[#e8e6e1] bg-white p-5 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all flex flex-col justify-between"
           >
             <div>
@@ -488,7 +479,7 @@ export default function StatesHubPage() {
           </Link>
 
           <Link
-            href="/maps/blank/united-states"
+            href="/maps/blank/united-states/"
             className="group rounded-3xl border border-[#e8e6e1] bg-white p-5 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all flex flex-col justify-between"
           >
             <div>

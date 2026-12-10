@@ -155,7 +155,7 @@ export function BlankMapsDirectoryClient({ initialMaps }: BlankMapsDirectoryClie
           {filteredMaps.map((mapItem) => (
             <Link
               key={mapItem.slug}
-              href={`/maps/blank/${mapItem.slug}`}
+              href={`/maps/blank/${mapItem.slug}/`}
               className="group flex flex-col justify-between rounded-3xl border border-navy-200 bg-white p-5 shadow-2xs hover:border-brand-400 hover:shadow-lg transition-all duration-200"
             >
               <div>

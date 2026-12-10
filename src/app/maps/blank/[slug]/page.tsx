@@ -5,7 +5,32 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { getAllBlankMaps, getBlankMapBySlug } from '@/data/maps/blank-maps-registry';
 import { BlankMapViewer } from '@/features/maps/BlankMapViewer';
 import { MapFaqAccordion } from '@/components/maps/MapFaqAccordion';
-import { buildCanonicalUrl, buildSeoDescription, buildSeoTitle, SITE_CONFIG } from '@/lib/seo/metadata';
+import { buildCanonicalUrl, buildSeoDescription, SITE_CONFIG } from '@/lib/seo/metadata';
+import { AmazonRecommendations } from '@/components/common/AmazonRecommendations';
+import { PrintButton } from '@/components/maps/PrintButton';
+import type { BlankMapEntry } from '@/data/maps/blank-maps-registry';
+
+/** Human phrase for the subdivisions shown, with fact-checked special cases. */
+function unitsPhrase(mapItem: BlankMapEntry): string {
+  if (mapItem.slug === 'united-states') return '50 states and Washington, DC';
+  if (mapItem.slug === 'world')
+    return '195 countries (193 UN member states plus Vatican City and Palestine)';
+  if (mapItem.slug === 'district-of-columbia') return 'Washington, DC';
+  return `${mapItem.adminUnitsCount} ${mapItem.adminUnitsName.toLowerCase()}`;
+}
+
+/** Blueprint title/H1: "Blank US Map: Printable 50 States Outline (PDF, SVG, PNG)". */
+function pageTopic(mapItem: BlankMapEntry): string {
+  if (mapItem.slug === 'united-states')
+    return 'Blank US Map: Printable 50 States Outline (PDF, SVG, PNG)';
+  if (mapItem.slug === 'world')
+    return 'Blank World Map: Printable Outline with 195 Countries';
+  if (mapItem.slug === 'europe')
+    return `Blank Europe Map: Printable Outline with ${mapItem.adminUnitsCount} Countries (PDF, SVG, PNG)`;
+  if (mapItem.category === 'us-state' && mapItem.adminUnitsCount > 1)
+    return `Blank ${mapItem.name} Map: Printable ${mapItem.adminUnitsName} Outline (PDF, SVG, PNG)`;
+  return `Blank ${mapItem.name} Map: Printable Outline (PDF, SVG, PNG)`;
+}
 
 export async function generateStaticParams() {
   return getAllBlankMaps().map((m) => ({ slug: m.slug }));
@@ -16,8 +41,8 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const mapItem = getBlankMapBySlug(slug);
   if (!mapItem) return {};
 
-  const title = buildSeoTitle(`Blank ${mapItem.name} Map: Printable Outline`);
-  const description = buildSeoDescription(`Download a free printable blank map of ${mapItem.name}. Choose blank, labeled, colored, or city versions in SVG, PNG, or PDF for lessons, study, and printing.`);
+  const title = `${pageTopic(mapItem)} | ${SITE_CONFIG.name}`;
+  const description = buildSeoDescription(`Download a free printable blank map of ${mapItem.name} with ${unitsPhrase(mapItem)}. Choose blank, labeled, colored, or city versions in PDF, SVG, or PNG for lessons, study, and printing.`);
   const canonical = buildCanonicalUrl(`/maps/blank/${mapItem.slug}`);
 
   return {
@@ -39,17 +64,18 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
       type: 'website',
       images: [
         {
-          url: `${SITE_CONFIG.domain}/maps/blank/${mapItem.slug}.svg`,
+          url: `${SITE_CONFIG.domain}/og-image.png`,
           width: 1200,
-          height: 750,
+          height: 630,
           alt: `Blank Map of ${mapItem.name}`,
         },
       ],
     },
     twitter: {
+      images: ['https://geomapsuite.com/og-image.png'],
       card: 'summary_large_image',
       title,
-      description: `Free printable blank map of ${mapItem.name} — all ${mapItem.adminUnitsCount} ${mapItem.adminUnitsName.toLowerCase()}. SVG, PNG, and PDF downloads.`,
+      description: `Free printable blank map of ${mapItem.name} — ${unitsPhrase(mapItem)}. PDF, SVG, and PNG downloads.`,
     },
   };
 }
@@ -109,7 +135,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
     },
     {
       q: `What subdivisions are shown on this map?`,
-      a: `All ${mapItem.adminUnitsCount} official primary administrative units (${mapItem.adminUnitsName}) of ${mapItem.name} are included as distinct vector paths. Boundaries follow authoritative USGS, US Census Bureau, and Natural Earth datasets.`,
+      a: `${unitsPhrase(mapItem)} are included as distinct vector paths on the ${mapItem.name} map. Boundaries follow authoritative USGS, US Census Bureau, and Natural Earth datasets.`,
     },
     {
       q: `What cartographic projection is the map drawn in?`,
@@ -171,7 +197,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
       {
         '@type': 'ImageObject',
         'name': `Blank Map of ${mapItem.name}`,
-        'description': `Free printable blank map of ${mapItem.name} — all ${mapItem.adminUnitsCount} ${mapItem.adminUnitsName.toLowerCase()}. SVG, PNG, and PDF downloads. Public domain.`,
+        'description': `Free printable blank map of ${mapItem.name} — ${unitsPhrase(mapItem)}. PDF, SVG, and PNG downloads. Public domain.`,
         'contentUrl': `${SITE_CONFIG.domain}/maps/blank/${mapItem.slug}.svg`,
         'encodingFormat': 'image/svg+xml',
         'license': 'https://creativecommons.org/publicdomain/zero/1.0/',
@@ -187,7 +213,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
       {
         '@type': 'Dataset',
         'name': `${mapItem.name} boundary geometry`,
-        'description': `Boundary geometry for ${mapItem.name} and its ${mapItem.adminUnitsCount} ${mapItem.adminUnitsName.toLowerCase()}, derived from public-domain sources.`,
+        'description': `Boundary geometry for ${mapItem.name} (${unitsPhrase(mapItem)}), derived from public-domain sources.`,
         'license': 'https://creativecommons.org/publicdomain/zero/1.0/',
         'isAccessibleForFree': true,
         'distribution': [
@@ -213,17 +239,6 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
           },
         ],
       },
-      {
-        '@type': 'FAQPage',
-        'mainEntity': allFaqs.map((f) => ({
-          '@type': 'Question',
-          'name': f.q,
-          'acceptedAnswer': {
-            '@type': 'Answer',
-            'text': f.a,
-          },
-        })),
-      },
     ],
   };
 
@@ -241,7 +256,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
           Home
         </Link>
         <span className="text-[#c5c2ba]">/</span>
-        <Link href="/maps/blank" className="hover:text-[#1a1a18] transition-colors">
+        <Link href="/maps/blank/" className="hover:text-[#1a1a18] transition-colors">
           Blank Maps
         </Link>
         <span className="text-[#c5c2ba]">/</span>
@@ -251,11 +266,30 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
       {/* Header Block */}
       <header className="space-y-2">
         <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#1a1a18] leading-tight">
-          Blank Map of {mapItem.name}
+          {pageTopic(mapItem)}
         </h1>
         <p className="text-[#6b6860] text-sm sm:text-base leading-relaxed max-w-3xl">
-          Free printable {mapItem.name} map with {mapItem.adminUnitsCount} {mapItem.adminUnitsName.toLowerCase()}. Four variants — blank, labeled, colored, and with cities. Download as SVG, PNG, or PDF. Public domain.
+          Free printable {mapItem.name} map with {unitsPhrase(mapItem)}. Four variants — blank, labeled, colored, and with cities. Download as PDF, SVG, or PNG. Public domain (CC0).
         </p>
+        <p className="text-xs text-[#6b6860]">
+          Prepared by the{' '}
+          <Link href="/methodology/" className="font-semibold text-[#2a6e4e] hover:underline">
+            GeoMap Suite Team
+          </Link>
+          .
+        </p>
+        {(mapItem.slug === 'united-states' || mapItem.slug === 'world') && (
+          <p className="print-hidden text-sm">
+            <Link
+              href={`/maps/blank/${mapItem.slug}/worksheet/`}
+              className="font-semibold text-[#2a6e4e] hover:underline"
+            >
+              {mapItem.slug === 'united-states'
+                ? 'Printable worksheet: label the 50 states (quiz + answer key) →'
+                : 'Printable worksheet: label 195 countries (quiz + answer key) →'}
+            </Link>
+          </p>
+        )}
       </header>
 
       {/* Quick Answer Banner (4 Columns) */}
@@ -328,13 +362,13 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
             About this blank map of {mapItem.name}
           </h2>
           <p className="text-sm sm:text-base text-[#5c5a55] leading-relaxed">
-            This is a free, high-resolution blank outline map of {mapItem.name}, showing all {mapItem.adminUnitsCount} {mapItem.adminUnitsName.toLowerCase()}. It is rendered fresh from public-domain boundary data (US Census Bureau via us-atlas or Natural Earth 1:50m) and exported as clean vector paths — no watermark, no signup, and no attribution required.
+            This is a free, high-resolution blank outline map of {mapItem.name}, showing {unitsPhrase(mapItem)}. It is rendered fresh from public-domain boundary data (US Census Bureau via us-atlas or Natural Earth 1:50m) and exported as clean vector paths — no watermark, no signup, and no attribution required.
           </p>
           <p className="text-sm sm:text-base text-[#5c5a55] leading-relaxed">
             {mapItem.name} is home to approximately {mapItem.population} and covers {mapItem.areaSqKm.toLocaleString()} km² ({(mapItem.areaSqKm * 0.386102).toLocaleString(undefined, { maximumFractionDigits: 0 })} mi²). {mapItem.capital && `The capital is ${mapItem.capital}.`}
           </p>
           <p className="text-sm sm:text-base text-[#5c5a55] leading-relaxed">
-            All four variants are generated from the exact same source geometry, so the borders align with sub-millimeter precision between them. You can download the blank version for student worksheets, then print the labeled version as the grading answer key — knowing each polygon will sit in the identical position on paper.
+            All four variants are generated from the exact same source geometry, so the borders align exactly between them. You can download the blank version for student worksheets, then print the labeled version as the grading answer key — knowing each polygon will sit in the identical position on paper.
           </p>
         </section>
 
@@ -517,7 +551,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
                 Travel scrapbooks and bucket lists
               </h3>
               <p>
-                Travelers print a blank map of {mapItem.name} and shade each region as they visit. By the end of a trip, you have a personalized physical keepsake without third-party tracking or subscriptions.
+                Travelers print a blank map of {mapItem.name} and shade each region as they visit. By the end of a trip, you have a personalized physical keepsake without subscriptions.
               </p>
             </div>
           </div>
@@ -667,7 +701,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
               {relatedMaps.map((rel) => (
                 <Link
                   key={rel.slug}
-                  href={`/maps/blank/${rel.slug}`}
+                  href={`/maps/blank/${rel.slug}/`}
                   className="p-3 bg-white border border-[#e0ddd6] hover:border-[#2a6e4e] rounded-xl transition-all flex flex-col justify-between shadow-2xs group"
                 >
                   <div className="aspect-[1.6] bg-[#f0ede6] rounded-lg p-1.5 flex items-center justify-center overflow-hidden mb-2">
@@ -692,6 +726,38 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
           </section>
         )}
 
+        {/* Affiliate block on top blank-map pages only (US, world, Texas) */}
+        {(mapItem.slug === 'united-states' || mapItem.slug === 'world' || mapItem.slug === 'texas') && (
+          <AmazonRecommendations
+            context={mapItem.slug === 'world' ? 'world' : 'us'}
+            heading="Maps and geography gear"
+          />
+        )}
+
+      </div>
+
+      {/* Sticky download bar (hidden when printing) */}
+      <div className="print-hidden fixed inset-x-0 bottom-0 z-40 border-t border-[#e0ddd6] bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-[1120px] flex-wrap items-center gap-2 px-4 py-2.5 sm:px-6">
+          <span className="mr-1 hidden text-sm font-semibold text-[#1a1a18] sm:inline">
+            Blank {mapItem.name} map
+          </span>
+          <a href={`/maps/blank/${mapItem.slug}.svg`} download className="rounded-lg bg-[#2a6e4e] px-3.5 py-2 text-sm font-semibold text-white hover:bg-[#235c41]">
+            Download SVG
+          </a>
+          <a href={`/maps/blank/${mapItem.slug}-labeled.svg`} download className="rounded-lg border border-[#e0ddd6] bg-white px-3.5 py-2 text-sm font-semibold text-[#1a1a18] hover:border-[#2a6e4e] hover:text-[#2a6e4e]">
+            Labeled
+          </a>
+          <a href={`/maps/blank/${mapItem.slug}-colored.svg`} download className="rounded-lg border border-[#e0ddd6] bg-white px-3.5 py-2 text-sm font-semibold text-[#1a1a18] hover:border-[#2a6e4e] hover:text-[#2a6e4e]">
+            Colored
+          </a>
+          <a href={`/maps/blank/${mapItem.slug}-cities.svg`} download className="rounded-lg border border-[#e0ddd6] bg-white px-3.5 py-2 text-sm font-semibold text-[#1a1a18] hover:border-[#2a6e4e] hover:text-[#2a6e4e]">
+            With cities
+          </a>
+          <span className="ml-auto">
+            <PrintButton label="Print" />
+          </span>
+        </div>
       </div>
     </div>
   );

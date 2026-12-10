@@ -7,12 +7,14 @@ import {
   searchBlankMaps,
   BLANK_MAP_REGISTRY 
 } from '@/data/maps/blank-maps-registry';
+import { BLANK_MAP_COUNT } from '@/data/maps/blank-map-count';
 
 describe('Blank Maps Registry & Catalog', () => {
   it('contains exactly 110 blank maps', () => {
     const maps = getAllBlankMaps();
     expect(maps.length).toBe(110);
     expect(Object.keys(BLANK_MAP_REGISTRY).length).toBe(110);
+    expect(BLANK_MAP_COUNT).toBe(Object.keys(BLANK_MAP_REGISTRY).length);
   });
 
   it('has no duplicate slugs', () => {

@@ -41,7 +41,7 @@ export function MapFaqAccordion({
   const expandAll = () => setOpenIndices(normalizedFaqs.map((_, i) => i));
   const collapseAll = () => setOpenIndices([]);
 
-  const defaultSubtitle = `Authoritative People Also Ask answers regarding printable blank maps of ${mapName}, administrative boundaries, vector editing, and commercial licensing.`;
+  const defaultSubtitle = `Answers about printable blank maps of ${mapName}: formats, printing, vector editing, and commercial licensing.`;
 
   return (
     <section
@@ -54,7 +54,7 @@ export function MapFaqAccordion({
         <div className="space-y-1.5 max-w-2xl">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#2a6e4e]">
             <HelpCircle className="h-4 w-4" />
-            <span>People Also Ask</span>
+            <span>Common questions</span>
           </div>
           <h2
             id="map-faq-heading"

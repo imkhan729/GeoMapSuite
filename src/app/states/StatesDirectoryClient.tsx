@@ -226,7 +226,7 @@ export function StatesDirectoryClient({ states }: Props) {
                 </div>
 
                 {/* State Name */}
-                <Link href={`/states/${st.slug}/counties`}>
+                <Link href={`/states/${st.slug}/counties/`}>
                   <h2 className="text-xl font-serif font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors">
                     {st.name}
                   </h2>
@@ -258,13 +258,13 @@ export function StatesDirectoryClient({ states }: Props) {
               {/* Action Links */}
               <div className="mt-5 pt-3.5 border-t border-[#f0eee9] flex items-center justify-between text-xs">
                 <Link
-                  href={`/maps/blank/${st.slug}`}
+                  href={`/maps/blank/${st.slug}/`}
                   className="text-[#737067] hover:text-[#2a6e4e] transition-colors font-medium"
                 >
                   Blank Map
                 </Link>
                 <Link
-                  href={`/states/${st.slug}/counties`}
+                  href={`/states/${st.slug}/counties/`}
                   className="inline-flex items-center gap-1 font-semibold text-[#2a6e4e] hover:underline"
                 >
                   <span>Counties</span>
@@ -338,7 +338,7 @@ export function StatesDirectoryClient({ states }: Props) {
                   <tr key={st.slug} className="hover:bg-[#fbfaf7] transition-colors">
                     <td className="px-4 py-3">
                       <Link
-                        href={`/states/${st.slug}/counties`}
+                        href={`/states/${st.slug}/counties/`}
                         className="font-bold text-[#1a1a18] hover:text-[#2a6e4e] transition-colors flex items-center gap-1.5"
                       >
                         <span>{st.name}</span>
@@ -367,14 +367,14 @@ export function StatesDirectoryClient({ states }: Props) {
                     </td>
                     <td className="px-4 py-3 text-right space-x-2">
                       <Link
-                        href={`/states/${st.slug}/counties`}
+                        href={`/states/${st.slug}/counties/`}
                         className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2a6e4e] hover:underline"
                       >
                         <span>Counties</span>
                         <ArrowRight className="h-3 w-3" />
                       </Link>
                       <Link
-                        href={`/maps/blank/${st.slug}`}
+                        href={`/maps/blank/${st.slug}/`}
                         className="inline-flex items-center gap-1 text-[11px] text-[#737067] hover:text-[#1a1a18]"
                       >
                         <span>Map</span>

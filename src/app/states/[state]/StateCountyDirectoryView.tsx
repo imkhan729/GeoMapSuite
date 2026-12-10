@@ -98,7 +98,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
   const faqs = [
     {
       q: `How many counties are in ${stateData.name}?`,
-      a: `${stateData.name} (${stateData.postalCode}) contains ${stateData.countyCount} counties and county-equivalent administrative subdivisions established under state law.`,
+      a: `${stateData.name} (${stateData.postalCode}) contains ${stateData.countyCount} ${stateData.countyCount === 1 ? 'county-equivalent subdivision' : 'counties and county-equivalent subdivisions'} under US Census Bureau definitions.`,
     },
     {
       q: `What is the largest county in ${stateData.name} by population?`,
@@ -134,12 +134,12 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
 
   const breadcrumbs = isCountiesSubroute
     ? [
-        { label: 'US States', href: '/states' },
-        { label: stateData.name, href: `/states/${stateData.slug}` },
+        { label: 'US States', href: '/states/' },
+        { label: stateData.name, href: `/states/${stateData.slug}/` },
         { label: 'Counties' },
       ]
     : [
-        { label: 'US States', href: '/states' },
+        { label: 'US States', href: '/states/' },
         { label: stateData.name },
       ];
 
@@ -149,21 +149,33 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-10">
-      {/* Schema.org FAQ & Breadcrumb Structured Data */}
+      {/* Schema.org Breadcrumb Structured Data (visible FAQ below is specific to this state) */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            mainEntity: faqs.map((f) => ({
-              '@type': 'Question',
-              name: f.q,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: f.a,
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://geomapsuite.com/' },
+              { '@type': 'ListItem', position: 2, name: 'US States', item: 'https://geomapsuite.com/states/' },
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: stateData.name,
+                item: `https://geomapsuite.com/states/${stateData.slug}/`,
               },
-            })),
+              ...(isCountiesSubroute
+                ? [
+                    {
+                      '@type': 'ListItem',
+                      position: 4,
+                      name: 'Counties',
+                      item: `https://geomapsuite.com/states/${stateData.slug}/counties/`,
+                    },
+                  ]
+                : []),
+            ],
           }),
         }}
       />
@@ -189,10 +201,21 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
         </h1>
 
         <p className="text-sm leading-relaxed text-[#54524b] max-w-4xl">
-          Complete official guide to all <strong>{stateData.countyCount} counties</strong> in{' '}
+          Complete guide to all{' '}
+          <strong>
+            {stateData.countyCount} {stateData.countyCount === 1 ? 'county-equivalent' : 'counties'}
+          </strong>{' '}
+          in{' '}
           <strong>{stateData.name} ({stateData.postalCode})</strong>. Explore 2024 US Census
           population estimates, county seats, FIPS codes, land areas, and interactive mapping
           tools powered by GeoMap Suite.
+        </p>
+        <p className="text-xs text-[#737067]">
+          Prepared by the{' '}
+          <Link href="/methodology/" className="font-semibold text-[#2a6e4e] hover:underline">
+            GeoMap Suite Team
+          </Link>
+          .
         </p>
       </div>
 
@@ -234,15 +257,30 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
             <span>Total Counties</span>
           </div>
           <span className="text-base font-bold text-[#1a1a18] mt-1 block">
-            {stateData.countyCount} Counties
+            {stateData.countyCount} {stateData.countyCount === 1 ? 'County-equivalent' : 'Counties'}
           </span>
         </div>
       </div>
 
       {/* Quick Tool Links Action Banner */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <Link
-          href={`/maps/blank/${stateData.slug}`}
+          href={isCountiesSubroute ? `/states/${stateData.slug}/` : `/states/${stateData.slug}/counties/`}
+          className="group rounded-2xl border border-[#e8e6e1] bg-white p-5 shadow-xs hover:border-[#2a6e4e] hover:shadow-sm transition-all flex items-center justify-between"
+        >
+          <div>
+            <div className="text-xs font-bold text-[#2a6e4e] uppercase tracking-wide">
+              {isCountiesSubroute ? 'State Overview' : 'County Directory'}
+            </div>
+            <div className="text-sm font-semibold text-[#1a1a18] mt-0.5">
+              {isCountiesSubroute ? `${stateData.name} State Page` : `${stateData.name} Counties`}
+            </div>
+          </div>
+          <Table className="h-5 w-5 text-[#737067] group-hover:text-[#2a6e4e] transition-all" />
+        </Link>
+
+        <Link
+          href={`/maps/blank/${stateData.slug}/`}
           className="group rounded-2xl border border-[#e8e6e1] bg-white p-5 shadow-xs hover:border-[#2a6e4e] hover:shadow-sm transition-all flex items-center justify-between"
         >
           <div>
@@ -257,7 +295,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
         </Link>
 
         <Link
-          href="/tools/what-county-am-i-in"
+          href="/tools/what-county-am-i-in/"
           className="group rounded-2xl border border-[#e8e6e1] bg-white p-5 shadow-xs hover:border-[#2a6e4e] hover:shadow-sm transition-all flex items-center justify-between"
         >
           <div>
@@ -272,7 +310,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
         </Link>
 
         <Link
-          href="/tools/us-county-map-interactive"
+          href="/tools/us-county-map-interactive/"
           className="group rounded-2xl border border-[#e8e6e1] bg-white p-5 shadow-xs hover:border-[#2a6e4e] hover:shadow-sm transition-all flex items-center justify-between"
         >
           <div>
@@ -392,7 +430,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
                     </td>
                     <td className="px-4 py-3 text-right">
                       <Link
-                        href={`/tools/address-to-county-lookup?q=${encodeURIComponent(`${c.name}, ${stateData.name}`)}`}
+                        href={`/tools/what-county-am-i-in/?q=${encodeURIComponent(`${c.name}, ${stateData.name}`)}`}
                         className="inline-flex items-center gap-1.5 rounded-lg border border-[#c7ded2] bg-[#f4f8f5] px-2.5 py-1 text-[11px] font-semibold text-[#2a6e4e] hover:bg-[#2a6e4e] hover:text-white hover:border-[#2a6e4e] transition-all shadow-2xs"
                         title={`Lookup ${c.name}, ${stateData.name}`}
                       >
