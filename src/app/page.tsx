@@ -150,7 +150,7 @@ export default function HomePage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/maps/blank/world-colored.svg"
-            alt=""
+            alt="Colored world map"
             role="presentation"
             width={1600}
             height={800}
