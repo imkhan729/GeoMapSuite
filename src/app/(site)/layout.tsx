@@ -4,7 +4,6 @@ import '../globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { GlobalErrorHandler } from '@/components/common/GlobalErrorHandler';
-import { ConsentBanner } from '@/components/common/ConsentBanner';
 import { AdsterraPopunder } from '@/components/common/AdsterraPopunder';
 import { SITE_CONFIG } from '@/lib/seo/metadata';
 import { generateSiteJsonLd } from '@/lib/seo/jsonld';
@@ -78,27 +77,10 @@ export default function RootLayout({
         <script async src="https://www.googletagmanager.com/gtag/js?id=G-1GTRYQ05CC" />
         <script
           dangerouslySetInnerHTML={{
-            // Consent Mode: everything denied by default BEFORE config.
-            // A previously stored choice (ConsentBanner) is re-applied
-            // synchronously so returning visitors keep their setting.
-            // Advertising (Adsterra) is consent-gated the same way.
+            // GA4 loads directly (no consent banner/gate, user order 2026-12-13).
             __html: [
               'window.dataLayer = window.dataLayer || [];',
               'function gtag(){dataLayer.push(arguments);}',
-              "gtag('consent', 'default', {",
-              "  ad_storage: 'denied',",
-              "  ad_user_data: 'denied',",
-              "  ad_personalization: 'denied',",
-              "  analytics_storage: 'denied',",
-              '  wait_for_update: 500,',
-              '});',
-              'try {',
-              "  if (window.localStorage.getItem('gms-consent-v2') === 'granted') {",
-              "    gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted', analytics_storage: 'granted' });",
-              "  } else if (window.localStorage.getItem('gms-analytics-consent') === 'granted') {",
-              "    gtag('consent', 'update', { analytics_storage: 'granted' });",
-              '  }',
-              '} catch (e) {}',
               "gtag('js', new Date());",
               "gtag('config', 'G-1GTRYQ05CC');",
             ].join('\n'),
@@ -115,7 +97,6 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <AdsterraPopunder />
-        <ConsentBanner />
       </body>
     </html>
   );

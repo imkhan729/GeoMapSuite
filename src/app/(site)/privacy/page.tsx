@@ -29,7 +29,7 @@ const privacyFaqs = [
   },
   {
     question: 'How does GeoMap Suite handle browser cookies, analytics, and advertising?',
-    answer: 'We use Google Analytics to measure aggregate page traffic and tool usage, and Adsterra, a third-party advertising network, to display ads that keep the tools free. Both load only after you accept on our consent banner; if you decline, no analytics or advertising scripts run and every tool still works. Adsterra and its advertising partners may set cookies or use similar technologies to serve and measure ads, including ads based on your visits to this and other websites, subject to their own privacy policies. You can change your choice at any time via Cookie Settings in the footer. Your coordinates, addresses, uploaded files, and map data are never sent to Google Analytics or Adsterra by us.',
+    answer: 'We use Google Analytics to measure aggregate page traffic and tool usage, and Adsterra, a third-party advertising network, to display ads that keep the tools free. Both load when you visit the site. Adsterra and its advertising partners may set cookies or use similar technologies to serve and measure ads, including ads based on your visits to this and other websites, subject to their own privacy policies. You can block or delete cookies in your browser settings; every tool still works. Your coordinates, addresses, uploaded files, and map data are never sent to Google Analytics or Adsterra by us.',
   },
   {
     question: 'Can I use GeoMap Suite offline or in restricted corporate networks?',
@@ -65,7 +65,7 @@ export default function PrivacyPage() {
           Privacy Policy & Location Data Practices
         </h1>
         <p className="text-sm leading-relaxed text-navy-600">
-          Geographic coordinates are sensitive personal data. We built our platform with a privacy-by-design architecture ensuring your location data never enters our analytics, advertising, or server databases. Analytics and ads load only with your consent.
+          Geographic coordinates are sensitive personal data. We built our platform with a privacy-by-design architecture ensuring your location data never enters our analytics, advertising, or server databases. Analytics and advertising cookies are described below.
         </p>
       </div>
 
@@ -93,7 +93,7 @@ export default function PrivacyPage() {
           </li>
           <li className="flex items-start gap-2">
             <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-            <span><strong>Consent-Gated Analytics &amp; Ads:</strong> Google Analytics and Adsterra advertising load only after you accept on the consent banner. Declining keeps every tool fully usable, and you can change your choice anytime via Cookie Settings in the footer.</span>
+            <span><strong>Analytics &amp; Ads:</strong> We use Google Analytics for aggregate traffic measurement and Adsterra advertising to keep the tools free; both load when you visit, and you can block or delete their cookies in your browser settings.</span>
           </li>
         </ul>
       </div>
@@ -108,7 +108,7 @@ export default function PrivacyPage() {
             People Also Ask About Our Privacy & Data Protection
           </h2>
           <p className="text-sm text-[#5a5955]">
-            Essential answers concerning GPS telemetry, local file processing security, and consent-gated analytics and advertising.
+            Essential answers concerning GPS telemetry, local file processing security, and analytics and advertising cookies.
           </p>
         </div>
 

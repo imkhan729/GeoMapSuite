@@ -8,20 +8,12 @@ import {
   responsiveBannerUnit,
   type BannerUnit,
 } from '@/lib/adsterra';
-import {
-  CONSENT_CHANGED_EVENT,
-  getStoredConsent,
-  type ConsentChoice,
-} from '@/lib/analytics';
 
 export type AdSlotVariant = 'responsive' | 'banner300x250' | 'native';
 
 /**
- * Consent-gated, lazy-loaded Adsterra slot.
+ * Lazy-loaded Adsterra slot (loads directly; no consent gate).
  *
- * - Renders nothing (and reserves no space) until the visitor has
- *   accepted analytics + advertising consent. If consent is granted
- *   later in the session, the slot appears then.
  * - Loads only when within ~400px of the viewport
  *   (IntersectionObserver), with reserved height to avoid CLS.
  * - Collapses if no creative rendered within 8 seconds, so no-fill
@@ -39,7 +31,6 @@ export function AdSlot({
   variant: AdSlotVariant;
   className?: string;
 }) {
-  const [consent, setConsent] = useState<ConsentChoice | null>(null);
   const [nearViewport, setNearViewport] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [bannerUnit, setBannerUnit] = useState<BannerUnit | null>(null);
@@ -49,18 +40,7 @@ export function AdSlot({
   const injectedRef = useRef(false);
 
   useEffect(() => {
-    setConsent(getStoredConsent());
-    const onChange = (event: Event) => {
-      setConsent((event as CustomEvent<ConsentChoice>).detail);
-    };
-    window.addEventListener(CONSENT_CHANGED_EVENT, onChange);
-    return () => window.removeEventListener(CONSENT_CHANGED_EVENT, onChange);
-  }, []);
-
-  const granted = consent === 'granted';
-
-  useEffect(() => {
-    if (!granted || nearViewport) return;
+    if (nearViewport) return;
     const node = wrapperRef.current;
     if (!node) return;
     if (typeof IntersectionObserver === 'undefined') {
@@ -78,7 +58,7 @@ export function AdSlot({
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [granted, nearViewport]);
+  }, [nearViewport]);
 
   // Resolve banner size once, when the slot is about to load.
   useEffect(() => {
@@ -134,7 +114,7 @@ export function AdSlot({
     return () => window.clearTimeout(timer);
   }, [nearViewport, collapsed, variant, bannerUnit]);
 
-  if (!granted || collapsed) return null;
+  if (collapsed) return null;
 
   const reservedHeight =
     variant === 'native'

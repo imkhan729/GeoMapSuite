@@ -7,11 +7,6 @@ import {
   POPUNDER_STORAGE_KEY,
   shouldInjectPopunder,
 } from '@/lib/adsterra';
-import {
-  CONSENT_CHANGED_EVENT,
-  getStoredConsent,
-  type ConsentChoice,
-} from '@/lib/analytics';
 
 declare global {
   interface Window {
@@ -23,8 +18,7 @@ declare global {
  * Adsterra popunder, heavily guard-railed:
  * - Article pages only (/blog/*, /learn/*, /guides/*) — never tools,
  *   blank maps, worksheets, homepage, or states.
- * - Consent-gated: nothing loads before acceptance; if consent is
- *   granted while reading an article, it may load then.
+ * - Loads directly on eligible article pages (no consent gate).
  * - Frequency cap: at most one injection per 24 hours, timestamped in
  *   localStorage at injection time. Injected at most once per session.
  */
@@ -34,7 +28,6 @@ export function AdsterraPopunder() {
   useEffect(() => {
     const maybeInject = () => {
       if (window.__gmsPopunderInjected) return;
-      if (getStoredConsent() !== 'granted') return;
       let last: number | null = null;
       try {
         const raw = window.localStorage.getItem(POPUNDER_STORAGE_KEY);
@@ -59,13 +52,6 @@ export function AdsterraPopunder() {
     };
 
     maybeInject();
-    const onChange = (event: Event) => {
-      if ((event as CustomEvent<ConsentChoice>).detail === 'granted') {
-        maybeInject();
-      }
-    };
-    window.addEventListener(CONSENT_CHANGED_EVENT, onChange);
-    return () => window.removeEventListener(CONSENT_CHANGED_EVENT, onChange);
   }, [pathname]);
 
   return null;

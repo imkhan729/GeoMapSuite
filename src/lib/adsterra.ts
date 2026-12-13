@@ -9,11 +9,11 @@
  * Placement guardrails (revenue with trust intact):
  * - No Social Bar, no Smartlink.
  * - Popunder only on article pages (/blog/, /learn/, /guides/),
- *   consent-gated, capped at 1 injection per 24 hours.
+ *   capped at 1 injection per 24 hours.
  * - Display units never above the tool, never in print output,
  *   never inside the sticky download bar.
- * - Nothing loads before the visitor accepts analytics + advertising
- *   consent (see ConsentBanner / lib/analytics).
+ * - Ads load directly (no consent banner/gate, user order 2026-12-13);
+ *   display slots stay lazy-loaded via IntersectionObserver.
  */
 
 export const ADSTERRA_UNITS = {

@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { ShieldCheck, MapPin, Sparkles, ArrowRight } from 'lucide-react';
 import { getAllTools } from '@/lib/tools/registry';
 import { getAllBlankMaps } from '@/data/maps/blank-maps-registry';
-import { CookieSettingsButton } from '@/components/common/CookieSettingsButton';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -255,8 +254,6 @@ export function Footer() {
             <Link href="/terms/" className="hover:text-[#2a6e4e] transition-colors">
               Terms
             </Link>
-            <span>•</span>
-            <CookieSettingsButton />
           </div>
         </div>
       </div>
