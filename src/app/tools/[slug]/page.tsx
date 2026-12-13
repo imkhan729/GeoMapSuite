@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Sparkles, ShieldCheck, CheckCircle2, Globe2 } from 'lucide-react';
 import { getAllTools, getToolBySlug, ToolRegistryItem } from '@/lib/tools/registry';
 import { generateToolMetadata, buildCanonicalUrl, SITE_CONFIG } from '@/lib/seo/metadata';
-import { generateToolJsonLd, generateBreadcrumbJsonLd, generateHowToJsonLd } from '@/lib/seo/jsonld';
+import { generateToolJsonLd, generateBreadcrumbJsonLd, generateHowToJsonLd, generateFaqJsonLd, selectPageSpecificFaqs } from '@/lib/seo/jsonld';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { WorkedExample } from '@/components/tools/WorkedExample';
 import { MethodologySection } from '@/components/tools/MethodologySection';
@@ -28,6 +28,11 @@ import { WorldTimeZoneMapView } from '@/features/tools/reference/WorldTimeZoneMa
 
 // Dedicated Tool Interactive Feature Components
 import { MapRadiusView } from '@/features/tools/radius/MapRadiusView';
+import { RadiusCircleView } from '@/features/tools/radius/RadiusCircleView';
+import { ZipCodeMapView } from '@/features/tools/cartography/ZipCodeMapView';
+import { UsMapMakerView } from '@/features/tools/cartography/UsMapMakerView';
+import { VisitedStatesMapView } from '@/features/tools/cartography/VisitedStatesMapView';
+import { HowFarDidIRunView } from '@/features/tools/distance/HowFarDidIRunView';
 import { MapAreaView } from '@/features/tools/area/MapAreaView';
 import { DistanceBetweenPlacesView } from '@/features/tools/distance/DistanceBetweenPlacesView';
 import { DistanceBetweenZipCodesView } from '@/features/tools/distance/DistanceBetweenZipCodesView';
@@ -126,6 +131,13 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
     { name: 'All Tools', url: buildCanonicalUrl('/tools') },
     { name: tool.name, url: buildCanonicalUrl(`/tools/${tool.slug}`) },
   ]);
+  // FAQPage schema for the genuinely page-specific FAQs rendered in
+  // the FAQ section below; registry-injected template questions are
+  // rendered but excluded from schema (see selectPageSpecificFaqs).
+  const faqSchema = generateFaqJsonLd(
+    selectPageSpecificFaqs(content.faqs, tool.name),
+    { pageSpecific: true }
+  );
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-10">
@@ -138,6 +150,12 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       {content.howTo && content.howTo.length > 0 && (
         <script
           type="application/ld+json"
@@ -679,6 +697,18 @@ function renderToolComponent(slug: string) {
     case 'random-location-generator':
       return <RandomLocationView />;
 
+    case 'zip-code-map':
+      return <ZipCodeMapView />;
+    case 'how-far-did-i-run':
+      return <HowFarDidIRunView variant="run" />;
+    case 'mileage-calculator':
+      return <HowFarDidIRunView variant="mileage" />;
+    case 'radius-circle':
+      return <RadiusCircleView />;
+    case 'us-map-maker':
+      return <UsMapMakerView />;
+    case 'visited-states-map':
+      return <VisitedStatesMapView />;
     default:
       return <MapRadiusView />;
   }

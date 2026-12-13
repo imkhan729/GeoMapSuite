@@ -842,7 +842,7 @@ export const TOOL_REGISTRY: Record<string, ToolRegistryItem> = {
     clientOnlyCapable: false,
     badge: 'US Reference',
     indexable: true,
-    updatedAt: '2026-09-17',
+    updatedAt: '2026-12-13',
   },
   'what-state-am-i-in': {
     slug: 'what-state-am-i-in',
@@ -862,7 +862,7 @@ export const TOOL_REGISTRY: Record<string, ToolRegistryItem> = {
     requiresElevation: false,
     clientOnlyCapable: false,
     indexable: true,
-    updatedAt: '2026-09-17',
+    updatedAt: '2026-12-13',
   },
   'what-city-am-i-in': {
     slug: 'what-city-am-i-in',
@@ -882,7 +882,7 @@ export const TOOL_REGISTRY: Record<string, ToolRegistryItem> = {
     requiresElevation: false,
     clientOnlyCapable: false,
     indexable: true,
-    updatedAt: '2026-09-17',
+    updatedAt: '2026-12-13',
   },
   'what-zip-code-am-i-in': {
     slug: 'what-zip-code-am-i-in',
@@ -902,7 +902,7 @@ export const TOOL_REGISTRY: Record<string, ToolRegistryItem> = {
     requiresElevation: false,
     clientOnlyCapable: false,
     indexable: true,
-    updatedAt: '2026-09-17',
+    updatedAt: '2026-12-13',
   },
   'what-country-am-i-in': {
     slug: 'what-country-am-i-in',
@@ -922,7 +922,7 @@ export const TOOL_REGISTRY: Record<string, ToolRegistryItem> = {
     requiresElevation: false,
     clientOnlyCapable: false,
     indexable: true,
-    updatedAt: '2026-09-17',
+    updatedAt: '2026-12-13',
   },
 
   // 7. Elevation, Astronomy & Curiosities
@@ -2024,6 +2024,74 @@ export const TOOL_REGISTRY: Record<string, ToolRegistryItem> = {
     indexable: true,
     updatedAt: '2026-09-19',
   },
+
+  // 8. Ahrefs-demand tools (2026-12-13)
+  'zip-code-map': {
+    slug: 'zip-code-map', name: 'ZIP Code Map', shortName: 'ZIP Map',
+    category: 'cartography', scope: 'us-only', status: 'live',
+    description: 'Enter any US ZIP code to see it on a map with its city, state, county, and coordinates, plus the nearest ZIP codes by straight-line distance.',
+    directAnswer: 'The ZIP Code Map looks up any 5-digit US ZIP code and centers an interactive map on its representative point, showing the city, state, county, and latitude/longitude from a 41,488-ZIP dataset, with the nearest ZIP codes listed by distance.',
+    primaryKeyword: 'zip code map',
+    secondaryKeywords: ['zip code lookup', 'find zip code', 'zip code by city', 'zip code locator', 'my zip code'],
+    relatedTools: ['map-with-zip-codes','what-zip-code-am-i-in','find-zip-codes-in-radius','distance-between-zip-codes'],
+    requiresMap: true, requiresGeocoding: false, requiresRouting: false, requiresElevation: false,
+    clientOnlyCapable: true, badge: 'New', indexable: true, updatedAt: '2026-12-13',
+  },
+  'how-far-did-i-run': {
+    slug: 'how-far-did-i-run', name: 'How Far Did I Run?', shortName: 'Run Distance',
+    category: 'measurement', scope: 'worldwide', status: 'live',
+    description: 'Click points along your running route on a map to measure the distance in miles and kilometers, with laps and pace helpers.',
+    directAnswer: 'Click each turn of your route on the map and the tool adds up the straight-line segment distances in miles and kilometers, with per-segment splits, lap totals, and pace from your finish time.',
+    primaryKeyword: 'how far did i run',
+    secondaryKeywords: ['running route distance', 'measure running route', 'run distance calculator', 'map my run distance'],
+    relatedTools: ['mileage-calculator','multi-stop-route-distance','distance-between-places'],
+    requiresMap: true, requiresGeocoding: true, requiresRouting: false, requiresElevation: false,
+    clientOnlyCapable: true, badge: 'New', indexable: true, updatedAt: '2026-12-13',
+  },
+  'mileage-calculator': {
+    slug: 'mileage-calculator', name: 'Mileage Calculator', shortName: 'Mileage',
+    category: 'measurement', scope: 'worldwide', status: 'live',
+    description: 'Measure route mileage on a map by clicking points along roads, trails, or paths. Get total miles, kilometers, laps, and pace or speed.',
+    directAnswer: 'The Mileage Calculator measures the mileage of any route you plot point by point on the map, in miles first with kilometers alongside, plus repeat/lap totals and average pace or speed from elapsed time.',
+    primaryKeyword: 'mileage calculator',
+    secondaryKeywords: ['route mileage', 'measure miles on map', 'distance mileage calculator', 'miles calculator map'],
+    relatedTools: ['how-far-did-i-run','multi-stop-route-distance','distance-between-places'],
+    requiresMap: true, requiresGeocoding: true, requiresRouting: false, requiresElevation: false,
+    clientOnlyCapable: true, badge: 'New', indexable: true, updatedAt: '2026-12-13',
+  },
+  'radius-circle': {
+    slug: 'radius-circle', name: 'Radius Circle', shortName: 'Radius Circle',
+    category: 'measurement', scope: 'worldwide', status: 'live',
+    description: 'Draw a precise radius circle around any point and get its area in square miles and acres, circumference, and diameter. Export GeoJSON or KML.',
+    directAnswer: 'The Radius Circle tool draws a geodesic circle of any radius in miles, kilometers, feet, or meters around a chosen center point, and calculates its area, circumference, and diameter with GeoJSON and KML export.',
+    primaryKeyword: 'radius circle',
+    secondaryKeywords: ['radius circle calculator', 'circle radius area', 'draw circle on map', 'radius area calculator'],
+    relatedTools: ['map-radius','map-area-calculator','find-cities-in-radius'],
+    requiresMap: true, requiresGeocoding: true, requiresRouting: false, requiresElevation: false,
+    clientOnlyCapable: true, badge: 'New', indexable: true, updatedAt: '2026-12-13',
+  },
+  'us-map-maker': {
+    slug: 'us-map-maker', name: 'US Map Maker', shortName: 'US Map Maker',
+    category: 'cartography', scope: 'us-only', status: 'live',
+    description: 'Color US states by category with a custom legend, add a title and state labels, then download your map as PNG or SVG. Free, no sign-up.',
+    directAnswer: 'The US Map Maker lets you click any of the 50 states, DC, and Puerto Rico to color it by category, build a legend, add a title, and download a high-resolution PNG or SVG or share the map by URL.',
+    primaryKeyword: 'us map maker',
+    secondaryKeywords: ['color us map by state', 'usa map maker', 'make a us map', 'state map maker'],
+    relatedTools: ['visited-states-map','color-a-map','map-with-legend-maker','map-with-counties'],
+    requiresMap: false, requiresGeocoding: false, requiresRouting: false, requiresElevation: false,
+    clientOnlyCapable: true, badge: 'New', indexable: true, updatedAt: '2026-12-13',
+  },
+  'visited-states-map': {
+    slug: 'visited-states-map', name: 'Visited States Map', shortName: 'Visited States',
+    category: 'cartography', scope: 'us-only', status: 'live',
+    description: 'Mark the US states you have visited and want to visit, see your count and percentage, then download or share your visited states map.',
+    directAnswer: 'The Visited States Map lets you click each state you have visited or want to visit, tracks your visited count out of 50 states with a percentage, and exports a PNG or SVG or a shareable URL.',
+    primaryKeyword: 'visited states map',
+    secondaryKeywords: ['states i have visited map', 'visited states tracker', 'us states visited map'],
+    relatedTools: ['us-map-maker','color-a-map','what-state-am-i-in'],
+    requiresMap: false, requiresGeocoding: false, requiresRouting: false, requiresElevation: false,
+    clientOnlyCapable: true, badge: 'New', indexable: true, updatedAt: '2026-12-13',
+  },
 };
 
 export const TOOL_CATEGORIES: { id: ToolCategory; label: string; description: string }[] = [
@@ -2106,6 +2174,8 @@ export const IMPLEMENTED_TOOL_SLUGS = new Set([
   'map-with-legend-maker',
   'us-time-zone-map',
   'world-time-zone-map',
+  'zip-code-map', 'how-far-did-i-run', 'mileage-calculator',
+  'radius-circle', 'us-map-maker', 'visited-states-map',
 ]);
 
 export function getAllTools(): ToolRegistryItem[] {

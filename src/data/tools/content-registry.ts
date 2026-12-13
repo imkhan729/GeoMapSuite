@@ -108,6 +108,12 @@ import {
   whatIsMyElevationContent,
   driveTimeMapContent,
 } from './content/location-tools';
+import { zipCodeMapContent } from './content/zip-code-map';
+import { howFarDidIRunContent } from './content/how-far-did-i-run';
+import { mileageCalculatorContent } from './content/mileage-calculator';
+import { radiusCircleContent } from './content/radius-circle';
+import { usMapMakerContent } from './content/us-map-maker';
+import { visitedStatesMapContent } from './content/visited-states-map';
 
 export const TOOL_CONTENT_MAP: Record<string, ToolContent> = {
   // Core Measurement Tools
@@ -211,6 +217,12 @@ export const TOOL_CONTENT_MAP: Record<string, ToolContent> = {
   'map-with-legend-maker': mapWithLegendMakerContent,
   'us-time-zone-map': usTimeZoneMapContent,
   'world-time-zone-map': worldTimeZoneMapContent,
+  'zip-code-map': zipCodeMapContent,
+  'how-far-did-i-run': howFarDidIRunContent,
+  'mileage-calculator': mileageCalculatorContent,
+  'radius-circle': radiusCircleContent,
+  'us-map-maker': usMapMakerContent,
+  'visited-states-map': visitedStatesMapContent,
 };
 
 export const ALIAS_MAP: Record<string, string> = {

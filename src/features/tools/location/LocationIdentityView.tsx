@@ -38,6 +38,8 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
   const [coords, setCoords] = useState<LatLng | null>(null);
   const [addressData, setAddressData] = useState<AddressData | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [latInput, setLatInput] = useState('');
+  const [lngInput, setLngInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [isDetecting, setIsDetecting] = useState(true);
   const [detectError, setDetectError] = useState<string | null>(null);
@@ -138,6 +140,29 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
     executeSearch(searchQuery);
+  };
+
+  const handleManualCoords = (e: React.FormEvent) => {
+    e.preventDefault();
+    const lat = Number(latInput.trim());
+    const lng = Number(lngInput.trim());
+    if (
+      latInput.trim() === '' ||
+      lngInput.trim() === '' ||
+      !Number.isFinite(lat) ||
+      !Number.isFinite(lng) ||
+      lat < -90 ||
+      lat > 90 ||
+      lng < -180 ||
+      lng > 180
+    ) {
+      setDetectError('Enter a valid latitude (-90 to 90) and longitude (-180 to 180), for example 30.2672 and -97.7431 for Austin, TX.');
+      return;
+    }
+    setIsDetecting(false);
+    setDetectError(null);
+    setCoords({ lat, lng });
+    fetchAddress(lat, lng);
   };
 
   const getCountryDisplay = () => {
@@ -285,6 +310,49 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
                 </>
               )}
             </button>
+
+            {/* Manual latitude/longitude entry (no GPS or address needed) */}
+            <div className="mt-4 border-t border-stone-100 pt-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-stone-700 block mb-2">
+                Or Enter Coordinates Manually
+              </span>
+              <div className="flex gap-2">
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  value={latInput}
+                  onChange={(e) => setLatInput(e.target.value)}
+                  placeholder="Latitude, e.g. 30.2672"
+                  aria-label="Latitude"
+                  className="w-full rounded-xl border border-stone-200 px-3 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:border-[#2a6e4e] focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
+                />
+                <input
+                  type="text"
+                  inputMode="decimal"
+                  value={lngInput}
+                  onChange={(e) => setLngInput(e.target.value)}
+                  placeholder="Longitude, e.g. -97.7431"
+                  aria-label="Longitude"
+                  className="w-full rounded-xl border border-stone-200 px-3 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:border-[#2a6e4e] focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
+                />
+                <button
+                  type="button"
+                  onClick={handleManualCoords}
+                  disabled={loading}
+                  className="rounded-xl border border-[#2a6e4e] px-3.5 py-2 text-xs font-semibold text-[#2a6e4e] hover:bg-[#f4f7f4] transition-all shrink-0 cursor-pointer disabled:opacity-50"
+                >
+                  Look Up
+                </button>
+              </div>
+              <p className="mt-2 text-[11px] leading-relaxed text-stone-500">
+                You can also click anywhere on the map or drag the pin. Privacy: your GPS position
+                stays in your browser until a lookup runs — when it does (on page load if you allow
+                location access, or when you search, click the map, or enter coordinates), the
+                coordinates or search text are sent to Photon (photon.komoot.io), the OpenStreetMap
+                geocoding service, to find the matching place. GeoMap Suite does not save your
+                location.
+              </p>
+            </div>
           </form>
 
           {/* Primary Answer Card */}
