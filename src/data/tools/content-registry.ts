@@ -110,6 +110,10 @@ import {
 } from './content/location-tools';
 import { zipCodeMapContent } from './content/zip-code-map';
 import { howFarDidIRunContent } from './content/how-far-did-i-run';
+import { milesToMinutesContent } from './content/miles-to-minutes';
+import { whereAmIContent } from './content/where-am-i';
+import { usStatesMapQuizContent } from './content/us-states-map-quiz';
+import { usStateCapitalsQuizContent } from './content/us-state-capitals-quiz';
 import { mileageCalculatorContent } from './content/mileage-calculator';
 import { radiusCircleContent } from './content/radius-circle';
 import { usMapMakerContent } from './content/us-map-maker';
@@ -219,6 +223,10 @@ export const TOOL_CONTENT_MAP: Record<string, ToolContent> = {
   'world-time-zone-map': worldTimeZoneMapContent,
   'zip-code-map': zipCodeMapContent,
   'how-far-did-i-run': howFarDidIRunContent,
+  'miles-to-minutes': milesToMinutesContent,
+  'where-am-i': whereAmIContent,
+  'us-states-map-quiz': usStatesMapQuizContent,
+  'us-state-capitals-quiz': usStateCapitalsQuizContent,
   'mileage-calculator': mileageCalculatorContent,
   'radius-circle': radiusCircleContent,
   'us-map-maker': usMapMakerContent,
