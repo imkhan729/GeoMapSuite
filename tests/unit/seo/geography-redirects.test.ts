@@ -36,3 +36,28 @@ describe('geography orphan redirects', () => {
     expect(existsSync(path.join(root, 'src/app/geography'))).toBe(false);
   });
 });
+
+describe('/maps/<slug>/ shorthand redirect', () => {
+  // Extract the shorthand rule's regex and test it directly: the region
+  // reference pages are real routes under /maps/ and must NOT be caught
+  // (they previously 301'd to /maps/blank/<slug>/, which 404s).
+  const ruleLine = htaccess
+    .split('\n')
+    .find((line) => line.startsWith('RedirectMatch 301 ^/maps/(?!'));
+  const pattern = ruleLine?.match(/^RedirectMatch 301 (\S+) /)?.[1];
+  const regex = new RegExp(pattern ?? '^$');
+
+  it.each(['/maps/caribbean/', '/maps/caribbean', '/maps/mediterranean-sea/', '/maps/blank/', '/maps/blank/texas/'])(
+    'does not redirect real route %s',
+    (urlPath) => {
+      expect(regex.test(urlPath)).toBe(false);
+    },
+  );
+
+  it.each(['/maps/germany/', '/maps/world', '/maps/texas/'])(
+    'still redirects blank-map shorthand %s',
+    (urlPath) => {
+      expect(regex.test(urlPath)).toBe(true);
+    },
+  );
+});

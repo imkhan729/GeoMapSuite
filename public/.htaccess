@@ -27,9 +27,11 @@ RedirectMatch 301 ^/world-time-zone-map/?$ /tools/world-time-zone-map/
 # Short legacy slugs.
 RedirectMatch 301 ^/my-elevation/?$ /tools/what-is-my-elevation/
 RedirectMatch 301 ^/elevation-profile/?$ /tools/elevation-finder/
-# /maps/<slug>/ shorthand -> canonical blank-map URL (but never /maps/blank/...).
+# /maps/<slug>/ shorthand -> canonical blank-map URL (but never /maps/blank/...
+# or the region reference pages /maps/caribbean/ + /maps/mediterranean-sea/,
+# which are real routes — redirecting them sends users to a 404).
 RedirectMatch 301 ^/maps/?$ /maps/blank/
-RedirectMatch 301 ^/maps/(?!blank(?:/|$))([^/]+)/?$ /maps/blank/$1/
+RedirectMatch 301 ^/maps/(?!blank(?:/|$)|caribbean/?$|mediterranean-sea/?$)([^/]+)/?$ /maps/blank/$1/
 # Renamed tool slugs (mirrors ALIAS_MAP in src/data/tools/content-registry.ts).
 RedirectMatch 301 ^/tools/map-radius-tool/?$ /tools/map-radius/
 RedirectMatch 301 ^/tools/distance-between-two-places/?$ /tools/distance-between-places/
