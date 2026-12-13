@@ -2,7 +2,8 @@ import React from 'react';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getAllStates, getStateBySlug } from '@/data/states/states-registry';
-import { buildCanonicalUrl, buildSeoDescription, buildSeoTitle, SITE_CONFIG } from '@/lib/seo/metadata';
+import { buildCanonicalUrl, buildSeoDescription, buildCountiesSeoTitle, SITE_CONFIG } from '@/lib/seo/metadata';
+import { getNeighborStates } from '../neighbors';
 import { StateCountyDirectoryView } from '../StateCountyDirectoryView';
 
 export async function generateStaticParams() {
@@ -14,9 +15,16 @@ export async function generateMetadata(props: { params: Promise<{ state: string 
   const stateData = getStateBySlug(state);
   if (!stateData) return {};
 
-  const title = buildSeoTitle(`${stateData.name} Counties: Map, List & FIPS`);
+  const isCompleteList = stateData.counties.length >= stateData.countyCount;
+  const title = buildCountiesSeoTitle(stateData.name, stateData.countyCount, isCompleteList);
   const canonical = buildCanonicalUrl(`/states/${stateData.slug}/counties`);
-  const description = buildSeoDescription(`Explore ${stateData.name} counties with a map, complete county list, county seats, and FIPS codes. Find population and area details for each county.`);
+  const description = buildSeoDescription(
+    stateData.countyCount <= 1
+      ? `${stateData.name} is a single county-equivalent with FIPS code ${stateData.fipsCode}001. See its map, population, land area, and capital ${stateData.capital}. Free, no sign-up.`
+      : isCompleteList
+        ? `Complete list of all ${stateData.countyCount} ${stateData.name} counties with county seats, FIPS codes, population, and land area. Search and sort the full table free.`
+        : `Explore ${stateData.counties.length} of ${stateData.countyCount} ${stateData.name} counties with county seats, FIPS codes, population, and land area on a searchable map table.`
+  );
 
   return {
     title,
@@ -51,5 +59,11 @@ export default async function StateCountiesPage(props: { params: Promise<{ state
     notFound();
   }
 
-  return <StateCountyDirectoryView stateData={stateData} isCountiesSubroute={true} />;
+  return (
+    <StateCountyDirectoryView
+      stateData={stateData}
+      isCountiesSubroute={true}
+      neighborStates={getNeighborStates(stateData.slug)}
+    />
+  );
 }

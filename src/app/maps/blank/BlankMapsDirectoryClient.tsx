@@ -153,10 +153,9 @@ export function BlankMapsDirectoryClient({ initialMaps }: BlankMapsDirectoryClie
       {filteredMaps.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
           {filteredMaps.map((mapItem) => (
-            <Link
+            <div
               key={mapItem.slug}
-              href={`/maps/blank/${mapItem.slug}/`}
-              className="group flex flex-col justify-between rounded-3xl border border-navy-200 bg-white p-5 shadow-2xs hover:border-brand-400 hover:shadow-lg transition-all duration-200"
+              className="group relative flex flex-col justify-between rounded-3xl border border-navy-200 bg-white p-5 shadow-2xs hover:border-brand-400 hover:shadow-lg transition-all duration-200"
             >
               <div>
                 {/* Exact Cartographic SVG Visual Thumbnail preview */}
@@ -185,7 +184,9 @@ export function BlankMapsDirectoryClient({ initialMaps }: BlankMapsDirectoryClie
                 </div>
 
                 <h3 className="text-sm font-bold text-navy-950 group-hover:text-brand-600 transition-colors line-clamp-1">
-                  {mapItem.name} Blank Map
+                  <Link href={`/maps/blank/${mapItem.slug}/`} className="after:absolute after:inset-0">
+                    Blank {mapItem.name} Map
+                  </Link>
                 </h3>
                 <p className="text-xs text-navy-600 mt-1.5 line-clamp-2 leading-relaxed">
                   {mapItem.description}
@@ -199,7 +200,7 @@ export function BlankMapsDirectoryClient({ initialMaps }: BlankMapsDirectoryClie
                 </span>
                 <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       ) : (

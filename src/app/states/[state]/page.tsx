@@ -2,7 +2,8 @@ import React from 'react';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getAllStates, getStateBySlug } from '@/data/states/states-registry';
-import { buildCanonicalUrl, buildSeoDescription, buildSeoTitle, SITE_CONFIG } from '@/lib/seo/metadata';
+import { buildCanonicalUrl, buildSeoDescription, buildStateSeoTitle, SITE_CONFIG } from '@/lib/seo/metadata';
+import { getNeighborStates } from './neighbors';
 import { StateCountyDirectoryView } from './StateCountyDirectoryView';
 
 export async function generateStaticParams() {
@@ -14,8 +15,12 @@ export async function generateMetadata(props: { params: Promise<{ state: string 
   const stateData = getStateBySlug(state);
   if (!stateData) return {};
 
-  const title = buildSeoTitle(`${stateData.name} Counties: Map & List`);
-  const description = buildSeoDescription(`Explore ${stateData.name} counties with an interactive county map, county seats, population, and FIPS codes. Browse the complete county list by state.`);
+  const title = buildStateSeoTitle(stateData.name, stateData.countyCount);
+  const description = buildSeoDescription(
+    stateData.countyCount > 1
+      ? `${stateData.name} has ${stateData.countyCount} counties and its capital is ${stateData.capital}. See the state map, county seats, population, land area, and FIPS codes. Free, no sign-up.`
+      : `${stateData.name} facts: capital ${stateData.capital}, population, land area, and FIPS code, with a map and county-equivalent details. Free, no sign-up.`
+  );
   const canonical = buildCanonicalUrl(`/states/${stateData.slug}`);
 
   return {
@@ -50,5 +55,11 @@ export default async function StateDetailPage(props: { params: Promise<{ state: 
     notFound();
   }
 
-  return <StateCountyDirectoryView stateData={stateData} isCountiesSubroute={false} />;
+  return (
+    <StateCountyDirectoryView
+      stateData={stateData}
+      isCountiesSubroute={false}
+      neighborStates={getNeighborStates(stateData.slug)}
+    />
+  );
 }

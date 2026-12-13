@@ -3,12 +3,12 @@ import { Metadata } from 'next';
 import { WorksheetPage, WorksheetGroup } from '@/components/maps/WorksheetPage';
 import { buildCanonicalUrl, SITE_CONFIG } from '@/lib/seo/metadata';
 
-const TITLE = 'World Map Worksheet: Label 195 Countries (Printable Quiz + Answer Key)';
+const TITLE = 'World Map Worksheet: Label 195 Countries + Answer Key';
 
 export const metadata: Metadata = {
-  title: `${TITLE} | ${SITE_CONFIG.name}`,
+  title: TITLE,
   description:
-    'Free printable world map worksheet: label 195 countries (193 UN member states plus Vatican City and Palestine) on a blank outline map, grouped by continent with answer key.',
+    'Free printable world map worksheet: label 195 countries on a blank outline map, grouped by continent, with a full numbered answer key. No sign-up.',
   keywords: [
     'world map worksheet',
     'label the countries worksheet',
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     locale: 'en_US',
     images: [{ url: 'https://geomapsuite.com/og-image.png', width: 1200, height: 630, alt: 'GeoMap Suite — Free Map Tools & Printable Blank Maps' }],
-    title: `${TITLE} | ${SITE_CONFIG.name}`,
+    title: TITLE,
     description:
       'Label 195 countries on a printable blank world map, grouped by continent, with a full numbered answer key.',
     url: buildCanonicalUrl('/maps/blank/world/worksheet'),

@@ -24,12 +24,24 @@ import {
 interface Props {
   stateData: StateInfo;
   isCountiesSubroute?: boolean;
+  neighborStates?: { slug: string; name: string; countyCount: number }[];
+}
+
+/** Parse a population string; null when the source row has no data. */
+function parsePopulation(population: string): number | null {
+  const value = parseInt((population ?? '').replace(/,/g, ''), 10);
+  return Number.isFinite(value) && value > 0 ? value : null;
+}
+
+/** Display helper: empty source values render as an em dash. */
+function displayValue(value: string | undefined): string {
+  return value && value.trim() ? value : '—';
 }
 
 type SortField = 'name' | 'population' | 'areaSqMi' | 'fips' | 'seat';
 type SortOrder = 'asc' | 'desc';
 
-export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false }: Props) {
+export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false, neighborStates = [] }: Props) {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortField, setSortField] = useState<SortField>('population');
   const [sortOrder, setSortOrder] = useState<SortOrder>('desc');
@@ -41,8 +53,8 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
       if (!q) return true;
       return (
         c.name.toLowerCase().includes(q) ||
-        c.seat.toLowerCase().includes(q) ||
-        c.fips.includes(q)
+        (c.seat ?? '').toLowerCase().includes(q) ||
+        (c.fips ?? '').includes(q)
       );
     });
 
@@ -51,15 +63,24 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
       if (sortField === 'name') {
         comp = a.name.localeCompare(b.name);
       } else if (sortField === 'seat') {
-        comp = a.seat.localeCompare(b.seat);
+        comp = (a.seat ?? '').localeCompare(b.seat ?? '');
       } else if (sortField === 'fips') {
-        comp = a.fips.localeCompare(b.fips);
+        comp = (a.fips ?? '').localeCompare(b.fips ?? '');
       } else if (sortField === 'population') {
-        const numA = parseInt(a.population.replace(/,/g, ''), 10) || 0;
-        const numB = parseInt(b.population.replace(/,/g, ''), 10) || 0;
-        comp = numA - numB;
+        const numA = parsePopulation(a.population);
+        const numB = parsePopulation(b.population);
+        // Rows without population data always sort last.
+        if (numA === null && numB === null) comp = 0;
+        else if (numA === null) return 1;
+        else if (numB === null) return -1;
+        else comp = numA - numB;
       } else if (sortField === 'areaSqMi') {
-        comp = a.areaSqMi - b.areaSqMi;
+        const areaA = a.areaSqMi > 0 ? a.areaSqMi : null;
+        const areaB = b.areaSqMi > 0 ? b.areaSqMi : null;
+        if (areaA === null && areaB === null) comp = 0;
+        else if (areaA === null) return 1;
+        else if (areaB === null) return -1;
+        else comp = areaA - areaB;
       }
       return sortOrder === 'asc' ? comp : -comp;
     });
@@ -76,25 +97,29 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
     }
   };
 
+  // Largest/smallest are computed only from rows that carry data, so
+  // rows with empty population/area never win by defaulting to zero.
+  const countiesWithPopulation = useMemo(
+    () => stateData.counties.filter((c) => parsePopulation(c.population) !== null),
+    [stateData.counties]
+  );
   const largestByPop = useMemo(() => {
-    return [...stateData.counties].sort((a, b) => {
-      const numA = parseInt(a.population.replace(/,/g, ''), 10) || 0;
-      const numB = parseInt(b.population.replace(/,/g, ''), 10) || 0;
-      return numB - numA;
-    })[0];
-  }, [stateData.counties]);
+    return [...countiesWithPopulation].sort(
+      (a, b) => (parsePopulation(b.population) ?? 0) - (parsePopulation(a.population) ?? 0)
+    )[0];
+  }, [countiesWithPopulation]);
 
   const largestByArea = useMemo(() => {
-    return [...stateData.counties].sort((a, b) => b.areaSqMi - a.areaSqMi)[0];
+    return stateData.counties
+      .filter((c) => c.areaSqMi > 0)
+      .sort((a, b) => b.areaSqMi - a.areaSqMi)[0];
   }, [stateData.counties]);
 
   const smallestByPop = useMemo(() => {
-    return [...stateData.counties].sort((a, b) => {
-      const numA = parseInt(a.population.replace(/,/g, ''), 10) || 0;
-      const numB = parseInt(b.population.replace(/,/g, ''), 10) || 0;
-      return numA - numB;
-    })[0];
-  }, [stateData.counties]);
+    return [...countiesWithPopulation].sort(
+      (a, b) => (parsePopulation(a.population) ?? 0) - (parsePopulation(b.population) ?? 0)
+    )[0];
+  }, [countiesWithPopulation]);
 
   const faqs = [
     {
@@ -104,7 +129,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
     {
       q: `What is the largest county in ${stateData.name} by population?`,
       a: largestByPop
-        ? `${largestByPop.name} is the most populous county in ${stateData.name} with approximately ${largestByPop.population} residents. Its county seat is ${largestByPop.seat}.`
+        ? `${largestByPop.name} is the most populous county in ${stateData.name} with approximately ${largestByPop.population} residents.${largestByPop.seat ? ` Its county seat is ${largestByPop.seat}.` : ''}`
         : `Information based on official US Census Bureau population benchmarks.`,
     },
     {
@@ -144,9 +169,26 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
         { label: stateData.name },
       ];
 
+  const isCompleteList = stateData.counties.length >= stateData.countyCount;
   const pageTitle = isCountiesSubroute
-    ? `${stateData.name} Counties Directory & Interactive Map`
-    : `${stateData.name} Counties, Demographics & Geography`;
+    ? stateData.countyCount <= 1
+      ? `${stateData.name}: County-Equivalent, Map & FIPS`
+      : isCompleteList
+        ? `All ${stateData.countyCount} ${stateData.name} Counties: List, Map, Seats & FIPS`
+        : `${stateData.name} Counties: List, Map, Seats & FIPS`
+    : stateData.countyCount <= 1
+      ? `${stateData.name} Map: Facts, Capital & FIPS Code`
+      : `${stateData.name} Map: Counties, Cities & Facts (${stateData.countyCount} Counties)`;
+
+  // 40–60 word answer-first summary, differentiated by route and
+  // honest about list completeness while county data is completed.
+  const answerFirst = isCountiesSubroute
+    ? stateData.countyCount <= 1
+      ? `${stateData.name} is a single county-equivalent, with capital ${stateData.capital}, about ${stateData.population} residents, and ${stateData.landAreaSqMiles.toLocaleString('en-US')} square miles of land. This page gives its FIPS code, population, and land area, and links to a printable blank map with its boundary outline for lessons and reference.`
+      : `There are ${stateData.countyCount} counties in ${stateData.name}. The ${isCompleteList ? 'complete list' : `list of ${stateData.counties.length} of them`} below gives every county name with its county seat, five-digit FIPS code, population, and land area in square miles. Search by county, seat, or FIPS code, sort any column, or download a printable blank ${stateData.name} map with county outlines for lessons and reference.`
+    : stateData.countyCount <= 1
+      ? `${stateData.name} is a single county-equivalent, its capital is ${stateData.capital}, and about ${stateData.population} people live across ${stateData.landAreaSqMiles.toLocaleString('en-US')} square miles. This page covers its FIPS code, population, and land area, and links to a printable blank map with its boundary outline for lessons, study, and quick reference.`
+      : `${stateData.name} has ${stateData.countyCount} counties, its capital is ${stateData.capital}, and about ${stateData.population} people live across ${stateData.landAreaSqMiles.toLocaleString('en-US')} square miles. This page ${isCompleteList ? 'maps every county' : `lists ${stateData.counties.length} of its counties`} with county seats, FIPS codes, population, and land area, and links to a printable blank ${stateData.name} map. Use the searchable table below to compare counties or find a county seat fast.`;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-10">
@@ -181,6 +223,23 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
         }}
       />
 
+      {/* FAQPage schema: exactly the Q&A rendered in the FAQ section below */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            inLanguage: 'en-US',
+            mainEntity: faqs.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          }),
+        }}
+      />
+
       <Breadcrumbs items={breadcrumbs} />
 
       {/* Header Section */}
@@ -202,14 +261,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
         </h1>
 
         <p className="text-sm leading-relaxed text-[#54524b] max-w-4xl">
-          Complete guide to all{' '}
-          <strong>
-            {stateData.countyCount} {stateData.countyCount === 1 ? 'county-equivalent' : 'counties'}
-          </strong>{' '}
-          in{' '}
-          <strong>{stateData.name} ({stateData.postalCode})</strong>. Explore 2024 US Census
-          population estimates, county seats, FIPS codes, land areas, and interactive mapping
-          tools powered by GeoMap Suite.
+          {answerFirst}
         </p>
         <p className="text-xs text-[#737067]">
           Prepared by the{' '}
@@ -274,7 +326,11 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
               {isCountiesSubroute ? 'State Overview' : 'County Directory'}
             </div>
             <div className="text-sm font-semibold text-[#1a1a18] mt-0.5">
-              {isCountiesSubroute ? `${stateData.name} State Page` : `${stateData.name} Counties`}
+              {isCountiesSubroute
+                ? `${stateData.name} map, counties, cities & facts`
+                : isCompleteList && stateData.countyCount > 1
+                  ? `All ${stateData.countyCount} ${stateData.name} counties — list, seats & FIPS`
+                  : `${stateData.name} counties — list, seats & FIPS`}
             </div>
           </div>
           <Table className="h-5 w-5 text-[#737067] group-hover:text-[#2a6e4e] transition-all" />
@@ -289,7 +345,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
               Printable Outlines
             </div>
             <div className="text-sm font-semibold text-[#1a1a18] mt-0.5">
-              Blank {stateData.name} Map
+              Blank {stateData.name} map with county outlines (PDF/SVG/PNG)
             </div>
           </div>
           <Download className="h-5 w-5 text-[#737067] group-hover:text-[#2a6e4e] group-hover:translate-y-0.5 transition-all" />
@@ -335,7 +391,9 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
               <span>{stateData.name} County Breakdown</span>
             </h2>
             <p className="text-xs text-[#737067] mt-1">
-              Showing {filteredAndSortedCounties.length} of {stateData.counties.length} documented counties and seats.
+              Showing {filteredAndSortedCounties.length} of {stateData.countyCount}{' '}
+              {stateData.countyCount === 1 ? 'county-equivalent' : 'counties'}
+              {searchQuery.trim() ? ' matching your search' : ''}.
             </p>
           </div>
 
@@ -418,16 +476,16 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
                       {c.name}
                     </td>
                     <td className="px-4 py-3 font-mono text-xs text-[#737067]">
-                      {c.fips}
+                      {displayValue(c.fips)}
                     </td>
                     <td className="px-4 py-3 text-[#1a1a18]">
-                      {c.seat}
+                      {displayValue(c.seat)}
                     </td>
                     <td className="px-4 py-3 font-mono text-[#2a6e4e] font-semibold">
-                      {c.population}
+                      {displayValue(c.population)}
                     </td>
                     <td className="px-4 py-3 font-mono">
-                      {c.areaSqMi.toLocaleString('en-US')} sq mi
+                      {c.areaSqMi > 0 ? `${c.areaSqMi.toLocaleString('en-US')} sq mi` : '—'}
                     </td>
                     <td className="px-4 py-3 text-right">
                       <Link
@@ -506,6 +564,28 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
       </div>
 
       <AdSlot variant="native" />
+
+      {/* Neighboring states: contextual internal links */}
+      {neighborStates.length > 0 && (
+        <div className="space-y-3">
+          <h2 className="text-2xl font-serif font-bold text-[#1a1a18]">
+            Neighboring states
+          </h2>
+          <ul className="flex flex-wrap gap-2">
+            {neighborStates.map((neighbor) => (
+              <li key={neighbor.slug}>
+                <Link
+                  href={`/states/${neighbor.slug}/counties/`}
+                  className="inline-flex rounded-full border border-[#e8e6e1] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#2a6e4e] hover:border-[#2a6e4e] transition-colors"
+                >
+                  {neighbor.name} counties: list, seats &amp; FIPS ({neighbor.countyCount}{' '}
+                  {neighbor.countyCount === 1 ? 'county-equivalent' : 'counties'})
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {/* Frequently Asked Questions */}
       <div className="space-y-4">

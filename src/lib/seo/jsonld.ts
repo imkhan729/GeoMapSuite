@@ -80,6 +80,9 @@ export function generateToolJsonLd(tool: ToolRegistryItem) {
       priceCurrency: 'USD',
     },
     browserRequirements: 'Requires JavaScript. HTML5 Canvas / WebGL capable modern browser.',
+    // Machine-readable freshness, matching the visible "Last Reviewed"
+    // date source (registry updatedAt; coordinator keeps it honest).
+    ...(tool.updatedAt ? { dateModified: tool.updatedAt } : {}),
     author: organizationJsonLd(),
     creator: organizationJsonLd(),
     publisher: organizationJsonLd(),
@@ -128,6 +131,46 @@ export interface FaqJsonLdOptions {
  * Templated FAQs (blank maps, states, glossary, generated tool FAQs)
  * must not emit FAQPage schema.
  */
+/**
+ * Template FAQ questions injected by the tool content registry's
+ * minimum-FAQ enforcement (and its generic fallback content). These
+ * are rendered on the page but are not page-specific, so they must
+ * not be emitted as FAQPage schema (Dec 10 anti-template-spam rule).
+ */
+const TEMPLATE_FAQ_QUESTION_PATTERNS: RegExp[] = [
+  /^how do i use the .+ online\?$/i,
+  /^how accurate are the results calculated by the .+\?$/i,
+  /^can i export or download data from the .+\?$/i,
+  /^is the .+ free for commercial and professional use\?$/i,
+  /^is the .+ completely free to use\?$/i,
+  /^does geomap suite (?:store or log|save or track) my (?:location|personal location) data\?$/i,
+  /^what coordinate datum and precision does the .+ use\?$/i,
+  /^can i export or download data calculated by the .+\?$/i,
+];
+
+/**
+ * Select the genuinely page-specific FAQs from a rendered FAQ list,
+ * dropping registry-injected template questions. The returned Q&A are
+ * exact copies of the rendered items, in rendered order.
+ */
+export function selectPageSpecificFaqs(
+  faqs: { question: string; answer: string }[],
+  toolName?: string
+): { question: string; answer: string }[] {
+  // The generic fallback content's lead FAQ is exactly this question.
+  const fallbackLead = toolName
+    ? `what is the ${toolName.toLowerCase()}?`
+    : null;
+  return faqs.filter((f) => {
+    const question = f.question.trim();
+    if (!question || !f.answer.trim()) return false;
+    if (fallbackLead && question.toLowerCase() === fallbackLead) return false;
+    return !TEMPLATE_FAQ_QUESTION_PATTERNS.some((pattern) =>
+      pattern.test(question)
+    );
+  });
+}
+
 export function generateFaqJsonLd(
   faqs: { question: string; answer: string }[],
   options: FaqJsonLdOptions = {}

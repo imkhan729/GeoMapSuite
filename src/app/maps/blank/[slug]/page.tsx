@@ -5,7 +5,7 @@ import { notFound, permanentRedirect } from 'next/navigation';
 import { getAllBlankMaps, getBlankMapBySlug } from '@/data/maps/blank-maps-registry';
 import { BlankMapViewer } from '@/features/maps/BlankMapViewer';
 import { MapFaqAccordion } from '@/components/maps/MapFaqAccordion';
-import { buildCanonicalUrl, buildSeoDescription, SITE_CONFIG } from '@/lib/seo/metadata';
+import { buildCanonicalUrl, buildBlankMapSeoTitle, buildBlankMapSeoDescription, blankMapUnitsPhrase, withDefiniteArticle, SITE_CONFIG } from '@/lib/seo/metadata';
 import { AmazonRecommendations } from '@/components/common/AmazonRecommendations';
 import { AdSlot } from '@/components/common/AdSlot';
 import { PrintButton } from '@/components/maps/PrintButton';
@@ -33,6 +33,88 @@ function pageTopic(mapItem: BlankMapEntry): string {
   return `Blank ${mapItem.name} Map: Printable Outline (PDF, SVG, PNG)`;
 }
 
+
+/** Parent continent / country map slug for a region, when one exists. */
+const REGION_PARENT_SLUG: Record<string, string> = {
+  Europe: 'europe',
+  Asia: 'asia',
+  Africa: 'africa',
+  'North America': 'north-america',
+  'South America': 'south-america',
+  Oceania: 'oceania',
+  'United States': 'united-states',
+};
+
+/**
+ * Neighbor / same-region blank maps for internal linking. Real
+ * neighbors (from borderingEntities) come first, then the parent
+ * continent/country map, then same-region maps in a deterministic
+ * rotation keyed by this page's slug — so long-tail country pages
+ * receive links instead of the same first 8 registry entries.
+ */
+function relatedBlankMaps(mapItem: BlankMapEntry): BlankMapEntry[] {
+  const all = getAllBlankMaps();
+  const byName = new Map(all.map((m) => [m.name.toLowerCase(), m]));
+  const picked: BlankMapEntry[] = [];
+  const seen = new Set<string>([mapItem.slug]);
+  const add = (m: BlankMapEntry | undefined) => {
+    if (m && !seen.has(m.slug)) {
+      seen.add(m.slug);
+      picked.push(m);
+    }
+  };
+
+  for (const entity of mapItem.facts.borderingEntities ?? []) {
+    add(byName.get(entity.replace(/\s*\([^)]*\)\s*$/, '').trim().toLowerCase()));
+  }
+  const parentSlug = REGION_PARENT_SLUG[mapItem.region];
+  if (parentSlug) add(all.find((m) => m.slug === parentSlug));
+  if (mapItem.category === 'continent') {
+    add(all.find((m) => m.slug === 'world'));
+  }
+
+  let hash = 0;
+  for (const ch of mapItem.slug) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0;
+  const fillFrom = (pool: BlankMapEntry[]) => {
+    if (pool.length === 0) return;
+    const start = hash % pool.length;
+    for (let i = 0; i < pool.length && picked.length < 12; i++) {
+      add(pool[(start + i) % pool.length]);
+    }
+  };
+  const bySlug = (a: BlankMapEntry, b: BlankMapEntry) =>
+    a.slug.localeCompare(b.slug);
+  if (mapItem.slug === 'world') {
+    fillFrom(all.filter((m) => m.category === 'continent').sort(bySlug));
+  }
+  // Same region first, then same category, each in slug rotation.
+  fillFrom(
+    all
+      .filter((m) => m.slug !== mapItem.slug && m.region === mapItem.region)
+      .sort(bySlug)
+  );
+  fillFrom(
+    all
+      .filter((m) => m.slug !== mapItem.slug && m.category === mapItem.category)
+      .sort(bySlug)
+  );
+  return picked.slice(0, 12);
+}
+
+/** 40–60 word answer-first summary rendered under the H1. */
+function answerFirstParagraph(mapItem: BlankMapEntry): string {
+  const place = withDefiniteArticle(mapItem.name);
+  const units =
+    mapItem.slug === 'united-states'
+      ? 'all 50 states and Washington, DC'
+      : mapItem.slug === 'world'
+        ? '195 countries'
+        : mapItem.slug === 'district-of-columbia'
+          ? 'Washington, DC'
+          : `${mapItem.adminUnitsCount} ${mapItem.adminUnitsName}`;
+  return `A blank map of ${place} shows ${units} as unlabeled outlines you can print or edit for free. Download blank, labeled, colored, or city versions in PDF, SVG, or PNG — no sign-up and no watermark. The files are public domain (CC0), so they work for lessons, quizzes, presentations, and commercial projects.`;
+}
+
 export async function generateStaticParams() {
   return getAllBlankMaps().map((m) => ({ slug: m.slug }));
 }
@@ -42,8 +124,9 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const mapItem = getBlankMapBySlug(slug);
   if (!mapItem) return {};
 
-  const title = `${pageTopic(mapItem)} | ${SITE_CONFIG.name}`;
-  const description = buildSeoDescription(`Download a free printable blank map of ${mapItem.name} with ${unitsPhrase(mapItem)}. Choose blank, labeled, colored, or city versions in PDF, SVG, or PNG for lessons, study, and printing.`);
+  // No brand suffix: it pushed the format hook into SERP truncation.
+  const title = buildBlankMapSeoTitle(mapItem);
+  const description = buildBlankMapSeoDescription(mapItem);
   const canonical = buildCanonicalUrl(`/maps/blank/${mapItem.slug}`);
 
   return {
@@ -69,7 +152,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
           url: `${SITE_CONFIG.domain}/og-image.png`,
           width: 1200,
           height: 630,
-          alt: `Blank Map of ${mapItem.name}`,
+          alt: `Blank Map of ${withDefiniteArticle(mapItem.name)}`,
         },
       ],
     },
@@ -77,7 +160,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
       images: ['https://geomapsuite.com/og-image.png'],
       card: 'summary_large_image',
       title,
-      description: `Free printable blank map of ${mapItem.name} — ${unitsPhrase(mapItem)}. PDF, SVG, and PNG downloads.`,
+      description: `Free printable blank map of ${withDefiniteArticle(mapItem.name)} — ${blankMapUnitsPhrase(mapItem)}. PDF, SVG, and PNG downloads. No sign-up.`,
     },
   };
 }
@@ -95,9 +178,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
     permanentRedirect(`/maps/blank/${mapItem.slug}/`);
   }
 
-  const relatedMaps = getAllBlankMaps()
-    .filter((m) => m.slug !== mapItem.slug && (m.category === mapItem.category || m.region === mapItem.region))
-    .slice(0, 8);
+  const relatedMaps = relatedBlankMaps(mapItem);
 
   const subType = mapItem.adminUnitsName.split(' ')[0] || 'Subdivisions';
   const density = (mapItem.areaSqKm > 0 ? (parseFloat(mapItem.population) * (mapItem.population.includes('Million') ? 1000000 : mapItem.population.includes('Billion') ? 1000000000 : 1)) / mapItem.areaSqKm : 0);
@@ -112,7 +193,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
   // Comprehensive People Also Ask style FAQ list
   const generalFaqs = [
     {
-      q: `Is the blank map of ${mapItem.name} really free?`,
+      q: `Is the blank map of ${withDefiniteArticle(mapItem.name)} really free?`,
       a: `Yes. Every variant — blank, labeled, colored, and with cities — is 100% free to download in SVG, PNG, and PDF. No signup, no watermark, and no attribution required. The map is released into the public domain under CC0.`,
     },
     {
@@ -198,8 +279,8 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
       },
       {
         '@type': 'ImageObject',
-        'name': `Blank Map of ${mapItem.name}`,
-        'description': `Free printable blank map of ${mapItem.name} — ${unitsPhrase(mapItem)}. PDF, SVG, and PNG downloads. Public domain.`,
+        'name': `Blank Map of ${withDefiniteArticle(mapItem.name)}`,
+        'description': `Free printable blank map of ${withDefiniteArticle(mapItem.name)} — ${unitsPhrase(mapItem)}. PDF, SVG, and PNG downloads. Public domain.`,
         'contentUrl': `${SITE_CONFIG.domain}/maps/blank/${mapItem.slug}.svg`,
         'encodingFormat': 'image/svg+xml',
         'license': 'https://creativecommons.org/publicdomain/zero/1.0/',
@@ -271,7 +352,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
           {pageTopic(mapItem)}
         </h1>
         <p className="text-[#6b6860] text-sm sm:text-base leading-relaxed max-w-3xl">
-          Free printable {mapItem.name} map with {unitsPhrase(mapItem)}. Four variants — blank, labeled, colored, and with cities. Download as PDF, SVG, or PNG. Public domain (CC0).
+          {answerFirstParagraph(mapItem)}
         </p>
         <p className="text-xs text-[#6b6860]">
           Prepared by the{' '}
@@ -280,6 +361,23 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
           </Link>
           .
         </p>
+        {mapItem.category === 'us-state' && mapItem.adminUnitsCount > 1 && (
+          <p className="print-hidden text-sm">
+            <Link
+              href={`/states/${mapItem.slug}/counties/`}
+              className="font-semibold text-[#2a6e4e] hover:underline"
+            >
+              All {mapItem.adminUnitsCount} {mapItem.name} counties — list, county seats &amp; FIPS codes →
+            </Link>
+            {' · '}
+            <Link
+              href="/tools/what-county-am-i-in/"
+              className="font-semibold text-[#2a6e4e] hover:underline"
+            >
+              What county am I in?
+            </Link>
+          </p>
+        )}
         {(mapItem.slug === 'united-states' || mapItem.slug === 'world') && (
           <p className="print-hidden text-sm">
             <Link
@@ -363,10 +461,10 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
         {/* 1. About */}
         <section id="about" className="space-y-3.5 max-w-[760px]">
           <h2 className="font-serif text-2xl font-semibold text-[#1a1a18] tracking-tight">
-            About this blank map of {mapItem.name}
+            About this blank map of {withDefiniteArticle(mapItem.name)}
           </h2>
           <p className="text-sm sm:text-base text-[#5c5a55] leading-relaxed">
-            This is a free, high-resolution blank outline map of {mapItem.name}, showing {unitsPhrase(mapItem)}. It is rendered fresh from public-domain boundary data (US Census Bureau via us-atlas or Natural Earth 1:50m) and exported as clean vector paths — no watermark, no signup, and no attribution required.
+            This is a free, high-resolution blank outline map of {withDefiniteArticle(mapItem.name)}, showing {unitsPhrase(mapItem)}. It is rendered fresh from public-domain boundary data (US Census Bureau via us-atlas or Natural Earth 1:50m) and exported as clean vector paths — no watermark, no signup, and no attribution required.
           </p>
           <p className="text-sm sm:text-base text-[#5c5a55] leading-relaxed">
             {mapItem.name} is home to approximately {mapItem.population} and covers {(mapItem.areaSqKm * 0.386102).toLocaleString('en-US', { maximumFractionDigits: 0 })} mi² ({mapItem.areaSqKm.toLocaleString('en-US')} km²). {mapItem.capital && `The capital is ${mapItem.capital}.`}
@@ -510,7 +608,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
         {/* 4. Common Uses */}
         <section id="uses" className="space-y-4 max-w-[760px]">
           <h2 className="font-serif text-2xl font-semibold text-[#1a1a18] tracking-tight">
-            What people use blank maps of {mapItem.name} for
+            What people use blank maps of {withDefiniteArticle(mapItem.name)} for
           </h2>
 
           <div className="space-y-4 text-sm text-[#5c5a55] leading-relaxed">
@@ -519,7 +617,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
                 K-12 and university teaching
               </h3>
               <p>
-                Geography, history, and social studies instructors use blank maps of {mapItem.name} for quizzes (&ldquo;label the {subType.toLowerCase()}&rdquo;), homework worksheets, and unit-assessment answer keys. The blank/labeled pair ensures the questions and solutions line up identically.
+                Geography, history, and social studies instructors use blank maps of {withDefiniteArticle(mapItem.name)} for quizzes (&ldquo;label the {subType.toLowerCase()}&rdquo;), homework worksheets, and unit-assessment answer keys. The blank/labeled pair ensures the questions and solutions line up identically.
               </p>
             </div>
 
@@ -555,7 +653,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
                 Travel scrapbooks and bucket lists
               </h3>
               <p>
-                Travelers print a blank map of {mapItem.name} and shade each region as they visit. By the end of a trip, you have a personalized physical keepsake without subscriptions.
+                Travelers print a blank map of {withDefiniteArticle(mapItem.name)} and shade each region as they visit. By the end of a trip, you have a personalized physical keepsake without subscriptions.
               </p>
             </div>
           </div>
@@ -701,7 +799,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
         {relatedMaps.length > 0 && (
           <section id="related" className="space-y-4 pt-4 border-t border-[#e0ddd6]">
             <h2 className="font-serif text-2xl font-semibold text-[#1a1a18] tracking-tight">
-              Related blank maps
+              Neighboring and related blank maps
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
               {relatedMaps.map((rel) => (
@@ -723,7 +821,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
                       {rel.category.replace('-', ' ')}
                     </span>
                     <span className="text-xs font-semibold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors line-clamp-1">
-                      {rel.name}
+                      Blank {rel.name} map
                     </span>
                   </div>
                 </Link>

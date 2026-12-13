@@ -4,12 +4,12 @@ import { getAllStates } from '@/data/states/states-registry';
 import { WorksheetPage, WorksheetGroup } from '@/components/maps/WorksheetPage';
 import { buildCanonicalUrl, SITE_CONFIG } from '@/lib/seo/metadata';
 
-const TITLE = 'US States Map Worksheet: Label the 50 States (Printable Quiz + Answer Key)';
+const TITLE = 'US States Worksheet: Label 50 States + Answer Key';
 
 export const metadata: Metadata = {
-  title: `${TITLE} | ${SITE_CONFIG.name}`,
+  title: TITLE,
   description:
-    'Free printable US map worksheet: label all 50 states plus Washington, DC on a blank outline map. Numbered quiz grouped by region with a full answer key and capitals.',
+    'Free printable US states worksheet: label all 50 states plus Washington, DC on a blank map. Numbered quiz by region with answer key and capitals.',
   keywords: [
     'us states map worksheet',
     'label the 50 states worksheet',
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     locale: 'en_US',
     images: [{ url: 'https://geomapsuite.com/og-image.png', width: 1200, height: 630, alt: 'GeoMap Suite — Free Map Tools & Printable Blank Maps' }],
-    title: `${TITLE} | ${SITE_CONFIG.name}`,
+    title: TITLE,
     description:
       'Label all 50 states plus Washington, DC on a printable blank US map. Numbered quiz with answer key and state capitals.',
     url: buildCanonicalUrl('/maps/blank/united-states/worksheet'),

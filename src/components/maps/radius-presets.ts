@@ -20,7 +20,7 @@ export const RADIUS_PRESETS: RadiusPreset[] = [
     radius: 5,
     unit: 'miles',
     unitLabel: 'miles',
-    title: '5 Mile Radius Map: Draw a 5-Mile Circle Around Any Address',
+    title: '5 Mile Radius Map — Draw a 5-Mile Circle',
     h1: '5 Mile Radius Map',
     description:
       'Draw a 5-mile radius circle around any address or point on the map. See the 10-mile diameter, 78.5 sq mi area, and what falls inside your local catchment.',
@@ -67,7 +67,7 @@ export const RADIUS_PRESETS: RadiusPreset[] = [
     radius: 10,
     unit: 'miles',
     unitLabel: 'miles',
-    title: '10 Mile Radius Map: Draw a 10-Mile Circle Around Any Address',
+    title: '10 Mile Radius Map — Draw a 10-Mile Circle',
     h1: '10 Mile Radius Map',
     description:
       'Draw a 10-mile radius circle around any address or point. See the 20-mile diameter, 314 sq mi area, and plan commuting, delivery, and service coverage.',
@@ -114,7 +114,7 @@ export const RADIUS_PRESETS: RadiusPreset[] = [
     radius: 25,
     unit: 'miles',
     unitLabel: 'miles',
-    title: '25 Mile Radius Map: Draw a 25-Mile Circle Around Any Address',
+    title: '25 Mile Radius Map — Draw a 25-Mile Circle',
     h1: '25 Mile Radius Map',
     description:
       'Draw a 25-mile radius circle around any address or city. See the 50-mile diameter and 1,964 sq mi area for regional coverage, sales territories, and day trips.',
@@ -161,7 +161,7 @@ export const RADIUS_PRESETS: RadiusPreset[] = [
     radius: 50,
     unit: 'miles',
     unitLabel: 'miles',
-    title: '50 Mile Radius Map: Draw a 50-Mile Circle Around Any City',
+    title: '50 Mile Radius Map — Draw a 50-Mile Circle',
     h1: '50 Mile Radius Map',
     description:
       'Draw a 50-mile radius circle around any city or address. See the 100-mile diameter and 7,854 sq mi area for metro regions, logistics, and market coverage.',
@@ -208,7 +208,7 @@ export const RADIUS_PRESETS: RadiusPreset[] = [
     radius: 100,
     unit: 'miles',
     unitLabel: 'miles',
-    title: '100 Mile Radius Map: Draw a 100-Mile Circle Around Any City',
+    title: '100 Mile Radius Map — Draw a 100-Mile Circle',
     h1: '100 Mile Radius Map',
     description:
       'Draw a 100-mile radius circle around any city or point. See the 200-mile diameter and 31,416 sq mi area for regional planning, travel range, and coverage analysis.',
@@ -255,7 +255,7 @@ export const RADIUS_PRESETS: RadiusPreset[] = [
     radius: 10,
     unit: 'kilometers',
     unitLabel: 'km',
-    title: 'Kilometer Radius Map: Draw a km Circle Around Any Address',
+    title: 'Kilometer Radius Map — Draw a km Circle',
     h1: 'Kilometer Radius Map',
     description:
       'Draw a radius circle in kilometers around any address — 1, 5, 10, 25, 50, or 100 km presets with diameter, area, and mile conversions.',
