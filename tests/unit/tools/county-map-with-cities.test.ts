@@ -20,8 +20,13 @@ describe('County Map with Cities Engine', () => {
       expect(c.stateName.length).toBeGreaterThan(0);
       expect(c.statePostalCode.length).toBe(2);
       expect(c.populationNumber).toBeGreaterThan(0);
-      expect(c.cities.length).toBeGreaterThanOrEqual(1);
-      expect(c.cities.some((city) => city.isCountySeat)).toBe(true);
+      // 9 Alaska census areas have no county seat/government.
+      if (c.seat === 'None (census area)') {
+        expect(c.cities.some((city) => city.isCountySeat)).toBe(false);
+      } else {
+        expect(c.cities.length).toBeGreaterThanOrEqual(1);
+        expect(c.cities.some((city) => city.isCountySeat)).toBe(true);
+      }
     });
   });
 

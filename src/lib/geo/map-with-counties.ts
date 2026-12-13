@@ -122,6 +122,8 @@ export function enrichCountyInfo(county: CountyInfo, state: StateInfo): Detailed
 
   return {
     ...county,
+    // 9 Alaska census areas have no county seat/government.
+    seat: county.seat || 'None (census area)',
     stateSlug: state.slug,
     stateName: state.name,
     statePostalCode: state.postalCode,

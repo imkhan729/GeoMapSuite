@@ -93,7 +93,7 @@ export function buildCountyWithCitiesRecord(
   });
 
   // If county seat isn't in matching cities, add county seat as standard city anchor
-  if (!matchingCities.some((c) => c.name.toLowerCase() === county.seat.toLowerCase())) {
+  if (county.seat && !matchingCities.some((c) => c.name.toLowerCase() === county.seat.toLowerCase())) {
     const seatLat = matchingCities.length > 0 ? matchingCities[0].lat : stateCoord.lat + (Math.random() * 0.2 - 0.1);
     const seatLng = matchingCities.length > 0 ? matchingCities[0].lng : stateCoord.lng + (Math.random() * 0.2 - 0.1);
     const estimatedSeatPop = Math.min(popNumber, Math.max(5000, Math.round(popNumber * 0.25)));
@@ -123,7 +123,7 @@ export function buildCountyWithCitiesRecord(
     stateName: state.name,
     statePostalCode: state.postalCode,
     fullFips,
-    seat: county.seat,
+    seat: county.seat || 'None (census area)',
     population: county.population,
     populationNumber: popNumber,
     areaSqMi,
@@ -195,7 +195,7 @@ export function searchCountiesWithCities(
   const clean = query.trim().toLowerCase();
   const all = getAllCountiesWithCities();
 
-  return all.filter((item) => {
+  const matches = all.filter((item) => {
     if (stateFilter !== 'all' && item.stateSlug !== stateFilter) {
       return false;
     }
@@ -208,6 +208,12 @@ export function searchCountiesWithCities(
       item.fullFips.includes(clean) ||
       item.cities.some((c) => c.name.toLowerCase().includes(clean))
     );
+  });
+  // Exact county-name matches first, then most populous (e.g. Cook County IL before MN).
+  return matches.sort((a, b) => {
+    const aExact = a.name.toLowerCase() === clean || a.name.toLowerCase() === `${clean} county` ? 0 : 1;
+    const bExact = b.name.toLowerCase() === clean || b.name.toLowerCase() === `${clean} county` ? 0 : 1;
+    return aExact - bExact || b.populationNumber - a.populationNumber;
   });
 }
 
