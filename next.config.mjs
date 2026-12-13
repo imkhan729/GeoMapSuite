@@ -7,6 +7,11 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  experimental: {
+    // Multiple root layouts ((site) + (embed)) need app/global-not-found.tsx
+    // to keep the branded 404 for unmatched URLs.
+    globalNotFound: true,
+  },
 };
 
 export default nextConfig;

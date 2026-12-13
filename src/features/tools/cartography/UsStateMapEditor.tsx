@@ -73,7 +73,14 @@ export function buildUsMapExportSvg(state: UsMapShareState): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 ${height}" width="960" height="${height}"><rect width="960" height="${height}" fill="#ffffff"/><text x="480" y="34" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="bold" fill="#1c1917">${escapeXml(state.title)}</text><g transform="translate(0,44)">${paths}${labels}</g>${legendRows}<text x="936" y="${height - 14}" text-anchor="end" font-family="Arial, sans-serif" font-size="12" fill="#78716c">Made with GeoMap Suite</text></svg>`;
 }
 
-export function UsStateMapEditor({ variant }: { variant: UsMapEditorVariant }) {
+export function UsStateMapEditor({
+  variant,
+  embed = false,
+}: {
+  variant: UsMapEditorVariant;
+  /** Compact iframe layout: map + paint legend only, no page chrome. */
+  embed?: boolean;
+}) {
   const defaults = DEFAULTS[variant];
   const [state, setState] = useState<UsMapShareState>(defaults);
   const [activeCategory, setActiveCategory] = useState(0);
@@ -195,6 +202,132 @@ export function UsStateMapEditor({ variant }: { variant: UsMapEditorVariant }) {
     [variant, state.assignments]
   );
   const coloredCount = Object.keys(state.assignments).length;
+
+  const mapSvg = (
+    <svg
+      viewBox={US_MAP_VIEW_BOX}
+      className="h-auto w-full"
+      role="group"
+      aria-label={`${state.title} — click a state to color it`}
+    >
+      {US_STATE_PATHS.map((s) => {
+        const idx = state.assignments[s.code];
+        const fill = idx === undefined ? UNASSIGNED_FILL : state.categories[idx]?.color || UNASSIGNED_FILL;
+        return (
+          <path
+            key={s.code}
+            d={s.d}
+            fill={fill}
+            stroke={STROKE}
+            strokeWidth={0.8}
+            tabIndex={0}
+            role="button"
+            aria-label={`${s.name}${idx === undefined ? ', not colored' : `, ${state.categories[idx]?.label}`}. Activate to ${eraser ? 'clear' : 'paint'}.`}
+            className="cursor-pointer outline-none transition-opacity hover:opacity-80 focus:opacity-80"
+            onClick={() => applyToState(s.code)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                applyToState(s.code);
+              }
+            }}
+          >
+            <title>{s.name}</title>
+          </path>
+        );
+      })}
+      {state.showLabels &&
+        US_STATE_PATHS.map((s) => (
+          <text
+            key={`label-${s.code}`}
+            x={s.labelX}
+            y={s.labelY}
+            textAnchor="middle"
+            fontSize={11}
+            fontWeight="bold"
+            fill="#292524"
+            pointerEvents="none"
+          >
+            {s.code}
+          </text>
+        ))}
+    </svg>
+  );
+
+  if (embed) {
+    return (
+      <div className="space-y-2 p-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h1 className="text-base font-extrabold text-stone-900">{state.title}</h1>
+          {variant === 'visited' && (
+            <span className="text-xs font-semibold text-[#2a6e4e]">
+              {visitedCount} of 50 states visited ({((visitedCount / 50) * 100).toFixed(0)}%)
+            </span>
+          )}
+        </div>
+        {mapSvg}
+        <div className="flex flex-wrap items-center gap-1.5">
+          {state.categories.map((cat, i) => {
+            const count = US_STATE_PATHS.filter((s) => state.assignments[s.code] === i).length;
+            const isActive = !eraser && activeCategory === i;
+            return (
+              <button
+                key={i}
+                type="button"
+                onClick={() => {
+                  setActiveCategory(i);
+                  setEraser(false);
+                }}
+                aria-pressed={isActive}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+                  isActive
+                    ? 'border-[#2a6e4e] bg-[#f4f7f4] text-stone-900'
+                    : 'border-stone-200 text-stone-600 hover:border-[#2a6e4e]'
+                }`}
+              >
+                <span
+                  className="h-3 w-3 rounded-sm border border-stone-300"
+                  style={{ backgroundColor: cat.color }}
+                />
+                {cat.label} ({count})
+              </button>
+            );
+          })}
+          <button
+            type="button"
+            onClick={() => setEraser((prev) => !prev)}
+            aria-pressed={eraser}
+            className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold cursor-pointer ${
+              eraser
+                ? 'border-[#2a6e4e] bg-[#2a6e4e] text-white'
+                : 'border-stone-200 text-stone-600 hover:border-[#2a6e4e]'
+            }`}
+          >
+            <Eraser className="h-3 w-3" /> Eraser
+          </button>
+          <span className="ml-auto flex gap-1.5">
+            <button
+              type="button"
+              onClick={downloadPng}
+              className="inline-flex items-center gap-1 rounded-full border border-stone-200 px-2.5 py-1 text-[11px] font-semibold text-stone-700 hover:border-[#2a6e4e] cursor-pointer"
+            >
+              <Download className="h-3 w-3" /> PNG
+            </button>
+            <button
+              type="button"
+              onClick={reset}
+              className="inline-flex items-center gap-1 rounded-full border border-stone-200 px-2.5 py-1 text-[11px] font-semibold text-stone-700 hover:border-[#2a6e4e] cursor-pointer"
+            >
+              <RotateCcw className="h-3 w-3" /> Reset
+            </button>
+          </span>
+        </div>
+        <p className="text-[11px] text-stone-500">
+          Click a state to paint it. Alaska, Hawaii and Puerto Rico are insets, not to scale.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
@@ -409,54 +542,7 @@ export function UsStateMapEditor({ variant }: { variant: UsMapEditorVariant }) {
         <div className="lg:col-span-8">
           <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs">
             <h2 className="mb-2 text-center text-lg font-extrabold text-stone-900">{state.title}</h2>
-            <svg
-              viewBox={US_MAP_VIEW_BOX}
-              className="h-auto w-full"
-              role="group"
-              aria-label={`${state.title} — click a state to color it`}
-            >
-              {US_STATE_PATHS.map((s) => {
-                const idx = state.assignments[s.code];
-                const fill = idx === undefined ? UNASSIGNED_FILL : state.categories[idx]?.color || UNASSIGNED_FILL;
-                return (
-                  <path
-                    key={s.code}
-                    d={s.d}
-                    fill={fill}
-                    stroke={STROKE}
-                    strokeWidth={0.8}
-                    tabIndex={0}
-                    role="button"
-                    aria-label={`${s.name}${idx === undefined ? ', not colored' : `, ${state.categories[idx]?.label}`}. Activate to ${eraser ? 'clear' : 'paint'}.`}
-                    className="cursor-pointer outline-none transition-opacity hover:opacity-80 focus:opacity-80"
-                    onClick={() => applyToState(s.code)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        applyToState(s.code);
-                      }
-                    }}
-                  >
-                    <title>{s.name}</title>
-                  </path>
-                );
-              })}
-              {state.showLabels &&
-                US_STATE_PATHS.map((s) => (
-                  <text
-                    key={`label-${s.code}`}
-                    x={s.labelX}
-                    y={s.labelY}
-                    textAnchor="middle"
-                    fontSize={11}
-                    fontWeight="bold"
-                    fill="#292524"
-                    pointerEvents="none"
-                  >
-                    {s.code}
-                  </text>
-                ))}
-            </svg>
+            {mapSvg}
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-stone-100 pt-3 text-xs text-stone-700">
               {state.categories.map((cat, i) => (
                 <span key={i} className="inline-flex items-center gap-1.5">

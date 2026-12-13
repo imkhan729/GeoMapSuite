@@ -9,6 +9,7 @@ import { buildCanonicalUrl, buildBlankMapSeoTitle, buildBlankMapSeoDescription, 
 import { AmazonRecommendations } from '@/components/common/AmazonRecommendations';
 import { AdSlot } from '@/components/common/AdSlot';
 import { PrintButton } from '@/components/maps/PrintButton';
+import { EmbedCodeBox } from '@/components/tools/EmbedCodeBox';
 import type { BlankMapEntry } from '@/data/maps/blank-maps-registry';
 
 /** Human phrase for the subdivisions shown, with fact-checked special cases. */
@@ -443,6 +444,13 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
       <section className="space-y-4">
         <BlankMapViewer mapItem={mapItem} />
       </section>
+
+      {mapItem.slug === 'united-states' && (
+        <EmbedCodeBox
+          slug="blank-us-map"
+          note="The map artwork is public domain (CC0), so attribution is requested, not licence-required."
+        />
+      )}
 
       <AdSlot variant="banner300x250" />
 

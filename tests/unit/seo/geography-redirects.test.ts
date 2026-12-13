@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 const root = path.resolve(__dirname, '../../..');
 const htaccess = readFileSync(path.join(root, 'public/.htaccess'), 'utf8');
-const sitemapSource = readFileSync(path.join(root, 'src/app/sitemap.ts'), 'utf8');
+const sitemapSource = readFileSync(path.join(root, 'src/app/(site)/sitemap.ts'), 'utf8');
 
 const GEOGRAPHY_SLUGS = [
   'equator',

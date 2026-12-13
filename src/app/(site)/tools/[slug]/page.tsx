@@ -12,6 +12,7 @@ import { FaqSection } from '@/components/tools/FaqSection';
 import { AdSlot } from '@/components/common/AdSlot';
 import { RelatedTools } from '@/components/tools/RelatedTools';
 import { RelatedGuides } from '@/components/tools/RelatedGuides';
+import { EmbedCodeBox } from '@/components/tools/EmbedCodeBox';
 import { ToolStartTracker } from '@/components/tools/ToolStartTracker';
 import { getRelatedGuides } from '@/data/guides/related-guides';
 import { getToolContent, ALIAS_MAP } from '@/data/tools/content-registry';
@@ -229,6 +230,19 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
       <div id="tool" className="rounded-3xl border border-[#e8e6e1] bg-white p-4 sm:p-6 shadow-xs scroll-mt-20">
         {renderToolComponent(tool.slug)}
       </div>
+
+      {tool.slug === 'visited-states-map' && (
+        <EmbedCodeBox
+          slug="visited-states-map"
+          note="Tip: paint your states, click Copy Share Link in the tool, then copy the embed code — your colored map carries into the embed."
+        />
+      )}
+      {tool.slug === 'radius-circle' && (
+        <EmbedCodeBox
+          slug="radius-circle"
+          note="The embed opens at the center and radius currently shown above."
+        />
+      )}
 
       <AdSlot variant="responsive" />
 

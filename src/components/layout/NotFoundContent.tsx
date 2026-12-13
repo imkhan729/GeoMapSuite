@@ -1,8 +1,8 @@
 import React from 'react';
 import Link from 'next/link';
-import { Compass, Search, Layers, Home } from 'lucide-react';
+import { Compass, Layers, Home } from 'lucide-react';
 
-export default function NotFound() {
+export function NotFoundContent() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6 lg:px-8">
       <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-100 text-brand-700 mb-6">

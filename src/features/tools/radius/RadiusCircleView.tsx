@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { Search, MapPin, Loader2, Download } from 'lucide-react';
@@ -13,6 +13,7 @@ import {
   radiusToMeters,
   calculateRadiusCircleStats,
 } from '@/lib/geo/radius-circle';
+import { parseRadiusParams } from '@/lib/embed';
 
 const MapLibreView = dynamic(
   () => import('@/components/map/MapLibreView').then((m) => m.MapLibreView),
@@ -33,7 +34,7 @@ function formatNumber(value: number, digits: number = 2): string {
   });
 }
 
-export function RadiusCircleView() {
+export function RadiusCircleView({ embed = false }: { embed?: boolean }) {
   const [center, setCenter] = useState<{ lat: number; lng: number }>({ lat: 39.8283, lng: -98.5795 });
   const [radiusValue, setRadiusValue] = useState('5');
   const [unit, setUnit] = useState<RadiusUnit>('miles');
@@ -42,6 +43,37 @@ export function RadiusCircleView() {
   const [lngInput, setLngInput] = useState('');
   const [isSearching, setIsSearching] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  // State via URL params (?lat=&lng=&radius=&unit=) so embeds and shared
+  // links open configured; changes sync back into the URL (no analytics).
+  const syncArmed = useRef(false);
+  const syncRuns = useRef(0);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (['lat', 'lng', 'radius', 'unit'].some((k) => params.has(k))) {
+      const parsed = parseRadiusParams(params, {
+        center: { lat: 39.8283, lng: -98.5795 },
+        radiusValue: '5',
+        unit: 'miles',
+      });
+      setCenter(parsed.center);
+      setRadiusValue(parsed.radiusValue);
+      setUnit(parsed.unit);
+    }
+    syncArmed.current = true;
+  }, []);
+
+  useEffect(() => {
+    if (!syncArmed.current) return;
+    syncRuns.current += 1;
+    if (syncRuns.current === 1) return; // mount run: don't rewrite the URL yet
+    const params = new URLSearchParams(window.location.search);
+    params.set('lat', center.lat.toFixed(5));
+    params.set('lng', center.lng.toFixed(5));
+    params.set('radius', radiusValue);
+    params.set('unit', unit);
+    window.history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`);
+  }, [center, radiusValue, unit]);
 
   const radiusMeters = radiusToMeters(Number(radiusValue), unit);
   const stats = useMemo(() => calculateRadiusCircleStats(radiusMeters), [radiusMeters]);
@@ -109,6 +141,72 @@ export function RadiusCircleView() {
       },
     },
   ];
+
+  if (embed) {
+    return (
+      <div className="space-y-2 p-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <h1 className="text-base font-extrabold text-stone-900">Radius Circle Map</h1>
+          <span className="ml-auto flex items-center gap-1.5">
+            <label htmlFor="embed-radius-value" className="text-[11px] font-semibold text-stone-600">
+              Radius
+            </label>
+            <input
+              id="embed-radius-value"
+              type="number"
+              min="0"
+              step="any"
+              value={radiusValue}
+              onChange={(e) => setRadiusValue(e.target.value)}
+              className="w-20 rounded-lg border border-stone-200 px-2 py-1 text-xs text-stone-900 focus:border-[#2a6e4e] focus:outline-none"
+            />
+            <select
+              value={unit}
+              onChange={(e) => setUnit(e.target.value as RadiusUnit)}
+              aria-label="Radius unit"
+              className="rounded-lg border border-stone-200 bg-white px-1.5 py-1 text-xs text-stone-900 focus:border-[#2a6e4e] focus:outline-none"
+            >
+              {(Object.keys(UNIT_LABELS) as RadiusUnit[]).map((u) => (
+                <option key={u} value={u}>
+                  {UNIT_LABELS[u]}
+                </option>
+              ))}
+            </select>
+          </span>
+        </div>
+        <MapLibreView
+          center={[center.lat, center.lng]}
+          zoom={mapZoom}
+          markers={[{ id: 'radius-center', lat: center.lat, lng: center.lng, title: 'Circle center', draggable: true }]}
+          shapes={
+            circle.length
+              ? [
+                  {
+                    id: 'radius-circle',
+                    type: 'Polygon' as const,
+                    coordinates: [circle],
+                    color: '#2a6e4e',
+                    fillColor: '#2a6e4e',
+                    fillOpacity: 0.18,
+                    lineWidth: 2.5,
+                  },
+                ]
+              : []
+          }
+          onMapClick={(lat, lng) => setCenter({ lat, lng })}
+          onMarkerDragEnd={(_id, lat, lng) => setCenter({ lat, lng })}
+          height="300px"
+        />
+        <p className="text-[11px] leading-relaxed text-stone-600">
+          Center {center.lat.toFixed(5)}°, {center.lng.toFixed(5)}° · Area{' '}
+          <strong className="text-stone-900">{formatNumber(stats.areaSqMiles)} sq mi</strong> (
+          {formatNumber(stats.areaAcres, 0)} acres · {formatNumber(stats.areaSqKm)} km²) ·
+          Diameter {formatNumber(stats.diameterMiles)} mi. Click the map or drag the pin to move
+          the center.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-6">
