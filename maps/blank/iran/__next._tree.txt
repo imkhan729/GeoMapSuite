@@ -1,5 +1,5 @@
 :HL["/_next/static/chunks/0jw4y-hyp15lu.css","style"]
-:HL["/_next/static/chunks/3ivmfbi-ijwf2.css","style"]
+:HL["/_next/static/chunks/2-2jc0yrx6jkb.css","style"]
 :HL["/_next/static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/maps/blank/pakistan.svg","image"]
 :HL["/maps/blank/iraq.svg","image"]
@@ -13,4 +13,4 @@
 :HL["/maps/blank/south-korea.svg","image"]
 :HL["/maps/blank/thailand.svg","image"]
 :HL["/maps/blank/united-arab-emirates.svg","image"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4112,"slots":{"children":{"name":"maps","param":null,"prefetchHints":4160,"slots":{"children":{"name":"blank","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"iran","siblings":["united-states","world"]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}}}},"staleTime":300,"buildId":"BuN2e9sIVWXfk8vc3WKHP"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"(site)","param":null,"prefetchHints":4144,"slots":{"children":{"name":"maps","param":null,"prefetchHints":4160,"slots":{"children":{"name":"blank","param":null,"prefetchHints":4192,"slots":{"children":{"name":"slug","param":{"type":"d","key":"iran","siblings":["united-states","world"]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}}}}}},"staleTime":300,"buildId":"fU6J-RQm403srBmslOPsN"}
