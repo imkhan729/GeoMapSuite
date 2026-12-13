@@ -61,3 +61,84 @@ describe('/maps/<slug>/ shorthand redirect', () => {
     },
   );
 });
+
+describe('backlink intent-alias redirects', () => {
+  // Parse every RedirectMatch rule in file order and simulate Apache
+  // mod_alias first-match behaviour against the actual regexes.
+  const rules = htaccess
+    .split('\n')
+    .filter((line) => line.startsWith('RedirectMatch 301 '))
+    .map((line) => {
+      const [, , pattern, target] = line.split(' ');
+      return { pattern, target, regex: new RegExp(pattern) };
+    });
+
+  const resolve = (urlPath: string): string | null => {
+    for (const rule of rules) {
+      const match = urlPath.match(rule.regex);
+      if (match) {
+        return rule.target.replace(/\$(\d)/g, (_, n) => match[Number(n)] ?? '');
+      }
+    }
+    return null;
+  };
+
+  const ALIASES: ReadonlyArray<readonly [string, string]> = [
+    ['/maps/mediterranean/', '/maps/mediterranean-sea/'],
+    ['/tools/what-is-my-zip-code/', '/tools/what-zip-code-am-i-in/'],
+    ['/what-is-my-zip-code/', '/tools/what-zip-code-am-i-in/'],
+    ['/tools/zip-code-finder/', '/tools/what-zip-code-am-i-in/'],
+    ['/zip-code-map/', '/tools/zip-code-map/'],
+    ['/what-county-am-i-in/', '/tools/what-county-am-i-in/'],
+    ['/where-am-i/', '/tools/where-am-i/'],
+    ['/tools/halfway-point/', '/tools/midpoint-calculator/'],
+    ['/halfway-point/', '/tools/midpoint-calculator/'],
+    ['/miles-to-minutes/', '/tools/miles-to-minutes/'],
+    ['/us-map-maker/', '/tools/us-map-maker/'],
+    ['/visited-states-map/', '/tools/visited-states-map/'],
+    ['/radius-map/', '/tools/map-radius/'],
+    ['/tools/radius-map/', '/tools/map-radius/'],
+    ['/distance-calculator/', '/tools/distance-between-places/'],
+    ['/tools/distance-calculator/', '/tools/distance-between-places/'],
+    ['/elevation/', '/tools/what-is-my-elevation/'],
+    ['/time-zone-map/', '/tools/us-time-zone-map/'],
+    ['/caribbean-map/', '/maps/caribbean/'],
+    ['/pennsylvania-county-map/', '/states/pennsylvania/counties/'],
+    ['/tools/state-capitals-quiz/', '/tools/us-state-capitals-quiz/'],
+    ['/tools/us-states-quiz/', '/tools/us-states-map-quiz/'],
+    ['/worksheets/', '/maps/blank/'],
+  ];
+
+  it('has exactly 23 intent-alias rules', () => {
+    expect(ALIASES).toHaveLength(23);
+    for (const [source] of ALIASES) {
+      const escaped = source.replace(/\//g, '\\/');
+      expect(htaccess).toMatch(new RegExp(`^RedirectMatch 301 \\^${escaped}\\?\\$ `, 'm'));
+    }
+  });
+
+  it.each(ALIASES)('301s %s -> %s (with and without trailing slash)', (source, target) => {
+    expect(resolve(source)).toBe(target);
+    expect(resolve(source.replace(/\/$/, ''))).toBe(target);
+  });
+
+  it.each(ALIASES)('target of %s is final: no chain, no homepage redirect', (_source, target) => {
+    expect(target).not.toBe('/');
+    expect(resolve(target)).toBeNull();
+  });
+
+  it('places /maps/mediterranean/ before the /maps/<slug>/ shorthand rule', () => {
+    const aliasIndex = htaccess.indexOf('RedirectMatch 301 ^/maps/mediterranean/?$');
+    const shorthandIndex = htaccess.indexOf('RedirectMatch 301 ^/maps/(?!');
+    expect(aliasIndex).toBeGreaterThan(-1);
+    expect(shorthandIndex).toBeGreaterThan(aliasIndex);
+  });
+
+  it('does not catch real routes near the aliases', () => {
+    expect(resolve('/maps/caribbean/')).toBeNull();
+    expect(resolve('/maps/mediterranean-sea/')).toBeNull();
+    expect(resolve('/worksheets/europe-map/')).toBeNull();
+    expect(resolve('/tools/where-am-i/')).toBeNull();
+    expect(resolve('/maps/germany/')).toBe('/maps/blank/germany/');
+  });
+});
