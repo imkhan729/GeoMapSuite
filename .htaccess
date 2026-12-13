@@ -27,6 +27,37 @@ RedirectMatch 301 ^/world-time-zone-map/?$ /tools/world-time-zone-map/
 # Short legacy slugs.
 RedirectMatch 301 ^/my-elevation/?$ /tools/what-is-my-elevation/
 RedirectMatch 301 ^/elevation-profile/?$ /tools/elevation-finder/
+# Intent aliases (competitor-style / guessed / linkable URLs that currently
+# 404) -> closest live canonical page. Anchored exact matches, no chains,
+# no homepage redirects. NOTE: /maps/mediterranean/ must stay ABOVE the
+# /maps/<slug>/ shorthand rule below, which would otherwise send it to
+# /maps/blank/mediterranean/ (404).
+RedirectMatch 301 ^/maps/mediterranean/?$ /maps/mediterranean-sea/
+RedirectMatch 301 ^/tools/what-is-my-zip-code/?$ /tools/what-zip-code-am-i-in/
+RedirectMatch 301 ^/what-is-my-zip-code/?$ /tools/what-zip-code-am-i-in/
+RedirectMatch 301 ^/tools/zip-code-finder/?$ /tools/what-zip-code-am-i-in/
+RedirectMatch 301 ^/zip-code-map/?$ /tools/zip-code-map/
+RedirectMatch 301 ^/what-county-am-i-in/?$ /tools/what-county-am-i-in/
+RedirectMatch 301 ^/where-am-i/?$ /tools/where-am-i/
+RedirectMatch 301 ^/tools/halfway-point/?$ /tools/midpoint-calculator/
+RedirectMatch 301 ^/halfway-point/?$ /tools/midpoint-calculator/
+RedirectMatch 301 ^/miles-to-minutes/?$ /tools/miles-to-minutes/
+RedirectMatch 301 ^/us-map-maker/?$ /tools/us-map-maker/
+RedirectMatch 301 ^/visited-states-map/?$ /tools/visited-states-map/
+RedirectMatch 301 ^/radius-map/?$ /tools/map-radius/
+RedirectMatch 301 ^/tools/radius-map/?$ /tools/map-radius/
+RedirectMatch 301 ^/distance-calculator/?$ /tools/distance-between-places/
+RedirectMatch 301 ^/tools/distance-calculator/?$ /tools/distance-between-places/
+RedirectMatch 301 ^/elevation/?$ /tools/what-is-my-elevation/
+RedirectMatch 301 ^/time-zone-map/?$ /tools/us-time-zone-map/
+RedirectMatch 301 ^/caribbean-map/?$ /maps/caribbean/
+RedirectMatch 301 ^/pennsylvania-county-map/?$ /states/pennsylvania/counties/
+RedirectMatch 301 ^/tools/state-capitals-quiz/?$ /tools/us-state-capitals-quiz/
+RedirectMatch 301 ^/tools/us-states-quiz/?$ /tools/us-states-map-quiz/
+# /worksheets/ has no hub page yet (directory 403); send to blank-map hub.
+# Real worksheet pages (/worksheets/europe-map/ etc.) are unaffected:
+# anchored exact match only.
+RedirectMatch 301 ^/worksheets/?$ /maps/blank/
 # /maps/<slug>/ shorthand -> canonical blank-map URL (but never /maps/blank/...
 # or the region reference pages /maps/caribbean/ + /maps/mediterranean-sea/,
 # which are real routes — redirecting them sends users to a 404).
