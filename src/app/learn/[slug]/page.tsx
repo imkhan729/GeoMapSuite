@@ -6,6 +6,7 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { AdSlot } from '@/components/common/AdSlot';
 import { buildCanonicalUrl, buildSeoDescription, buildSeoTitle, SITE_CONFIG } from '@/lib/seo/metadata';
 import { Ruler, Compass, FileCode, MapPin, Sun, ArrowRight, BookOpen, Layers, CheckCircle2 } from 'lucide-react';
+import { getAllGlossaryTerms } from '@/data/glossary/glossary-registry';
 
 interface PillarData {
   slug: string;
@@ -429,6 +430,30 @@ export default async function PillarHubPage(props: { params: Promise<{ slug: str
     notFound();
   }
 
+  // Related pillars: KML-cluster pillars interlink, then shared tools/guides.
+  const isKmlPillar = pillar.slug.includes('kml');
+  const relatedPillars = Object.values(PILLARS)
+    .filter((other) => other.slug !== pillar.slug)
+    .map((other) => ({
+      pillar: other,
+      score:
+        (isKmlPillar && other.slug.includes('kml') ? 3 : 0) +
+        other.featuredTools.filter((t) => pillar.featuredTools.some((own) => own.slug === t.slug)).length * 2 +
+        other.featuredGuides.filter((g) => pillar.featuredGuides.some((own) => own.slug === g.slug)).length * 2,
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((entry) => entry.pillar);
+
+  // Link a key definition to its glossary page when one exists.
+  const glossaryBySlug = new Map(getAllGlossaryTerms().map((term) => [term.slug, term]));
+  const glossarySlugFor = (term: string): string | null => {
+    const slug = term.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    if (glossaryBySlug.has(slug)) return slug;
+    const base = slug.split('-')[0];
+    return base.length >= 3 && glossaryBySlug.has(base) ? base : null;
+  };
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-8">
       <Breadcrumbs
@@ -475,7 +500,15 @@ export default async function PillarHubPage(props: { params: Promise<{ slug: str
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {pillar.keyDefinitions.map((item) => (
             <div key={item.term} className="rounded-xl border border-navy-200 p-4 space-y-1">
-              <h3 className="text-sm font-bold text-navy-900">{item.term}</h3>
+              <h3 className="text-sm font-bold text-navy-900">
+                {glossarySlugFor(item.term) ? (
+                  <Link href={`/glossary/${glossarySlugFor(item.term)}/`} className="hover:text-brand-600 underline decoration-navy-300 underline-offset-2">
+                    {item.term}
+                  </Link>
+                ) : (
+                  item.term
+                )}
+              </h3>
               <p className="text-xs text-navy-700 leading-relaxed">{item.def}</p>
             </div>
           ))}
@@ -494,23 +527,73 @@ export default async function PillarHubPage(props: { params: Promise<{ slug: str
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {pillar.featuredTools.map((tool) => (
-            <Link
+            <div
               key={tool.slug}
-              href={`/tools/${tool.slug}`}
-              className="rounded-2xl border border-navy-200 bg-white p-5 shadow-xs hover:border-brand-500 hover:shadow-sm transition-all group"
+              className="relative rounded-2xl border border-navy-200 bg-white p-5 shadow-xs hover:border-brand-500 hover:shadow-sm transition-all group"
             >
               <h3 className="text-sm font-bold text-navy-900 group-hover:text-brand-600 transition-colors">
-                {tool.name}
+                <Link href={`/tools/${tool.slug}/`} className="after:absolute after:inset-0">
+                  {tool.name}
+                </Link>
               </h3>
               <p className="text-xs text-navy-600 mt-1.5 leading-relaxed">{tool.desc}</p>
               <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-brand-600">
                 <span>Launch Tool</span>
                 <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       </section>
+
+      {/* Featured Guides (data existed but was never rendered) */}
+      {pillar.featuredGuides.length > 0 && (
+        <section className="space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-bold text-navy-900">Step-by-Step Guides</h2>
+            <Link href="/guides" className="text-xs font-semibold text-brand-600 hover:text-brand-700 flex items-center gap-1">
+              View All Guides <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {pillar.featuredGuides.map((guide) => (
+              <div
+                key={guide.slug}
+                className="relative rounded-2xl border border-navy-200 bg-white p-5 shadow-xs hover:border-brand-500 hover:shadow-sm transition-all"
+              >
+                <h3 className="text-sm font-bold text-navy-900 leading-snug">
+                  <Link href={`/guides/${guide.slug}/`} className="after:absolute after:inset-0">
+                    {guide.title}
+                  </Link>
+                </h3>
+                <p className="text-xs text-navy-600 mt-1.5">{guide.readTime}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Related learning pillars */}
+      {relatedPillars.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-xl font-bold text-navy-900">Related Learning Guides</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {relatedPillars.map((related) => (
+              <div
+                key={related.slug}
+                className="relative rounded-2xl border border-navy-200 bg-white p-5 shadow-xs hover:border-brand-500 hover:shadow-sm transition-all"
+              >
+                <h3 className="text-sm font-bold text-navy-900 leading-snug">
+                  <Link href={`/learn/${related.slug}/`} className="after:absolute after:inset-0">
+                    {related.title}
+                  </Link>
+                </h3>
+                <p className="text-xs text-navy-600 mt-1.5 leading-relaxed">{related.subtitle}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Source References */}
       <section className="rounded-2xl bg-navy-50 p-6 border border-navy-200 space-y-3">

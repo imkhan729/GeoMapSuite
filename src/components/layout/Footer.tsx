@@ -225,8 +225,23 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Descriptive state/county links (county pages otherwise only
+            linked from the /states/ hub) */}
+        <nav aria-label="US counties by state" className="mt-10 border-t border-[#e8e6e1] pt-6 text-sm text-[#54524b]">
+          <span className="font-serif font-semibold text-[#1a1a18]">US counties by state:</span>{' '}
+          <Link href="/states/texas/counties/" className="hover:text-[#2a6e4e] transition-colors">Texas counties list &amp; FIPS</Link>
+          {' · '}
+          <Link href="/states/california/counties/" className="hover:text-[#2a6e4e] transition-colors">California counties list &amp; FIPS</Link>
+          {' · '}
+          <Link href="/states/florida/counties/" className="hover:text-[#2a6e4e] transition-colors">Florida counties list &amp; FIPS</Link>
+          {' · '}
+          <Link href="/states/new-york/counties/" className="hover:text-[#2a6e4e] transition-colors">New York counties list &amp; FIPS</Link>
+          {' · '}
+          <Link href="/states/" className="font-medium text-[#2a6e4e] hover:underline">All 50 states + DC county lists</Link>
+        </nav>
+
         {/* Bottom Attribution Bar */}
-        <div className="mt-10 border-t border-[#e8e6e1] pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#8a8880] gap-3">
+        <div className="mt-6 border-t border-[#e8e6e1] pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#8a8880] gap-3">
           <p>© {currentYear} GeoMap Suite. Data: US Census Bureau · Natural Earth · OpenStreetMap · Copernicus GLO-90 DEM.</p>
           <div className="flex items-center gap-4">
             <Link href="/data-sources/" className="hover:text-[#2a6e4e] transition-colors">

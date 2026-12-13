@@ -149,15 +149,16 @@ export function ToolsDirectoryClient({ sections }: ToolsDirectoryClientProps) {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {section.tools.map((tool) => (
-              <Link
+              <div
                 key={tool.href}
-                href={tool.href}
-                className="group flex flex-col justify-between p-5 bg-white border border-[#e8e6e1] rounded-xl no-underline transition-all hover:border-[#7c6a4f]/70 hover:shadow-md hover:-translate-y-0.5"
+                className="group relative flex flex-col justify-between p-5 bg-white border border-[#e8e6e1] rounded-xl transition-all hover:border-[#7c6a4f]/70 hover:shadow-md hover:-translate-y-0.5"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-2">
                     <span className="text-[15px] font-medium text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors">
-                      {tool.name}
+                      <Link href={tool.href} className="after:absolute after:inset-0">
+                        {tool.name}
+                      </Link>
                     </span>
                     {tool.scope === 'us-only' ? (
                       <span className="text-[11px] font-medium px-2 py-0.5 bg-[#E6F1FB] text-[#185FA5] rounded whitespace-nowrap">
@@ -178,7 +179,7 @@ export function ToolsDirectoryClient({ sections }: ToolsDirectoryClientProps) {
                   <span>Open tool</span>
                   <ChevronRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         </section>

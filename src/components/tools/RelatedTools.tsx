@@ -24,10 +24,9 @@ export function RelatedTools({ toolSlugs }: { toolSlugs: string[] }) {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {tools.map((tool) => (
-          <Link
+          <div
             key={tool!.slug}
-            href={`/tools/${tool!.slug}/`}
-            className="group flex flex-col justify-between rounded-2xl border border-[#e8e6e1] bg-white p-5 transition-all hover:border-[#2a6e4e] hover:shadow-md"
+            className="group relative flex flex-col justify-between rounded-2xl border border-[#e8e6e1] bg-white p-5 transition-all hover:border-[#2a6e4e] hover:shadow-md"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">
@@ -42,7 +41,9 @@ export function RelatedTools({ toolSlugs }: { toolSlugs: string[] }) {
               </div>
               <div>
                 <h4 className="text-sm font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors leading-snug">
-                  {tool!.name}
+                  <Link href={`/tools/${tool!.slug}/`} className="after:absolute after:inset-0">
+                    {tool!.name}
+                  </Link>
                 </h4>
                 <p className="text-xs text-[#6b6860] mt-1.5 line-clamp-2 leading-relaxed">
                   {tool!.description}
@@ -53,7 +54,7 @@ export function RelatedTools({ toolSlugs }: { toolSlugs: string[] }) {
               <span>Open tool</span>
               <ArrowRight className="h-3 w-3 ml-1" />
             </div>
-          </Link>
+          </div>
         ))}
       </div>
     </section>

@@ -7,10 +7,13 @@ import { getAllTools, TOOL_CATEGORIES } from '@/lib/tools/registry';
 import { AdSlot } from '@/components/common/AdSlot';
 import { generateFaqJsonLd, generateBreadcrumbJsonLd } from '@/lib/seo/jsonld';
 
-export const metadata: Metadata = {
-  title: 'Free Map Tools: Radius, Distance & GPS | GeoMap Suite',
-  description:
-    'Find free map tools for radius circles, distance, land area, GPS coordinates, elevation, county lookup, and KML or GPX files. No account required.',
+export function generateMetadata(): Metadata {
+  const count = getAllTools().length;
+  const title = `${count} Free Map Tools: Radius, Distance & GPS | ${SITE_CONFIG.name}`;
+  const description = `Find ${count} free map tools for radius circles, distance, land area, GPS coordinates, elevation, county lookup, and KML or GPX files. No sign-up.`;
+  return {
+  title,
+  description,
   keywords: [
     'free map tools',
     'map radius tool',
@@ -35,14 +38,14 @@ export const metadata: Metadata = {
   openGraph: {
     locale: 'en_US',
     images: [{ url: 'https://geomapsuite.com/og-image.png', width: 1200, height: 630, alt: 'GeoMap Suite — Free Map Tools & Printable Blank Maps' }],
-    title: 'Free Map Tools: Radius, Distance & GPS | GeoMap Suite',
-    description:
-      'Find locations, measure map distance and area, convert GPS coordinates, and explore geographic data with free online tools.',
+    title,
+    description,
     url: buildCanonicalUrl('/tools'),
     siteName: SITE_CONFIG.name,
     type: 'website',
   },
-};
+  };
+}
 
 /**
  * Directory sections are derived from the tool registry (the single

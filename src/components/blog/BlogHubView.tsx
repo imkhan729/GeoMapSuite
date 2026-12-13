@@ -350,7 +350,7 @@ export function BlogHubView({ posts, featuredPost }: BlogHubViewProps) {
                       href={`/tools/${post.relatedTool.slug}`}
                       className="rounded-md border border-[#e8e6e1] bg-[#fcfbf9] px-2 py-1 text-[11px] font-medium text-[#54524b] hover:border-[#2a6e4e]/40 hover:text-[#1a1a18] transition-colors"
                     >
-                      Use Tool ↗
+                      {post.relatedTool.name} ↗
                     </Link>
                   </div>
                 </div>

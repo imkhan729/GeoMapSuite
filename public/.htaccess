@@ -44,6 +44,15 @@ RedirectMatch 301 ^/tools/map-with-legend/?$ /tools/map-with-legend-maker/
 # Dead slugs still linked from blog/glossary data; nearest real tool/hub.
 RedirectMatch 301 ^/tools/bulk-distance-matrix/?$ /tools/distance-matrix-calculator/
 RedirectMatch 301 ^/tools/gis-format-converter/?$ /tools/kml-tools/
+# Orphan /geography/<slug>/ duplicates of the canonical geography-line
+# tool pages (same slug under /tools/); route removed, 301 to the tool.
+RedirectMatch 301 ^/geography/equator/?$ /tools/equator/
+RedirectMatch 301 ^/geography/prime-meridian/?$ /tools/prime-meridian/
+RedirectMatch 301 ^/geography/tropic-of-cancer/?$ /tools/tropic-of-cancer/
+RedirectMatch 301 ^/geography/tropic-of-capricorn/?$ /tools/tropic-of-capricorn/
+RedirectMatch 301 ^/geography/arctic-circle/?$ /tools/arctic-circle/
+RedirectMatch 301 ^/geography/antarctic-circle/?$ /tools/antarctic-circle/
+RedirectMatch 301 ^/geography/international-date-line/?$ /tools/international-date-line/
 
 ErrorDocument 404 /404.html
 

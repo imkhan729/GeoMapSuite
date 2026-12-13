@@ -5,13 +5,16 @@ import { BookOpen, ArrowRight } from 'lucide-react';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { buildCanonicalUrl, SITE_CONFIG } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
-  title: `GIS, KML & Geospatial Glossary: Definitions | ${SITE_CONFIG.name}`,
-  description: 'Search-friendly definitions for KML, KMZ, GeoJSON, GPX, shapefiles, WGS84, UTM, geodesic distance, map projections, and GIS analysis terms.',
-  alternates: { canonical: buildCanonicalUrl('/glossary') },
-};
-
 import { getAllGlossaryTerms } from '@/data/glossary/glossary-registry';
+
+export function generateMetadata(): Metadata {
+  const count = getAllGlossaryTerms().length;
+  return {
+    title: `${count} GIS & Map Terms Defined: KML, UTM, WGS84 | ${SITE_CONFIG.name}`,
+    description: `Plain-English definitions of ${count} GIS and geodesy terms, including KML, KMZ, GeoJSON, GPX, shapefiles, WGS84, UTM, and geodesic distance.`,
+    alternates: { canonical: buildCanonicalUrl('/glossary') },
+  };
+}
 
 export default function GlossaryHubPage() {
   const terms = getAllGlossaryTerms();
@@ -87,14 +90,15 @@ export default function GlossaryHubPage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {categoryTerms.map((term) => (
-                  <Link
+                  <div
                     key={term.slug}
-                    href={`/glossary/${term.slug}`}
-                    className="group rounded-2xl border border-navy-200 bg-white p-5 shadow-xs transition-all hover:border-brand-400 hover:shadow-md flex flex-col justify-between"
+                    className="group relative rounded-2xl border border-navy-200 bg-white p-5 shadow-xs transition-all hover:border-brand-400 hover:shadow-md flex flex-col justify-between"
                   >
                     <div>
                       <h3 className="text-sm font-bold text-navy-900 group-hover:text-brand-600 transition-colors">
-                        {term.term}
+                        <Link href={`/glossary/${term.slug}/`} className="after:absolute after:inset-0">
+                          {term.term}
+                        </Link>
                       </h3>
                       <p className="text-xs text-navy-600 mt-2 leading-relaxed line-clamp-3">
                         {term.directAnswer}
@@ -105,7 +109,7 @@ export default function GlossaryHubPage() {
                       <span>Formula & details</span>
                       <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                     </div>
-                  </Link>
+                  </div>
                 ))}
               </div>
             </div>

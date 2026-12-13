@@ -7,14 +7,13 @@ import { getAllGlossaryTerms } from '@/data/glossary/glossary-registry';
 import { getAllBlankMaps } from '@/data/maps/blank-maps-registry';
 import { getAllStates } from '@/data/states/states-registry';
 import { getAllBlogPosts } from '@/data/blog/posts';
-import { GEOGRAPHY_LINES } from '@/data/tools/geography-lines';
 
 export const dynamic = 'force-static';
 
 /**
  * Bump this date whenever a sitewide/content batch ships. It is the
  * lastModified for sections whose data carries no per-item date
- * (hubs, blank maps, states/counties, glossary, learn, geography, trust).
+ * (hubs, blank maps, states/counties, glossary, learn, trust).
  * Sections with real per-item dates (tools, guides, blog) use those instead.
  * Do NOT freeze this at the launch date — stale lastmod teaches Google to
  * ignore the field.
@@ -135,10 +134,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(`/states/${state.slug}/counties/`, 0.65, 'monthly'),
   ]);
 
-  const geographyRoutes: MetadataRoute.Sitemap = Object.keys(GEOGRAPHY_LINES).map(
-    (slug) => entry(`/geography/${slug}/`, 0.7, 'monthly'),
-  );
-
   const learnRoutes: MetadataRoute.Sitemap = LEARN_SLUGS.map((slug) =>
     entry(`/learn/${slug}/`, 0.85, 'monthly'),
   );
@@ -169,7 +164,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...toolRoutes,
     ...mapRoutes,
     ...stateRoutes,
-    ...geographyRoutes,
     ...learnRoutes,
     ...guideRoutes,
     ...glossaryRoutes,

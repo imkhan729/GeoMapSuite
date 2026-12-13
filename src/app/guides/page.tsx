@@ -5,13 +5,16 @@ import { BookOpen, ArrowRight, Compass } from 'lucide-react';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { buildCanonicalUrl, SITE_CONFIG } from '@/lib/seo/metadata';
 
-export const metadata: Metadata = {
-  title: `Geographic Guides & Cartography Tutorials | ${SITE_CONFIG.name}`,
-  description: 'In-depth educational guides explaining geodetic distance, coordinate reference systems, map projections, GIS file formats, and spatial measurements.',
-  alternates: { canonical: buildCanonicalUrl('/guides') },
-};
-
 import { getAllGuides } from '@/data/guides/guides-registry';
+
+export function generateMetadata(): Metadata {
+  const count = getAllGuides().length;
+  return {
+    title: `${count} Map & GIS Guides: Coordinates, KML, Geodesy | ${SITE_CONFIG.name}`,
+    description: `${count} step-by-step guides to geodetic distance, coordinate systems, UTM and MGRS grids, GIS file formats, and spatial measurement, with free tools.`,
+    alternates: { canonical: buildCanonicalUrl('/guides') },
+  };
+}
 
 export default function GuidesHubPage() {
   const guides = getAllGuides();
@@ -75,10 +78,9 @@ export default function GuidesHubPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {guides.map((guide) => (
-          <Link
+          <div
             key={guide.slug}
-            href={`/guides/${guide.slug}`}
-            className="group rounded-3xl border border-navy-200 bg-white p-6 shadow-xs transition-all hover:border-brand-400 hover:shadow-md flex flex-col justify-between"
+            className="group relative rounded-3xl border border-navy-200 bg-white p-6 shadow-xs transition-all hover:border-brand-400 hover:shadow-md flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-3 text-xs">
@@ -88,7 +90,9 @@ export default function GuidesHubPage() {
                 <span className="text-navy-400 font-medium">{guide.readTime}</span>
               </div>
               <h2 className="text-base font-bold text-navy-900 group-hover:text-brand-600 transition-colors line-clamp-2">
-                {guide.title}
+                <Link href={`/guides/${guide.slug}/`} className="after:absolute after:inset-0">
+                  {guide.title}
+                </Link>
               </h2>
               <p className="text-xs text-navy-600 mt-2 leading-relaxed line-clamp-3">
                 {guide.description}
@@ -99,7 +103,7 @@ export default function GuidesHubPage() {
               <span>Read guide</span>
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </div>
-          </Link>
+          </div>
         ))}
       </div>
 

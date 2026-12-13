@@ -37,6 +37,43 @@ export async function generateStaticParams() {
   return getAllBlogPosts().map((post) => ({ slug: post.slug }));
 }
 
+/**
+ * Hand-shortened SEO titles (topic <= 50 chars, so buildSeoTitle never
+ * clips with an ellipsis once the 15-char brand suffix is added). The
+ * longer seoTitle values in src/data/blog/posts.ts remain the fallback
+ * for posts not listed here; their parenthetical tail is dropped first.
+ */
+const SHORT_SEO_TITLES: Record<string, string> = {
+  'how-to-draw-a-radius-on-google-maps': 'How to Draw a Radius on Google Maps (Free)',
+  'how-to-calculate-driving-distance-between-two-points': 'Calculate Driving Distance Between Two Points',
+  'how-to-find-elevation-of-location': 'How to Find Elevation of an Address (Free)',
+  'what-county-am-i-in-by-address-or-zip-code': 'What County Am I In? Find by Address or ZIP',
+  'great-circle-distance-vs-rhumb-line': 'Great Circle vs Rhumb Line: Why Flights Curve',
+  'how-to-convert-csv-to-interactive-map': 'Convert a CSV Address List to an Interactive Map',
+  'straight-line-vs-driving-distance-metro-study': 'US Metro Detour Factor: Straight vs Driving',
+  'kml-vs-kmz-google-earth-guide': 'KML vs KMZ for Google Earth: Import Guide',
+  'how-to-convert-kml-to-geojson': 'How to Convert KML to GeoJSON Online (Free)',
+  'how-to-convert-kml-to-gpx': 'How to Convert KML to GPX for GPS (Free)',
+  'how-to-validate-kml-file': 'How to Validate a KML File Online (Free)',
+  'how-to-convert-kml-to-kmz': 'How to Convert KML to KMZ Online (Free)',
+  'how-to-edit-kml-file': 'How to Edit a KML File Online (Free Editor)',
+  'how-to-convert-kmz-to-kml': 'How to Convert KMZ to KML Online (Free)',
+  'how-to-import-kml-into-google-my-maps': 'How to Import KML into Google My Maps',
+  'how-to-convert-kml-to-excel': 'How to Convert KML to Excel (CSV Guide)',
+  'how-to-merge-kml-files': 'How to Merge KML Files Online (Free)',
+  'how-to-reduce-kml-file-size': 'How to Reduce KML File Size (Free)',
+  'kml-altitude-and-altitude-modes': 'KML Altitude Modes: Clamp, Relative, Absolute',
+};
+
+function shortSeoTopic(post: BlogPost): string {
+  const short = SHORT_SEO_TITLES[post.slug];
+  if (short) return short;
+  const topic = post.seoTitle.trim();
+  if (topic.length <= 50) return topic;
+  const withoutParenthetical = topic.replace(/\s*\([^)]*\)\s*$/, '').trim();
+  return withoutParenthetical.length <= 50 ? withoutParenthetical : topic;
+}
+
 export async function generateMetadata(props: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
@@ -45,7 +82,7 @@ export async function generateMetadata(props: {
   if (!post) return {};
 
   const canonical = buildCanonicalUrl(`/blog/${post.slug}`);
-  const title = buildSeoTitle(post.seoTitle);
+  const title = buildSeoTitle(shortSeoTopic(post));
   const description = buildSeoDescription(post.metaDescription);
   return {
     title,
@@ -221,7 +258,19 @@ export default async function BlogPostPage(props: {
   }
 
   const allPosts = getAllBlogPosts();
-  const relatedPosts = allPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const postTags = new Set(post.tags.map((t) => t.toLowerCase()));
+  const relatedPosts = allPosts
+    .filter((p) => p.slug !== post.slug)
+    .map((p) => ({
+      post: p,
+      score:
+        (p.category === post.category ? 3 : 0) +
+        (p.relatedTool.slug === post.relatedTool.slug ? 2 : 0) +
+        p.tags.filter((t) => postTags.has(t.toLowerCase())).length,
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((entry) => entry.post);
 
   // Generate downloadable CSV string if this post contains a table
   let tableCsvData = '';
@@ -780,10 +829,9 @@ export default async function BlogPostPage(props: {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {relatedPosts.map((rPost) => (
-              <Link
+              <div
                 key={rPost.slug}
-                href={`/blog/${rPost.slug}`}
-                className="group rounded-3xl border border-[#e8e6e1] bg-white p-6 hover:border-[#2a6e4e]/40 hover:shadow-md transition-all space-y-3 flex flex-col justify-between"
+                className="group relative rounded-3xl border border-[#e8e6e1] bg-white p-6 hover:border-[#2a6e4e]/40 hover:shadow-md transition-all space-y-3 flex flex-col justify-between"
               >
                 <div className="space-y-2">
                   <span className="inline-flex items-center gap-1 rounded-md border border-[#c7ded2] bg-[#f4f8f5] px-2.5 py-0.5 text-[11px] font-semibold text-[#235c41]">
@@ -791,7 +839,9 @@ export default async function BlogPostPage(props: {
                     <span>{rPost.category}</span>
                   </span>
                   <h3 className="text-sm sm:text-base font-serif font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors line-clamp-2 leading-snug">
-                    {rPost.title}
+                    <Link href={`/blog/${rPost.slug}/`} className="after:absolute after:inset-0">
+                      {rPost.title}
+                    </Link>
                   </h3>
                   <p className="text-xs text-[#54524b] line-clamp-2 leading-relaxed">
                     {rPost.summary}
@@ -801,7 +851,7 @@ export default async function BlogPostPage(props: {
                   <span>Read Guide</span>
                   <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         </section>

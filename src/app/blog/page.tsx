@@ -7,21 +7,24 @@ import { getAllBlogPosts } from '@/data/blog/posts';
 import { BlogHubView } from '@/components/blog/BlogHubView';
 import { BlogFaqAccordion } from '@/components/blog/BlogFaqAccordion';
 
-export const metadata: Metadata = {
-  title: 'Map & Geospatial Guides, Tutorials and Studies | GeoMap Suite',
-  description:
-    'Read practical guides to map radius circles, GPS coordinates, distance calculations, elevation, US counties, and plotting spreadsheet data on a map.',
-  alternates: { canonical: buildCanonicalUrl('/blog') },
-  openGraph: {
-    locale: 'en_US',
-    images: [{ url: 'https://geomapsuite.com/og-image.png', width: 1200, height: 630, alt: 'GeoMap Suite — Free Map Tools & Printable Blank Maps' }],
-    title: 'Map & Geospatial Guides, Tutorials and Studies | GeoMap Suite',
-    description:
-      'Explore map tutorials, coordinate and distance explainers, and geospatial studies for practical mapping tasks.',
-    url: buildCanonicalUrl('/blog'),
-    type: 'website',
-  },
-};
+export function generateMetadata(): Metadata {
+  const count = getAllBlogPosts().length;
+  const title = `${count} Map Tutorials: Radius, KML, GPS & Counties | ${SITE_CONFIG.name}`;
+  const description = `${count} practical map tutorials on radius circles, KML files, GPS coordinates, distance, elevation, and US counties, each with a free tool to try.`;
+  return {
+    title,
+    description,
+    alternates: { canonical: buildCanonicalUrl('/blog') },
+    openGraph: {
+      locale: 'en_US',
+      images: [{ url: 'https://geomapsuite.com/og-image.png', width: 1200, height: 630, alt: 'GeoMap Suite — Free Map Tools & Printable Blank Maps' }],
+      title,
+      description,
+      url: buildCanonicalUrl('/blog'),
+      type: 'website',
+    },
+  };
+}
 
 const BLOG_HUB_FAQS = [
   {

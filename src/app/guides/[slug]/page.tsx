@@ -8,6 +8,7 @@ import { buildCanonicalUrl, buildSeoDescription, buildSeoTitle, SITE_CONFIG } fr
 import { BookOpen, Compass, ArrowRight, CheckCircle2 } from 'lucide-react';
 
 import { getAllGuides, getGuideBySlug } from '@/data/guides/guides-registry';
+import { getAllGlossaryTerms } from '@/data/glossary/glossary-registry';
 
 export async function generateStaticParams() {
   return getAllGuides().map((guide) => ({ slug: guide.slug }));
@@ -44,6 +45,29 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
   if (!guide) {
     notFound();
   }
+
+  const relatedGuides = getAllGuides()
+    .filter((g) => g.slug !== guide.slug)
+    .map((g) => ({
+      guide: g,
+      score:
+        (g.category === guide.category ? 3 : 0) +
+        (g.relatedToolSlug === guide.relatedToolSlug ? 2 : 0),
+    }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((entry) => entry.guide);
+
+  // Glossary terms actually named in this guide (title, description, sections).
+  const guideText = [guide.title, guide.description, ...guide.sections.map((s) => `${s.title} ${s.content}`)]
+    .join(' ')
+    .toLowerCase();
+  const keyTerms = getAllGlossaryTerms()
+    .filter((term) => {
+      const needle = term.slug.replace(/-/g, ' ');
+      return needle.length >= 3 && guideText.includes(needle);
+    })
+    .slice(0, 6);
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -135,6 +159,47 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
       </div>
 
       <AdSlot variant="native" />
+
+      {/* Related guides (same category / companion tool first) */}
+      {relatedGuides.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-xl font-bold text-navy-900">Related Guides</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {relatedGuides.map((related) => (
+              <div
+                key={related.slug}
+                className="relative rounded-2xl border border-navy-200 bg-white p-5 shadow-xs hover:border-brand-500 hover:shadow-sm transition-all"
+              >
+                <span className="text-[11px] font-semibold text-brand-700">{related.category}</span>
+                <h3 className="text-sm font-bold text-navy-900 mt-1 leading-snug">
+                  <Link href={`/guides/${related.slug}/`} className="after:absolute after:inset-0">
+                    {related.title}
+                  </Link>
+                </h3>
+                <p className="text-xs text-navy-600 mt-1.5 leading-relaxed">{related.description}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Glossary terms named in this guide */}
+      {keyTerms.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-base font-bold text-navy-900">Key Terms in This Guide</h2>
+          <div className="flex flex-wrap gap-2">
+            {keyTerms.map((term) => (
+              <Link
+                key={term.slug}
+                href={`/glossary/${term.slug}/`}
+                className="text-xs font-semibold bg-navy-50 hover:bg-brand-50 text-navy-700 hover:text-brand-700 px-3 py-1.5 rounded-xl border border-navy-200 transition-colors"
+              >
+                {term.term}
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* People Also Ask FAQ Section */}
       {(() => {

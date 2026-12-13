@@ -5,11 +5,14 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { buildCanonicalUrl, buildSeoDescription, buildSeoTitle, SITE_CONFIG } from '@/lib/seo/metadata';
 import { Compass, Ruler, Globe2, FileCode, MapPin, Sun, ArrowRight, BookOpen, Layers } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: buildSeoTitle('Map, GIS and Geodesy Learning Guides'),
-  description: buildSeoDescription('Learn about map measurements, GPS coordinates, GIS file formats, geographic boundaries, elevation, and geodesy with practical guides.'),
-  alternates: { canonical: buildCanonicalUrl('/learn') },
-};
+export function generateMetadata(): Metadata {
+  const count = PILLAR_HUBS.length;
+  return {
+    title: buildSeoTitle(`${count} Map, GIS & KML Learning Guides (Free)`),
+    description: buildSeoDescription(`${count} free learning guides on map measurement, GPS coordinates, GIS file formats, KML workflows, boundaries, elevation, and geodesy.`),
+    alternates: { canonical: buildCanonicalUrl('/learn') },
+  };
+}
 
 const PILLAR_HUBS = [
   {
@@ -184,10 +187,9 @@ export default function LearnHubPage() {
         {PILLAR_HUBS.map((hub) => {
           const IconComponent = hub.icon;
           return (
-            <Link
+            <div
               key={hub.slug}
-              href={`/learn/${hub.slug}`}
-              className="group flex flex-col justify-between rounded-3xl border border-navy-200 bg-white p-6 shadow-xs hover:border-brand-500 hover:shadow-md transition-all"
+              className="group relative flex flex-col justify-between rounded-3xl border border-navy-200 bg-white p-6 shadow-xs hover:border-brand-500 hover:shadow-md transition-all"
             >
               <div className="space-y-4">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 group-hover:bg-brand-600 group-hover:text-white transition-colors">
@@ -195,7 +197,9 @@ export default function LearnHubPage() {
                 </div>
                 <div>
                   <h2 className="text-lg font-bold text-navy-950 group-hover:text-brand-600 transition-colors">
-                    {hub.title}
+                    <Link href={`/learn/${hub.slug}/`} className="after:absolute after:inset-0">
+                      {hub.title}
+                    </Link>
                   </h2>
                   <p className="text-xs text-navy-600 mt-2 leading-relaxed">
                     {hub.description}
@@ -220,7 +224,7 @@ export default function LearnHubPage() {
                   Explore Pillar Hub <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </div>
-            </Link>
+            </div>
           );
         })}
       </div>

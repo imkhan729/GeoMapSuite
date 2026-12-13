@@ -237,8 +237,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {/* Tool 1: What County Am I In? */}
-            <Link
-              href="/tools/what-county-am-i-in/"
+            <div
               className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
             >
               <div>
@@ -252,7 +251,9 @@ export default function HomePage() {
                 </div>
 
                 <h3 className="font-serif text-xl font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors leading-snug">
-                  What County Am I In?
+                  <Link href="/tools/what-county-am-i-in/" className="after:absolute after:inset-0">
+                    What County Am I In?
+                  </Link>
                 </h3>
 
                 <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed mt-2">
@@ -280,11 +281,10 @@ export default function HomePage() {
                 </span>
                 <span className="text-[11px] font-normal text-[#8a8880]">Instant GPS · Free</span>
               </div>
-            </Link>
+            </div>
 
             {/* Tool 2: Drive Time Map */}
-            <Link
-              href="/tools/drive-time-map/"
+            <div
               className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
             >
               <div>
@@ -298,7 +298,9 @@ export default function HomePage() {
                 </div>
 
                 <h3 className="font-serif text-xl font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors leading-snug">
-                  Drive Time Map (Approximate Rings)
+                  <Link href="/tools/drive-time-map/" className="after:absolute after:inset-0">
+                    Drive Time Map (Approximate Rings)
+                  </Link>
                 </h3>
 
                 <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed mt-2">
@@ -326,11 +328,10 @@ export default function HomePage() {
                 </span>
                 <span className="text-[11px] font-normal text-[#8a8880]">Approximate · Free</span>
               </div>
-            </Link>
+            </div>
 
             {/* Tool 3: Map Radius Tool */}
-            <Link
-              href="/tools/map-radius/"
+            <div
               className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
             >
               <div>
@@ -344,7 +345,9 @@ export default function HomePage() {
                 </div>
 
                 <h3 className="font-serif text-xl font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors leading-snug">
-                  Map Radius Tool
+                  <Link href="/tools/map-radius/" className="after:absolute after:inset-0">
+                    Map Radius Tool
+                  </Link>
                 </h3>
 
                 <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed mt-2">
@@ -372,11 +375,10 @@ export default function HomePage() {
                 </span>
                 <span className="text-[11px] font-normal text-[#8a8880]">Accurate Buffer · Free</span>
               </div>
-            </Link>
+            </div>
 
             {/* Tool 4: Distance Between Two Places */}
-            <Link
-              href="/tools/distance-between-places/"
+            <div
               className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
             >
               <div>
@@ -390,7 +392,9 @@ export default function HomePage() {
                 </div>
 
                 <h3 className="font-serif text-xl font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors leading-snug">
-                  Distance Between Two Places
+                  <Link href="/tools/distance-between-places/" className="after:absolute after:inset-0">
+                    Distance Between Two Places
+                  </Link>
                 </h3>
 
                 <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed mt-2">
@@ -418,11 +422,10 @@ export default function HomePage() {
                 </span>
                 <span className="text-[11px] font-normal text-[#8a8880]">Flight &amp; Land · Free</span>
               </div>
-            </Link>
+            </div>
 
             {/* Tool 5: Map Area Calculator */}
-            <Link
-              href="/tools/map-area-calculator/"
+            <div
               className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
             >
               <div>
@@ -436,7 +439,9 @@ export default function HomePage() {
                 </div>
 
                 <h3 className="font-serif text-xl font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors leading-snug">
-                  Map Area Calculator
+                  <Link href="/tools/map-area-calculator/" className="after:absolute after:inset-0">
+                    Map Area Calculator
+                  </Link>
                 </h3>
 
                 <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed mt-2">
@@ -464,11 +469,10 @@ export default function HomePage() {
                 </span>
                 <span className="text-[11px] font-normal text-[#8a8880]">Real Estate · Free</span>
               </div>
-            </Link>
+            </div>
 
             {/* Tool 6: Elevation Finder */}
-            <Link
-              href="/tools/elevation-finder/"
+            <div
               className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
             >
               <div>
@@ -482,7 +486,9 @@ export default function HomePage() {
                 </div>
 
                 <h3 className="font-serif text-xl font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors leading-snug">
-                  Elevation Finder &amp; My Altitude
+                  <Link href="/tools/elevation-finder/" className="after:absolute after:inset-0">
+                    Elevation Finder &amp; My Altitude
+                  </Link>
                 </h3>
 
                 <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed mt-2">
@@ -510,7 +516,7 @@ export default function HomePage() {
                 </span>
                 <span className="text-[11px] font-normal text-[#8a8880]">Topographic · Free</span>
               </div>
-            </Link>
+            </div>
           </div>
         </section>
 
@@ -573,17 +579,18 @@ export default function HomePage() {
               { name: 'Europe', slug: 'europe', desc: '44 sovereign nations shown, with borders', tag: 'Continent' },
               { name: 'Japan', slug: 'japan', desc: '47 prefectures and islands', tag: 'Country' },
             ].map((map) => (
-              <Link
+              <div
                 key={map.slug}
-                href={`/maps/blank/${map.slug}/`}
-                className="group rounded-2xl border border-[#e8e6e1] bg-white p-4 shadow-xs hover:border-[#2a6e4e] hover:shadow-sm transition-all flex flex-col justify-between"
+                className="group relative rounded-2xl border border-[#e8e6e1] bg-white p-4 shadow-xs hover:border-[#2a6e4e] hover:shadow-sm transition-all flex flex-col justify-between"
               >
                 <div>
                   <span className="text-[10px] font-bold text-[#2a6e4e] uppercase tracking-wide">
                     {map.tag}
                   </span>
                   <h3 className="font-serif text-base font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors mt-1">
-                    {map.name}
+                    <Link href={`/maps/blank/${map.slug}/`} className="after:absolute after:inset-0">
+                      {map.name.endsWith('Map') ? `Blank ${map.name}` : `Blank ${map.name} Map`}
+                    </Link>
                   </h3>
                   <p className="text-[11px] text-[#737067] mt-1 leading-snug">
                     {map.desc}
@@ -594,7 +601,7 @@ export default function HomePage() {
                   <span>Print &amp; SVG</span>
                   <Download className="h-3.5 w-3.5 group-hover:translate-y-0.5 transition-transform" />
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         </section>
@@ -637,22 +644,24 @@ export default function HomePage() {
               { name: 'North Carolina', slug: 'north-carolina', code: 'NC', counties: 100, pop: '10.8M' },
               { name: 'Michigan', slug: 'michigan', code: 'MI', counties: 83, pop: '10.0M' },
             ].map((st) => (
-              <Link
+              <div
                 key={st.slug}
-                href={`/states/${st.slug}/counties/`}
-                className="group rounded-2xl border border-[#e8e6e1] bg-white p-3.5 shadow-2xs hover:border-[#2a6e4e] hover:shadow-xs transition-all"
+                className="group relative rounded-2xl border border-[#e8e6e1] bg-white p-3.5 shadow-2xs hover:border-[#2a6e4e] hover:shadow-xs transition-all"
               >
                 <div className="flex items-center justify-between text-[11px] mb-1">
                   <span className="font-mono font-bold text-[#2a6e4e]">{st.code}</span>
                   <span className="text-[#737067]">{st.counties} Counties</span>
                 </div>
                 <div className="font-serif font-bold text-sm text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors">
-                  {st.name}
+                  <Link href={`/states/${st.slug}/counties/`} className="after:absolute after:inset-0">
+                    {st.name}
+                    <span className="sr-only"> counties list &amp; FIPS</span>
+                  </Link>
                 </div>
                 <div className="text-[11px] text-[#737067] mt-0.5">
                   Pop: {st.pop}
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         </section>

@@ -244,10 +244,9 @@ export function HomeToolDirectory({ tools }: Props) {
       {viewMode === 'grid' && filteredTools.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {filteredTools.map((t) => (
-            <Link
+            <div
               key={t.slug}
-              href={`/tools/${t.slug}/`}
-              className="group rounded-3xl border border-[#e8e6e1] bg-white p-5 sm:p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all flex flex-col justify-between"
+              className="group relative rounded-3xl border border-[#e8e6e1] bg-white p-5 sm:p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div className="space-y-3">
                 {/* Header row: Badge and category */}
@@ -264,7 +263,9 @@ export function HomeToolDirectory({ tools }: Props) {
 
                 {/* Tool Name */}
                 <h3 className="text-lg font-serif font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors leading-snug">
-                  {t.name}
+                  <Link href={`/tools/${t.slug}/`} className="after:absolute after:inset-0">
+                    {t.name}
+                  </Link>
                 </h3>
 
                 {/* Readable Description */}
@@ -295,7 +296,7 @@ export function HomeToolDirectory({ tools }: Props) {
                 </span>
                 <span className="text-[11px] font-normal text-[#8a8880]">Browser · Free</span>
               </div>
-            </Link>
+            </div>
           ))}
         </div>
       )}
@@ -305,14 +306,15 @@ export function HomeToolDirectory({ tools }: Props) {
         <div className="rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs overflow-hidden">
           <div className="divide-y divide-[#e8e6e1]">
             {filteredTools.map((t) => (
-              <Link
+              <div
                 key={t.slug}
-                href={`/tools/${t.slug}/`}
-                className="group flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3.5 px-3 rounded-xl hover:bg-[#fbfaf7] transition-colors"
+                className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3.5 px-3 rounded-xl hover:bg-[#fbfaf7] transition-colors"
               >
                 <div className="space-y-1 sm:space-y-0 sm:flex sm:items-center sm:gap-4">
                   <span className="font-serif font-bold text-sm text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors min-w-[240px]">
-                    {t.name}
+                    <Link href={`/tools/${t.slug}/`} className="after:absolute after:inset-0">
+                      {t.name}
+                    </Link>
                   </span>
                   <p className="text-xs text-[#54524b] line-clamp-1 max-w-xl">
                     {t.description}
@@ -328,7 +330,7 @@ export function HomeToolDirectory({ tools }: Props) {
                     <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
                   </span>
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         </div>

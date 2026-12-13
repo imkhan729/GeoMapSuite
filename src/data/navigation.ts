@@ -133,12 +133,12 @@ export const MAPS_MENU: NavMapCategory[] = [
   {
     label: "US Counties",
     maps: [
-      { name: "California Counties", href: "/states/california/counties/" },
-      { name: "Texas Counties", href: "/states/texas/counties/" },
-      { name: "Florida Counties", href: "/states/florida/counties/" },
-      { name: "New York Counties", href: "/states/new-york/counties/" },
-      { name: "Pennsylvania Counties", href: "/states/pennsylvania/counties/" },
-      { name: "Counties by state", href: "/states/", all: true },
+      { name: "California counties list & FIPS", href: "/states/california/counties/" },
+      { name: "Texas counties list & FIPS", href: "/states/texas/counties/" },
+      { name: "Florida counties list & FIPS", href: "/states/florida/counties/" },
+      { name: "New York counties list & FIPS", href: "/states/new-york/counties/" },
+      { name: "Pennsylvania counties list & FIPS", href: "/states/pennsylvania/counties/" },
+      { name: "All 50 states + DC county lists", href: "/states/", all: true },
     ],
   },
   {
