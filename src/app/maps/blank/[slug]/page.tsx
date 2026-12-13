@@ -17,6 +17,8 @@ function unitsPhrase(mapItem: BlankMapEntry): string {
   if (mapItem.slug === 'world')
     return '195 countries (193 UN member states plus Vatican City and Palestine)';
   if (mapItem.slug === 'district-of-columbia') return 'Washington, DC';
+  if (mapItem.slug === 'germany') return 'the national outline (Bundesland boundaries not included yet)';
+  if (mapItem.slug === 'india') return 'the national outline (state boundaries not included yet)';
   return `${mapItem.adminUnitsCount} ${mapItem.adminUnitsName.toLowerCase()}`;
 }
 
@@ -26,6 +28,10 @@ function pageTopic(mapItem: BlankMapEntry): string {
     return 'Blank US Map: Printable 50 States Outline (PDF, SVG, PNG)';
   if (mapItem.slug === 'world')
     return 'Blank World Map: Printable Outline with 195 Countries';
+  if (mapItem.slug === 'germany')
+    return 'Blank Germany Map: Printable National Outline (PDF, SVG, PNG)';
+  if (mapItem.slug === 'india')
+    return 'Blank India Map Outline: Printable National Outline (PDF, SVG, PNG)';
   if (mapItem.slug === 'europe')
     return `Blank Europe Map: Printable Outline with ${mapItem.adminUnitsCount} Countries (PDF, SVG, PNG)`;
   if (mapItem.category === 'us-state' && mapItem.adminUnitsCount > 1)
@@ -111,7 +117,9 @@ function answerFirstParagraph(mapItem: BlankMapEntry): string {
         ? '195 countries'
         : mapItem.slug === 'district-of-columbia'
           ? 'Washington, DC'
-          : `${mapItem.adminUnitsCount} ${mapItem.adminUnitsName}`;
+          : mapItem.slug === 'germany' || mapItem.slug === 'india'
+            ? 'the national outline'
+            : `${mapItem.adminUnitsCount} ${mapItem.adminUnitsName}`;
   return `A blank map of ${place} shows ${units} as unlabeled outlines you can print or edit for free. Download blank, labeled, colored, or city versions in PDF, SVG, or PNG — no sign-up and no watermark. The files are public domain (CC0), so they work for lessons, quizzes, presentations, and commercial projects.`;
 }
 

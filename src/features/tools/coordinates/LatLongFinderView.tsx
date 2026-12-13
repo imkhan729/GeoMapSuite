@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { Search, MapPin, Copy, Check, ShieldCheck, Compass, Loader2 } from 'lucide-react';
 import { LatLng, formatAllCoordinates, getCoordinatePrecisionExplanation } from '@/lib/geo';
 import { TrustStrip } from '@/components/tools/TrustStrip';
+import { LocationPrivacyNote } from '@/components/tools/LocationPrivacyNote';
 import { reverseGeocodePoint, searchPlaces } from '@/lib/providers/browser-geo';
 
 const MapLibreView = dynamic(
@@ -14,12 +15,12 @@ const MapLibreView = dynamic(
 
 export function LatLongFinderView() {
   const [coords, setCoords] = useState<LatLng>({ lat: 39.8283, lng: -98.5795 }); // Continental US default; geolocation overrides
-  const [address, setAddress] = useState('Detecting your location...');
+  const [address, setAddress] = useState('Showing the continental US map center. Tap \u201cFind coordinates at my current location\u201d, search, or click the map — nothing is detected automatically.');
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearching, setIsSearching] = useState(false);
-  const [isLocating, setIsLocating] = useState(true);
+  const [isLocating, setIsLocating] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
-  const hasAutoLocated = useRef(false);
+  const [locateError, setLocateError] = useState<string | null>(null);
 
   const formatted = formatAllCoordinates(coords.lat, coords.lng);
 
@@ -61,34 +62,33 @@ export function LatLongFinderView() {
     }
   };
 
+  // Click-to-locate only (CORE-LOC-001) — no geolocation on page load.
   const handleUseCurrentLocation = () => {
-    if (typeof window !== 'undefined' && 'geolocation' in navigator) {
-      setIsLocating(true);
-      navigator.geolocation.getCurrentPosition(
-        async (pos) => {
-          const lat = pos.coords.latitude;
-          const lng = pos.coords.longitude;
-          setCoords({ lat, lng });
-          await reverseGeocode(lat, lng);
-          setIsLocating(false);
-        },
-        () => {
-          setIsLocating(false);
-          reverseGeocode(coords.lat, coords.lng);
-        },
-        { timeout: 8000, enableHighAccuracy: true }
-      );
-    } else {
-      setIsLocating(false);
+    if (typeof window === 'undefined' || !('geolocation' in navigator)) {
+      setLocateError('Geolocation is not supported by your browser. Search for a place or click the map instead.');
+      return;
     }
+    setIsLocating(true);
+    setLocateError(null);
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        setCoords({ lat, lng });
+        await reverseGeocode(lat, lng);
+        setIsLocating(false);
+      },
+      (err) => {
+        setIsLocating(false);
+        setLocateError(
+          err.code === 1
+            ? 'Location permission was denied. Search for a place or click the map instead.'
+            : 'Could not acquire GPS coordinates. Search for a place or click the map instead.'
+        );
+      },
+      { timeout: 8000, enableHighAccuracy: true }
+    );
   };
-
-  useEffect(() => {
-    if (!hasAutoLocated.current) {
-      hasAutoLocated.current = true;
-      handleUseCurrentLocation();
-    }
-  }, []);
 
   return (
     <div className="space-y-6">
@@ -123,7 +123,7 @@ export function LatLongFinderView() {
               type="button"
               onClick={handleUseCurrentLocation}
               disabled={isLocating}
-              className="mt-3 flex items-center gap-1.5 text-xs text-[#2a6e4e] hover:text-[#1c4d36] font-semibold cursor-pointer disabled:opacity-50"
+              className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#2a6e4e] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#23583e] transition-all cursor-pointer disabled:opacity-50"
             >
               {isLocating ? (
                 <>
@@ -137,6 +137,8 @@ export function LatLongFinderView() {
                 </>
               )}
             </button>
+            <LocationPrivacyNote />
+            {locateError && <p className="mt-2 text-xs text-amber-800">{locateError}</p>}
           </form>
 
           {/* Current Address Card */}

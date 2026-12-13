@@ -4,7 +4,7 @@ export const mapRadiusContent: ToolContent = {
   slug: 'map-radius',
   primaryKeyword: 'map radius',
   searchIntent: 'Draw distance buffer circles around an address or coordinate on an interactive map and calculate enclosed area.',
-  directAnswer: 'The Map Radius Tool draws exact WGS84 ellipsoidal distance circles around any chosen geographic point. Enter an address, use GPS geolocation, or click the map, then specify your target radius distance. The tool automatically computes total coverage area, circumference, and diameter, with vector export support for GeoJSON, KML, CSV, and SVG.',
+  directAnswer: 'Draw a radius circle around any address, GPS point, or map click, in miles or kilometers, and see the area, circumference, and diameter. Presets run from 5 to 150 miles, so a 150-mile radius around a city is one tap. This is the address-first radius tool; for pure circle math use /tools/radius-circle, and to list places inside the circle use /tools/find-cities-in-radius or /tools/find-zip-codes-in-radius.',
   howTo: [
     { title: 'Set center location', description: 'Enter an address, city name, or coordinate in the search bar, click "Use My Current Location", or click anywhere directly on the map canvas.' },
     { title: 'Specify radius distance', description: 'Enter a numeric distance value in the "Radius Distance" input field or drag the interactive slider to adjust the circle size.' },
@@ -57,6 +57,14 @@ export const mapRadiusContent: ToolContent = {
     }
   ],
   resultExplanation: [
+    {
+      heading: 'Which Radius Tool Do You Need?',
+      body: 'Map Radius (this page) draws a circle around an address with presets up to a 150-mile radius and export for planning. /tools/radius-circle is the geometry calculator: one radius in, area in acres and square miles, circumference, and diameter out. /tools/find-cities-in-radius lists cities inside a radius, and /tools/find-zip-codes-in-radius lists ZIP codes inside a radius for targeting. All four use straight-line distance, not driving distance.'
+    },
+    {
+      heading: 'The 150-Mile Radius Preset',
+      body: 'A 150-mile radius is a common regional catchment: it reaches 300 miles across and encloses about 70,686 square miles (45.2 million acres). Tap the 150 mi preset, center it on your city or facility, and use the ring as a first-pass service or sales territory, then check /tools/find-cities-in-radius for the places inside it. Road trips to the edge will be longer than 150 miles.'
+    },
     {
       heading: 'Straight-Line Distance vs. Actual Road Distance',
       body: 'A map radius represents a direct "as the crow flies" geometric buffer. Actual ground travel distance to the perimeter will always be longer because roads must navigate terrain, traffic grids, and waterways. For travel time analysis, consult our Drive-Time Isochrone Map.'

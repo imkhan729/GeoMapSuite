@@ -106,41 +106,58 @@ export function findZipCodesWithinRadius(
   };
 }
 
+/** RFC 4180 field escaping: quote when needed, double embedded quotes. */
+function csvField(value: string | number | undefined | null): string {
+  if (value === undefined || value === null || value === '') return '';
+  const text = String(value);
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
 /**
- * Formats matching radius results as a standard CSV export.
+ * Formats matching radius results as a CSV export.
+ * Honest columns: full state name AND code (the old export labeled the
+ * code alone as "State"), blank population when unknown (never a fake 0),
+ * and the origin/radius repeated per row so the file stands alone.
+ * ZIP codes stay quoted so spreadsheets keep leading zeros.
  */
 export function generateRadiusZipCsv(summary: RadiusZipQuerySummary): string {
   const headers = [
     'ZIP Code',
     'Place Name',
     'State',
+    'State Code',
     'County',
-    'Distance (miles)',
-    'Distance (km)',
-    'Bearing (°)',
+    'Distance from Origin (miles)',
+    'Distance from Origin (km)',
+    'Bearing (degrees)',
     'Direction',
     'Population',
     'Latitude',
     'Longitude',
     'Time Zone',
+    'Origin ZIP',
+    'Search Radius (miles)',
   ];
 
   const rows = summary.results.map((r) => [
     `"${r.zip}"`,
-    `"${r.placeName}"`,
-    `"${r.stateCode}"`,
-    `"${r.county}"`,
+    csvField(r.placeName),
+    csvField(r.state),
+    csvField(r.stateCode),
+    csvField(r.county),
     r.distanceMiles,
     r.distanceKm,
     r.bearingDeg,
-    `"${r.compassDirection}"`,
-    r.population || 0,
+    csvField(r.compassDirection),
+    r.population ? r.population : '',
     r.lat,
     r.lng,
-    `"${r.timeZone}"`,
+    csvField(r.timeZone),
+    summary.origin.zip ? `"${summary.origin.zip}"` : '',
+    summary.radiusMiles,
   ]);
 
-  return [headers.join(','), ...rows.map((row) => row.join(','))].join('\n');
+  return [headers.join(','), ...rows.map((row) => row.join(','))].join('\r\n');
 }
 
 /**

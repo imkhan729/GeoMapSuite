@@ -119,18 +119,22 @@ export function withDefiniteArticle(name: string): string {
 }
 
 export const FLAGSHIP_TITLES: Record<string, string> = {
-  'map-radius': 'Map Radius Tool: Draw a Radius Circle Around Any Address',
-  'what-county-am-i-in': 'What County Am I In? Find Your County by GPS or Address',
-  'what-state-am-i-in': 'What State Am I In? Find Your State by GPS or Address',
-  'what-country-am-i-in': 'What Country Am I In? Find Your Country by GPS or Address',
-  'what-city-am-i-in': 'What City Am I In? Find Your City by GPS or Address',
-  'what-zip-code-am-i-in': 'What ZIP Code Am I In? My ZIP Code by GPS or Address',
+  'miles-to-minutes': 'Miles to Minutes Calculator — Running, Walking, Driving',
+  'where-am-i': 'Where Am I? My City, State, County, ZIP & Time Zone',
+  'us-states-map-quiz': 'US States Map Quiz — Name All 50 States on the Map',
+  'us-state-capitals-quiz': 'US State Capitals Quiz — Name All 50 State Capitals',
+  'map-radius': 'Map Radius Tool: Draw a Radius Around an Address',
+  'what-county-am-i-in': 'What County Am I In? Find My County by GPS or Address',
+  'what-state-am-i-in': 'What State Am I In? Find My State by GPS or Address',
+  'what-country-am-i-in': 'What Country Am I In? Find My Country by GPS',
+  'what-city-am-i-in': 'What City Am I In? Find My City by GPS or Address',
+  'what-zip-code-am-i-in': 'What Is My ZIP Code? Find Your ZIP Code Now',
   'distance-between-places': 'Distance Between Places — Straight Line & Geodesic Distance',
-  'map-area-calculator': 'Map Area Calculator: Measure Land Area in Acres & Hectares',
-  'drive-time-map': 'Drive Time Map: Approximate Travel Rings by Average Speed',
-  'elevation-finder': 'Elevation Finder — What Is My Elevation Above Sea Level?',
-  'what-is-my-elevation': 'What Is My Elevation? — Check Elevation at My Location',
-  'latitude-longitude-finder': 'Latitude & Longitude Finder: GPS Coordinates, DMS & UTM',
+  'map-area-calculator': 'Map Area Calculator: Acres, Sq Ft & Perimeter',
+  'drive-time-map': 'Drive Time Map: Approximate Travel Rings by Speed',
+  'elevation-finder': 'Elevation Finder: Elevation of Any Address or Point',
+  'what-is-my-elevation': 'What Is My Elevation? My Altitude Above Sea Level',
+  'latitude-longitude-finder': 'Latitude & Longitude Finder: Coordinates of a Place',
   'address-to-coordinates': 'Address to Coordinates — Get GPS Lat Long from Address',
   'coordinates-to-address': 'Coordinates to Address — Reverse Geocoding Lookup',
   'gps-coordinate-converter': 'GPS Coordinate Converter — DD, DMS, DDM, UTM & MGRS',
@@ -147,7 +151,7 @@ export const FLAGSHIP_TITLES: Record<string, string> = {
   'shapefile-viewer': 'Free Shapefile Viewer Online — View SHP Files in Browser',
   'csv-to-map': 'CSV to Map — Plot Spreadsheet Locations on Interactive Map',
   'map-drawer': 'Map Drawer — Draw Custom Lines, Polygons & Pins on Map',
-  'equator': 'Equator Map — Interactive Map at 0° Latitude',
+  'equator': 'Equator Map: 0° Latitude, Countries It Crosses',
   'tropic-of-cancer': 'Tropic of Cancer Map — Latitude & Countries',
   'tropic-of-capricorn': 'Tropic of Capricorn Map — Latitude & Countries',
   'arctic-circle': 'Arctic Circle Map — Latitude & Countries',
@@ -156,18 +160,47 @@ export const FLAGSHIP_TITLES: Record<string, string> = {
   'international-date-line': 'International Date Line Map — 180° & Date Changes',
   'google-maps-embed-code-generator': 'Google Maps Embed Code Generator — Free Iframe',
   'map-with-legend-maker': 'Map Legend Maker — Create a Custom Map Legend',
-  'color-a-map': 'Color a Map: Fill Countries & States, Export SVG/PNG',
+  'color-a-map': 'Color a Map: Fill US States & Countries, SVG/PNG',
   // Dated-data tools carry the year; evergreen tools deliberately do not.
-  'us-time-zone-map': 'US Time Zone Map (2026) — Eastern to Pacific Clocks',
-  'world-time-zone-map': 'World Time Zone Map (2026) — UTC Offsets & Date Line',
+  'us-time-zone-map': 'US Time Zone Map (2026): Current Times by Zone',
+  'world-time-zone-map': 'World Time Zone Map (2026): UTC Offsets & Times',
   'population-within-radius': 'Population Within Radius (2026): Estimate People Nearby',
   'moon-phase-calendar': 'Moon Phase Calendar (2026) — Full & New Moon Dates',
   'zip-code-map': 'ZIP Code Map: Find City, State & County by ZIP Code',
-  'how-far-did-i-run': 'How Far Did I Run? Measure Your Route in Miles',
-  'mileage-calculator': 'Mileage Calculator: Measure Route Miles on a Map',
-  'radius-circle': 'Radius Circle Calculator — Area & Circumference',
+  'how-far-did-i-run': 'How Far Did I Run? Route Distance, Pace & Laps',
+  'mileage-calculator': 'Mileage Calculator: Measure Miles Between Points',
+  'radius-circle': 'Radius Circle Calculator: Area, Acres & Diameter',
   'us-map-maker': 'US Map Maker: Color States, Download PNG & SVG',
   'visited-states-map': 'Visited States Map: Mark & Share States Visited',
+  'time-zone-finder': 'Time Zone Finder: IANA Zone, UTC Offset & DST',
+  'multi-stop-route-distance': 'Multi-Stop Route Planner: Mileage for 25 Stops',
+  'find-cities-in-radius': 'Cities Within a Radius: Find Cities Near a Point',
+  'find-zip-codes-in-radius': 'ZIP Codes Within a Radius: Find ZIPs Near You',
+  'random-location-generator': 'Random Location Generator: Random Point on Earth',
+  'midpoint-calculator': 'Midpoint Calculator: Halfway Point to Meet Halfway',
+};
+
+
+/** Keyword-first H1s where the registry name alone is not the search intent. */
+export const TOOL_H1_OVERRIDES: Record<string, string> = {
+  'what-zip-code-am-i-in': 'What Is My ZIP Code?',
+  'what-county-am-i-in': 'What County Am I In?',
+  'what-city-am-i-in': 'What City Am I In?',
+  'what-state-am-i-in': 'What State Am I In?',
+  'what-country-am-i-in': 'What Country Am I In?',
+  'elevation-finder': 'Elevation Finder — Check Any Address or Point',
+  'what-is-my-elevation': 'What Is My Elevation Above Sea Level?',
+  'time-zone-finder': 'Time Zone Finder by Address or Coordinates',
+  'mileage-calculator': 'Mileage Calculator — Measure Route Miles on a Map',
+  'multi-stop-route-distance': 'Multi-Stop Route Distance — Up to 25 Stops',
+  'map-radius': 'Map Radius Tool — Draw a Circle Around an Address',
+  'radius-circle': 'Radius Circle Calculator — Area & Circumference',
+  'find-cities-in-radius': 'Find Cities Within a Radius',
+  'find-zip-codes-in-radius': 'Find ZIP Codes Within a Radius',
+  'random-location-generator': 'Random Location Generator — Random Point on Earth',
+  'midpoint-calculator': 'Midpoint Calculator — Find the Halfway Point to Meet Halfway',
+  'latitude-longitude-finder': 'Latitude and Longitude Finder',
+  'map-area-calculator': 'Map Area Calculator — Measure Acres on a Map',
 };
 
 /**
@@ -175,32 +208,45 @@ export const FLAGSHIP_TITLES: Record<string, string> = {
  * stay honest: approximate average-speed rings, not road routing.
  */
 const FLAGSHIP_DESCRIPTIONS: Record<string, string> = {
+  'miles-to-minutes': 'Convert miles to minutes for running, walking, cycling, or driving. 10 miles at a 9:00 pace = 90 minutes; reference table for 1, 5, 10, and 26.2 miles. Free.',
+  'where-am-i': 'Where am I? See your city, state, county, ZIP code, country, time zone, elevation, and coordinates in one dashboard. Location only on click. Free, no sign-up.',
+  'us-states-map-quiz': 'Click each named state on a blank US map: all 50 states in random order with first-try scoring and a review list. Free states map quiz, no sign-up.',
+  'us-state-capitals-quiz': 'Name the capital of all 50 US states: multiple-choice quiz in random order with first-try scoring and a missed-capitals review list. Free, no sign-up.',
   'map-radius':
-    'Draw a radius circle around any address or point in miles or kilometers. See area and circumference, and export the boundary as GeoJSON or KML. Free, no sign-up.',
+    'Draw a radius circle around any address in miles or kilometers, including a 150-mile radius. Export GeoJSON or KML. Free, no sign-up.',
   'what-county-am-i-in':
-    'Find what county you are in by GPS or street address, with the county name, FIPS code, and county seat for all 50 states and DC. Free, no sign-up.',
+    'What county am I in? Find your county, parish, or borough by GPS or address, with its state, city, and ZIP code. Free, no sign-up.',
   'what-state-am-i-in':
-    'Find what state you are in by GPS or address, with the state capital, FIPS code, county breakdown, and boundary map for all 50 states and DC. Free, no sign-up.',
+    'What state am I in? Find your US state by GPS (only when you click) or address, with its county, city, and ZIP code. Free, no sign-up.',
   'what-country-am-i-in':
-    'Find what country you are in by GPS or address, with ISO country codes, capital city, continent, and a boundary map. Free online, no sign-up.',
+    'What country am I in? Find your country by GPS or address, with its state or province, city, and postal code. Free, no sign-up.',
   'what-city-am-i-in':
-    'Find what city you are in by GPS or address, including your municipality or township, county, state, and ZIP code area. Free online, no sign-up.',
+    'What city am I in? Find your incorporated city, town, or township by GPS or address, plus county and state. Free, no sign-up.',
   'what-zip-code-am-i-in':
-    'Find what ZIP code you are in by GPS or address, with your 5-digit ZIP Code, postal locality, and Census ZCTA boundary on a map. Free, no sign-up.',
+    'What is my ZIP code? Find your 5-digit ZIP Code by GPS or address, see the postal locality and county, and copy the result. Free, no sign-up.',
   'drive-time-map':
-    'Create approximate 15–60 minute drive-time rings from average travel speeds for early planning. Rings do not follow roads or live traffic. Free, no sign-up.',
+    'Approximate 15, 30, 45, and 60 minute drive-time rings from average speeds for early planning. Rings do not follow roads or live traffic.',
   'latitude-longitude-finder':
-    'Find latitude and longitude for any address or map click, in decimal degrees, DMS, DMM, UTM, and Plus Codes. Free GPS coordinate finder, no sign-up.',
+    'Find the latitude and longitude of any address or map click in decimal degrees, DMS, UTM, MGRS, and Plus Codes. Free, no sign-up.',
   'map-area-calculator':
-    'Measure land and property area on a map by drawing a polygon. Get acres, hectares, square feet, and perimeter instantly. Free, no sign-up.',
+    'Measure land area on a map in acres, square feet, and hectares, with perimeter. See how big 1 acre is. Free, no sign-up.',
   'color-a-map':
     'Color countries, US states, and regions on a blank map, group them by color, and export a high-resolution SVG or PNG. Free, no sign-up.',
   'zip-code-map': 'Enter any US ZIP code to see it on a map with city, state, county, and coordinates, plus nearest ZIP codes. Free ZIP lookup, no sign-up.',
-  'how-far-did-i-run': 'Click points along your running route to measure distance in miles and kilometers, with splits, laps, and pace. Free, no sign-up.',
-  'mileage-calculator': 'Measure route mileage on a map point by point: total miles and kilometers, laps, and average pace or speed. Free, no sign-up.',
-  'radius-circle': 'Draw a radius circle around any point and get area in square miles and acres, circumference, and diameter. Export GeoJSON/KML free.',
+  'how-far-did-i-run': 'How far did I run? Click your route on the map to measure miles and kilometers, add laps, and get pace per mile. Free, no sign-up.',
+  'mileage-calculator': 'Measure mileage between points you click along a road, trail, or route, in miles and kilometers with segment totals. Free, no sign-up.',
+  'radius-circle': 'Draw a radius circle and calculate its area in square miles and acres, plus circumference and diameter. Export GeoJSON or KML free.',
   'us-map-maker': 'Color US states by category with a custom legend and title, then download your map as PNG or SVG or share by URL. Free, no sign-up.',
   'visited-states-map': 'Mark states you have visited and want to visit, see your count out of 50, and download or share your map. Free, no sign-up.',
+  'elevation-finder': 'Find the elevation above sea level of any address, peak, or point you click, in feet and meters from a terrain model. Free, no sign-up.',
+  'what-is-my-elevation': 'What is my elevation right now? Check your current altitude above sea level in feet and meters using GPS. Free, no sign-up.',
+  'time-zone-finder': 'Find the IANA time zone, UTC offset, DST status, and current local time for any address or coordinates. Free, no sign-up.',
+  'multi-stop-route-distance': 'Total the mileage of a route with up to 25 stops in order, with per-leg distances. Free multi-stop route planner, no sign-up.',
+  'find-cities-in-radius': 'Find cities and towns within a straight-line radius of any point, sorted by distance with populations. Free, no sign-up.',
+  'find-zip-codes-in-radius': 'Find ZIP codes within a straight-line radius of an address or ZIP, sorted by distance for targeting lists. Free, no sign-up.',
+  'random-location-generator': 'Generate a uniformly random point on Earth, sampled correctly over the sphere, with coordinates and a map pin. Free, no sign-up.',
+  'midpoint-calculator': 'Find the halfway point between two places to meet halfway, with coordinates and the straight-line distance to each side. Free.',
+  'equator': 'Explore the Equator at 0 degrees latitude on an interactive map and see which countries it crosses on land. Free, no sign-up.',
 };
 
 /** Short category benefit used when no sensible clause can be derived. */
@@ -410,7 +456,14 @@ export function buildBlankMapSeoTitle(map: BlankMapSeoInput): string {
   if (map.slug === 'united-states') {
     candidates.push('Blank US Map — Printable 50 States (PDF/SVG/PNG)');
   } else if (map.slug === 'world') {
-    candidates.push('Blank World Map: 195 Countries, Printable (PDF/SVG/PNG)');
+    candidates.push('Blank World Map — Printable Countries (PDF/SVG/PNG)');
+  } else if (map.slug === 'germany') {
+    // Outline only: the source file has no Bundesland boundaries yet,
+    // so the title must not advertise 16 states.
+    candidates.push('Blank Germany Map — Printable Outline (PDF/SVG/PNG)');
+  } else if (map.slug === 'india') {
+    // Outline intent: single national outline, no state boundaries.
+    candidates.push('Blank India Map Outline — Printable (PDF/SVG/PNG)');
   } else if (map.category === 'us-state' && map.adminUnitsCount > 1) {
     candidates.push(`Blank ${map.name} Map — Printable Counties (PDF/SVG/PNG)`);
   }
@@ -427,6 +480,8 @@ export function buildBlankMapSeoTitle(map: BlankMapSeoInput): string {
 export function blankMapUnitsPhrase(map: BlankMapSeoInput): string {
   if (map.slug === 'united-states') return '50 states and Washington, DC';
   if (map.slug === 'world') return '195 countries';
+  if (map.slug === 'germany') return 'the national outline of Germany';
+  if (map.slug === 'india') return 'the national outline of India';
   if (map.slug === 'district-of-columbia') return 'Washington, DC';
   return `${map.adminUnitsCount} ${map.adminUnitsName}`;
 }
@@ -435,6 +490,9 @@ export function blankMapUnitsPhrase(map: BlankMapSeoInput): string {
 export function buildBlankMapSeoDescription(map: BlankMapSeoInput): string {
   const place = withDefiniteArticle(map.name);
   const units = blankMapUnitsPhrase(map);
+  if (map.slug === 'germany' || map.slug === 'india') {
+    return `Download a free printable blank outline map of ${place} in PDF, SVG, and PNG. Blank, labeled, colored, and city versions. No sign-up.`;
+  }
   const candidates = [
     `Download a free printable blank map of ${place} with ${units}. Blank, labeled, colored, and city versions in PDF, SVG, and PNG. No sign-up.`,
     `Free printable blank map of ${place} with ${units}. Blank, labeled, colored, and city versions in PDF, SVG, and PNG.`,
@@ -471,6 +529,9 @@ export function buildCountiesSeoTitle(
 ): string {
   if (countyCount <= 1) {
     return buildSeoTitle(`${name}: County-Equivalent, Map & FIPS Code`);
+  }
+  if (name === 'Pennsylvania' && countyCount === 67) {
+    return 'Pennsylvania County Map – All 67 Counties & Seats';
   }
   const candidates = isComplete
     ? [

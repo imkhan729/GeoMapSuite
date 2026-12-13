@@ -101,10 +101,46 @@ describe('Find ZIP Codes in Radius Engine & Geodesic Filtering', () => {
     );
 
     const csv = generateRadiusZipCsv(summary);
-    expect(csv).toContain('ZIP Code,Place Name,State,County,Distance (miles),Distance (km),Bearing (°),Direction,Population,Latitude,Longitude,Time Zone');
+    expect(csv).toContain(
+      'ZIP Code,Place Name,State,State Code,County,Distance from Origin (miles),Distance from Origin (km),Bearing (degrees),Direction,Population,Latitude,Longitude,Time Zone,Origin ZIP,Search Radius (miles)'
+    );
     expect(csv).toContain('"90210"');
-    expect(csv).toContain('"Beverly Hills"');
-    expect(csv.split('\n').length).toBe(summary.totalCount + 1); // Header + results
+    expect(csv).toContain('Beverly Hills,California,CA');
+    expect(csv.split('\r\n').length).toBe(summary.totalCount + 1); // Header + results
+  });
+
+  it('escapes commas/quotes and leaves unknown population blank (never a fake 0)', () => {
+    const csv = generateRadiusZipCsv({
+      origin: { label: 'Origin', lat: 0, lng: 0, zip: '01234' },
+      radiusKm: 16.09,
+      radiusMiles: 10,
+      totalCount: 1,
+      totalPopulation: 0,
+      averageDistanceMiles: 1,
+      circlePolygon: [],
+      results: [
+        {
+          zip: '01234',
+          placeName: 'Town, "North" Side',
+          state: 'Massachusetts',
+          stateCode: 'MA',
+          county: 'Example County',
+          lat: 42,
+          lng: -71,
+          timeZone: 'America/New_York',
+          scfPrefix: '012',
+          type: 'Standard',
+          distanceMeters: 0,
+          distanceMiles: 0,
+          distanceKm: 0,
+          bearingDeg: 0,
+          compassDirection: 'N',
+        },
+      ],
+    });
+    expect(csv).toContain('"Town, ""North"" Side"');
+    // Population column empty, origin ZIP quoted (leading zero preserved)
+    expect(csv).toContain(',N,,42,-71,America/New_York,"01234",10');
   });
 
   it('should validate all radius presets', () => {

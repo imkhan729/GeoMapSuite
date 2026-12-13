@@ -4,7 +4,7 @@ export const mapAreaContent: ToolContent = {
   slug: 'map-area-calculator',
   primaryKeyword: 'map area calculator',
   searchIntent: 'Calculate enclosed land and property surface area by drawing custom polygons on an interactive map.',
-  directAnswer: 'The Map Area Calculator measures enclosed geographic surface area and boundary perimeter by placing and dragging polygon markers on an interactive map. It calculates geodesic surface area and perimeter using Karney WGS84 ellipsoidal algorithms, providing instant conversion across acres, hectares, square meters, square feet, square yards, and square miles with vector GeoJSON, KML, and CSV export.',
+  directAnswer: 'Measure land area on a map: click the corners of a parcel, lot, or field and get acres, square feet, hectares, and perimeter. One acre is 43,560 square feet, so the result also shows how many acres your polygon covers. For a circle instead of a polygon, use /tools/radius-circle.',
   howTo: [
     { title: 'Locate your property or parcel', description: 'Search an address or landmark in the search box or navigate the interactive map to the boundary area.' },
     { title: 'Place polygon corner vertices', description: 'Click on the map to drop sequential perimeter pins along property corners, fence lines, or geographic borders.' },
@@ -59,6 +59,14 @@ export const mapAreaContent: ToolContent = {
     }
   ],
   resultExplanation: [
+    {
+      heading: 'How Big Is 1 Acre? Visualizing an Acre',
+      body: 'One acre is 43,560 square feet (about 4,047 square meters), and 640 acres make one square mile. As a square, 1 acre is about 208.7 feet on each side, so walking its perimeter is roughly 835 feet. As a circle, 1 acre has a radius of about 117.8 feet and a diameter of about 235.5 feet. A US football field including end zones is about 1.32 acres, so 1 acre is roughly three quarters of a football field. A quarter acre, a common house lot, is 10,890 square feet, or a square about 104 feet on a side.'
+    },
+    {
+      heading: 'Acres to Square Feet, Hectares, and Square Miles',
+      body: 'Multiply acres by 43,560 for square feet, by 0.4047 for hectares, and divide by 640 for square miles. For example, 5 acres is 217,800 square feet, about 2.02 hectares, and 0.0078 square miles. The calculator reports all of these for your polygon so you do not have to convert by hand; for a pure unit conversion use /tools/area-unit-converter.'
+    },
     {
       heading: 'Geodetic Ellipsoidal Area vs. Planar Area',
       body: 'Standard planar geometry calculates area using Euclidean formulas (x, y coordinates on a flat plane), which introduces severe distortion over large land parcels due to the Earth curvature and map projection distortion. GeoMap Suite uses Karney ellipsoidal polygon integration, yielding millimetric theoretical accuracy across any parcel size.'

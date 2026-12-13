@@ -148,6 +148,7 @@ export function FindZipCodesInRadiusView() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   }, [querySummary, radiusValue, distanceUnit, originEntry]);
 
   const handleCopyShareLink = useCallback(() => {
@@ -193,8 +194,9 @@ export function FindZipCodesInRadiusView() {
               <button
                 type="button"
                 onClick={handleDownloadCsv}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-white border border-[#e8e6e1] text-[#1a1a18] hover:bg-[#f7f6f2] transition-colors shadow-2xs cursor-pointer"
-                title="Download matching ZIP codes as CSV"
+                disabled={querySummary.totalCount === 0}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold rounded-xl bg-white border border-[#e8e6e1] text-[#1a1a18] hover:bg-[#f7f6f2] transition-colors shadow-2xs cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                title="Download matching ZIP codes as CSV (ZIP, place, state, county, distance, bearing, population, coordinates, origin and radius)"
               >
                 <Download className="h-4 w-4 text-[#2a6e4e]" />
                 <span>Export CSV</span>

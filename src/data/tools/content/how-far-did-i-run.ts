@@ -4,7 +4,7 @@ export const howFarDidIRunContent: ToolContent = {
   "slug": "how-far-did-i-run",
   "primaryKeyword": "how far did i run",
   "searchIntent": "Measure the distance of a run by clicking the route on a map, with laps and pace calculation.",
-  "directAnswer": "Click your route on the map point by point and the tool adds up the distance in miles (and kilometers) as you go. It shows each segment, lets you multiply the route by laps or repeats, and turns your finish time into pace per mile and average speed. Segments are straight lines between the points you click, so click at every turn to trace roads and trails closely — the tool does not snap to roads or use GPS tracking.",
+  "directAnswer": "How far did I run? Click your route on the map point by point and the tool adds up the distance in miles (and kilometers) as you go. It shows each segment, lets you multiply the route by laps or repeats, and turns your finish time into pace per mile and average speed. Segments are straight lines between the points you click, so click at every turn to trace roads and trails closely — the tool does not snap to roads or use GPS tracking.",
   "howTo": [
     {
       "title": "Find your area",
@@ -68,6 +68,14 @@ export const howFarDidIRunContent: ToolContent = {
     {
       "heading": "Straight Segments, Not Road Snapping",
       "body": "Distance is the sum of straight-line (great-circle) segments between your clicks. On a curving road or winding trail, sparse clicks cut corners and under-measure. Clicking at every bend keeps the error small; for most street routes, points at each intersection are enough."
+    },
+    {
+      "heading": "Pace Chart: What Your Pace Means",
+      "body": "Pace is time divided by distance. A 10:00 per mile pace is 6.0 mph and finishes a 5K (3.1 miles) in about 31 minutes; 9:00 per mile is 6.7 mph and about 28 minutes for 5K; 8:00 per mile is 7.5 mph and about 25 minutes; 7:00 per mile is 8.6 mph and about 22 minutes. Enter your total time above and the tool converts it to pace per mile, pace per kilometer, and average speed for your exact distance."
+    },
+    {
+      "heading": "Run Distance vs. Mileage vs. Multi-Stop",
+      "body": "Use this page for a run, walk, or ride you trace yourself, with laps and pace. Use /tools/mileage-calculator for driving or reimbursement mileage along a route you plot, and /tools/multi-stop-route-distance when the trip has up to 25 named stops in order. For the straight-line distance between two places, use /tools/distance-between-places."
     },
     {
       "heading": "Pace Uses Your Laps Total",

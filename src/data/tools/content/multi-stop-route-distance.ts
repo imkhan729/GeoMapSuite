@@ -4,7 +4,7 @@ export const multiStopRouteDistanceContent: ToolContent = {
   slug: 'multi-stop-route-distance',
   primaryKeyword: 'multi stop route distance',
   searchIntent: 'Calculate total travel distance, driving times, per-leg bearings, and optimized waypoint itineraries across multiple stops.',
-  directAnswer: 'The Multi-Stop Route Distance calculator computes exact cumulative mileage, driving durations, and per-leg bearings across 2 to 25 sequential destinations. It supports both straight-line WGS84 ellipsoidal geodesics and real-world highway network routing, includes automated Traveling Salesperson (TSP) stop order optimization to minimize total mileage, handles round-trip loops, and provides full GeoJSON, KML, and CSV export.',
+  directAnswer: 'Plan a multi-stop route with up to 25 stops and total the mileage leg by leg in the order you visit them. Use this for delivery runs, sales routes, and road trips with named stops; for one route you trace by hand use /tools/mileage-calculator, and for a run use /tools/how-far-did-i-run.',
   howTo: [
     {
       title: 'Enter Origin and Destination Stops',
@@ -106,6 +106,10 @@ export const multiStopRouteDistanceContent: ToolContent = {
     },
   ],
   resultExplanation: [
+    {
+      heading: 'Multi-Stop vs. Mileage Calculator vs. Straight-Line Distance',
+      body: 'This tool is for an itinerary: several named stops, visited in order, with a total and per-leg mileage. /tools/mileage-calculator measures one route you click point by point, which suits a single drive or a repeated trip. /tools/distance-between-places gives the straight-line distance between two places, which understates any real road trip. Check whether each leg here is road-routed or straight-line before using the total for billing or fuel estimates.'
+    },
     {
       heading: 'Cumulative Multi-Stop Distance vs. Direct Origin-Destination Distance',
       body: 'Direct distance between Stop 1 and Stop N only measures the single vector between endpoints. Multi-stop cumulative distance sums the individual displacements between every consecutive stop (1→2, 2→3, ..., N-1→N), reflecting the true path traveled through all intermediate waypoints.',

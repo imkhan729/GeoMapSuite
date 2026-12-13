@@ -4,7 +4,7 @@ export const equatorContent: ToolContent = {
   slug: 'equator',
   primaryKeyword: 'equator map',
   searchIntent: 'Explore an interactive map of the Equator, understand 0 degrees latitude, find countries crossed, and inspect coordinates around the globe.',
-  directAnswer: 'The Equator is the 0° parallel of latitude. It divides Earth into the Northern and Southern Hemispheres and forms a great circle with an approximate WGS 84 ellipsoidal circumference of 40,075.017 km (24,901.461 mi).',
+  directAnswer: 'The Equator is the line at 0 degrees latitude dividing the Northern and Southern Hemispheres. Explore it on the interactive map, choose any longitude, and see the 11 countries it crosses on land. Its WGS 84 circumference is about 40,075 km (24,901 miles).',
   howTo: [
     { title: 'Explore the Equator map', description: 'Pan and zoom along the teal 0° latitude line on the interactive world map.' },
     { title: 'Choose a longitude', description: 'Enter a longitude, move the slider, choose a regional shortcut, or click the map to place the selected point along the Equator.' },
@@ -33,6 +33,7 @@ export const equatorContent: ToolContent = {
     { heading: 'Latitude remains zero', body: 'Every selected map point is constrained to 0° latitude. Only longitude changes as you move along the Equator.' },
     { heading: 'Longitude identifies the position around the circle', body: 'Longitude is reported east or west of the Prime Meridian. Decimal degrees and degrees-minutes-seconds describe the same angular coordinate.' },
     { heading: 'Land crossings differ from territorial-water crossings', body: 'The Equator crosses the land of 11 sovereign states. Broader lists of 13 include the Maldives and Kiribati because the line crosses their territorial waters, rather than their major land areas.' },
+    { heading: 'Equator vs. Other Reference Lines', body: 'The Equator is the only parallel that is also a great circle. Compare it with /tools/tropic-of-cancer and /tools/tropic-of-capricorn, the latitude limits of the Sun overhead point, and with /tools/prime-meridian, the 0 degree longitude line it crosses in the Gulf of Guinea. To read coordinates anywhere else, use /tools/latitude-longitude-finder.' },
   ],
   useCases: [
     { title: 'Learn latitude and longitude', audience: 'Students and teachers', description: 'See how the 0° parallel divides the hemispheres and how longitude identifies positions around a full circle.' },

@@ -3,9 +3,9 @@ import { ToolContent } from '@/types/content';
 export const findZipCodesInRadiusContent: ToolContent = {
   slug: 'find-zip-codes-in-radius',
   primaryKeyword: 'find zip codes in radius',
-  searchIntent: 'Find all 5-digit US ZIP codes within a specific mile or kilometer radius of any address, city, or origin postal code.',
+  searchIntent: 'Find ZIP codes within a straight-line mile or kilometer radius of an address, city, or origin ZIP code, for targeting lists.',
   directAnswer:
-    'The Find ZIP Codes in Radius tool computes all 5-digit US postal codes (and Census ZCTAs) located within an exact circular distance buffer of any origin ZIP code, city, or coordinate pair. Using high-precision WGS84 geodesic algorithms (Karney), it calculates straight-line distances in miles and kilometers, initial compass bearings, aggregate population totals, and enables instant CSV or comma-separated list export for advertising and delivery territory management.',
+    'Find ZIP codes within a straight-line radius of an origin ZIP, city, or point, sorted by distance with bearings, then copy the list or export CSV for ad targeting and delivery territories. Distance is measured to each ZIP Code representative point, not to its boundary, and the built-in directory covers major-metro ZIP Codes rather than every USPS ZIP Code, so treat the list as a starting set and verify before a paid campaign. For cities instead, use /tools/find-cities-in-radius.',
   howTo: [
     {
       title: 'Enter Origin ZIP Code or Address',
@@ -44,8 +44,8 @@ export const findZipCodesInRadiusContent: ToolContent = {
         'Sum total population across matched postal zones.',
       ],
       output: [
-        { label: 'Total ZIP Codes in Radius', value: '30+ Postal Zones' },
-        { label: 'Aggregate Population', value: '1.2+ Million Residents' },
+        { label: 'Directory ZIP Codes in Radius', value: 'Matches from the built-in major-metro directory' },
+        { label: 'Aggregate Population', value: 'Sum of matched directory records only' },
         { label: 'Nearest ZIP Code', value: '90028 Hollywood (4.6 mi, 76° ENE)' },
         { label: 'Farthest Matching ZIP', value: '90001 Florence (11.5 mi, 126° SE)' },
       ],
@@ -67,8 +67,8 @@ export const findZipCodesInRadiusContent: ToolContent = {
         'Export comma-separated ZIP list for route management dispatch software.',
       ],
       output: [
-        { label: 'Total Postal Zones', value: '45+ Metropolitan ZIP Codes' },
-        { label: 'Total Aggregate Population', value: '2.5+ Million Residents' },
+        { label: 'Directory ZIP Codes in Radius', value: 'Matches from the built-in major-metro directory' },
+        { label: 'Total Aggregate Population', value: 'Sum of matched directory records only' },
         { label: 'Export Asset', value: 'CSV dataset with bearings and distances' },
       ],
       explanation:
@@ -78,10 +78,10 @@ export const findZipCodesInRadiusContent: ToolContent = {
   methodology: {
     formulaTitle: 'WGS84 Ellipsoidal Geodesics & Spatial Indexing',
     formulaDescription:
-      'Distances from the origin point to all US postal centroids are calculated using Charles Karney’s exact ellipsoidal geodesic algorithms on the WGS84 reference ellipsoid (EPSG:4326). Candidate ZIP codes are filtered where the ellipsoidal geodesic arc length $s_{12} \\le r$.',
+      'Distances from the origin to each ZIP Code representative point in the built-in directory are calculated with WGS84 geodesic math. A ZIP Code is included when its representative point falls inside the radius. The directory is a curated major-metro set, not the complete USPS ZIP Code list, and representative points are not ZCTA centroids or delivery-route boundaries.',
     mathFormula: 's_{12} = a \\int_{\\sigma_1}^{\\sigma_2} \\sqrt{1 - k^2 \\sin^2 \\sigma} \\, d\\sigma \\quad \\text{where } s_{12} \\le R_{\\text{radius}}',
-    datum: 'WGS84 (EPSG:4326), US Census Bureau ZCTA Centroids',
-    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision; centroids accurate to official US Census ZCTA points',
+    datum: 'WGS84 (EPSG:4326), built-in ZIP directory representative points',
+    precision: 'Straight-line distance to a representative point; a ZIP Code whose area overlaps the circle can be missed if its point falls outside, and vice versa',
     limitations: [
       'Calculates straight-line "as the crow flies" geodesic distance, which may differ from actual road driving travel distances.',
       'ZIP codes without fixed geographic centroids (such as overseas military APO/FPO codes) are excluded from spatial radius queries.',
@@ -104,12 +104,16 @@ export const findZipCodesInRadiusContent: ToolContent = {
   },
   resultExplanation: [
     {
+      heading: 'Methodology: Representative Points and a Straight-Line Radius',
+      body: 'Each ZIP Code in the built-in directory has one representative latitude/longitude point. The tool measures the straight-line (geodesic) distance from your origin to that point and keeps the ZIP Code when the point is inside your radius. It does not test whether the ZIP Code area or a Census ZCTA polygon overlaps the circle, and driving distance will be longer. The directory covers major-metro ZIP Codes, not all roughly 41,000 USPS ZIP Codes, so rural searches can return few or no matches; use /tools/map-radius to draw the circle and /tools/find-cities-in-radius for nearby cities.'
+    },
+    {
       heading: 'Straight-Line Geodesic Distance vs. Driving Distance',
       body: 'This tool computes exact straight-line (geodesic) distances across the surface of the Earth. While driving distance follows roads, physical delivery radius buffers, broadcast antennas, and franchise protection agreements almost universally specify straight-line geographic radiuses.',
     },
     {
       heading: 'Aggregate Demographic Population Totals',
-      body: 'The summary strip aggregates the residential population of all matched ZIP Code Tabulation Areas (ZCTAs) within the circle, providing instant demographic estimates for market analysis and customer reach planning.',
+      body: 'The summary strip sums the population figures stored for the matched directory records only. Because the directory is a major-metro subset, that total understates the true population inside the circle and should not be quoted as a market size.',
     },
     {
       heading: 'Compass Bearing & Directional Offsets',

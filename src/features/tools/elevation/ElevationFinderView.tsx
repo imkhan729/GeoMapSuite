@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { Mountain, MapPin, Search, Loader2 } from 'lucide-react';
 import { LatLng } from '@/lib/geo';
 import { TrustStrip } from '@/components/tools/TrustStrip';
+import { LocationPrivacyNote } from '@/components/tools/LocationPrivacyNote';
 import { lookupElevation, reverseGeocodePoint, searchPlaces } from '@/lib/providers/browser-geo';
 
 const MapLibreView = dynamic(
@@ -13,18 +14,27 @@ const MapLibreView = dynamic(
 );
 
 interface ElevationFinderProps {
+  /**
+   * Kept for call-site compatibility (what-is-my-elevation passes true).
+   * CORE-LOC-001: geolocation is never requested on page load, so this
+   * only controls how prominently the click-to-locate prompt is shown.
+   */
   autoLocate?: boolean;
 }
 
-export function ElevationFinderView({ autoLocate = true }: ElevationFinderProps) {
-  const [coords, setCoords] = useState<LatLng>({ lat: 39.8283, lng: -98.5795 }); // Continental US default; geolocation overrides
-  const [address, setAddress] = useState('Detecting location elevation...');
-  const [elevationMeters, setElevationMeters] = useState<number>(0);
-  const [elevationFeet, setElevationFeet] = useState<number>(0);
+export function ElevationFinderView({ autoLocate = false }: ElevationFinderProps) {
+  const [coords, setCoords] = useState<LatLng>({ lat: 39.8283, lng: -98.5795 }); // Continental US map default
+  const [address, setAddress] = useState(
+    autoLocate
+      ? 'Tap "Check elevation at my current location" — nothing is detected automatically.'
+      : 'Search for a place, click the map, or tap the location button.'
+  );
+  const [elevationMeters, setElevationMeters] = useState<number | null>(null);
+  const [elevationFeet, setElevationFeet] = useState<number | null>(null);
   const [loading, setLoading] = useState(false);
   const [isLocating, setIsLocating] = useState(false);
+  const [locateError, setLocateError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const hasAutoLocated = useRef(false);
 
   const fetchElevation = async (lat: number, lng: number) => {
     setLoading(true);
@@ -50,38 +60,34 @@ export function ElevationFinderView({ autoLocate = true }: ElevationFinderProps)
     }
   };
 
+  // Click-to-locate only (CORE-LOC-001) — no geolocation on page load.
   const handleUseCurrentLocation = () => {
-    if (typeof window !== 'undefined' && 'geolocation' in navigator) {
-      setIsLocating(true);
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const lat = pos.coords.latitude;
-          const lng = pos.coords.longitude;
-          setCoords({ lat, lng });
-          fetchElevation(lat, lng);
-          reverseGeocode(lat, lng);
-          setIsLocating(false);
-        },
-        () => {
-          setIsLocating(false);
-          fetchElevation(coords.lat, coords.lng);
-          reverseGeocode(coords.lat, coords.lng);
-        },
-        { timeout: 8000, enableHighAccuracy: true }
-      );
+    if (typeof window === 'undefined' || !('geolocation' in navigator)) {
+      setLocateError('Geolocation is not supported by your browser. Search for a place or click the map instead.');
+      return;
     }
+    setIsLocating(true);
+    setLocateError(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        setCoords({ lat, lng });
+        fetchElevation(lat, lng);
+        reverseGeocode(lat, lng);
+        setIsLocating(false);
+      },
+      (err) => {
+        setIsLocating(false);
+        setLocateError(
+          err.code === 1
+            ? 'Location permission was denied. Search for a place or click the map instead.'
+            : 'Could not acquire your position. Search for a place or click the map instead.'
+        );
+      },
+      { timeout: 8000, enableHighAccuracy: true }
+    );
   };
-
-  useEffect(() => {
-    if (autoLocate && !hasAutoLocated.current) {
-      hasAutoLocated.current = true;
-      handleUseCurrentLocation();
-    } else if (!autoLocate && !hasAutoLocated.current) {
-      hasAutoLocated.current = true;
-      fetchElevation(coords.lat, coords.lng);
-      reverseGeocode(coords.lat, coords.lng);
-    }
-  }, [autoLocate]);
 
   const handleMapClick = async (lat: number, lng: number) => {
     setCoords({ lat, lng });
@@ -141,7 +147,7 @@ export function ElevationFinderView({ autoLocate = true }: ElevationFinderProps)
               type="button"
               onClick={handleUseCurrentLocation}
               disabled={isLocating}
-              className="mt-3 flex items-center gap-1.5 text-xs text-[#2a6e4e] hover:text-[#1c4d36] font-semibold cursor-pointer disabled:opacity-50"
+              className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#2a6e4e] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#23583e] transition-all cursor-pointer disabled:opacity-50"
             >
               {isLocating ? (
                 <>
@@ -155,6 +161,8 @@ export function ElevationFinderView({ autoLocate = true }: ElevationFinderProps)
                 </>
               )}
             </button>
+            <LocationPrivacyNote />
+            {locateError && <p className="mt-2 text-xs text-amber-800">{locateError}</p>}
           </form>
 
           {/* Elevation Output Display Card */}
@@ -169,12 +177,12 @@ export function ElevationFinderView({ autoLocate = true }: ElevationFinderProps)
               </span>
               <div className="mt-1 flex items-baseline justify-center gap-2">
                 <span className="text-4xl font-extrabold font-mono text-stone-900">
-                  {elevationFeet.toLocaleString('en-US')}
+                  {elevationFeet === null ? '—' : elevationFeet.toLocaleString('en-US')}
                 </span>
                 <span className="text-sm font-bold text-stone-600">feet (ft)</span>
               </div>
               <span className="text-sm font-semibold font-mono text-[#2a6e4e] block mt-0.5">
-                {elevationMeters.toLocaleString('en-US')} meters (m)
+                {elevationMeters === null ? 'No elevation checked yet' : `${elevationMeters.toLocaleString('en-US')} meters (m)`}
               </span>
             </div>
 
@@ -197,7 +205,7 @@ export function ElevationFinderView({ autoLocate = true }: ElevationFinderProps)
                 id: 'elevation-pin',
                 lat: coords.lat,
                 lng: coords.lng,
-                title: `${elevationFeet} ft (${elevationMeters} m)`,
+                title: elevationFeet === null ? 'Click to check elevation here' : `${elevationFeet} ft (${elevationMeters} m)`,
                 draggable: true,
               },
             ]}

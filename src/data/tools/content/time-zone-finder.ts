@@ -5,7 +5,7 @@ export const timeZoneFinderContent: ToolContent = {
   primaryKeyword: 'time zone finder',
   searchIntent: 'Users want to find the exact IANA time zone, UTC offset, DST status, and current local time for any address, city, or GPS coordinates.',
   directAnswer:
-    'Enter any city name, street address, or ZIP code — or click anywhere on the map — to instantly get the IANA time zone identifier (e.g. America/New_York), current UTC offset, abbreviation (EDT/PST), Daylight Saving Time status, and a live local clock that updates every second.',
+    'Find the time zone for any city, address, ZIP code, or map click: the IANA time zone name (for example America/New_York), current UTC offset, abbreviation, Daylight Saving Time status, and live local time. For a map of all US zones see /tools/us-time-zone-map, and for UTC offsets worldwide see /tools/world-time-zone-map.',
 
   howTo: [
     {
@@ -142,6 +142,14 @@ export const timeZoneFinderContent: ToolContent = {
     {
       heading: 'DST Active',
       body: 'Indicates whether Daylight Saving Time (Summer Time) is currently in effect. When DST is active, most clocks are advanced by one hour (occasionally 30 minutes), causing the UTC offset to increase. Countries near the equator typically do not observe DST.',
+    },
+    {
+      heading: 'US Exceptions: Arizona and Hawaii',
+      body: 'Most of Arizona stays on Mountain Standard Time (America/Phoenix, UTC-7) all year and does not spring forward; the Navajo Nation in northeastern Arizona does observe Daylight Saving Time. Hawaii (Pacific/Honolulu, UTC-10) also never observes DST. That is why Phoenix matches Denver in winter but matches Los Angeles in summer, and why an IANA name beats an abbreviation like MST.'
+    },
+    {
+      heading: 'Time Zone Finder vs. Time Zone Maps',
+      body: 'Use this finder for one place: an address, a city, or coordinates. Use /tools/us-time-zone-map to see Eastern, Central, Mountain, Pacific, Alaska, and Hawaii zones together with current times, and /tools/world-time-zone-map for global UTC offset bands and the International Date Line. To compare two places, /tools/time-difference-calculator shows the gap and meeting overlap.'
     },
     {
       heading: 'Common Name',

@@ -8,6 +8,13 @@ import { TrustStrip } from '@/components/tools/TrustStrip';
 import { ExportModal } from '@/components/tools/ExportModal';
 import { ShareModal } from '@/components/tools/ShareModal';
 import { UnitSwitcher } from '@/components/tools/UnitSwitcher';
+import {
+  ACRE_SQUARE_SIDE_FEET,
+  ACRE_CIRCLE_RADIUS_FEET,
+  acreSquareRing,
+  acreCircleRing,
+  polygonCentroid,
+} from '@/lib/geo/acre-visualization';
 
 const MapLibreView = dynamic(
   () => import('@/components/map/MapLibreView').then((m) => m.MapLibreView),
@@ -23,6 +30,7 @@ export function MapAreaView() {
     { lat: 37.764, lng: -122.486 },
   ]);
   const [areaUnit, setAreaUnit] = useState<AreaUnit>('acres');
+  const [acreMode, setAcreMode] = useState<'off' | 'square' | 'circle' | 'both'>('off');
   const [isExportOpen, setIsExportOpen] = useState(false);
   const [isShareOpen, setIsShareOpen] = useState(false);
 
@@ -59,6 +67,37 @@ export function MapAreaView() {
   };
 
   const areaValue = convertArea(areaResult.areaSqMeters, areaUnit);
+  const measuredAcres = convertArea(areaResult.areaSqMeters, 'acres');
+
+  // True-scale 1-acre reference overlay, centered on the polygon centroid.
+  const acreCenter = polygonCentroid(points, { lat: 37.768, lng: -122.469 });
+  const acreShapes =
+    acreMode === 'off'
+      ? []
+      : [
+          ...(acreMode === 'square' || acreMode === 'both'
+            ? [{
+                id: 'acre-square',
+                type: 'Polygon' as const,
+                coordinates: [acreSquareRing(acreCenter)],
+                color: '#b45309',
+                fillColor: '#f59e0b',
+                fillOpacity: 0.35,
+                lineWidth: 2.5,
+              }]
+            : []),
+          ...(acreMode === 'circle' || acreMode === 'both'
+            ? [{
+                id: 'acre-circle',
+                type: 'Polygon' as const,
+                coordinates: [acreCircleRing(acreCenter)],
+                color: '#7c3aed',
+                fillColor: '#a78bfa',
+                fillOpacity: 0.3,
+                lineWidth: 2.5,
+              }]
+            : []),
+        ];
   const perimeterMiles = convertDistance(areaResult.perimeterMeters, 'miles');
   const perimeterKm = convertDistance(areaResult.perimeterMeters, 'kilometers');
   const perimeterFeet = convertDistance(areaResult.perimeterMeters, 'feet');
@@ -121,6 +160,45 @@ export function MapAreaView() {
                   <strong>Self-intersection warning:</strong> Polygon boundary crosses itself. Measurements may be inaccurate until edges are uncrossed.
                 </span>
               </div>
+            )}
+          </div>
+
+          {/* 1-acre visualization */}
+          <div className="rounded-2xl border border-navy-200 bg-white p-5 shadow-xs space-y-3">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-navy-700">
+              Compare With 1 Acre
+            </h3>
+            <div className="grid grid-cols-4 gap-1 rounded-xl bg-navy-50 p-1 border border-navy-100" role="group" aria-label="1 acre overlay mode">
+              {(['off', 'square', 'circle', 'both'] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => setAcreMode(mode)}
+                  aria-pressed={acreMode === mode}
+                  className={`py-1.5 rounded-lg text-[11px] font-semibold capitalize transition-colors cursor-pointer ${
+                    acreMode === mode ? 'bg-white text-brand-700 shadow-2xs' : 'text-navy-600 hover:text-navy-900'
+                  }`}
+                >
+                  {mode}
+                </button>
+              ))}
+            </div>
+            <p className="text-[11px] leading-relaxed text-navy-600">
+              1 acre = 43,560 sq ft. As a square that is {ACRE_SQUARE_SIDE_FEET.toFixed(1)} ft per
+              side; as a circle, radius {ACRE_CIRCLE_RADIUS_FEET.toFixed(1)} ft (diameter{' '}
+              {(ACRE_CIRCLE_RADIUS_FEET * 2).toFixed(1)} ft). The overlay is drawn at true map
+              scale at your polygon&apos;s center — turning it on zooms in so you can see it.
+            </p>
+            {points.length >= 3 && (
+              <p className="text-[11px] leading-relaxed text-navy-600">
+                Your measured area is{' '}
+                <strong className="text-navy-900">
+                  {measuredAcres.toLocaleString('en-US', { maximumFractionDigits: 2 })} acres
+                </strong>{' '}
+                — about {measuredAcres.toLocaleString('en-US', { maximumFractionDigits: 1 })}× the
+                1-acre reference, or {(measuredAcres / 0.756).toLocaleString('en-US', { maximumFractionDigits: 1 })}{' '}
+                American football fields including end zones (57,600 sq ft each).
+              </p>
             )}
           </div>
 
@@ -200,8 +278,14 @@ export function MapAreaView() {
         {/* Right Column Interactive Map */}
         <div className="lg:col-span-8">
           <MapLibreView
-            center={points.length > 0 ? [points[0].lat, points[0].lng] : [37.768, -122.469]}
-            zoom={13}
+            center={
+              acreMode !== 'off'
+                ? [acreCenter.lat, acreCenter.lng]
+                : points.length > 0
+                  ? [points[0].lat, points[0].lng]
+                  : [37.768, -122.469]
+            }
+            zoom={acreMode !== 'off' ? 17 : 13}
             markers={points.map((p, idx) => ({
               id: `pt-${idx}`,
               lat: p.lat,
@@ -209,12 +293,12 @@ export function MapAreaView() {
               title: `Vertex #${idx + 1}: ${p.lat.toFixed(4)}, ${p.lng.toFixed(4)}`,
               draggable: true,
             }))}
-            shapes={
-              points.length >= 3
+            shapes={[
+              ...(points.length >= 3
                 ? [
                     {
                       id: 'polygon-area',
-                      type: 'Polygon',
+                      type: 'Polygon' as const,
                       coordinates: [closedCoords],
                       color: '#2a6e4e',
                       fillColor: '#14b8a6',
@@ -223,17 +307,18 @@ export function MapAreaView() {
                     },
                   ]
                 : points.length === 2
-                ? [
-                    {
-                      id: 'line-segment',
-                      type: 'LineString',
-                      coordinates: points.map((p) => [p.lng, p.lat]),
-                      color: '#2a6e4e',
-                      lineWidth: 2.5,
-                    },
-                  ]
-                : []
-            }
+                  ? [
+                      {
+                        id: 'line-segment',
+                        type: 'LineString' as const,
+                        coordinates: points.map((p) => [p.lng, p.lat]),
+                        color: '#2a6e4e',
+                        lineWidth: 2.5,
+                      },
+                    ]
+                  : []),
+              ...acreShapes,
+            ]}
             onMapClick={handleMapClick}
             onMarkerDragEnd={handleMarkerDragEnd}
             height="560px"

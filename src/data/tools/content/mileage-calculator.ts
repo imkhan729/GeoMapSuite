@@ -4,7 +4,7 @@ export const mileageCalculatorContent: ToolContent = {
   "slug": "mileage-calculator",
   "primaryKeyword": "mileage calculator",
   "searchIntent": "Calculate mileage by plotting a route on a map, with repeats and average speed.",
-  "directAnswer": "Plot any route on the map by clicking point to point and the mileage calculator totals the distance in miles (with kilometers alongside), breaks it down by segment, and multiplies it by trips or repeats when you need a round-trip or weekly figure. Enter your travel time to get average speed. Segments are straight lines between your clicks, so click at every turn to follow the road closely — the tool measures the path you draw rather than routing for you.",
+  "directAnswer": "Measure mileage between points: plot any route on the map by clicking point to point and the mileage calculator totals the distance in miles (with kilometers alongside), breaks it down by segment, and multiplies it by trips or repeats when you need a round-trip or weekly figure. Enter your travel time to get average speed. Segments are straight lines between your clicks, so click at every turn to follow the road closely — the tool measures the path you draw rather than routing for you.",
   "howTo": [
     {
       "title": "Find the area",
@@ -63,6 +63,10 @@ export const mileageCalculatorContent: ToolContent = {
     {
       "heading": "Drawn Path vs. Routed Path",
       "body": "This calculator measures the exact line you draw, using straight segments between clicks. That makes it flexible for trails, fields, and off-road paths, but for driving you must click at every turn or the line will cut corners and understate mileage."
+    },
+    {
+      "heading": "Mileage Calculator vs. Multi-Stop vs. Distance Tools",
+      "body": "Use this page to measure the miles of one route you trace, including repeats for round trips. Use /tools/multi-stop-route-distance for an itinerary of up to 25 stops where the order and per-leg totals matter. Use /tools/how-far-did-i-run for a run with laps and pace, and /tools/distance-between-places for straight-line distance between two places rather than a traveled route."
     },
     {
       "heading": "Estimates, Not Odometer Records",

@@ -61,9 +61,9 @@ export const bearingCalculatorContent: ToolContent = {
 
 export const midpointCalculatorContent: ToolContent = {
   slug: 'midpoint-calculator',
-  primaryKeyword: 'midpoint calculator map',
-  searchIntent: 'Find the exact halfway geographic midpoint between two coordinates or places on a map.',
-  directAnswer: 'The Midpoint Calculator computes the exact geographic midpoint halfway along the shortest WGS84 geodesic arc between any two locations on Earth. It accounts for the curvature of the Earth ellipsoid, handles antimeridian crossings, and displays coordinates in DD, DMS, and UTM.',
+  primaryKeyword: 'midpoint calculator',
+  searchIntent: 'Find the halfway point between two places to meet halfway, with midpoint coordinates and distance to each side.',
+  directAnswer: 'Find the halfway point between two places to meet halfway: enter both locations and get the midpoint coordinates, the straight-line distance to each side, and a map pin. The midpoint is halfway along the shortest path over the Earth, not halfway by road, so check driving routes before choosing a meeting town.',
   howTo: [
     { title: 'Set Location 1', description: 'Enter address or coordinates for the first point.' },
     { title: 'Set Location 2', description: 'Enter address or coordinates for the second point.' },
@@ -88,7 +88,11 @@ export const midpointCalculatorContent: ToolContent = {
       explanation: 'Because the geodesic curves northward, the midpoint is in northern Kansas.'
     }
   ],
-  resultExplanation: [{ heading: 'Geodesic Midpoint vs. Planar Average', body: 'Simply averaging the latitudes and longitudes of two distant points produces an erroneous point south of the true shortest travel path. GeoMap Suite evaluates the exact point at s12 / 2 along the WGS84 ellipsoid.' }],
+  resultExplanation: [
+    { heading: 'Meet Halfway: How to Use the Midpoint', body: 'Enter your town and the other person town, read the halfway coordinates, then look for a real meeting place near that pin: a town, rest stop, or restaurant both of you can reach. The distance shown is the straight-line distance from the midpoint to each side, which is equal by construction. For three or more people, use /tools/geographic-center-finder instead.' },
+    { heading: 'Straight-Line Halfway vs. Driving Halfway', body: 'This midpoint splits the shortest path over the Earth surface. It does not split driving time: highways, rivers, mountains, and city traffic can make one side much slower. If equal drive time matters, take the midpoint as a starting area and compare road routes to candidate towns near it, or sketch travel areas with /tools/drive-time-map.' },
+    { heading: 'Geodesic Midpoint vs. Planar Average', body: 'Simply averaging the latitudes and longitudes of two distant points produces a point south of the true shortest path. This calculator evaluates the exact point halfway along the WGS84 geodesic arc between the two places.' }
+  ],
   methodology: {
     formulaTitle: 'WGS84 Direct Geodesic Midpoint Evaluation',
     formulaDescription: 'The midpoint is determined by finding total distance s12 and initial azimuth α1 via Inverse problem, then evaluating Direct problem at distance s12 / 2.',
@@ -105,7 +109,8 @@ export const midpointCalculatorContent: ToolContent = {
     { question: 'How is the geographic midpoint between two coordinates calculated?', answer: 'It is the exact center point evaluated halfway along the geodesic arc (at distance s12 / 2) on the WGS84 reference ellipsoid.' },
     { question: 'Why is the geodesic midpoint further north than the simple numerical average of two latitudes?', answer: 'Because the Earth is a sphere, great circle flight paths curve toward the poles. Simple planar averaging cuts straight across a flat map, underestimating the true northern arc.' },
     { question: 'What is the difference between a geographic midpoint and a center of minimum distance?', answer: 'Between two points, both are identical. For three or more locations, the center of minimum distance (Fermat-Weber point) minimizes total travel distance, while the centroid averages coordinates.' },
-    { question: 'How do you find the halfway meeting point between two cities?', answer: 'Enter both city names into our Midpoint Calculator. The tool plots the flight path, pinpoints the halfway coordinates, and identifies the nearest town, airport, and road intersection.' },
+    { question: 'How do you find the halfway meeting point between two cities?', answer: 'Enter both city names above. The tool pinpoints the halfway coordinates on the map and shows the straight-line distance to each city; then pick a real town or stop near the pin and compare driving routes.' },
+    { question: 'Is the halfway point halfway by driving time?', answer: 'No. It is halfway by straight-line distance over the Earth. Driving time depends on roads and traffic, so equal distance can mean unequal drive times.' },
     { question: 'Can this tool find the midpoint across the 180th meridian (Antimeridian)?', answer: 'Yes. Our geodesic solver handles longitudinal wrapping seamlessly, ensuring correct midpoints for transpacific routes (e.g. Hawaii to Japan).' },
     { question: 'What happens if two points are antipodal (exact opposite sides of the Earth)?', answer: 'Antipodal points are equidistant in all directions, meaning an infinite number of midpoints exist along the great-circle equator connecting them.' }
   ],

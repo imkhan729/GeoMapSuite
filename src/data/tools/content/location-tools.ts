@@ -4,12 +4,12 @@ export const whatCountyContent: ToolContent = {
   slug: 'what-county-am-i-in',
   primaryKeyword: 'what county am I in',
   searchIntent: 'Identify which county, parish, or municipality your current GPS location or address belongs to.',
-  directAnswer: 'The "What County Am I In" tool determines the exact county, parish, borough, or municipality for any street address or device GPS location. Click "Use Current Location" or search any US address to inspect official US Census Bureau county names, 5-digit FIPS codes, county seat information, and administrative boundary outlines with zero data tracking.',
+  directAnswer: 'What county am I in? Use your GPS location, search an address, or click the map to find your county, parish, or borough, with its state, city, and ZIP code. This answers the legal-jurisdiction question (taxes, voting, permits), not just your mailing city. For the state alone use /tools/what-state-am-i-in and for the postal code use /tools/what-zip-code-am-i-in.',
   howTo: [
     { title: 'Use GPS or enter an address', description: 'Click "Use Current Location" to query your device GPS coordinates or type any street address, city, or ZIP code into the search bar.' },
-    { title: 'Inspect official county data', description: 'Review the verified county name, state, county seat, 5-digit FIPS code, and administrative classification.' },
-    { title: 'Explore boundary polygon on map', description: 'The interactive map highlights the full county boundary polygon so you can see proximity to adjacent county lines.' },
-    { title: 'Cross-reference state & county directory', description: 'Click the linked county name to view all neighboring counties, population statistics, and printable blank county maps.' }
+    { title: 'Inspect the county result', description: 'Review the county name with its state, city, and ZIP code in the administrative hierarchy panel.' },
+    { title: 'Check the pin on the map', description: 'Confirm the pin sits on the right side of the county line; drag or click to re-check a nearby point.' },
+    { title: 'Cross-check neighboring levels', description: 'Compare with /tools/what-city-am-i-in for your municipality and /tools/what-state-am-i-in for your state.' }
   ],
   examples: [
     {
@@ -62,11 +62,15 @@ export const whatCountyContent: ToolContent = {
     {
       heading: 'Understanding 5-Digit FIPS Codes',
       body: 'Federal Information Processing Standard (FIPS) codes are 5-digit numeric identifiers assigned to every county in the United States. The first 2 digits represent the state (e.g., 48 for Texas, 06 for California), and the last 3 digits represent the specific county. FIPS codes are essential for census data, tax filings, and federal grant reporting.'
+    },
+    {
+      heading: 'County vs. City vs. ZIP Code: Which Answer Do You Need?',
+      body: 'Use this page when the question is legal jurisdiction: property tax, voter registration, jury duty, court records, or building permits in unincorporated areas. Use /tools/what-city-am-i-in for municipal services and city permits, /tools/what-state-am-i-in for state-level rules, and /tools/what-zip-code-am-i-in only for mail delivery. A mailing city or ZIP code can sit in a different county from the property itself.'
     }
   ],
   methodology: {
-    formulaTitle: 'US Census Bureau TIGER/Line Boundary Spatial Matching',
-    formulaDescription: 'Queries point coordinates against official US Census Bureau TIGER county boundary shapefiles using high-speed point-in-polygon ray-casting algorithms.',
+    formulaTitle: 'OpenStreetMap Reverse Geocoding (Photon)',
+    formulaDescription: 'Your coordinates are reverse-geocoded with Photon, the OpenStreetMap geocoding service, which returns the administrative hierarchy for the point. County names follow OpenStreetMap administrative boundaries, which generally track Census county lines but are community-maintained.',
     mathFormula: 'PointInPolygon(Coordinate, US_Census_TIGER_Counties)',
     datum: 'WGS84 (EPSG:4326) / NAD83',
     precision: 'Sub-meter topological boundary resolution',
@@ -122,11 +126,11 @@ export const whatCountyContent: ToolContent = {
   faqs: [
     {
       question: 'How do I find out what county I am currently in?',
-      answer: 'Click the "Use Current Location" button above. Your web browser will read your device GPS coordinates and immediately display your current county, state, county seat, and FIPS code with zero sign-up required.'
+      answer: 'Click "Use my current GPS position" above and allow location access. The tool reverse-geocodes your coordinates and displays your county with its state, city, and ZIP code, with no sign-up required.'
     },
     {
       question: 'How do I check what county an address is in?',
-      answer: 'Type the street address into the search bar at the top of the tool. The tool will geocode the address, display the exact county name and 5-digit FIPS code, and highlight the county boundary polygon on the interactive map.'
+      answer: 'Type the street address into the search bar. The tool geocodes the address, displays the county name and state, and drops a pin so you can confirm the point is on the correct side of the county line.'
     },
     {
       question: 'Can a ZIP code cross county lines?',
@@ -142,7 +146,7 @@ export const whatCountyContent: ToolContent = {
     },
     {
       question: 'How do I find which county courthouse or clerk handles my records?',
-      answer: 'Once the tool identifies your county, review the "County Seat" field in the results panel. County government offices, vital records archives, and deed registries are located in the designated county seat city.'
+      answer: 'County government offices, vital records, and deed registries are normally in the county seat. Once you know your county name, search for its county clerk or recorder office; state county lists with seats are at /states/pennsylvania/counties for Pennsylvania and the equivalent page for every state.'
     }
   ],
   sources: [
@@ -162,7 +166,7 @@ export const whatStateContent: ToolContent = {
   slug: 'what-state-am-i-in',
   primaryKeyword: 'what state am i in',
   searchIntent: 'Find your current US state or territory using device GPS or address lookup.',
-  directAnswer: 'The "What State Am I In" tool immediately determines your US state, commonwealth, or territory using device GPS or address lookup. It displays the official state capital, ISO 3166-2 state code, ANSI state FIPS code, and renders the state boundary on an interactive map.',
+  directAnswer: 'What state am I in? Use GPS, search an address, or click the map to find your US state, commonwealth, or territory, with its county, city, and ZIP code. This is the state-level answer for sales tax, licensing, and travel; for your county use /tools/what-county-am-i-in and for the country use /tools/what-country-am-i-in.',
   howTo: [
     { title: 'Use location', description: 'Click "Use Current Location" or search any street address or coordinate.' },
     { title: 'Inspect state information', description: 'View state name, postal abbreviation (e.g. CA, NY, TX), state capital, and FIPS code.' },
@@ -185,10 +189,13 @@ export const whatStateContent: ToolContent = {
       explanation: 'Resolves precise state jurisdiction along state border roads and lakes.'
     }
   ],
-  resultExplanation: [{ heading: 'US State Sovereignty', body: 'The United States consists of 50 states, 1 federal district (Washington, D.C.), and 5 major inhabited territories (Puerto Rico, Guam, US Virgin Islands, Northern Mariana Islands, American Samoa).' }],
+  resultExplanation: [
+    { heading: 'US State Sovereignty', body: 'The United States consists of 50 states, 1 federal district (Washington, D.C.), and 5 major inhabited territories (Puerto Rico, Guam, US Virgin Islands, Northern Mariana Islands, American Samoa).' },
+    { heading: 'State vs. County vs. Country', body: 'This page resolves the state level only. If you need the county for taxes or voting, use /tools/what-county-am-i-in; if you are near an international border and need the sovereign country, use /tools/what-country-am-i-in. State lines along rivers can shift with the channel, so a pin near a river border deserves a second check.' }
+  ],
   methodology: {
-    formulaTitle: 'US Census Bureau State Boundary Polygon Intersection',
-    formulaDescription: 'Queries point coordinates against official US Census Bureau TIGER state and territory boundary geometries.',
+    formulaTitle: 'OpenStreetMap Reverse Geocoding (Photon)',
+    formulaDescription: 'Coordinates are reverse-geocoded with Photon (OpenStreetMap), which returns the state or province for the point from community-maintained administrative boundaries.',
     mathFormula: 'PointInPolygon(Coordinate, US_State_Boundaries)',
     datum: 'WGS84 (EPSG:4326)',
     precision: 'Exact sub-meter boundary resolution',
@@ -201,7 +208,7 @@ export const whatStateContent: ToolContent = {
   faqs: [
     {
       question: 'How do I check what state I am currently in?',
-      answer: 'Click the "Use Current Location" button above. Your browser will query your device GPS coordinates and immediately display your current state, postal abbreviation, state capital, and FIPS code without requiring an account.'
+      answer: 'Click "Use my current GPS position" and allow location access. The tool reverse-geocodes your coordinates and displays your state with its county, city, and ZIP code, without requiring an account.'
     },
     {
       question: 'How accurate is phone GPS when near a state line?',
@@ -234,7 +241,7 @@ export const whatCityContent: ToolContent = {
   slug: 'what-city-am-i-in',
   primaryKeyword: 'what city am i in',
   searchIntent: 'Determine the incorporated city, municipality, or township of your current location.',
-  directAnswer: 'The "What City Am I In" tool resolves your GPS coordinates or searched address into your official incorporated municipality, city, or town worldwide. It identifies incorporated city boundaries, unincorporated county areas, postal neighborhood names, and regional administrative affiliations.',
+  directAnswer: 'What city am I in? Use GPS, search an address, or click the map to find the city, town, or municipality you are in, with its county, state, and ZIP code. This is the municipal answer for city services and permits; it can differ from your USPS mailing city. For the county use /tools/what-county-am-i-in.',
   howTo: [
     { title: 'Use location', description: 'Click "Use Current Location" to detect your municipality via device GPS.' },
     { title: 'Search address', description: 'Or enter street coordinates to determine the municipal jurisdiction.' },
@@ -258,10 +265,13 @@ export const whatCityContent: ToolContent = {
       explanation: 'Distinguishes between neighboring incorporated municipalities that share similar names.'
     }
   ],
-  resultExplanation: [{ heading: 'Incorporated Cities vs. Unincorporated Areas', body: 'If your location is outside incorporated municipal limits, you are in an "Unincorporated Area" governed directly by county administration.' }],
+  resultExplanation: [
+    { heading: 'Incorporated Cities vs. Unincorporated Areas', body: 'If your location is outside incorporated municipal limits, you are in an unincorporated area governed directly by county administration, even if your mailing address names a nearby city.' },
+    { heading: 'City vs. Mailing City vs. County', body: 'Your USPS mailing city is chosen for mail sorting and may not be the city you legally live in. Use this page for the municipality, /tools/what-county-am-i-in for county jurisdiction, and /tools/what-zip-code-am-i-in for the postal code on an envelope or checkout form.' }
+  ],
   methodology: {
     formulaTitle: 'OpenStreetMap Administrative Hierarchy (Admin Level 8)',
-    formulaDescription: 'Reverse geocodes geographic positions against OpenStreetMap municipal boundaries and Census Incorporated Places.',
+    formulaDescription: 'Reverse geocodes positions with Photon, the OpenStreetMap geocoding service, returning the city or locality and its administrative hierarchy.',
     mathFormula: 'ReverseGeocode(lat, lon) -> Admin_Hierarchy',
     datum: 'WGS84',
     precision: 'Street-level precision',
@@ -305,13 +315,13 @@ export const whatCityContent: ToolContent = {
 
 export const whatZipCodeContent: ToolContent = {
   slug: 'what-zip-code-am-i-in',
-  primaryKeyword: 'what zip code am i in',
-  searchIntent: 'Find your current 5-digit US ZIP Code or postal code using GPS coordinates or map click.',
-  directAnswer: 'The "What ZIP Code Am I In" tool determines your exact 5-digit US ZIP Code and Census ZIP Code Tabulation Area (ZCTA) using device GPS or address lookup. It displays the primary postal locality, outlines the postal boundary on an interactive map, and cross-references corresponding counties and states.',
+  primaryKeyword: 'what is my zip code',
+  searchIntent: 'Find my current 5-digit US ZIP Code by GPS, address search, or map click, and copy it.',
+  directAnswer: 'What is my ZIP code? Use your GPS location, search an address, or click the map to find your current 5-digit ZIP Code, then copy it with one click for checkout forms, shipping, or local search. The result shows the postal locality, county, and state. ZIP Codes are USPS mail routes, so for legal jurisdiction use /tools/what-county-am-i-in instead.',
   howTo: [
     { title: 'Click Use Location', description: 'Allow device GPS to instantly identify your 5-digit postal ZIP code.' },
     { title: 'Search address or coordinate', description: 'Or enter any US street address or coordinate to look up its ZIP code.' },
-    { title: 'View postal boundaries', description: 'Inspect the ZCTA postal polygon boundary on the interactive map.' }
+    { title: 'Copy your ZIP Code', description: 'Use the copy button on the result card to paste the 5-digit ZIP Code into a form, keeping any leading zero.' }
   ],
   examples: [
     {
@@ -330,10 +340,14 @@ export const whatZipCodeContent: ToolContent = {
       explanation: 'Provides instant postal verification for online forms and courier shipments.'
     }
   ],
-  resultExplanation: [{ heading: 'ZIP Codes vs. Census ZCTAs', body: 'ZIP Codes are mail delivery routes established by the USPS. The US Census Bureau creates generalized polygon representations called ZIP Code Tabulation Areas (ZCTAs) for mapping and demographics.' }],
+  resultExplanation: [
+    { heading: 'ZIP Code vs. ZCTA: Why They Are Not the Same', body: 'A ZIP Code is a USPS mail-delivery route, not a fixed area: routes change, some ZIP Codes serve a single building or PO Boxes, and one ZIP Code can cross city and county lines. A ZCTA (ZIP Code Tabulation Area) is the Census Bureau approximation of that route as a polygon, built from census blocks for statistics. This tool reports the postal code for your point; it does not draw a ZCTA boundary, and a ZCTA map should not be treated as the exact USPS delivery area.' },
+    { heading: 'Leading Zeros: 02108 Is Not 2108', body: 'ZIP Codes in New England, Puerto Rico, and parts of the Northeast start with 0, for example 02108 in Boston and 00501 in New York. Always keep the leading zero and enter the code as text, not as a number, in spreadsheets and forms; dropping the zero creates an invalid 4-digit code. The copy button preserves the full 5 digits.' },
+    { heading: 'ZIP Code vs. County and City', body: 'Use the ZIP Code for mail, shipping, and store locators. For property tax, voting, or permits, the county is what counts: see /tools/what-county-am-i-in. To see a ZIP Code area on a map or find nearby ZIPs, use /tools/zip-code-map and /tools/find-zip-codes-in-radius.' }
+  ],
   methodology: {
-    formulaTitle: 'USPS Postal Directory & Census ZCTA Boundary Spatial Query',
-    formulaDescription: 'Queries coordinates against US Census Bureau ZIP Code Tabulation Area vector boundaries.',
+    formulaTitle: 'OpenStreetMap Reverse Geocoding (Photon)',
+    formulaDescription: 'Coordinates are reverse-geocoded with Photon (OpenStreetMap), which returns the postcode recorded for the nearest address or locality. That is a point lookup, not a USPS route or Census ZCTA polygon test, so a point near a ZIP boundary should be verified against the street address.',
     mathFormula: 'PointInPolygon(Coordinate, Census_ZCTA)',
     datum: 'WGS84 (EPSG:4326)',
     precision: 'Postal delivery zone precision',
@@ -346,7 +360,7 @@ export const whatZipCodeContent: ToolContent = {
   faqs: [
     {
       question: 'How do I find my current 5-digit ZIP code right now?',
-      answer: 'Click the "Use Current Location" button. The tool queries your exact latitude and longitude against the US Census Bureau ZCTA postal boundary database to determine your active 5-digit ZIP code instantly.'
+      answer: 'Click "Use my current GPS position" and allow location access. The tool reverse-geocodes your coordinates and shows your current 5-digit ZIP Code, which you can copy with the button on the result card.'
     },
     {
       question: 'Can a single ZIP code span multiple cities or counties?',
@@ -365,6 +379,14 @@ export const whatZipCodeContent: ToolContent = {
       answer: 'No. PO Box ZIP codes and unique institutional ZIP codes (such as large military bases or universities) represent delivery destinations within a postal facility and do not have geographic land boundaries.'
     },
     {
+      question: 'Why does my ZIP Code start with a zero, and can I drop it?',
+      answer: 'ZIP Codes beginning with 0 cover New England, Puerto Rico, and parts of the Northeast and mid-Atlantic. Never drop the zero: 02108 is a valid Boston ZIP Code, while 2108 is not a ZIP Code at all. Enter it as text in spreadsheets so the zero survives.'
+    },
+    {
+      question: 'Is a ZIP Code the same as a ZCTA?',
+      answer: 'No. A ZIP Code is a USPS delivery route. A ZCTA is a Census Bureau statistical polygon approximating that route. They usually share the same 5 digits but their edges differ, and PO Box or single-building ZIP Codes may have no ZCTA at all.'
+    },
+    {
       question: 'How do I verify a ZIP code for shipping and online checkout?',
       answer: 'Enter the street address into the search bar. The tool will verify the postal delivery city, corresponding 5-digit ZIP code, and legal county jurisdiction to ensure error-free deliveries.'
     }
@@ -379,7 +401,7 @@ export const whatCountryContent: ToolContent = {
   slug: 'what-country-am-i-in',
   primaryKeyword: 'what country am i in',
   searchIntent: 'Identify the sovereign country or territorial jurisdiction of your current position.',
-  directAnswer: 'The "What Country Am I In" tool identifies the sovereign nation or dependency corresponding to your geographic coordinates worldwide. It displays ISO 3166-1 alpha-2 and alpha-3 codes, capital city, continent, UN membership status, and national boundary maps.',
+  directAnswer: 'What country am I in? Use GPS, search a place, or click the map to find the sovereign country or territory for your coordinates, with its state or province, city, and postal code. This is the international-border answer for travel, roaming, and customs; inside the US, /tools/what-state-am-i-in and /tools/what-county-am-i-in go deeper.',
   howTo: [
     { title: 'Use location', description: 'Click "Use Current Location" or search any place or coordinate.' },
     { title: 'Inspect country details', description: 'View sovereign country name, ISO codes (e.g. USA, GBR, FRA), capital, and currency.' },
@@ -403,10 +425,13 @@ export const whatCountryContent: ToolContent = {
       explanation: 'Resolves precise international boundaries in high-altitude border regions.'
     }
   ],
-  resultExplanation: [{ heading: 'ISO 3166-1 Standard', body: 'The International Organization for Standardization (ISO) maintains two-letter (alpha-2) and three-letter (alpha-3) country codes used by internet domains, banking, and international customs.' }],
+  resultExplanation: [
+    { heading: 'ISO 3166-1 Standard', body: 'The International Organization for Standardization (ISO) maintains two-letter (alpha-2) and three-letter (alpha-3) country codes used by internet domains, banking, and international customs.' },
+    { heading: 'Country vs. State vs. Territory', body: 'This page resolves the sovereign country. Territories such as Puerto Rico or Greenland can appear as their own result with their own ISO code. For the US state or county below that level, use /tools/what-state-am-i-in and /tools/what-county-am-i-in.' }
+  ],
   methodology: {
-    formulaTitle: 'Natural Earth International Sovereign Vector Boundaries',
-    formulaDescription: 'Spatial point-in-polygon intersection against 1:10m Natural Earth cultural vector boundary datasets.',
+    formulaTitle: 'OpenStreetMap Reverse Geocoding (Photon)',
+    formulaDescription: 'Coordinates are reverse-geocoded with Photon (OpenStreetMap), which returns the country for the point from community-maintained administrative boundaries.',
     mathFormula: 'PointInPolygon(Coordinate, Sovereign_Boundaries_10m)',
     datum: 'WGS84',
     precision: '1:10,000,000 international boundary accuracy',
@@ -452,7 +477,7 @@ export const whatIsMyElevationContent: ToolContent = {
   slug: 'what-is-my-elevation',
   primaryKeyword: 'what is my elevation',
   searchIntent: 'Check current altitude and ground elevation above sea level using device GPS and DEM datasets.',
-  directAnswer: 'What Is My Elevation uses your device location or search input to measure your precise ground height above mean sea level. Results are displayed in feet and meters, combining device GPS sensor altitude with verified digital elevation model (DEM) topographic ground data.',
+  directAnswer: 'What is my elevation right now? Allow GPS access and this page reads the ground elevation at your current location in feet and meters above sea level, from a digital elevation model. It answers the here-and-now question; to check a different address, peak, or map point, use /tools/elevation-finder instead.',
   howTo: [
     { title: 'Click "Check elevation at my location"', description: 'Allow device location access to sample your current elevation.' },
     { title: 'Inspect height above sea level', description: 'Read your elevation displayed prominently in both feet and meters.' },
@@ -477,13 +502,17 @@ export const whatIsMyElevationContent: ToolContent = {
       explanation: 'DEM models provide ground terrain elevation, which is immune to device GPS satellite vertical dilution of precision.'
     }
   ],
-  resultExplanation: [{ heading: 'GPS Altitude vs. DEM Ground Elevation', body: 'Device GPS measures ellipsoidal height relative to the WGS84 mathematical ellipsoid, which can vary from mean sea level by up to 100 meters. Digital Elevation Models (DEM) give true orthometric height above sea level.' }],
+  resultExplanation: [
+    { heading: 'GPS Altitude vs. DEM Ground Elevation', body: 'Device GPS measures ellipsoidal height relative to the WGS84 mathematical ellipsoid, which can vary from mean sea level by up to 100 meters. A digital elevation model (DEM) gives modeled ground height above sea level for your coordinates, which is the number shown here.' },
+    { heading: 'My Elevation vs. Elevation Finder', body: 'This page is for your current location: GPS in, elevation out. /tools/elevation-finder is for any other place: search an address or click anywhere on the map to read that point. Both use the same Open-Meteo elevation service, so the same coordinates give the same result on either page.' },
+    { heading: 'Where the Number Comes From', body: 'Elevation is looked up from the Open-Meteo elevation API, a model-based estimate derived from digital elevation model grids (SRTM and Copernicus terrain data), sampled at your coordinates. It is ground elevation, not the height of your building floor, and steep slopes, cliffs, and dense forest can shift it by several meters. Treat it as a close estimate, not a survey.' }
+  ],
   methodology: {
-    formulaTitle: 'Copernicus GLO-30 & NASA SRTM Digital Elevation Sampling',
-    formulaDescription: 'Bilinear interpolation of 30-meter European Space Agency (ESA) Copernicus and 90-meter NASA SRTM radar topographic data.',
+    formulaTitle: 'Open-Meteo Elevation API (DEM Grid Sampling)',
+    formulaDescription: 'Your coordinates are sent to the Open-Meteo elevation API, which samples digital elevation model grids derived from SRTM and Copernicus terrain data and returns modeled ground elevation in meters.',
     mathFormula: 'H_orthometric = H_ellipsoid - N_geoid',
     datum: 'EGM96 Geoid / WGS84 Datum',
-    precision: 'Sub-meter vertical resolution across landmasses',
+    precision: 'Model-based estimate; typically within a few meters on gentle terrain, more on steep slopes',
     limitations: ['Measures bare-earth ground elevation; does not include height of multi-story buildings or towers.'],
     sources: [{ name: 'European Space Agency Copernicus GLO-30 DEM', url: 'https://spacedata.copernicus.eu/' }]
   },
@@ -495,7 +524,7 @@ export const whatIsMyElevationContent: ToolContent = {
   troubleshooting: [
     {
       question: 'Why does my smartphone altitude differ from this tool?',
-      answer: 'Smartphone GPS chips measure raw satellite ellipsoidal height with high vertical uncertainty (often ±10 to 25 meters). GeoMap Suite cross-references your exact horizontal coordinates against high-precision European Space Agency (ESA) Copernicus 30m and NASA SRTM digital elevation models.'
+      answer: 'Smartphone GPS chips measure raw satellite ellipsoidal height with high vertical uncertainty (often ±10 to 25 meters). This tool instead samples a digital elevation model at your horizontal coordinates through the Open-Meteo elevation API, which is steadier but still a model estimate, not a survey.'
     },
     {
       question: 'Why does the tool show elevation for the ground rather than my apartment floor?',
@@ -537,7 +566,7 @@ export const driveTimeMapContent: ToolContent = {
   slug: 'drive-time-map',
   primaryKeyword: 'drive time map',
   searchIntent: 'Estimate 15, 30, 45, and 60-minute travel areas for driving, cycling, or walking on an interactive map.',
-  directAnswer: 'The Drive Time Map creates approximate travel-time rings around an address or coordinates. It multiplies each selected duration by a representative average speed for driving, cycling, or walking. The exported GeoJSON is useful for early planning, but the rings do not follow roads or account for traffic, barriers, bridges, or turn restrictions.',
+  directAnswer: 'Approximate only: this drive time map draws 15, 30, 45, and 60 minute rings by multiplying time by an average speed for driving, cycling, or walking. The rings are circles for early planning. They are not real isochrones: they do not follow roads and do not account for traffic, bridges, barriers, or turn restrictions.',
   howTo: [
     { title: 'Set starting location', description: 'Search a street address, landmark, city, or click anywhere directly on the interactive map.' },
     { title: 'Select travel mode', description: 'Choose between Driving (passenger car), Cycling (bicycle), or Walking (pedestrian paths).' },
@@ -591,6 +620,10 @@ export const driveTimeMapContent: ToolContent = {
     {
       heading: 'Approximate Average-Speed Ring vs. True Road Isochrone',
       body: 'This tool converts time and a representative speed into an approximate distance ring. A true road-network isochrone requires a routing engine and can be irregular because it accounts for streets, barriers, and turn restrictions; this free static tool does not model those details.'
+    },
+    {
+      heading: 'Stage A Presets: 15, 30, 45, and 60 Minutes',
+      body: 'Start with the preset bands: 15 minutes for a neighborhood errand or delivery sketch, 30 minutes for a commute screen, 45 minutes for a wider home search, and 60 minutes for a regional catchment. Driving uses a representative average speed with a detour allowance, cycling and walking use slower averages. Pick the band, read the ring as a search area, then verify any specific trip in a routing service before relying on it.'
     },
     {
       heading: 'Why the Real Reachable Area May Differ',

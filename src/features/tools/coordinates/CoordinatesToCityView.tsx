@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import dynamic from 'next/dynamic';
+import { LocationPrivacyNote } from '@/components/tools/LocationPrivacyNote';
 import {
   MapPin,
   Search,
@@ -276,6 +277,7 @@ export function CoordinatesToCityView() {
                 </button>
               </div>
             </div>
+            <LocationPrivacyNote />
           </form>
         ) : (
           <form onSubmit={handleSubmitSplit} className="space-y-3">

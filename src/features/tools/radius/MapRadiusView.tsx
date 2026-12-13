@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { MapPin, Download, Share2, Search, RotateCcw, Copy, Check, Sparkles } from 'lucide-react';
 import { LatLng, DistanceUnit, AreaUnit, generateGeodesicCircle, calculateGeodesicPolygonArea, convertDistance, convertArea, getUnitLabel } from '@/lib/geo';
 import { TrustStrip } from '@/components/tools/TrustStrip';
+import { LocationPrivacyNote } from '@/components/tools/LocationPrivacyNote';
 import { ExportModal } from '@/components/tools/ExportModal';
 import { ShareModal } from '@/components/tools/ShareModal';
 import { UnitSwitcher } from '@/components/tools/UnitSwitcher';
@@ -24,20 +25,7 @@ export function MapRadiusView() {
   const [isExportOpen, setIsExportOpen] = useState(false);
   const [isShareOpen, setIsShareOpen] = useState(false);
   const [copied, setCopied] = useState(false);
-  const hasAutoLocated = useRef(false);
-
-  useEffect(() => {
-    if (!hasAutoLocated.current && typeof window !== 'undefined' && 'geolocation' in navigator) {
-      hasAutoLocated.current = true;
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          setCenter({ lat: pos.coords.latitude, lng: pos.coords.longitude });
-        },
-        () => {},
-        { timeout: 6000, enableHighAccuracy: true }
-      );
-    }
-  }, []);
+  const [locateError, setLocateError] = useState<string | null>(null);
 
   // Convert current radius to meters for geodesic generation
   const radiusMeters = (() => {
@@ -81,12 +69,23 @@ export function MapRadiusView() {
     }
   };
 
+  // Click-to-locate only (CORE-LOC-001) — no geolocation on page load.
   const handleUseCurrentLocation = () => {
-    if ('geolocation' in navigator) {
-      navigator.geolocation.getCurrentPosition((pos) => {
-        setCenter({ lat: pos.coords.latitude, lng: pos.coords.longitude });
-      });
+    if (!('geolocation' in navigator)) {
+      setLocateError('Geolocation is not supported by your browser. Search or click the map instead.');
+      return;
     }
+    setLocateError(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => setCenter({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+      (err) =>
+        setLocateError(
+          err.code === 1
+            ? 'Location permission was denied. Search or click the map instead.'
+            : 'Could not acquire your position. Search or click the map instead.'
+        ),
+      { timeout: 8000, enableHighAccuracy: true }
+    );
   };
 
   const exportGeometries = [
@@ -139,6 +138,8 @@ export function MapRadiusView() {
               <MapPin className="h-3.5 w-3.5" />
               Use my current location
             </button>
+            <LocationPrivacyNote lookup={false} />
+            {locateError && <p className="mt-2 text-xs text-amber-800">{locateError}</p>}
           </form>
 
           {/* Radius Distance Controls */}
@@ -155,7 +156,7 @@ export function MapRadiusView() {
               <input
                 type="range"
                 min="0.5"
-                max="100"
+                max="150"
                 step="0.5"
                 value={radiusValue}
                 onChange={(e) => setRadiusValue(parseFloat(e.target.value))}
@@ -171,6 +172,28 @@ export function MapRadiusView() {
                   className="w-full rounded-xl border border-navy-200 px-3.5 py-2 text-xs font-semibold text-navy-900 focus:border-brand-500 focus:outline-none"
                 />
               </div>
+            </div>
+
+            {/* Radius presets (miles) */}
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label="Radius presets in miles">
+              {[5, 10, 25, 50, 100, 150].map((preset) => (
+                <button
+                  key={preset}
+                  type="button"
+                  onClick={() => {
+                    setRadiusValue(preset);
+                    setDistanceUnit('miles');
+                  }}
+                  aria-pressed={distanceUnit === 'miles' && radiusValue === preset}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors cursor-pointer ${
+                    distanceUnit === 'miles' && radiusValue === preset
+                      ? 'bg-brand-600 text-white border-brand-600'
+                      : 'bg-white text-navy-700 border-navy-200 hover:bg-navy-50'
+                  }`}
+                >
+                  {preset} mi
+                </button>
+              ))}
             </div>
 
             <UnitSwitcher
@@ -243,7 +266,7 @@ export function MapRadiusView() {
         <div className="lg:col-span-8">
           <MapLibreView
             center={[center.lat, center.lng]}
-            zoom={radiusValue > 20 ? 8 : radiusValue > 5 ? 10 : 12}
+            zoom={radiusValue >= 100 ? 6 : radiusValue > 20 ? 8 : radiusValue > 5 ? 10 : 12}
             markers={[
               {
                 id: 'center-marker',

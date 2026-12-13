@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { LatLng } from '@/lib/geo/types';
 import { formatAllCoordinates } from '@/lib/geo/coordinates';
+import { randomUniformLatLng } from '@/lib/geo/random-location';
 import { Shuffle, MapPin, ExternalLink, RefreshCw } from 'lucide-react';
 
 const MapLibreView = dynamic(
@@ -11,22 +12,16 @@ const MapLibreView = dynamic(
   { ssr: false, loading: () => <div className="h-[450px] w-full rounded-2xl bg-navy-100 animate-pulse flex items-center justify-center text-navy-400">Loading Map...</div> }
 );
 
-function generateUniformRandomLatLng(): LatLng {
-  // Uniform sampling on sphere: lat = asin(2*u - 1), lng = (2*v - 1)*180
-  const u = Math.random();
-  const v = Math.random();
-  const latRad = Math.asin(2 * u - 1);
-  const lat = Number(((latRad * 180) / Math.PI).toFixed(6));
-  const lng = Number(((2 * v - 1) * 180).toFixed(6));
-  return { lat, lng };
-}
+// Uniform sphere sampling lives in @/lib/geo/random-location (unit-tested):
+// lat = asin(2u - 1), lng = (2v - 1) * 180. Uniform-in-degrees latitude
+// would over-sample the poles.
 
 export function RandomLocationView() {
-  const [currentLocation, setCurrentLocation] = useState<LatLng>(() => generateUniformRandomLatLng());
+  const [currentLocation, setCurrentLocation] = useState<LatLng>(() => randomUniformLatLng());
   const [history, setHistory] = useState<LatLng[]>([currentLocation]);
 
   const handleGenerate = () => {
-    const nextLoc = generateUniformRandomLatLng();
+    const nextLoc = randomUniformLatLng();
     setCurrentLocation(nextLoc);
     setHistory((prev) => [nextLoc, ...prev.slice(0, 9)]);
   };
@@ -43,6 +38,8 @@ export function RandomLocationView() {
           </h3>
           <p className="text-xs text-navy-600 mt-0.5">
             Trigonometrically weighted sampling across Earth 510.1 million km² surface area.
+            Points are uniform over the whole sphere — land and ocean — and about 71% of
+            Earth&apos;s surface is ocean, so most samples land in water. There is no land-only filter.
           </p>
         </div>
 

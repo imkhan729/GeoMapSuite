@@ -2,7 +2,7 @@ import { ToolContent } from '@/types/content';
 
 export const radiusCircleContent: ToolContent = {
   "slug": "radius-circle",
-  "primaryKeyword": "radius circle",
+  "primaryKeyword": "radius circle calculator",
   "searchIntent": "Draw a pure-geometry radius circle around a point and get its area, circumference, and diameter, with GeoJSON/KML export.",
   "directAnswer": "Pick a center by address, coordinates, GPS, or a map click, enter a radius in miles, kilometers, feet, or meters, and the tool draws the exact ground-distance circle and reports its area in square miles and acres first (then km² and hectares), plus circumference and diameter. You can download the circle as GeoJSON or KML for Google Earth and GIS software. This is the pure-geometry companion to the Map Radius Tool: one center, one radius, exact numbers.",
   "howTo": [
@@ -85,7 +85,7 @@ export const radiusCircleContent: ToolContent = {
   "resultExplanation": [
     {
       "heading": "Radius Circle vs. Map Radius Tool",
-      "body": "Both draw true ground-distance circles. This Radius Circle tool is the stripped-down geometry version: one center, one radius, area/circumference/diameter, and file export. The Map Radius Tool is the address-first workflow version with multiple rings and sharing. Use whichever matches the job; the math agrees."
+      "body": "Both draw true ground-distance circles. This Radius Circle Calculator is the geometry version: one center, one radius, area in acres and square miles, circumference, diameter, and file export. /tools/map-radius is the address-first version with presets up to 150 miles. To list what falls inside the circle, use /tools/find-cities-in-radius for cities or /tools/find-zip-codes-in-radius for ZIP codes."
     },
     {
       "heading": "Why the Circle Can Look Oval",

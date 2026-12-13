@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import { MapPin, Navigation, Copy, Check, Building2, Globe2, Compass, AlertCircle, Loader2 } from 'lucide-react';
 import { LatLng } from '@/lib/geo';
 import { TrustStrip } from '@/components/tools/TrustStrip';
+import { LocationPrivacyNote } from '@/components/tools/LocationPrivacyNote';
 import { reverseGeocodePoint } from '@/lib/providers/browser-geo';
 
 const MapLibreView = dynamic(
@@ -98,6 +99,7 @@ export function CoordinatesToAddressView() {
             {isLocating ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <MapPin className="h-3.5 w-3.5" />}
             <span>Use My Current GPS Position</span>
           </button>
+          <LocationPrivacyNote />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

@@ -3,9 +3,9 @@ import { ToolContent } from '@/types/content';
 export const findCitiesInRadiusContent: ToolContent = {
   slug: 'find-cities-in-radius',
   primaryKeyword: 'find cities in radius',
-  searchIntent: 'Find all incorporated cities, towns, and metropolitan areas within a specified mile or kilometer radius of any origin location.',
+  searchIntent: 'Find cities and towns within a straight-line mile or kilometer radius of any origin location.',
   directAnswer:
-    'The Find Cities in Radius tool identifies all incorporated municipalities, state capitals, and urban population centers located within a custom radial distance buffer of any chosen city, address, or geographic coordinate. Utilizing WGS84 ellipsoidal geodesics (Karney algorithm), it calculates straight-line distances, 16-point compass directions, and aggregate population sums, with instant export options for CSV data sheets and formatted briefing lists.',
+    'Find cities and towns within a straight-line radius of a city, address, or map point, sorted by distance with direction and population, and export the list as CSV. Distance is measured to each city representative point in a built-in catalog of major US and world cities, so small towns may be missing. For ZIP codes instead, use /tools/find-zip-codes-in-radius; to just draw the circle, use /tools/map-radius.',
   howTo: [
     {
       title: 'Select Center Origin City or Location',
@@ -82,8 +82,8 @@ export const findCitiesInRadiusContent: ToolContent = {
     formulaDescription:
       'Distances between the center origin coordinates and candidate city centroids are computed along the WGS84 reference ellipsoid (semi-major axis $a = 6,378,137\\text{ m}$, flattening $f = 1/298.257223563$) using Charles Karney’s exact geodesic algorithms. Azimuth bearings are calculated as initial forward geodesics.',
     mathFormula: 's_{12} = a \\int_{\\sigma_1}^{\\sigma_2} \\sqrt{1 - k^2 \\sin^2 \\sigma} \\, d\\sigma \\quad \\text{where } s_{12} \\le R_{\\text{radius}}',
-    datum: 'WGS84 (EPSG:4326), US Census Bureau Incorporated Places Database',
-    precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision; city centroids accurate to official municipal municipal geographic centers',
+    datum: 'WGS84 (EPSG:4326), built-in city catalog representative points',
+    precision: 'Straight-line distance to a city representative point; large cities can extend well beyond that point, so edge cases near the radius need a map check',
     limitations: [
       'Calculates straight-line "as the crow flies" geodesic distance, which does not account for road driving network routing or traffic.',
       'Reflects incorporated municipal boundaries and census designated places; unincorporated rural areas are represented by their nearest municipal administrative seat.',
@@ -106,12 +106,16 @@ export const findCitiesInRadiusContent: ToolContent = {
   },
   resultExplanation: [
     {
+      heading: 'Methodology: City Points and a Straight-Line Radius',
+      body: 'Each city in the built-in catalog has one representative latitude/longitude point and a population figure. The tool measures straight-line (geodesic) distance from your origin to that point and keeps the city when the point is inside your radius; it does not test city-limit polygons, and driving distance or travel time will be longer. The catalog covers major cities and capitals rather than every incorporated place, so a missing small town does not mean nothing is there. Cross-check with /tools/map-radius and /tools/find-zip-codes-in-radius.'
+    },
+    {
       heading: 'Straight-Line Geodesic Distance vs. Driving Travel Time',
       body: 'This tool computes exact ellipsoidal straight-line distance across the Earth’s curved surface. In commercial real estate, broadcast licensing, and territory mapping, geographic radial buffers provide the legally binding standard benchmark.',
     },
     {
       heading: 'Population Sums & Urban Density Analysis',
-      body: 'The aggregate population metric sums the official resident populations of all matched incorporated municipalities within the buffer, giving immediate insights into the market depth and customer density of your territory.',
+      body: 'The aggregate population sums the catalog population figures for matched cities only. Because the catalog is a major-city subset, the total is a floor, not the full population inside the circle.',
     },
     {
       heading: '16-Point Cardinal Compass Bearings',

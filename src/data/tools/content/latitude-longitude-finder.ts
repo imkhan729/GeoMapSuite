@@ -4,11 +4,11 @@ export const latLongFinderContent: ToolContent = {
   slug: 'latitude-longitude-finder',
   primaryKeyword: 'latitude longitude finder',
   searchIntent: 'Find GPS latitude and longitude coordinates by clicking on a map, searching an address, or using device GPS.',
-  directAnswer: 'The Latitude and Longitude Finder provides instant, high-precision geographic coordinates for any location worldwide. Click anywhere on the map, search an address, or use your device GPS to get coordinates formatted in Decimal Degrees (DD), Degrees Minutes Seconds (DMS), Degrees Decimal Minutes (DDM), UTM, MGRS, and Google Plus Codes with one-click clipboard copying.',
+  directAnswer: 'Find the latitude and longitude of any address, landmark, or map click, or use your GPS position. Coordinates are shown in decimal degrees, DMS, UTM, MGRS, Plus Codes, and Geohash, each with a copy button. Latitude comes first, longitude second; west and south are negative.',
   howTo: [
     { title: 'Search or click location', description: 'Enter an address, landmark, or city name in the search bar, or click directly anywhere on the interactive map canvas.' },
     { title: 'Use GPS geolocation (optional)', description: 'Click "Use Current GPS Location" on mobile or desktop to query your device GPS receiver with high accuracy.' },
-    { title: 'Inspect formatted coordinates', description: 'Review the coordinate cards showing Decimal Degrees (DD), DMS (e.g. 37° 46\' 29" N), DDM, UTM Zone, MGRS grid reference, and Plus Codes.' },
+    { title: 'Inspect formatted coordinates', description: 'Review the coordinate cards showing Decimal Degrees (DD), DMS, UTM Zone, MGRS grid reference, Plus Codes, and Geohash.' },
     { title: 'Copy with desired precision', description: 'Click the "Copy" icon next to any coordinate format to copy the string directly to your clipboard for use in GPS devices or spreadsheets.' },
     { title: 'Export location bookmark', description: 'Download location data as a GeoJSON waypoint, KML placemark, or CSV record.' }
   ],

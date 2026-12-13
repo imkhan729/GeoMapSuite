@@ -159,8 +159,8 @@ export const earthTunnelContent: ToolContent = {
 export const randomLocationContent: ToolContent = {
   slug: 'random-location-generator',
   primaryKeyword: 'random location generator',
-  searchIntent: 'Generate uniform random coordinates on Earth surface for GeoGuessr, sampling, and simulation.',
-  directAnswer: 'The Random Location Generator produces geographically uniform random coordinates across the Earth surface using spherical trigonometric weighting ($\phi = \\arcsin(2u - 1)$) to eliminate polar distortion. Users can generate points across oceans, filter coordinates, and preview spots directly in Google Street View.',
+  searchIntent: 'Generate a uniformly random point on Earth for GeoGuessr, sampling, simulation, and geography practice.',
+  directAnswer: 'Generate a random point on Earth: each click samples latitude and longitude uniformly over the sphere, so every square kilometer is equally likely and points are not clustered at the poles. Most points land in the ocean because water covers about 71 percent of the surface. Copy the coordinates or open the point on a map.',
   howTo: [
     { title: 'Click Generate', description: 'Click Generate New Location to produce a uniform random coordinate.' },
     { title: 'View on map', description: 'The interactive map centers immediately on the chosen geographic spot.' },
@@ -186,7 +186,8 @@ export const randomLocationContent: ToolContent = {
     }
   ],
   resultExplanation: [
-    { heading: 'Why Simple Random Latitude Fails', body: 'Because lines of latitude shrink to zero circumference at the poles, choosing latitude uniformly over-samples polar ice caps. Spherical sine-weighting guarantees every square kilometer of Earth has identical probability.' }
+    { heading: 'Why Simple Random Latitude Fails', body: 'Because lines of latitude shrink to zero circumference at the poles, choosing latitude uniformly over-samples polar ice caps. Spherical sine-weighting guarantees every square kilometer of Earth has identical probability.' },
+    { heading: 'Uniform Sphere Sampling, Step by Step', body: 'The generator draws two uniform random numbers. Longitude is uniform from -180 to 180 degrees. Latitude is not uniform: it is computed as arcsin(2u - 1), which concentrates samples near the equator exactly in proportion to surface area. This is Archimedes hat-box result: equal slices of height on a sphere have equal area. The result is a fair random point on the whole Earth, land and ocean together, which is why about 7 in 10 points are ocean.' }
   ],
   methodology: {
     formulaTitle: 'Archimedes Hat-Box Theorem & Spherical Uniform Sampling',

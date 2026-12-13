@@ -4,7 +4,7 @@ export const colorAMapContent: ToolContent = {
   slug: 'color-a-map',
   primaryKeyword: 'color a map',
   searchIntent: 'Create custom colored maps online by painting countries, states, and regions for travel tracking, sales territories, or education.',
-  directAnswer: 'The Color a Map tool allows you to interactively paint and customize high-resolution outline maps of the World, United States, Europe, continents, and individual countries. Choose from curated palettes (Traveler, Pastel, Vibrant, Electoral, Earth Biomes, and Grayscale) or pick custom HEX colors, build dynamic legends, and download your finished map as high-resolution PNG, vector SVG, or structured CSV data with 100% client-side privacy.',
+  directAnswer: 'Color a map by clicking each region to fill it: the United States template has all 50 states plus Washington, DC as separate Census-boundary outlines, and world and country templates are available too. Build a legend, then download PNG or SVG. For a ready-made blank map instead, see /maps/blank/united-states.',
   howTo: [
     {
       title: 'Select a Base Map Template',
@@ -98,6 +98,10 @@ export const colorAMapContent: ToolContent = {
     },
   ],
   resultExplanation: [
+    {
+      heading: 'Real State Outlines on the US Template',
+      body: 'The United States template uses generalized US Census Bureau cartographic state boundaries, with Alaska and Hawaii as insets that are not to scale. Each of the 50 states and Washington, DC is a separate clickable region, and the SVG or PNG you download is generated from those same outlines, so the export matches what you colored. Some country templates, such as Germany and India, are currently a single national outline without internal state boundaries.'
+    },
     {
       heading: 'High-Resolution Vector Graphics & Seamless Fill Rendering',
       body: 'Every map is rendered as a clean, responsive Scalable Vector Graphics (SVG) element based on precise cartographic boundary coordinates. Colors are applied instantly to polygon paths with crisp vector anti-aliasing and zero raster compression artifacts.',

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import dynamic from 'next/dynamic';
+import { LocationPrivacyNote } from '@/components/tools/LocationPrivacyNote';
 import {
   MapPin,
   Search,
@@ -233,6 +234,7 @@ export function CoordinatesToStateView() {
                 My GPS
               </button>
             </div>
+            <LocationPrivacyNote />
 
             {/* Input mode toggle */}
             <div className="mt-4 flex rounded-lg border border-[#e5e4e0] bg-[#f8f7f4] p-0.5">
