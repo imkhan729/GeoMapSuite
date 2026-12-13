@@ -3,17 +3,17 @@
 > Fast, privacy-conscious geographic tools for measuring, converting, mapping, exploring, and exporting location data — with transparent methods and open data sources. All tools are free with no sign-up; calculations run in the browser.
 
 ## Core Hubs
-- [All Tools](https://geomapsuite.com/tools/): Catalog of 94 free spatial calculators and converters.
+- [All Tools](https://geomapsuite.com/tools/): Catalog of 98 free spatial calculators and converters.
 - [Printable Blank Maps](https://geomapsuite.com/maps/blank/): 110 vector and PDF outlines of the world, continents, countries, and US states.
 - [US State & County Hub](https://geomapsuite.com/states/): County lists, FIPS codes, capitals, and facts for all 50 states plus DC.
 - [Blog](https://geomapsuite.com/blog/): 23 map tutorials and geospatial studies.
-- [Guides](https://geomapsuite.com/guides/): 15 step-by-step cartography and GIS guides.
+- [Guides](https://geomapsuite.com/guides/): 23 step-by-step cartography and GIS guides.
 - [Learn](https://geomapsuite.com/learn/): 13 learning pillars on measurement, coordinates, GIS formats, and KML.
 - [Glossary](https://geomapsuite.com/glossary/): 36 GIS, KML, and geodesy definitions.
 - [Methodology & Geodesy](https://geomapsuite.com/methodology/): Karney WGS84 geodesic algorithms and spherical approximations.
 - [Data Sources & Provenance](https://geomapsuite.com/data-sources/): OpenStreetMap, Natural Earth, US Census, NOAA, and Open-Meteo licenses.
 
-## Interactive Tools (94)
+## Interactive Tools (98)
 - [Map Radius Tool](https://geomapsuite.com/tools/map-radius/): Draw distance circles on a map in miles, kilometers, or nautical miles. Calculate area and circumference, then export the radius boundary.
 - [Map Area Calculator](https://geomapsuite.com/tools/map-area-calculator/): Calculate land and property area on a map by drawing custom polygons. Instantly get measurements in acres, hectares, square feet, square meters, and square miles.
 - [Distance Between Places](https://geomapsuite.com/tools/distance-between-places/): Calculate high-precision geodesic distance, straight-line Great-Circle distance, compass bearing, and geographic midpoint between any two points or addresses.
@@ -59,7 +59,7 @@
 - [What County Am I In?](https://geomapsuite.com/tools/what-county-am-i-in/): Find your current US county instantly using device GPS or by entering any street address or city name. View county FIPS codes, area, and population.
 - [What State Am I In?](https://geomapsuite.com/tools/what-state-am-i-in/): Determine your current US state or territory using GPS or address lookup. View state facts, capital, county breakdown, and state boundary maps.
 - [What City Am I In?](https://geomapsuite.com/tools/what-city-am-i-in/): Find the city, municipality, or incorporated township you are currently in using GPS coordinates or address search.
-- [What ZIP Code Am I In?](https://geomapsuite.com/tools/what-zip-code-am-i-in/): Look up the US ZIP Code / Postal Code for your current location or any clicked map position, with ZCTA boundary outlines.
+- [What ZIP Code Am I In?](https://geomapsuite.com/tools/what-zip-code-am-i-in/): Look up the US ZIP Code for your current location or a searched address. Location is requested only when you click.
 - [What Country Am I In?](https://geomapsuite.com/tools/what-country-am-i-in/): Determine the sovereign country or territorial jurisdiction of your current position, including ISO codes, capital, and continent.
 - [Elevation Finder & Altitude Map](https://geomapsuite.com/tools/elevation-finder/): Find ground elevation above sea level for any address, coordinates, or point on the world map. View elevation in feet and meters with terrain profile sampling.
 - [What Is My Elevation?](https://geomapsuite.com/tools/what-is-my-elevation/): Instantly find your current altitude and ground elevation above sea level using device GPS and verified digital elevation terrain models.
@@ -85,8 +85,8 @@
 - [Map with Counties](https://geomapsuite.com/tools/map-with-counties/): Interactive US county boundary map with search, hover population data, and county coloring tools.
 - [Map with ZIP Codes](https://geomapsuite.com/tools/map-with-zip-codes/): Interactive US ZIP code boundary map with search, radius circles, and demographic overlays.
 - [US County Map Interactive](https://geomapsuite.com/tools/us-county-map-interactive/): Explore all 3,143 US counties interactively with population, median income, land area, and state filter.
-- [Find ZIP Codes in Radius](https://geomapsuite.com/tools/find-zip-codes-in-radius/): Find all US ZIP codes within a custom mile or kilometer radius of any address, city, or coordinate.
-- [Find Cities in Radius](https://geomapsuite.com/tools/find-cities-in-radius/): Find all incorporated cities, towns, and municipalities within X miles of any location.
+- [Find ZIP Codes in Radius](https://geomapsuite.com/tools/find-zip-codes-in-radius/): Find ZIP codes from our major-metro directory within a custom radius of an address, city, or coordinate, with CSV export.
+- [Find Cities in Radius](https://geomapsuite.com/tools/find-cities-in-radius/): Find major cities from our catalog within X miles of any location.
 - [Population Within Radius](https://geomapsuite.com/tools/population-within-radius/): Estimate total population living within any distance circle (1 to 100 miles) in the United States.
 - [County Map with Cities](https://geomapsuite.com/tools/county-map-with-cities/): View US county boundaries with all incorporated cities and major towns plotted and labeled.
 - [Find Nearest National Park](https://geomapsuite.com/tools/find-nearest-national-park/): Find which US National Parks and Monuments are closest to you or any entered location with driving distances.
@@ -108,6 +108,10 @@
 - [Radius Circle](https://geomapsuite.com/tools/radius-circle/): Draw a precise radius circle around any point and get its area in square miles and acres, circumference, and diameter. Export GeoJSON or KML.
 - [US Map Maker](https://geomapsuite.com/tools/us-map-maker/): Color US states by category with a custom legend, add a title and state labels, then download your map as PNG or SVG. Free, no sign-up.
 - [Visited States Map](https://geomapsuite.com/tools/visited-states-map/): Mark the US states you have visited and want to visit, see your count and percentage, then download or share your visited states map.
+- [Miles to Minutes Calculator](https://geomapsuite.com/tools/miles-to-minutes/): Convert miles to minutes for running, walking, cycling, or driving: enter distance plus pace (min/mile) or average speed (mph), with a reference table for 1, 5, 10, and 26.2 miles.
+- [Where Am I?](https://geomapsuite.com/tools/where-am-i/): One dashboard for your current location: city, state, county, ZIP code, country, time zone with local time, elevation, and coordinates. Location is requested only when you click.
+- [US States Map Quiz](https://geomapsuite.com/tools/us-states-map-quiz/): Click each named state on a blank US map — all 50 states in random order, with first-try scoring, a review list, and a keyboard-accessible select alternative.
+- [US State Capitals Quiz](https://geomapsuite.com/tools/us-state-capitals-quiz/): Name the capital of every US state: 50 multiple-choice questions in random order with first-try scoring, instructive feedback, and a missed-capitals review list.
 
 ## Printable Blank Maps (110)
 - [Blank Africa Map](https://geomapsuite.com/maps/blank/africa/): Printable Africa outline map (continent) in PDF, SVG, and PNG.
@@ -221,9 +225,12 @@
 - [Blank Wyoming Map](https://geomapsuite.com/maps/blank/wyoming/): Printable Wyoming outline map (us-state) in PDF, SVG, and PNG.
 - [Blank World Map](https://geomapsuite.com/maps/blank/world/): Printable World outline map (world) in PDF, SVG, and PNG.
 
-## Map Worksheets (2)
+## Map Worksheets (5)
 - [US States Map Worksheet](https://geomapsuite.com/maps/blank/united-states/worksheet/): Printable worksheet to label all 50 US states plus Washington, DC, with an answer key.
 - [World Map Worksheet](https://geomapsuite.com/maps/blank/world/worksheet/): Printable worksheet to label 195 countries on a blank world outline, with an answer key.
+- [Europe Map Worksheet](https://geomapsuite.com/worksheets/europe-map/): Printable Europe map worksheet with numbered countries and an answer key (US Letter and A4).
+- [Caribbean Map](https://geomapsuite.com/maps/caribbean/): Caribbean reference map with island nations, territories, and capitals.
+- [Mediterranean Sea Map](https://geomapsuite.com/maps/mediterranean-sea/): Mediterranean Sea reference map with bordering countries and capitals by shore.
 
 ## US States (51)
 - [Alabama Map & Counties](https://geomapsuite.com/states/alabama/): Alabama (AL) facts — capital Montgomery, 67 counties, FIPS 01.
@@ -356,7 +363,7 @@
 - [How to Reduce KML File Size Without Losing Important Map Data](https://geomapsuite.com/blog/how-to-reduce-kml-file-size/): A practical cleanup workflow for large KML files that load slowly, fail to upload, or are difficult to share, while protecting the geometry and attributes that matter.
 - [KML Altitude and Altitude Modes Explained](https://geomapsuite.com/blog/kml-altitude-and-altitude-modes/): A plain-language guide to KML’s third coordinate value, altitudeMode behavior, terrain-relative features, and common 3D display problems in Google Earth.
 
-## Guides (15)
+## Guides (23)
 - [How to Draw a Distance Radius on a Map (Miles vs Kilometers)](https://geomapsuite.com/guides/how-to-draw-radius-on-map/): A complete step-by-step tutorial on drawing distance circles around addresses, calculating coverage area, and avoiding Mercator distortion.
 - [Geodesic vs Driving Distance: The Detour Factor Explained](https://geomapsuite.com/guides/geodesic-vs-driving-distance/): Why straight-line distance is always shorter than driving distance, and how urban topography and road grids create the detour multiplier.
 - [The Complete Guide to Geographic Coordinates: DD, DMS, UTM & MGRS](https://geomapsuite.com/guides/guide-to-geographic-coordinates/): Learn how to read, format, and convert coordinates across global and military standards with exact precision rules.
@@ -372,6 +379,14 @@
 - [Isochrones and Travel Time Analysis: How Road Network Polygons Work](https://geomapsuite.com/guides/isochrones-and-travel-time-analysis/): How Dijkstra graph routing algorithms construct realistic 15, 30, and 45-minute commute polygons across road networks.
 - [Handling the Antimeridian (180th Meridian) in Web GIS and GeoJSON](https://geomapsuite.com/guides/antimeridian-crossing-in-gis/): Why geometries crossing the 180th longitude meridian split in half, and how RFC 7946 specifies antimeridian normalization.
 - [FIPS Codes and US Census Geographic Hierarchy Explained](https://geomapsuite.com/guides/fips-codes-and-us-census-geography/): A complete breakdown of Federal Information Processing Standard (FIPS) codes for states, counties, tracts, and block groups.
+- [ZIP Code vs ZCTA: Why ZIP Codes Are Not Polygons](https://geomapsuite.com/guides/zip-code-vs-zcta-explained/): USPS ZIP Codes are mail delivery routes, not areas. Census ZCTAs are the polygon approximation — here is how they differ and which one to use.
+- [The Halfway Point Explained: Geodesic Midpoint vs Equal Drive Time](https://geomapsuite.com/guides/halfway-point-explained/): There are three different "halfway" points between two places — straight-line midpoint, road-distance midpoint, and equal-time meeting point. Here is how each is calculated.
+- [Miles to Minutes: Converting Distance to Travel Time by Speed](https://geomapsuite.com/guides/miles-to-minutes-explained/): Minutes = miles ÷ mph × 60. Worked table for walking, running, city, and highway speeds — and why average speed, not top speed, decides your arrival.
+- [Radius vs Drive Time: Which Service Area Should You Draw?](https://geomapsuite.com/guides/radius-vs-drive-time/): A radius circle assumes travel is equal in every direction; a drive-time area follows the road network. When each one misleads, and how to choose.
+- [How Big Is One Acre? Visualizing 43,560 Square Feet](https://geomapsuite.com/guides/one-acre-visualized/): One acre is 43,560 sq ft — a square about 209 feet per side, roughly three-quarters of a football field. Comparisons, conversions, and how to measure a parcel.
+- [Time Zones and Daylight Saving Time Explained](https://geomapsuite.com/guides/time-zones-and-dst-explained/): Why time zones are political, not solar; how UTC offsets and IANA zone names work; and when DST starts and ends in the US.
+- [How to Measure a Running Route Accurately on a Map](https://geomapsuite.com/guides/measure-a-running-route/): Click-point route measuring vs GPS: why straight segments understate curves, how many points to drop, and how to calibrate against a known distance.
+- [How to Print Blank Maps for School, Work, and Planning](https://geomapsuite.com/guides/how-to-print-blank-maps/): Choosing region, orientation, and paper size; fit-to-page vs true scale; and getting crisp lines for labeling practice, classrooms, and planning.
 
 ## Learn Pillars (13)
 - [Map Measurement & Geodetic Calculation](https://geomapsuite.com/learn/map-measurement/)
