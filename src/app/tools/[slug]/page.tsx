@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Sparkles, ShieldCheck, CheckCircle2, Globe2 } from 'lucide-react';
 import { getAllTools, getToolBySlug, ToolRegistryItem } from '@/lib/tools/registry';
-import { generateToolMetadata, buildCanonicalUrl, SITE_CONFIG } from '@/lib/seo/metadata';
+import { generateToolMetadata, buildCanonicalUrl, SITE_CONFIG, TOOL_H1_OVERRIDES } from '@/lib/seo/metadata';
 import { generateToolJsonLd, generateBreadcrumbJsonLd, generateHowToJsonLd, generateFaqJsonLd, selectPageSpecificFaqs } from '@/lib/seo/jsonld';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { WorkedExample } from '@/components/tools/WorkedExample';
@@ -11,6 +11,9 @@ import { MethodologySection } from '@/components/tools/MethodologySection';
 import { FaqSection } from '@/components/tools/FaqSection';
 import { AdSlot } from '@/components/common/AdSlot';
 import { RelatedTools } from '@/components/tools/RelatedTools';
+import { RelatedGuides } from '@/components/tools/RelatedGuides';
+import { ToolStartTracker } from '@/components/tools/ToolStartTracker';
+import { getRelatedGuides } from '@/data/guides/related-guides';
 import { getToolContent, ALIAS_MAP } from '@/data/tools/content-registry';
 import { GEOGRAPHY_LINES } from '@/data/tools/geography-lines';
 import { GeographyMapView } from '@/features/tools/geography/GeographyMapView';
@@ -33,6 +36,10 @@ import { ZipCodeMapView } from '@/features/tools/cartography/ZipCodeMapView';
 import { UsMapMakerView } from '@/features/tools/cartography/UsMapMakerView';
 import { VisitedStatesMapView } from '@/features/tools/cartography/VisitedStatesMapView';
 import { HowFarDidIRunView } from '@/features/tools/distance/HowFarDidIRunView';
+import { MilesToMinutesView } from '@/features/tools/units/MilesToMinutesView';
+import { WhereAmIView } from '@/features/tools/location/WhereAmIView';
+import { UsStatesMapQuizView } from '@/features/tools/quiz/UsStatesMapQuizView';
+import { UsStateCapitalsQuizView } from '@/features/tools/quiz/UsStateCapitalsQuizView';
 import { MapAreaView } from '@/features/tools/area/MapAreaView';
 import { DistanceBetweenPlacesView } from '@/features/tools/distance/DistanceBetweenPlacesView';
 import { DistanceBetweenZipCodesView } from '@/features/tools/distance/DistanceBetweenZipCodesView';
@@ -141,6 +148,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-10">
+      <ToolStartTracker toolSlug={tool.slug} />
       {/* Structured Data Scripts */}
       <script
         type="application/ld+json"
@@ -197,7 +205,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
 
         {/* H1 Main Heading: High-Intent SERP Keywords */}
         <h1 className="text-3xl sm:text-4xl lg:text-[40px] font-serif font-semibold tracking-tight text-[#1a1a18] leading-[1.2]">
-          {tool.slug === 'equator' ? 'Interactive Equator Map at 0° Latitude' : tool.slug === 'tropic-of-cancer' ? 'Interactive Tropic of Cancer Map' : tool.slug === 'tropic-of-capricorn' ? 'Interactive Tropic of Capricorn Map' : tool.slug === 'arctic-circle' ? 'Interactive Arctic Circle Map' : tool.slug === 'antarctic-circle' ? 'Interactive Antarctic Circle Map at 66.56° S' : tool.name}
+          {TOOL_H1_OVERRIDES[tool.slug] ?? (tool.slug === 'equator' ? 'Interactive Equator Map at 0° Latitude' : tool.slug === 'tropic-of-cancer' ? 'Interactive Tropic of Cancer Map' : tool.slug === 'tropic-of-capricorn' ? 'Interactive Tropic of Capricorn Map' : tool.slug === 'arctic-circle' ? 'Interactive Arctic Circle Map' : tool.slug === 'antarctic-circle' ? 'Interactive Antarctic Circle Map at 66.56° S' : tool.name)}
         </h1>
 
         {/* Subtitle */}
@@ -212,7 +220,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
             <span>Direct Answer &amp; Core Functionality</span>
           </div>
           <p className="text-sm sm:text-base leading-relaxed text-[#1a1a18]">
-            {content.directAnswer}
+            {renderLinkedText(content.directAnswer)}
           </p>
         </div>
       </header>
@@ -404,7 +412,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
             {content.resultExplanation.map((block, idx) => (
               <div key={idx} className="rounded-xl bg-[#fcfbf9] p-5 border border-[#e8e6e1] space-y-2">
                 <h3 className="text-sm font-semibold text-[#1a1a18]">{block.heading}</h3>
-                <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed">{block.body}</p>
+                <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed">{renderLinkedText(block.body)}</p>
               </div>
             ))}
           </div>
@@ -466,11 +474,40 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
         <span>Last Reviewed: {formatUsDate(content.reviewedAt)} • Revision {content.contentHash}</span>
       </div>
 
+      {/* Related Guides Internal Links (central mapping: data/guides/related-guides) */}
+      <div id="related-guides" className="scroll-mt-20">
+        <RelatedGuides
+          toolSlug={tool.slug}
+          guides={getRelatedGuides(tool.slug).map((guide) => ({
+            slug: guide.slug,
+            title: guide.title,
+            description: guide.description,
+            category: guide.category,
+            readTime: guide.readTime,
+          }))}
+        />
+      </div>
+
       {/* Related Tools Internal Links */}
       <div id="related" className="scroll-mt-20">
         <RelatedTools toolSlugs={tool.relatedTools} />
       </div>
     </div>
+  );
+}
+
+
+/** Render plain content text, turning internal /tools/... and /maps/... paths into links. */
+function renderLinkedText(text: string): React.ReactNode {
+  const parts = text.split(/(\/(?:tools|maps|states)\/[a-z0-9-]+(?:\/[a-z0-9-]+)?\/?)/g);
+  return parts.map((part, i) =>
+    /^\/(?:tools|maps|states)\//.test(part) ? (
+      <a key={i} href={part.endsWith('/') ? part : `${part}/`} className="font-medium text-[#2a6e4e] underline decoration-[#c7ded2] underline-offset-2 hover:text-[#1c4d36]">
+        {part}
+      </a>
+    ) : (
+      part
+    )
   );
 }
 
@@ -701,6 +738,14 @@ function renderToolComponent(slug: string) {
       return <ZipCodeMapView />;
     case 'how-far-did-i-run':
       return <HowFarDidIRunView variant="run" />;
+    case 'miles-to-minutes':
+      return <MilesToMinutesView />;
+    case 'where-am-i':
+      return <WhereAmIView />;
+    case 'us-states-map-quiz':
+      return <UsStatesMapQuizView />;
+    case 'us-state-capitals-quiz':
+      return <UsStateCapitalsQuizView />;
     case 'mileage-calculator':
       return <HowFarDidIRunView variant="mileage" />;
     case 'radius-circle':

@@ -45,6 +45,21 @@ const WORKSHEETS: { path: string; title: string; description: string }[] = [
     title: 'World Map Worksheet',
     description: 'Printable worksheet to label 195 countries on a blank world outline, with an answer key.',
   },
+  {
+    path: '/worksheets/europe-map/',
+    title: 'Europe Map Worksheet',
+    description: 'Printable Europe map worksheet with numbered countries and an answer key (US Letter and A4).',
+  },
+  {
+    path: '/maps/caribbean/',
+    title: 'Caribbean Map',
+    description: 'Caribbean reference map with island nations, territories, and capitals.',
+  },
+  {
+    path: '/maps/mediterranean-sea/',
+    title: 'Mediterranean Sea Map',
+    description: 'Mediterranean Sea reference map with bordering countries and capitals by shore.',
+  },
 ];
 
 function clean(text: string): string {

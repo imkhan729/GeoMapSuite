@@ -1,3 +1,5 @@
+import { METHODOLOGY_GUIDES } from './methodology-guides';
+
 export interface GuideSection {
   title: string;
   content: string;
@@ -396,6 +398,8 @@ export const GUIDES_REGISTRY: Record<string, GuideItem> = {
       },
     ],
   },
+  // Methodology guides (blueprint wave Part 3) — see methodology-guides.ts.
+  ...METHODOLOGY_GUIDES,
 };
 
 export function getAllGuides(): GuideItem[] {

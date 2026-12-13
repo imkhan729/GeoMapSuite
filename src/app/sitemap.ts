@@ -59,6 +59,7 @@ const NEW_PAGE_PATHS = [
   '/tools/50-mile-radius-map/',
   '/tools/100-mile-radius-map/',
   '/tools/km-radius-map/',
+  '/maps/caribbean/', '/maps/mediterranean-sea/', '/worksheets/europe-map/',
 ] as const;
 
 function validDate(value: string | undefined): Date | null {
