@@ -245,27 +245,27 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
       {/* Header Section */}
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-          <span className="rounded-md bg-[#2a6e4e]/10 px-2.5 py-1 text-[#2a6e4e]">
+          <span className="rounded-md bg-brand-500/10 px-2.5 py-1 text-brand-500">
             {stateData.region} Region
           </span>
-          <span className="rounded-md bg-[#e8e6e1] px-2.5 py-1 text-[#54524b] font-mono">
+          <span className="rounded-md bg-navy-200 px-2.5 py-1 text-navy-600 font-mono">
             State FIPS {stateData.fipsCode}
           </span>
-          <span className="rounded-md bg-[#e8e6e1] px-2.5 py-1 text-[#54524b]">
+          <span className="rounded-md bg-navy-200 px-2.5 py-1 text-navy-600">
             Admitted {stateData.admissionYear}
           </span>
         </div>
 
-        <h1 className="text-3xl font-serif font-bold tracking-tight text-[#1a1a18] sm:text-4xl lg:text-5xl">
+        <h1 className="text-3xl font-serif font-bold tracking-tight text-navy-900 sm:text-4xl lg:text-5xl">
           {pageTitle}
         </h1>
 
-        <p className="text-sm leading-relaxed text-[#54524b] max-w-4xl">
+        <p className="text-sm leading-relaxed text-navy-600 max-w-4xl">
           {answerFirst}
         </p>
-        <p className="text-xs text-[#737067]">
+        <p className="text-xs text-navy-500">
           Prepared by the{' '}
-          <Link href="/methodology/" className="font-semibold text-[#2a6e4e] hover:underline">
+          <Link href="/methodology/" className="font-semibold text-brand-500 hover:underline">
             GeoMap Suite Team
           </Link>
           .
@@ -274,42 +274,42 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
 
       {/* Quick Statistics KPI Bar */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div className="rounded-2xl border border-[#e8e6e1] bg-white p-5 shadow-xs space-y-1">
-          <div className="flex items-center gap-2 text-[#737067] text-xs font-medium">
-            <Building className="h-4 w-4 text-[#2a6e4e]" />
+        <div className="rounded-2xl border border-navy-200 bg-white p-5 shadow-xs space-y-1">
+          <div className="flex items-center gap-2 text-navy-500 text-xs font-medium">
+            <Building className="h-4 w-4 text-brand-500" />
             <span>State Capital</span>
           </div>
-          <span className="text-base font-bold text-[#1a1a18] mt-1 block">
+          <span className="text-base font-bold text-navy-900 mt-1 block">
             {stateData.capital}
           </span>
         </div>
 
-        <div className="rounded-2xl border border-[#e8e6e1] bg-white p-5 shadow-xs space-y-1">
-          <div className="flex items-center gap-2 text-[#737067] text-xs font-medium">
-            <Users className="h-4 w-4 text-[#2a6e4e]" />
+        <div className="rounded-2xl border border-navy-200 bg-white p-5 shadow-xs space-y-1">
+          <div className="flex items-center gap-2 text-navy-500 text-xs font-medium">
+            <Users className="h-4 w-4 text-brand-500" />
             <span>State Population</span>
           </div>
-          <span className="text-base font-bold text-[#1a1a18] mt-1 block">
+          <span className="text-base font-bold text-navy-900 mt-1 block">
             {stateData.population}
           </span>
         </div>
 
-        <div className="rounded-2xl border border-[#e8e6e1] bg-white p-5 shadow-xs space-y-1">
-          <div className="flex items-center gap-2 text-[#737067] text-xs font-medium">
-            <Maximize2 className="h-4 w-4 text-[#2a6e4e]" />
+        <div className="rounded-2xl border border-navy-200 bg-white p-5 shadow-xs space-y-1">
+          <div className="flex items-center gap-2 text-navy-500 text-xs font-medium">
+            <Maximize2 className="h-4 w-4 text-brand-500" />
             <span>Land Area</span>
           </div>
-          <span className="text-base font-bold text-[#1a1a18] mt-1 block">
+          <span className="text-base font-bold text-navy-900 mt-1 block">
             {stateData.landAreaSqMiles.toLocaleString('en-US')} sq mi
           </span>
         </div>
 
-        <div className="rounded-2xl border border-[#e8e6e1] bg-white p-5 shadow-xs space-y-1">
-          <div className="flex items-center gap-2 text-[#737067] text-xs font-medium">
-            <Table className="h-4 w-4 text-[#2a6e4e]" />
+        <div className="rounded-2xl border border-navy-200 bg-white p-5 shadow-xs space-y-1">
+          <div className="flex items-center gap-2 text-navy-500 text-xs font-medium">
+            <Table className="h-4 w-4 text-brand-500" />
             <span>Total Counties</span>
           </div>
-          <span className="text-base font-bold text-[#1a1a18] mt-1 block">
+          <span className="text-base font-bold text-navy-900 mt-1 block">
             {stateData.countyCount} {stateData.countyCount === 1 ? 'County-equivalent' : 'Counties'}
           </span>
         </div>
@@ -319,13 +319,13 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <Link
           href={isCountiesSubroute ? `/states/${stateData.slug}/` : `/states/${stateData.slug}/counties/`}
-          className="group rounded-2xl border border-[#e8e6e1] bg-white p-5 shadow-xs hover:border-[#2a6e4e] hover:shadow-sm transition-all flex items-center justify-between"
+          className="group rounded-2xl border border-navy-200 bg-white p-5 shadow-xs hover:border-brand-500 hover:shadow-sm transition-all flex items-center justify-between"
         >
           <div>
-            <div className="text-xs font-bold text-[#2a6e4e] uppercase tracking-wide">
+            <div className="text-xs font-bold text-brand-500 uppercase tracking-wide">
               {isCountiesSubroute ? 'State Overview' : 'County Directory'}
             </div>
-            <div className="text-sm font-semibold text-[#1a1a18] mt-0.5">
+            <div className="text-sm font-semibold text-navy-900 mt-0.5">
               {isCountiesSubroute
                 ? `${stateData.name} map, counties, cities & facts`
                 : isCompleteList && stateData.countyCount > 1
@@ -333,64 +333,64 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
                   : `${stateData.name} counties — list, seats & FIPS`}
             </div>
           </div>
-          <Table className="h-5 w-5 text-[#737067] group-hover:text-[#2a6e4e] transition-all" />
+          <Table className="h-5 w-5 text-navy-500 group-hover:text-brand-500 transition-all" />
         </Link>
 
         <Link
           href={`/maps/blank/${stateData.slug}/`}
-          className="group rounded-2xl border border-[#e8e6e1] bg-white p-5 shadow-xs hover:border-[#2a6e4e] hover:shadow-sm transition-all flex items-center justify-between"
+          className="group rounded-2xl border border-navy-200 bg-white p-5 shadow-xs hover:border-brand-500 hover:shadow-sm transition-all flex items-center justify-between"
         >
           <div>
-            <div className="text-xs font-bold text-[#2a6e4e] uppercase tracking-wide">
+            <div className="text-xs font-bold text-brand-500 uppercase tracking-wide">
               Printable Outlines
             </div>
-            <div className="text-sm font-semibold text-[#1a1a18] mt-0.5">
+            <div className="text-sm font-semibold text-navy-900 mt-0.5">
               Blank {stateData.name} map with county outlines (PDF/SVG/PNG)
             </div>
           </div>
-          <Download className="h-5 w-5 text-[#737067] group-hover:text-[#2a6e4e] group-hover:translate-y-0.5 transition-all" />
+          <Download className="h-5 w-5 text-navy-500 group-hover:text-brand-500 group-hover:translate-y-0.5 transition-all" />
         </Link>
 
         <Link
           href="/tools/what-county-am-i-in/"
-          className="group rounded-2xl border border-[#e8e6e1] bg-white p-5 shadow-xs hover:border-[#2a6e4e] hover:shadow-sm transition-all flex items-center justify-between"
+          className="group rounded-2xl border border-navy-200 bg-white p-5 shadow-xs hover:border-brand-500 hover:shadow-sm transition-all flex items-center justify-between"
         >
           <div>
-            <div className="text-xs font-bold text-[#2a6e4e] uppercase tracking-wide">
+            <div className="text-xs font-bold text-brand-500 uppercase tracking-wide">
               GPS Geolocation
             </div>
-            <div className="text-sm font-semibold text-[#1a1a18] mt-0.5">
+            <div className="text-sm font-semibold text-navy-900 mt-0.5">
               What County Am I In?
             </div>
           </div>
-          <MapPin className="h-5 w-5 text-[#737067] group-hover:text-[#2a6e4e] group-hover:scale-110 transition-all" />
+          <MapPin className="h-5 w-5 text-navy-500 group-hover:text-brand-500 group-hover:scale-110 transition-all" />
         </Link>
 
         <Link
           href="/tools/us-county-map-interactive/"
-          className="group rounded-2xl border border-[#e8e6e1] bg-white p-5 shadow-xs hover:border-[#2a6e4e] hover:shadow-sm transition-all flex items-center justify-between"
+          className="group rounded-2xl border border-navy-200 bg-white p-5 shadow-xs hover:border-brand-500 hover:shadow-sm transition-all flex items-center justify-between"
         >
           <div>
-            <div className="text-xs font-bold text-[#2a6e4e] uppercase tracking-wide">
+            <div className="text-xs font-bold text-brand-500 uppercase tracking-wide">
               Boundary Visualizer
             </div>
-            <div className="text-sm font-semibold text-[#1a1a18] mt-0.5">
+            <div className="text-sm font-semibold text-navy-900 mt-0.5">
               Interactive US County Map
             </div>
           </div>
-          <Compass className="h-5 w-5 text-[#737067] group-hover:text-[#2a6e4e] group-hover:rotate-45 transition-all" />
+          <Compass className="h-5 w-5 text-navy-500 group-hover:text-brand-500 group-hover:rotate-45 transition-all" />
         </Link>
       </div>
 
       {/* Interactive County Table Card */}
-      <div className="rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs space-y-5">
+      <div className="rounded-3xl border border-navy-200 bg-white p-6 shadow-xs space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl font-serif font-bold text-[#1a1a18] flex items-center gap-2">
-              <Table className="h-5 w-5 text-[#2a6e4e]" />
+            <h2 className="text-xl font-serif font-bold text-navy-900 flex items-center gap-2">
+              <Table className="h-5 w-5 text-brand-500" />
               <span>{stateData.name} County Breakdown</span>
             </h2>
-            <p className="text-xs text-[#737067] mt-1">
+            <p className="text-xs text-navy-500 mt-1">
               Showing {filteredAndSortedCounties.length} of {stateData.countyCount}{' '}
               {stateData.countyCount === 1 ? 'county-equivalent' : 'counties'}
               {searchQuery.trim() ? ' matching your search' : ''}.
@@ -398,25 +398,25 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
           </div>
 
           <div className="relative w-full sm:w-72">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-[#9c9990]" />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-navy-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by county, seat, or FIPS..." aria-label="Search by county, seat, or FIPS"
-              className="w-full rounded-xl border border-[#d8d5cc] bg-[#fcfbf9] py-2 pl-9 pr-3 text-xs text-[#1a1a18] placeholder-[#9c9990] focus:border-[#2a6e4e] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
+              className="w-full rounded-xl border border-navy-300 bg-navy-50 py-2 pl-9 pr-3 text-xs text-navy-900 placeholder-navy-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-brand-500"
             />
           </div>
         </div>
 
         {/* Counties Data Table */}
-        <div className="overflow-x-auto rounded-2xl border border-[#e8e6e1]">
+        <div className="overflow-x-auto rounded-2xl border border-navy-200">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#f7f6f2] text-[#54524b] uppercase font-bold text-[11px] border-b border-[#e8e6e1]">
+            <thead className="bg-navy-100 text-navy-600 uppercase font-bold text-[11px] border-b border-navy-200">
               <tr>
                 <th
                   onClick={() => handleSort('name')}
-                  className="px-4 py-3 cursor-pointer hover:text-[#2a6e4e] select-none"
+                  className="px-4 py-3 cursor-pointer hover:text-brand-500 select-none"
                 >
                   <div className="flex items-center gap-1">
                     <span>County Name</span>
@@ -425,7 +425,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
                 </th>
                 <th
                   onClick={() => handleSort('fips')}
-                  className="px-4 py-3 cursor-pointer hover:text-[#2a6e4e] select-none"
+                  className="px-4 py-3 cursor-pointer hover:text-brand-500 select-none"
                 >
                   <div className="flex items-center gap-1">
                     <span>FIPS</span>
@@ -434,7 +434,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
                 </th>
                 <th
                   onClick={() => handleSort('seat')}
-                  className="px-4 py-3 cursor-pointer hover:text-[#2a6e4e] select-none"
+                  className="px-4 py-3 cursor-pointer hover:text-brand-500 select-none"
                 >
                   <div className="flex items-center gap-1">
                     <span>County Seat</span>
@@ -443,7 +443,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
                 </th>
                 <th
                   onClick={() => handleSort('population')}
-                  className="px-4 py-3 cursor-pointer hover:text-[#2a6e4e] select-none"
+                  className="px-4 py-3 cursor-pointer hover:text-brand-500 select-none"
                 >
                   <div className="flex items-center gap-1">
                     <span>Population (Census)</span>
@@ -452,7 +452,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
                 </th>
                 <th
                   onClick={() => handleSort('areaSqMi')}
-                  className="px-4 py-3 cursor-pointer hover:text-[#2a6e4e] select-none"
+                  className="px-4 py-3 cursor-pointer hover:text-brand-500 select-none"
                 >
                   <div className="flex items-center gap-1">
                     <span>Land Area</span>
@@ -462,26 +462,26 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
                 <th className="px-4 py-3 text-right">Quick Tool</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#e8e6e1] text-[#54524b]">
+            <tbody className="divide-y divide-navy-200 text-navy-600">
               {filteredAndSortedCounties.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="px-4 py-8 text-center text-xs text-[#737067]">
+                  <td colSpan={6} className="px-4 py-8 text-center text-xs text-navy-500">
                     No counties found matching &quot;{searchQuery}&quot;. Try a different search term.
                   </td>
                 </tr>
               ) : (
                 filteredAndSortedCounties.map((c) => (
-                  <tr key={c.fips} className="hover:bg-[#fbfaf7] transition-colors">
-                    <td className="px-4 py-3 font-semibold text-[#1a1a18]">
+                  <tr key={c.fips} className="hover:bg-navy-50 transition-colors">
+                    <td className="px-4 py-3 font-semibold text-navy-900">
                       {c.name}
                     </td>
-                    <td className="px-4 py-3 font-mono text-xs text-[#737067]">
+                    <td className="px-4 py-3 font-mono text-xs text-navy-500">
                       {displayValue(c.fips)}
                     </td>
-                    <td className="px-4 py-3 text-[#1a1a18]">
+                    <td className="px-4 py-3 text-navy-900">
                       {displayValue(c.seat)}
                     </td>
-                    <td className="px-4 py-3 font-mono text-[#2a6e4e] font-semibold">
+                    <td className="px-4 py-3 font-mono text-brand-500 font-semibold">
                       {displayValue(c.population)}
                     </td>
                     <td className="px-4 py-3 font-mono">
@@ -490,7 +490,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
                     <td className="px-4 py-3 text-right">
                       <Link
                         href={`/tools/what-county-am-i-in/?q=${encodeURIComponent(`${c.name}, ${stateData.name}`)}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#c7ded2] bg-[#f4f8f5] px-2.5 py-1 text-[11px] font-semibold text-[#2a6e4e] hover:bg-[#2a6e4e] hover:text-white hover:border-[#2a6e4e] transition-all shadow-2xs"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1 text-[11px] font-semibold text-brand-500 hover:bg-brand-500 hover:text-white hover:border-brand-500 transition-all shadow-2xs"
                         title={`Lookup ${c.name}, ${stateData.name}`}
                       >
                         <span>Lookup</span>
@@ -506,13 +506,13 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
       </div>
 
       {/* Educational & Geographic Context Section */}
-      <div className="rounded-3xl border border-[#e8e6e1] bg-[#f7f6f2] p-6 sm:p-8 space-y-6">
-        <h2 className="text-2xl font-serif font-bold text-[#1a1a18]">
+      <div className="rounded-3xl border border-navy-200 bg-navy-100 p-6 sm:p-8 space-y-6">
+        <h2 className="text-2xl font-serif font-bold text-navy-900">
           Geographic Structure of {stateData.name} Counties
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-[#54524b] leading-relaxed">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-navy-600 leading-relaxed">
           <div className="space-y-3">
-            <h3 className="text-base font-semibold text-[#1a1a18]">
+            <h3 className="text-base font-semibold text-navy-900">
               County Administration & Governance
             </h3>
             <p>
@@ -530,32 +530,32 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-base font-semibold text-[#1a1a18]">
+            <h3 className="text-base font-semibold text-navy-900">
               Geographic & Demographic Highlights
             </h3>
             <ul className="space-y-2 text-xs">
               <li className="flex items-start gap-2">
-                <span className="font-bold text-[#1a1a18] min-w-[140px]">Most Populous County:</span>
+                <span className="font-bold text-navy-900 min-w-[140px]">Most Populous County:</span>
                 <span>
                   {largestByPop ? `${largestByPop.name} (${largestByPop.population} residents)` : 'N/A'}
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="font-bold text-[#1a1a18] min-w-[140px]">Largest by Land Area:</span>
+                <span className="font-bold text-navy-900 min-w-[140px]">Largest by Land Area:</span>
                 <span>
                   {largestByArea ? `${largestByArea.name} (${largestByArea.areaSqMi.toLocaleString('en-US')} sq mi)` : 'N/A'}
                 </span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="font-bold text-[#1a1a18] min-w-[140px]">State Capital:</span>
+                <span className="font-bold text-navy-900 min-w-[140px]">State Capital:</span>
                 <span>{stateData.capital}</span>
               </li>
               <li className="flex items-start gap-2">
-                <span className="font-bold text-[#1a1a18] min-w-[140px]">Census Bureau Region:</span>
+                <span className="font-bold text-navy-900 min-w-[140px]">Census Bureau Region:</span>
                 <span>{stateData.region} United States</span>
               </li>
             </ul>
-            <p className="text-xs text-[#737067] pt-2">
+            <p className="text-xs text-navy-500 pt-2">
               Demographic calculations derive from the United States Census Bureau 2024 Population
               Estimates Program (PEP) and TIGER/Line geographic boundary files.
             </p>
@@ -568,7 +568,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
       {/* Neighboring states: contextual internal links */}
       {neighborStates.length > 0 && (
         <div className="space-y-3">
-          <h2 className="text-2xl font-serif font-bold text-[#1a1a18]">
+          <h2 className="text-2xl font-serif font-bold text-navy-900">
             Neighboring states
           </h2>
           <ul className="flex flex-wrap gap-2">
@@ -576,7 +576,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
               <li key={neighbor.slug}>
                 <Link
                   href={`/states/${neighbor.slug}/counties/`}
-                  className="inline-flex rounded-full border border-[#e8e6e1] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#2a6e4e] hover:border-[#2a6e4e] transition-colors"
+                  className="inline-flex rounded-full border border-navy-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-brand-500 hover:border-brand-500 transition-colors"
                 >
                   {neighbor.name} counties: list, seats &amp; FIPS ({neighbor.countyCount}{' '}
                   {neighbor.countyCount === 1 ? 'county-equivalent' : 'counties'})
@@ -589,8 +589,8 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
 
       {/* Frequently Asked Questions */}
       <div className="space-y-4">
-        <h2 className="text-2xl font-serif font-bold text-[#1a1a18] flex items-center gap-2">
-          <HelpCircle className="h-6 w-6 text-[#2a6e4e]" />
+        <h2 className="text-2xl font-serif font-bold text-navy-900 flex items-center gap-2">
+          <HelpCircle className="h-6 w-6 text-brand-500" />
           <span>Frequently Asked Questions</span>
         </h2>
         <div className="space-y-2.5">
@@ -599,21 +599,21 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
             return (
               <div
                 key={i}
-                className="rounded-2xl border border-[#e8e6e1] bg-white overflow-hidden shadow-xs"
+                className="rounded-2xl border border-navy-200 bg-white overflow-hidden shadow-xs"
               >
                 <button
                   onClick={() => setActiveFaq(isOpen ? null : i)}
-                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left text-sm font-semibold text-[#1a1a18] hover:bg-[#fbfaf7] transition-colors"
+                  className="w-full flex items-center justify-between p-4 sm:p-5 text-left text-sm font-semibold text-navy-900 hover:bg-navy-50 transition-colors"
                 >
                   <span>{f.q}</span>
                   <ChevronDown
-                    className={`h-4 w-4 text-[#737067] transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#2a6e4e]' : ''
+                    className={`h-4 w-4 text-navy-500 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-brand-500' : ''
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-4 pb-5 sm:px-5 text-xs sm:text-sm text-[#54524b] leading-relaxed border-t border-[#f0eee9] pt-3">
+                  <div className="px-4 pb-5 sm:px-5 text-xs sm:text-sm text-navy-600 leading-relaxed border-t border-navy-200/70 pt-3">
                     {f.a}
                   </div>
                 )}

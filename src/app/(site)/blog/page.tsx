@@ -117,15 +117,15 @@ export default function BlogHubPage() {
       <Breadcrumbs items={[{ label: 'Blog' }]} />
 
       {/* Hero Header */}
-      <div className="space-y-4 border-b border-[#e8e6e1] pb-8">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#c7ded2] bg-[#f4f8f5] px-3.5 py-1 text-xs font-semibold text-[#235c41]">
+      <div className="space-y-4 border-b border-navy-200 pb-8">
+        <div className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1 text-xs font-semibold text-brand-600">
           <BookOpen className="h-3.5 w-3.5" />
           <span>Geospatial Knowledge Hub & Original Research</span>
         </div>
-        <h1 className="text-3xl font-serif font-bold tracking-tight text-[#1a1a18] sm:text-4xl md:text-5xl">
+        <h1 className="text-3xl font-serif font-bold tracking-tight text-navy-900 sm:text-4xl md:text-5xl">
           Geospatial, Cartography & Mapping Guides
         </h1>
-        <p className="text-base sm:text-lg text-[#54524b] max-w-3xl leading-relaxed">
+        <p className="text-base sm:text-lg text-navy-600 max-w-3xl leading-relaxed">
           Comprehensive, mathematically rigorous guides on distance calculations, map radius buffers, elevation datums, US boundary jurisdiction, and client-side GIS analysis.
         </p>
       </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { fontVariables } from '../fonts';
 import '../globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -11,7 +11,6 @@ import { BLANK_MAP_COUNT } from '@/data/maps/blank-map-count';
 import { SITE_CONFIG } from '@/lib/seo/metadata';
 import { generateSiteJsonLd } from '@/lib/seo/jsonld';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 
 const OG_IMAGE = {
   url: 'https://geomapsuite.com/og-image.png',
@@ -75,7 +74,7 @@ export default function RootLayout({
   const siteSchema = generateSiteJsonLd();
 
   return (
-    <html lang="en-US" className={inter.variable}>
+    <html lang="en-US" className={fontVariables}>
       <head>
         <script
           type="application/ld+json"

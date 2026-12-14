@@ -152,8 +152,8 @@ export default function ToolsDirectoryPage() {
       )}
 
       {/* Breadcrumb Navigation */}
-      <nav aria-label="Breadcrumb" className="text-xs text-[#8a8880] flex items-center gap-1.5">
-        <Link href="/" className="hover:text-[#1a1a18] transition-colors">
+      <nav aria-label="Breadcrumb" className="text-xs text-navy-500 flex items-center gap-1.5">
+        <Link href="/" className="hover:text-navy-900 transition-colors">
           Home
         </Link>
         <span className="text-[#d8d5cd]">/</span>
@@ -162,17 +162,17 @@ export default function ToolsDirectoryPage() {
 
       {/* Page Header */}
       <header className="space-y-3 max-w-3xl">
-        <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-[#1a1a18]">
+        <h1 className="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-navy-900">
           Free Map Tools
         </h1>
         <p className="text-sm sm:text-[15px] leading-relaxed text-[#4a4843]">
           {toolCount} interactive tools for finding locations, measuring distances and areas, converting coordinates, looking up the city / country / US state for any lat-lng pair, finding the nearest National Park, generating Google Maps embed code, viewing KML, GeoJSON, and GPX files in the browser with one-click conversion between all three, exploring county and demographic data, creating annotated cartographic maps, looking up elevation or time zones, tracking tonight&apos;s moon phase, tunnelling through the Earth on twin globes, and mapping Earth&apos;s major geographic lines — Equator, Tropics, Polar Circles, Prime Meridian, International Date Line. All tools are free and work in your browser — no sign-up required.
         </p>
-        <p className="text-xs sm:text-sm text-[#8a8880] pt-1">
+        <p className="text-xs sm:text-sm text-navy-500 pt-1">
           Looking for data instead of tools? Browse the{' '}
           <Link
             href="/states/"
-            className="text-[#2a6e4e] hover:underline font-medium border-b border-[#2a6e4e]/30"
+            className="text-brand-500 hover:underline font-medium border-b border-brand-500/30"
           >
             US counties by state
           </Link>{' '}
@@ -184,15 +184,15 @@ export default function ToolsDirectoryPage() {
       <ToolsDirectoryClient sections={toolSections} />
 
       {/* Section: Frequently Asked Questions (People Also Ask) */}
-      <section className="border-t border-[#e8e6e1] pt-12 space-y-6">
+      <section className="border-t border-navy-200 pt-12 space-y-6">
         <div className="space-y-2">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#2a6e4e]">
+          <span className="text-xs font-bold uppercase tracking-wider text-brand-500">
             Frequently Asked Questions
           </span>
-          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1a1a18]">
+          <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-navy-900">
             People Also Ask About Online Map Tools
           </h2>
-          <p className="text-sm text-[#6b6860] max-w-2xl">
+          <p className="text-sm text-navy-500 max-w-2xl">
             Direct answers to common questions about measuring distance, drawing radius perimeters, converting coordinates, and accessing public geographic data.
           </p>
         </div>
@@ -201,15 +201,15 @@ export default function ToolsDirectoryPage() {
           {toolsFaqs.map((faq, idx) => (
             <div
               key={idx}
-              className="rounded-2xl border border-[#e8e6e1] bg-[#fcfbf9] p-5 sm:p-6 space-y-2.5 transition-shadow hover:shadow-xs"
+              className="rounded-2xl border border-navy-200 bg-navy-50 p-5 sm:p-6 space-y-2.5 transition-shadow hover:shadow-xs"
             >
-              <h3 className="text-base font-semibold text-[#1a1a18] flex items-start gap-2">
-                <span className="font-serif text-[#2a6e4e] font-bold text-lg leading-none shrink-0 mt-0.5">
+              <h3 className="text-base font-semibold text-navy-900 flex items-start gap-2">
+                <span className="font-serif text-brand-500 font-bold text-lg leading-none shrink-0 mt-0.5">
                   Q.
                 </span>
                 <span>{faq.q}</span>
               </h3>
-              <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed pl-5">
+              <p className="text-xs sm:text-sm text-navy-600 leading-relaxed pl-5">
                 {faq.a}
               </p>
             </div>

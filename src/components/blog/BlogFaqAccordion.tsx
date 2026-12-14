@@ -31,28 +31,28 @@ export function BlogFaqAccordion({
     <section
       id="frequently-asked-questions"
       aria-labelledby="faq-section-heading"
-      className="rounded-3xl border border-[#e8e6e1] bg-[#fcfbf9] p-6 sm:p-10 space-y-6 shadow-xs"
+      className="rounded-3xl border border-navy-200 bg-navy-50 p-6 sm:p-10 space-y-6 shadow-xs"
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e8e6e1] pb-6">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-navy-200 pb-6">
         <div className="space-y-1.5 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#2a6e4e]">
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-500">
             <HelpCircle className="h-4 w-4" />
             <span>People Also Ask</span>
           </div>
           <h2
             id="faq-section-heading"
-            className="text-2xl sm:text-3xl font-serif font-bold text-[#1a1a18]"
+            className="text-2xl sm:text-3xl font-serif font-bold text-navy-900"
           >
             {title}
           </h2>
-          <p className="text-sm text-[#54524b]">{subtitle}</p>
+          <p className="text-sm text-navy-600">{subtitle}</p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs font-semibold text-[#737067] shrink-0">
+        <div className="flex items-center gap-2 text-xs font-semibold text-navy-500 shrink-0">
           <button
             type="button"
             onClick={expandAll}
-            className="rounded-lg px-2.5 py-1 hover:bg-[#f0eee8] hover:text-[#1a1a18] transition-colors"
+            className="rounded-lg px-2.5 py-1 hover:bg-[#f0eee8] hover:text-navy-900 transition-colors"
           >
             Expand all
           </button>
@@ -60,7 +60,7 @@ export function BlogFaqAccordion({
           <button
             type="button"
             onClick={collapseAll}
-            className="rounded-lg px-2.5 py-1 hover:bg-[#f0eee8] hover:text-[#1a1a18] transition-colors"
+            className="rounded-lg px-2.5 py-1 hover:bg-[#f0eee8] hover:text-navy-900 transition-colors"
           >
             Collapse all
           </button>
@@ -75,33 +75,33 @@ export function BlogFaqAccordion({
               key={index}
               className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                 isOpen
-                  ? 'border-[#2a6e4e]/40 bg-white shadow-xs'
-                  : 'border-[#e8e6e1] bg-white/70 hover:border-[#d8d5cd] hover:bg-white'
+                  ? 'border-brand-500/40 bg-white shadow-xs'
+                  : 'border-navy-200 bg-white/70 hover:border-[#d8d5cd] hover:bg-white'
               }`}
             >
               <button
                 type="button"
                 onClick={() => toggleFaq(index)}
                 aria-expanded={isOpen}
-                className="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#2a6e4e]"
+                className="w-full text-left p-5 sm:p-6 flex items-start justify-between gap-4 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500"
               >
                 <div className="flex items-start gap-3.5">
                   <span
                     className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-colors ${
                       isOpen
-                        ? 'bg-[#2a6e4e] text-white'
-                        : 'bg-[#f4f8f5] text-[#235c41] border border-[#c7ded2]'
+                        ? 'bg-brand-500 text-white'
+                        : 'bg-brand-50 text-brand-600 border border-brand-200'
                     }`}
                   >
                     Q{index + 1}
                   </span>
-                  <span className="text-sm sm:text-base font-bold text-[#1a1a18] leading-snug">
+                  <span className="text-sm sm:text-base font-bold text-navy-900 leading-snug">
                     {faq.question}
                   </span>
                 </div>
                 <div
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#fcfbf9] border border-[#e8e6e1] text-[#737067] transition-transform duration-200 ${
-                    isOpen ? 'rotate-180 text-[#2a6e4e] border-[#c7ded2]' : ''
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-navy-50 border border-navy-200 text-navy-500 transition-transform duration-200 ${
+                    isOpen ? 'rotate-180 text-brand-500 border-brand-200' : ''
                   }`}
                 >
                   <ChevronDown className="h-4 w-4" />
@@ -110,7 +110,7 @@ export function BlogFaqAccordion({
 
               {isOpen && (
                 <div className="px-5 pb-6 sm:px-6 sm:pb-6 pt-0 border-t border-[#f0eee8]/60 mt-1">
-                  <div className="pl-9 sm:pl-9 text-xs sm:text-sm text-[#54524b] leading-relaxed space-y-2">
+                  <div className="pl-9 sm:pl-9 text-xs sm:text-sm text-navy-600 leading-relaxed space-y-2">
                     <p>{faq.answer}</p>
                   </div>
                 </div>

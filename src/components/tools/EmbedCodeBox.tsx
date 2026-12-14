@@ -52,13 +52,13 @@ export function EmbedCodeBox({
   return (
     <section
       aria-label="Embed this map"
-      className="rounded-2xl border border-[#e8e6e1] bg-white p-5 sm:p-6 shadow-xs space-y-3"
+      className="rounded-2xl border border-navy-200 bg-white p-5 sm:p-6 shadow-xs space-y-3"
     >
-      <h2 className="flex items-center gap-2 text-base font-serif font-semibold text-[#1a1a18]">
-        <Code2 className="h-4 w-4 text-[#2a6e4e]" aria-hidden />
+      <h2 className="flex items-center gap-2 text-base font-serif font-semibold text-navy-900">
+        <Code2 className="h-4 w-4 text-brand-500" aria-hidden />
         Embed this map on your site
       </h2>
-      <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed">
+      <p className="text-xs sm:text-sm text-navy-600 leading-relaxed">
         Free for blogs, classrooms and school sites — no sign-up, no API key, and the embed
         loads no ads, cookies or trackers. Paste this code into your page; please keep the
         attribution link under the map.
@@ -75,7 +75,7 @@ export function EmbedCodeBox({
             setSize(e.target.value as EmbedSizeId);
             refreshParams();
           }}
-          className="rounded-xl border border-stone-200 bg-white px-2 py-1.5 text-xs text-stone-900 focus:border-[#2a6e4e] focus:outline-none"
+          className="rounded-xl border border-stone-200 bg-white px-2 py-1.5 text-xs text-stone-900 focus:border-brand-500 focus:outline-none"
         >
           {(Object.keys(EMBED_SIZES) as EmbedSizeId[]).map((id) => (
             <option key={id} value={id}>
@@ -86,7 +86,7 @@ export function EmbedCodeBox({
         <button
           type="button"
           onClick={copy}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-[#2a6e4e] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#23583e] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-brand-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#23583e] cursor-pointer"
         >
           {copied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
           {copied ? 'Code Copied' : 'Copy Embed Code'}
@@ -95,7 +95,7 @@ export function EmbedCodeBox({
           href={EMBED_TOOLS[slug].embedPath}
           target="_blank"
           rel="noopener"
-          className="text-xs font-semibold text-[#2a6e4e] hover:underline"
+          className="text-xs font-semibold text-brand-500 hover:underline"
         >
           Preview embed
         </a>
@@ -106,7 +106,7 @@ export function EmbedCodeBox({
         rows={3}
         aria-label="Embed code"
         onFocus={(e) => e.target.select()}
-        className="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 font-mono text-[11px] leading-relaxed text-stone-800 focus:border-[#2a6e4e] focus:outline-none"
+        className="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 font-mono text-[11px] leading-relaxed text-stone-800 focus:border-brand-500 focus:outline-none"
       />
     </section>
   );

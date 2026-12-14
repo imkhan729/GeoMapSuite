@@ -1,5 +1,5 @@
 import React from 'react';
-import { Calculator, CheckCircle2 } from 'lucide-react';
+import { Calculator, Check, Lightbulb } from 'lucide-react';
 
 export interface WorkedExampleProps {
   title: string;
@@ -10,69 +10,66 @@ export interface WorkedExampleProps {
   explanation: string;
 }
 
-export function WorkedExample({
-  title,
-  scenario,
-  inputs,
-  steps,
-  output,
-  explanation,
-}: WorkedExampleProps) {
+function ValueList({ items, tone }: { items: { label: string; value: string }[]; tone: 'plain' | 'accent' }) {
   return (
-    <section className="my-8 rounded-2xl border border-[#e8e6e1] bg-[#fcfbf9] p-6 sm:p-8">
-      <div className="flex items-center gap-3 mb-4">
-        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2a6e4e] text-white shadow-xs">
-          <Calculator className="h-4 w-4" />
+    <dl className="divide-y divide-navy-100">
+      {items.map((item, idx) => (
+        <div key={idx} className="flex items-baseline justify-between gap-4 py-2.5 first:pt-0 last:pb-0">
+          <dt className={`text-sm ${tone === 'accent' ? 'font-medium text-brand-600' : 'text-navy-500'}`}>{item.label}</dt>
+          <dd className={`min-w-0 text-right font-mono [overflow-wrap:anywhere] text-sm text-navy-900 ${tone === 'accent' ? 'font-bold' : 'font-semibold'}`}>{item.value}</dd>
         </div>
-        <h3 className="font-serif text-lg font-semibold text-[#1a1a18]">{title}</h3>
+      ))}
+    </dl>
+  );
+}
+
+export function WorkedExample({ title, scenario, inputs, steps, output, explanation }: WorkedExampleProps) {
+  return (
+    <article className="card space-y-6 sm:p-8">
+      <header className="flex items-start gap-4">
+        <span className="icon-tile">
+          <Calculator className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <div className="space-y-1.5">
+          <p className="eyebrow">Worked example</p>
+          <h3 className="font-display text-xl font-bold leading-snug text-navy-900">{title}</h3>
+        </div>
+      </header>
+
+      <p className="body-copy">{scenario}</p>
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="card-soft">
+          <h4 className="mb-3 text-xs font-semibold uppercase tracking-[0.1em] text-navy-500">Inputs</h4>
+          <ValueList items={inputs} tone="plain" />
+        </div>
+        <div className="card-accent">
+          <h4 className="mb-3 text-xs font-semibold uppercase tracking-[0.1em] text-brand-600">Result</h4>
+          <ValueList items={output} tone="accent" />
+        </div>
       </div>
 
-      <p className="text-sm text-[#54524b] leading-relaxed mb-6">{scenario}</p>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
-        {/* Inputs */}
-        <div className="rounded-xl border border-[#e8e6e1] bg-white p-5 shadow-2xs">
-          <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#737067] mb-3">Input Parameters</h4>
-          <dl className="space-y-2 text-xs sm:text-[13px]">
-            {inputs.map((inp, idx) => (
-              <div key={idx} className="flex justify-between border-b border-[#f0eee8] pb-1.5 last:border-0 last:pb-0">
-                <dt className="text-[#737067]">{inp.label}</dt>
-                <dd className="font-mono font-semibold text-[#1a1a18]">{inp.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        {/* Expected Results */}
-        <div className="rounded-xl border border-[#c7ded2] bg-[#f4f8f5] p-5 shadow-2xs">
-          <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#235c41] mb-3">Computed Outputs</h4>
-          <dl className="space-y-2 text-xs sm:text-[13px]">
-            {output.map((out, idx) => (
-              <div key={idx} className="flex justify-between border-b border-[#d8ebe0] pb-1.5 last:border-0 last:pb-0">
-                <dt className="text-[#2a6e4e] font-medium">{out.label}</dt>
-                <dd className="font-mono font-bold text-[#1a1a18]">{out.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
-
-      {/* Step by step calculation */}
-      <div className="space-y-3 mb-6">
-        <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#737067]">Step-by-Step Mathematical Process</h4>
-        <ol className="space-y-2 text-xs sm:text-sm text-[#54524b]">
+      <div className="space-y-3">
+        <h4 className="text-xs font-semibold uppercase tracking-[0.1em] text-navy-500">Step by step</h4>
+        <ol className="space-y-2.5">
           {steps.map((step, idx) => (
-            <li key={idx} className="flex items-start gap-2.5">
-              <CheckCircle2 className="h-4 w-4 text-[#2a6e4e] shrink-0 mt-0.5" />
-              <span>{step}</span>
+            <li key={idx} className="flex items-start gap-3">
+              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-500 ring-1 ring-brand-100">
+                <Check className="h-3 w-3" aria-hidden="true" />
+              </span>
+              <span className="body-copy-sm min-w-0 [overflow-wrap:anywhere]">{step}</span>
             </li>
           ))}
         </ol>
       </div>
 
-      <div className="text-xs sm:text-[13px] text-[#54524b] bg-white p-5 rounded-xl border border-[#e8e6e1] leading-relaxed">
-        <strong className="text-[#1a1a18]">Practical Takeaway:</strong> {explanation}
+      <div className="flex items-start gap-3 rounded-xl border-l-4 border-accent-gold bg-amber-50/60 px-4 py-3.5">
+        <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-accent-gold" aria-hidden="true" />
+        <p className="body-copy-sm min-w-0 text-navy-700 [overflow-wrap:anywhere]">
+          <strong className="font-semibold text-navy-900">Takeaway: </strong>
+          {explanation}
+        </p>
       </div>
-    </section>
+    </article>
   );
 }
