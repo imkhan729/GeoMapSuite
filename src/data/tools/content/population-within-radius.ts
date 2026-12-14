@@ -79,8 +79,8 @@ export const populationWithinRadiusContent: ToolContent = {
   methodology: {
     formulaTitle: 'WGS84 Geodesic Buffers & Areal-Weighted Spatial Interpolation',
     formulaDescription:
-      'The radius buffer polygon is constructed using Charles Karney’s exact geodesic equations on the WGS84 reference ellipsoid ($a = 6,378,137\\text{ m}$, $f = 1/298.257223563$). Demographic estimation uses areal-weighted geometric intersection with US Census Bureau county and municipal subdivisions: $\\text{Pop}_{\\text{contrib}} = \\sum (\\text{Pop}_i \\times w_i)$ where $w_i = \\frac{\\text{Area}(\\text{Circle} \\cap \\text{Subdivision}_i)}{\\text{Area}(\\text{Subdivision}_i)}$.',
-    mathFormula: 'P_{\\text{est}} = \\sum_{i=1}^n P_i \\cdot \\frac{\\text{Area}(B_r(x_0) \\cap A_i)}{\\text{Area}(A_i)} \\quad \\text{where } B_r(x_0) = \\{x \\in S_{\\text{WGS84}} : s(x_0, x) \\le r\\}',
+      'The radius buffer polygon is constructed using Charles Karney’s exact geodesic equations on the WGS84 reference ellipsoid (a = 6,378,137 m, f = 1/298.257223563). Demographic estimation uses areal-weighted geometric intersection with US Census Bureau county and municipal subdivisions: Pop_contrib = Σ (Popᵢ × wᵢ) where wᵢ = Area(Circle ∩ Subdivisionᵢ) / Area(Subdivisionᵢ).',
+    mathFormula: 'P_est = Σ[i=1…n] Pᵢ · Area(B_r(x₀) ∩ Aᵢ) / Area(Aᵢ) where B_r(x₀) = {x ∈ S_WGS84 : s(x₀, x) ≤ r}',
     datum: 'WGS84 (EPSG:4326), US Census Bureau Decennial Census & ACS 5-Year Estimates',
     precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision; demographic counts calibrated to official US Census datasets',
     limitations: [
@@ -110,7 +110,7 @@ export const populationWithinRadiusContent: ToolContent = {
     },
     {
       heading: 'Gross Density vs. Net Density',
-      body: 'Gross population density divides the total estimated residents by the complete circular buffer area ($A = \\pi r^2$). In coastal or mountainous regions, usable net land density may be higher than gross density.',
+      body: 'Gross population density divides the total estimated residents by the complete circular buffer area (A = πr²). In coastal or mountainous regions, usable net land density may be higher than gross density.',
     },
     {
       heading: 'Urbanization Classification Tiers',

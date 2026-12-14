@@ -103,7 +103,7 @@ export const findNearestNationalParkContent: ToolContent = {
     formulaTitle: 'WGS84 Ellipsoidal Geodesic Proximity & Road Travel Estimation',
     formulaDescription:
       'Proximity rankings are calculated by evaluating the geodesic great-circle arc between the user\'s coordinates (lat₁, lng₁) and the geographic coordinates (lat₂, lng₂) of each of the 63 official US National Parks on the WGS84 reference ellipsoid using Charles Karney\'s geodesic formulation. Compass bearings are computed as the initial forward azimuth α₁, and estimated road driving distances incorporate a standard highway tortuosity factor (~1.28x) with an average travel speed of 58 mph (93 km/h).',
-    mathFormula: 's_{12} = b \\int_{\\sigma_1}^{\\sigma_2} \\sqrt{1 + k^2 \\sin^2 \\sigma} \\, d\\sigma \\quad \\text{and} \\quad d_{\\text{road}} \\approx 1.28 \\times d_{\\text{geodesic}}',
+    mathFormula: 's₁₂ = b ∫[σ₁ → σ₂] √(1 + k² sin² σ) dσ and d_road ≈ 1.28 × d_geodesic',
     datum: 'WGS84 (EPSG:4326) Reference Ellipsoid (Semimajor axis a = 6,378,137.0 m, flattening f = 1/298.257223563).',
     precision: 'Geodesic math (Karney/WGS84) is numerically precise for exact inputs and results are displayed to one-tenth of a mile (0.1 mi / 0.1 km); practical accuracy is limited by input and centroid precision. Driving distances and times are planning estimates.',
     limitations: [

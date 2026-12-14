@@ -105,7 +105,7 @@ export const coordinatesToStateContent: ToolContent = {
   methodology: {
     formulaTitle: 'WGS84 Census TIGER Spatial Intersections & ANSI FIPS Standards',
     formulaDescription: 'State resolution utilizes WGS84 ellipsoidal coordinates queried against administrative boundary databases and reverse-geocoding engines referencing U.S. Census Bureau TIGER/Line geographic shapefiles. Federal Information Processing Standard (FIPS) codes follow ANSI INCITS 38-2009 standards. Geodesic proximity calculations employ the Vincenty inverse geodesic formulation on the WGS-84 reference ellipsoid.',
-    mathFormula: 'P(\\text{lat}, \\text{lng}) \\in \\text{Polygon}_{\\text{state}}, \\quad d = \\text{Vincenty}(P, P_{\\text{neighbor}})',
+    mathFormula: 'P(lat, lng) ∈ Polygon_state, d = Vincenty(P, P_neighbor)',
     datum: 'WGS84 Reference Ellipsoid (EPSG:4326); ANSI INCITS 38-2009 (FIPS 5-2); U.S. Census TIGER/Line',
     precision: 'Sub-meter coordinate positioning precision; border accuracy adheres to U.S. Census Bureau TIGER/Line specifications.',
     limitations: [

@@ -110,7 +110,7 @@ export const horizonDistanceContent: ToolContent = {
   methodology: {
     formulaTitle: 'Spherical Trigonometry & Effective Earth Radius (k-factor)',
     formulaDescription: 'Horizon distances are derived using exact spherical right-triangle trigonometry between the center of the Earth, the elevated observer, and the tangent point on the horizon sphere, combined with the standard atmospheric refractivity lapse rate.',
-    mathFormula: 'd = \\sqrt{2 k R h + h^2} \\approx \\sqrt{2 k R h}, \\quad \\theta_{dip} = \\arccos\\left(\\frac{k R}{k R + h}\\right), \\quad h_{hidden} = \\frac{(d - d_1)^2}{2 k R}',
+    mathFormula: 'd = √(2 k R h + h²) ≈ √(2 k R h), θ_dip = arccos((k R) / (k R + h)), h_hidden = ((d - d₁)²) / (2 k R)',
     datum: 'Mean Spherical Earth Radius R = 6,371,008 meters (IUGG WGS84 volumetric mean); 1 Statute Mile = 5,280 ft; 1 NM = 1,852 m',
     precision: 'Numerical error of the Karney/WGS84 geodesic math is sub-millimeter for exact input coordinates; practical accuracy is limited by GPS, address, and centroid precision; typical field accuracy ±3% governed by localized atmospheric temperature and barometric variations.',
     limitations: [

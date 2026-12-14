@@ -114,7 +114,7 @@ export const colorAMapContent: ToolContent = {
   methodology: {
     formulaTitle: 'Topological Vector Polygon Shading & Choropleth Serialization',
     formulaDescription: 'Outline maps are constructed from Albers Equal-Area and Robinson equal-area cartographic projections derived from Natural Earth and U.S. Census Bureau shapefiles. Color assignments are stored as a key-value topological dictionary mapping standardized ISO 3166-2 and FIPS codes to 24-bit sRGB color hex values.',
-    mathFormula: 'M = \\{ \\text{id}_i \\mapsto \\text{HEX}_i \\}, \\quad \\text{Coverage}(\\%) = \\frac{\\sum [\\text{HEX}_i \\neq \\text{HEX}_{\\text{default}}]}{N_{\\text{total}}} \\times 100',
+    mathFormula: 'M = { idᵢ ↦ HEXᵢ }, Coverage(%) = (Σ [HEXᵢ ≠ HEX_default]) / (N_total) × 100',
     datum: 'WGS84 Reference Ellipsoid; Albers Equal-Area Conic (EPSG:5070); Robinson Global Equal-Area',
     precision: 'Lossless vector polygon fidelity with sub-pixel SVG path definitions.',
     limitations: [

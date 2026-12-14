@@ -30,7 +30,7 @@ export const geofenceGeneratorContent: ToolContent = {
     }
   ],
   resultExplanation: [
-    { heading: 'Circular vs. Polygon Geofencing', body: 'Circular geofences require only a center point and radius ($d \\le r$), making them battery-efficient for mobile SDKs. Polygon geofences use point-in-polygon ray casting for complex property boundaries.' }
+    { heading: 'Circular vs. Polygon Geofencing', body: 'Circular geofences require only a center point and radius (d ≤ r), making them battery-efficient for mobile SDKs. Polygon geofences use point-in-polygon ray casting for complex property boundaries.' }
   ],
   methodology: {
     formulaTitle: 'WGS84 Geodesic Radius & Point-in-Polygon Ray Casting',
@@ -49,7 +49,7 @@ export const geofenceGeneratorContent: ToolContent = {
   troubleshooting: [{ question: 'How many vertices should a circular geofence have?', answer: 'Between 32 and 64 vertices provides an optimal balance of smoothness and low memory consumption on mobile devices.' }],
   faqs: [
     { question: 'What is a geofence and how does it work?', answer: 'A geofence is a virtual perimeter for a real-world geographic area. When a location-aware mobile device or vehicle GPS tracker crosses this boundary (entering, exiting, or dwelling), software triggers automated notifications, check-ins, or telemetry events.' },
-    { question: 'What is the difference between circular and polygon geofences?', answer: 'Circular geofences require only a center point and radius ($d \\le r$), which consumes minimal device battery. Polygon geofences use point-in-polygon ray casting algorithms to match complex physical property parcels, parking lots, or municipal borders.' },
+    { question: 'What is the difference between circular and polygon geofences?', answer: 'Circular geofences require only a center point and radius (d ≤ r), which consumes minimal device battery. Polygon geofences use point-in-polygon ray casting algorithms to match complex physical property parcels, parking lots, or municipal borders.' },
     { question: 'How do mobile phones detect when they enter or exit a geofence?', answer: 'Mobile OS platforms (Android Location Services and iOS CoreLocation) combine GPS, cell tower triangulation, and Wi-Fi SSID beacons to monitor boundary crossings efficiently in the background with minimal battery drain.' },
     { question: 'What is geofence dwell time and how is it used?', answer: 'Dwell time measures how long a target remains inside a virtual perimeter before an action fires. This prevents false alarms when a delivery vehicle merely drives past a customer site instead of actually stopping.' },
     { question: 'Can I export geofence boundaries to GeoJSON for AWS IoT or Google Fleet Engine?', answer: 'Yes. Our generator produces clean, standardized RFC 7946 GeoJSON Polygon payloads ready for AWS IoT Core, Google Cloud Fleet Engine, Traccar, or custom REST APIs.' },

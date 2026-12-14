@@ -109,7 +109,7 @@ export const coordinatesToCountryContent: ToolContent = {
   methodology: {
     formulaTitle: 'WGS84 Sovereign Polygon Inversion & UNCLOS Maritime Zones',
     formulaDescription: 'Coordinates are matched against authoritative Level 2 administrative boundary polygons using Point-in-Polygon (PIP) spatial topology. If no land polygon matches, coordinates are analyzed against UNCLOS maritime baseline buffers and geodesic distance algorithms to identify the ocean basin and nearest sovereign coast.',
-    mathFormula: 'P(\\text{lat}, \\text{lng}) \\in \\text{Polygon}_{\\text{sovereign}}, \\quad d = \\text{Karney}(P, P_{\\text{coast}}), \\quad \\text{UNCLOS}: d > 12\\text{ NM} \\implies \\text{High Seas}',
+    mathFormula: 'P(lat, lng) ∈ Polygon_sovereign, d = Karney(P, P_coast), UNCLOS: d > 12 NM ⇒ High Seas',
     datum: 'WGS84 Reference Ellipsoid (EPSG:4326); ISO 3166-1 (Country Codes); UNCLOS Maritime Boundaries',
     precision: 'Sub-meter coordinate positioning precision; border accuracy adheres to official United Nations Cartographic Section guidelines.',
     limitations: [

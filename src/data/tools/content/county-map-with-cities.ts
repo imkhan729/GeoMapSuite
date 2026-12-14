@@ -80,7 +80,7 @@ export const countyMapWithCitiesContent: ToolContent = {
     formulaTitle: 'ANSI INCITS 31:2009 Standards & US Census TIGER/Line Geography',
     formulaDescription:
       'County boundaries and municipal relationships are standardized according to the ANSI INCITS 31:2009 standard for Federal Information Processing Series (FIPS) Codes. Each county is indexed by a 5-digit identifier (2-digit state code + 3-digit county code) mapped to incorporated municipal places from the US Census Bureau Incorporated Places and Minor Civil Divisions directory.',
-    mathFormula: '\\text{FullFIPS} = \\text{StateFIPS}_{\\text{2-digit}} \\parallel \\text{CountyFIPS}_{\\text{3-digit}} \\quad \\text{Density} = \\frac{\\text{Population}}{\\text{Land Area (sq mi)}}',
+    mathFormula: 'FullFIPS = StateFIPS_2-digit ‖ CountyFIPS_3-digit Density = Population / (Land Area (sq mi))',
     datum: 'WGS84 (EPSG:4326), US Census Bureau TIGER/Line & ANSI INCITS 31:2009',
     precision: 'Authoritative 5-digit federal FIPS alignment; coordinate centroids mapped with sub-arcsecond accuracy',
     limitations: [

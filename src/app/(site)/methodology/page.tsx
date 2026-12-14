@@ -19,7 +19,7 @@ export default function MethodologyPage() {
     },
     {
       question: 'Why does Web Mercator (EPSG:3857) distort distance and surface area measurements?',
-      answer: 'Web Mercator preserves angles and shapes locally for web tile rendering, but stretches horizontal scale as a function of latitude ($1 / \\cos(\\text{lat})$). At 60° latitude (e.g., Alaska, Northern Europe), land area is exaggerated by 400% on a flat Mercator projection, making geodesic math mandatory for accurate area.'
+      answer: 'Web Mercator preserves angles and shapes locally for web tile rendering, but stretches horizontal scale as a function of latitude (1 / cos(lat)). At 60° latitude (e.g., Alaska, Northern Europe), land area is exaggerated by 400% on a flat Mercator projection, making geodesic math mandatory for accurate area.'
     },
     {
       question: 'How does GeoMap Suite calculate polygon surface area on a curved ellipsoid?',
@@ -27,7 +27,7 @@ export default function MethodologyPage() {
     },
     {
       question: 'What is the WGS84 datum and why is it the international geodetic standard?',
-      answer: 'World Geodetic System 1984 (EPSG:4326) defines an Earth-centered, Earth-fixed reference frame with an equatorial semi-major axis $a = 6,378,137.0\\text{ m}$ and flattening $f = 1 / 298.257223563$. It serves as the native positioning standard for GPS receivers and modern cartography.'
+      answer: 'World Geodetic System 1984 (EPSG:4326) defines an Earth-centered, Earth-fixed reference frame with an equatorial semi-major axis a = 6,378,137.0 m and flattening f = 1 / 298.257223563. It serves as the native positioning standard for GPS receivers and modern cartography.'
     },
     {
       question: 'How does Karney\'s geodesic algorithm solve the antipodal convergence problem?',

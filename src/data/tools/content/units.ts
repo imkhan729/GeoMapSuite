@@ -128,7 +128,7 @@ export const speedDistanceTimeContent: ToolContent = {
   slug: 'speed-distance-time-calculator',
   primaryKeyword: 'speed distance time calculator',
   searchIntent: 'Calculate travel duration, required speed, or travel distance using the classical motion formula.',
-  directAnswer: 'The Speed Distance Time Calculator computes travel time, required average speed, or total distance using the kinematic formula ($d = s \\times t$). It provides running pace splits (min/mile, min/km) and transport presets for walking, cycling, highway driving, high-speed rail, and commercial flights.',
+  directAnswer: 'The Speed Distance Time Calculator computes travel time, required average speed, or total distance using the kinematic formula (d = s × t). It provides running pace splits (min/mile, min/km) and transport presets for walking, cycling, highway driving, high-speed rail, and commercial flights.',
   howTo: [
     { title: 'Choose variable to solve', description: 'Select Calculate Time, Calculate Distance, or Calculate Speed.' },
     { title: 'Enter known values', description: 'Provide the two known parameters with their units.' },
