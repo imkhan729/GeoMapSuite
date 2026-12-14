@@ -411,7 +411,7 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
               <h3 className="font-bold uppercase tracking-wider text-stone-700 text-[11px] flex items-center gap-1.5">
                 <Building2 className="h-3.5 w-3.5 text-[#2a6e4e]" />
                 Example
-                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-800">
+                <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">
                   Example — not your location
                 </span>
               </h3>

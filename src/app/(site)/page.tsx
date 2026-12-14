@@ -153,7 +153,7 @@ export default function HomePage() {
               <span className="shrink-0 text-small font-semibold text-ink-2">I want to…</span>
               {[
                 { label: 'Color a US map', href: '/tools/us-map-maker/' },
-                { label: 'Print a blank map', href: '/maps/blank/' },
+                { label: 'Print a blank US map', href: '/maps/blank/united-states/' },
                 { label: 'Find a ZIP code', href: '/tools/what-zip-code-am-i-in/' },
                 { label: 'Quiz myself on states', href: '/tools/us-states-map-quiz/' },
                 { label: 'Measure a distance', href: '/tools/distance-between-places/' },
