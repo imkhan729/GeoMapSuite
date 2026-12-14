@@ -109,7 +109,7 @@ export function CoordinatesToAddressView() {
               type="text"
               value={latInput}
               onChange={(e) => setLatInput(e.target.value)}
-              placeholder="e.g. 39.8283"
+              placeholder="e.g. 39.8283" aria-label="e.g. 39.8283"
               className="w-full rounded-xl border border-stone-200 bg-stone-50/50 px-3.5 py-2 text-sm font-mono text-stone-900 focus:border-[#2a6e4e] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
             />
           </div>
@@ -119,7 +119,7 @@ export function CoordinatesToAddressView() {
               type="text"
               value={lngInput}
               onChange={(e) => setLngInput(e.target.value)}
-              placeholder="e.g. -98.5795"
+              placeholder="e.g. -98.5795" aria-label="e.g. -98.5795"
               className="w-full rounded-xl border border-stone-200 bg-stone-50/50 px-3.5 py-2 text-sm font-mono text-stone-900 focus:border-[#2a6e4e] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
             />
           </div>

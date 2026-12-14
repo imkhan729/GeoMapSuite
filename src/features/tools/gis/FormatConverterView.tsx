@@ -135,7 +135,7 @@ export function FormatConverterView({ initialMode = 'geojson_to_kml' }: FormatCo
           <textarea
             value={inputText}
             onChange={(e) => setInputText(e.target.value)}
-              placeholder={`Paste raw ${mode === 'geojson_to_kml' ? 'GeoJSON' : mode === 'kml_to_geojson' || mode === 'kml_to_csv' || mode === 'kml_to_gpx' ? 'KML XML' : 'GPX'} code here...`}
+              placeholder={`Paste raw ${mode === 'geojson_to_kml' ? 'GeoJSON' : mode === 'kml_to_geojson' || mode === 'kml_to_csv' || mode === 'kml_to_gpx' ? 'KML XML' : 'GPX'} code here...`} aria-label={`Paste raw ${mode === 'geojson_to_kml' ? 'GeoJSON' : mode === 'kml_to_geojson' || mode === 'kml_to_csv' || mode === 'kml_to_gpx' ? 'KML XML' : 'GPX'} code here...`}
             rows={12}
             className="w-full text-xs font-mono bg-navy-950 text-navy-200 p-3 rounded-xl border border-navy-800 focus:outline-none focus:ring-2 focus:ring-brand-500 scrollbar-thin"
           />
@@ -173,7 +173,7 @@ export function FormatConverterView({ initialMode = 'geojson_to_kml' }: FormatCo
             )}
           </div>
 
-          <textarea
+          <textarea aria-label="Converted output"
             readOnly
             value={convertedText || (error ? error : 'Converted output will appear here after clicking Convert...')}
             rows={12}

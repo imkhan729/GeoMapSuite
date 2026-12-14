@@ -105,7 +105,7 @@ export function BufferMapView() {
 
         <div>
           <label className="block text-xs font-bold text-navy-700 uppercase tracking-wider mb-1">Buffer Unit</label>
-          <select
+          <select aria-label="Buffer Unit"
             value={unit}
             onChange={(e) => setUnit(e.target.value as any)}
             className="w-full text-xs font-semibold bg-white border border-navy-200 rounded-xl px-3 py-1.5 focus:ring-2 focus:ring-brand-500 focus:outline-none"
@@ -122,7 +122,7 @@ export function BufferMapView() {
             <span className="text-xs font-bold text-navy-800">Buffer Distance:</span>
             <span className="text-xs font-mono font-bold text-brand-600">{bufferDistance} {unit}</span>
           </div>
-          <input
+          <input aria-label="Buffer distance"
             type="range"
             min={10}
             max={unit === 'kilometers' || unit === 'miles' ? 50 : 2500}

@@ -31,14 +31,14 @@ export function DestinationPointView() {
         <div className="rounded-2xl border border-navy-200 bg-white p-4 shadow-xs space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-brand-600">Start Point Coordinates</span>
           <div className="grid grid-cols-2 gap-2">
-            <input
+            <input aria-label="Start Point Coordinates latitude" placeholder="Latitude"
               type="number"
               step="any"
               value={start.lat}
               onChange={(e) => setStart({ ...start, lat: parseFloat(e.target.value) || 0 })}
               className="w-full rounded-xl border border-navy-300 bg-navy-50 px-3 py-1.5 text-xs font-mono"
             />
-            <input
+            <input aria-label="Start Point Coordinates longitude" placeholder="Longitude"
               type="number"
               step="any"
               value={start.lng}
@@ -51,7 +51,7 @@ export function DestinationPointView() {
         <div className="rounded-2xl border border-navy-200 bg-white p-4 shadow-xs space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-navy-700">Initial Compass Bearing</span>
           <div className="flex items-center gap-2">
-            <input
+            <input aria-label="Initial Compass Bearing"
               type="number"
               step="any"
               min="0"
@@ -67,7 +67,7 @@ export function DestinationPointView() {
         <div className="rounded-2xl border border-navy-200 bg-white p-4 shadow-xs space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-navy-700">Travel Distance</span>
           <div className="flex items-center gap-2">
-            <input
+            <input aria-label="Travel Distance"
               type="number"
               step="any"
               min="0"

@@ -79,7 +79,7 @@ export function AddressToCoordinatesView() {
               type="text"
               value={addressInput}
               onChange={(e) => setAddressInput(e.target.value)}
-              placeholder="e.g. 10 Downing St, London, UK or 350 5th Ave, New York, NY"
+              placeholder="e.g. 10 Downing St, London, UK or 350 5th Ave, New York, NY" aria-label="e.g. 10 Downing St, London, UK or 350 5th Ave, New York, NY"
               className="w-full rounded-xl border border-navy-300 bg-white pl-10 pr-4 py-2.5 text-sm text-navy-900 focus:border-brand-500 focus:outline-none shadow-xs"
             />
           </div>

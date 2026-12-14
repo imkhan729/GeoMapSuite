@@ -80,7 +80,7 @@ export const mapWithZipCodesContent: ToolContent = {
     formulaTitle: 'US Census Bureau ZCTA & USPS Sectional Center Facility (SCF) System',
     formulaDescription:
       'United States Postal Service (USPS) ZIP codes are linear mail carrier delivery routes rather than geometric polygons. The US Census Bureau aggregates census blocks into ZIP Code Tabulation Areas (ZCTAs) to provide generalized polygonal representations and mathematically calculated geographic centroids.',
-    mathFormula: '\\text{Centroid} = \\left( \\frac{1}{A} \\iint_R x \\, dA, \\, \\frac{1}{A} \\iint_R y \\, dA \\right) \\quad \\text{on WGS84 Ellipsoid}',
+    mathFormula: 'Centroid = (1/A ∬_R x dA, 1/A ∬_R y dA) on WGS84 Ellipsoid',
     datum: 'WGS84 / NAD83 (EPSG:4326), US Census Bureau 2020 ZCTA Geodatabase',
     precision: 'Sub-arcsecond geodesic centroid coordinates and official decennial census demographic statistics',
     limitations: [

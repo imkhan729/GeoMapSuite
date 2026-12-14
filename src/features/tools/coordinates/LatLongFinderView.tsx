@@ -107,7 +107,7 @@ export function LatLongFinderView() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Enter city, address, or landmark..."
+                placeholder="Enter city, address, or landmark..." aria-label="Enter city, address, or landmark"
                 className="w-full rounded-xl border border-stone-200 px-3 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:border-[#2a6e4e] focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
               />
               <button

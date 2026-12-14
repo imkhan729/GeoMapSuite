@@ -124,7 +124,7 @@ export function SpeedDistanceTimeView() {
           <div className="bg-navy-50 p-5 rounded-2xl border border-navy-200 space-y-3">
             <span className="text-xs font-bold uppercase tracking-wider text-navy-800">Distance Input</span>
             <div className="grid grid-cols-2 gap-2">
-              <input
+              <input aria-label="Distance"
                 type="number"
                 min={0}
                 step="any"
@@ -132,7 +132,7 @@ export function SpeedDistanceTimeView() {
                 onChange={(e) => setDistance(parseFloat(e.target.value) || 0)}
                 className="w-full text-base font-mono font-bold bg-white border border-navy-200 rounded-xl px-3 py-2 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
-              <select
+              <select aria-label="Distance unit"
                 value={distanceUnit}
                 onChange={(e) => setDistanceUnit(e.target.value as any)}
                 className="w-full text-xs font-bold bg-white border border-navy-200 rounded-xl px-2 py-2 focus:ring-2 focus:ring-brand-500 focus:outline-none"
@@ -153,7 +153,7 @@ export function SpeedDistanceTimeView() {
               <span className="text-[10px] text-navy-500">Presets Available</span>
             </div>
             <div className="grid grid-cols-2 gap-2">
-              <input
+              <input aria-label="Speed"
                 type="number"
                 min={0}
                 step="any"
@@ -161,7 +161,7 @@ export function SpeedDistanceTimeView() {
                 onChange={(e) => setSpeed(parseFloat(e.target.value) || 0)}
                 className="w-full text-base font-mono font-bold bg-white border border-navy-200 rounded-xl px-3 py-2 focus:ring-2 focus:ring-brand-500 focus:outline-none"
               />
-              <select
+              <select aria-label="Speed unit"
                 value={speedUnit}
                 onChange={(e) => setSpeedUnit(e.target.value as any)}
                 className="w-full text-xs font-bold bg-white border border-navy-200 rounded-xl px-2 py-2 focus:ring-2 focus:ring-brand-500 focus:outline-none"
@@ -187,7 +187,7 @@ export function SpeedDistanceTimeView() {
             <div className="grid grid-cols-3 gap-2">
               <div>
                 <label className="block text-[10px] font-bold text-navy-500 uppercase">Hours</label>
-                <input
+                <input aria-label="Hours"
                   type="number"
                   min={0}
                   value={hours}
@@ -197,7 +197,7 @@ export function SpeedDistanceTimeView() {
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-navy-500 uppercase">Mins</label>
-                <input
+                <input aria-label="Mins"
                   type="number"
                   min={0}
                   max={59}
@@ -208,7 +208,7 @@ export function SpeedDistanceTimeView() {
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-navy-500 uppercase">Secs</label>
-                <input
+                <input aria-label="Secs"
                   type="number"
                   min={0}
                   max={59}

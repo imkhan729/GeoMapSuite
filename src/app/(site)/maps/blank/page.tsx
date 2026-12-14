@@ -198,7 +198,7 @@ export default function BlankMapsDirectoryPage() {
                 href={`/maps/blank/${pop.slug}/`}
                 className="group rounded-2xl border border-navy-200 bg-white p-3.5 shadow-2xs hover:border-brand-400 hover:shadow-md transition-all text-center flex flex-col items-center justify-between"
               >
-                <div className="aspect-[1.6] w-full bg-[#f0ede6] rounded-lg p-1 flex items-center justify-center overflow-hidden mb-2 border border-[#e0ddd6]">
+                <div className="aspect-[1.6] w-full bg-[#f0ede6] rounded-lg p-1 flex items-center justify-center overflow-hidden mb-2 border border-navy-300">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`/maps/blank/${pop.slug}.svg`}

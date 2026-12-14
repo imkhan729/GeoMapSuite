@@ -131,7 +131,7 @@ export function ElevationFinderView({ autoLocate = false }: ElevationFinderProps
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search mountain, city, or address..."
+                placeholder="Search mountain, city, or address..." aria-label="Search mountain, city, or address"
                 className="w-full rounded-xl border border-stone-200 px-3 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:border-[#2a6e4e] focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
               />
               <button

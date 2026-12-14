@@ -79,10 +79,14 @@ export function DistanceMatrixView() {
       return;
     }
 
+    // Abort the previous request when the query changes, so a slow
+    // earlier response can never overwrite newer results.
+    const controller = new AbortController();
     const timer = setTimeout(async () => {
       setIsSearching(true);
       try {
-        const results = await searchPlaces(searchQuery.trim());
+        const results = await searchPlaces(searchQuery.trim(), controller.signal);
+        if (controller.signal.aborted) return;
         setSearchResults(
           results.slice(0, 5).map((r) => ({
             name: r.displayName,
@@ -91,13 +95,17 @@ export function DistanceMatrixView() {
           }))
         );
       } catch {
-        setSearchResults([]);
+        if (!controller.signal.aborted) setSearchResults([]);
       } finally {
-        setIsSearching(false);
+        if (!controller.signal.aborted) setIsSearching(false);
       }
     }, 280);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+      setIsSearching(false);
+    };
   }, [searchQuery]);
 
   // Recalculate matrix when locations or mode changes
@@ -116,19 +124,18 @@ export function DistanceMatrixView() {
         if (!isCancelled) {
           setSummary(res);
           // Retain or update selected pair
-          if (!selectedCell && res.matrix[0]?.[1]) {
-            setSelectedCell(res.matrix[0][1]);
-          }
+          setSelectedCell((prev) => pickSelectedCell(prev, res.matrix));
         }
       } else {
         setIsLoadingDriving(true);
+        // Let rapid map clicks settle before calling the shared routing server.
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        if (isCancelled) return;
         try {
           const res = await calculateDrivingMatrix(locations);
           if (!isCancelled) {
             setSummary(res);
-            if (!selectedCell && res.matrix[0]?.[1]) {
-              setSelectedCell(res.matrix[0][1]);
-            }
+            setSelectedCell((prev) => pickSelectedCell(prev, res.matrix));
           }
         } finally {
           if (!isCancelled) setIsLoadingDriving(false);
@@ -139,6 +146,7 @@ export function DistanceMatrixView() {
     compute();
     return () => {
       isCancelled = true;
+      setIsLoadingDriving(false);
     };
   }, [locations, mode]);
 
@@ -481,7 +489,7 @@ export function DistanceMatrixView() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Type city or address to add to matrix..."
+                  placeholder="Type city or address to add to matrix..." aria-label="Type city or address to add to matrix"
                   className="w-full px-3 py-2 text-xs border border-[#d3d0c7] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2a6e4e]/30 focus:border-[#2a6e4e]"
                 />
                 {isSearching && (
@@ -786,7 +794,7 @@ export function DistanceMatrixView() {
                 <ClipboardPaste className="w-4 h-4 text-[#2a6e4e]" />
                 <span>Bulk Import Coordinates</span>
               </h3>
-              <button
+              <button aria-label="Close"
                 type="button"
                 onClick={() => setIsBulkOpen(false)}
                 className="p-1 rounded-md text-[#737067] hover:bg-[#f0ede6]"
@@ -803,7 +811,7 @@ export function DistanceMatrixView() {
                 rows={6}
                 value={bulkInputText}
                 onChange={(e) => setBulkInputText(e.target.value)}
-                placeholder={`Dallas, 32.7767, -96.7970\nHouston, 29.7604, -95.3698\nAustin, 30.2672, -97.7431\nSan Antonio, 29.4241, -98.4936`}
+                placeholder={`Dallas, 32.7767, -96.7970\nHouston, 29.7604, -95.3698\nAustin, 30.2672, -97.7431\nSan Antonio, 29.4241, -98.4936`} aria-label={`Dallas, 32.7767, -96.7970\nHouston, 29.7604, -95.3698\nAustin, 30.2672, -97.7431\nSan Antonio, 29.4241, -98.4936`}
                 className="w-full font-mono text-xs p-3 border border-[#d3d0c7] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#2a6e4e]/30"
               />
             </div>
@@ -849,4 +857,19 @@ export function DistanceMatrixView() {
       />
     </div>
   );
+}
+
+/**
+ * Keep the user's selected pair across recalculations (e.g. switching to
+ * driving mode) but take its distances from the new matrix, so the
+ * highlighted result never shows stale numbers.
+ */
+function pickSelectedCell(prev: MatrixCell | null, matrix: MatrixCell[][]): MatrixCell | null {
+  if (prev) {
+    for (const row of matrix) {
+      const match = row.find((c) => c.fromId === prev.fromId && c.toId === prev.toId);
+      if (match) return match;
+    }
+  }
+  return matrix[0]?.[1] ?? null;
 }

@@ -133,8 +133,8 @@ function renderContentBlock(text: string) {
   if (text.startsWith('```') && text.endsWith('```')) {
     const code = text.slice(3, -3).replace(/^.*\n/, '');
     return (
-      <div className="my-5 overflow-hidden rounded-2xl border border-[#333] bg-[#1a1a18] shadow-sm">
-        <div className="flex items-center justify-between border-b border-[#2d2d2a] px-4 py-2 text-[11px] font-mono text-[#8a8880]">
+      <div className="my-5 overflow-hidden rounded-2xl border border-[#333] bg-navy-900 shadow-sm">
+        <div className="flex items-center justify-between border-b border-[#2d2d2a] px-4 py-2 text-[11px] font-mono text-navy-500">
           <span>Code / Dataset Schema</span>
           <span className="text-[#4ade80]">Text / Snippet</span>
         </div>
@@ -168,9 +168,9 @@ function renderContentBlock(text: string) {
           return (
             <div
               key={idx}
-              className="flex items-start gap-3.5 rounded-2xl border border-[#e8e6e1] bg-[#fcfbf9] p-4 sm:p-5 shadow-2xs hover:border-[#c7ded2] transition-colors"
+              className="flex items-start gap-3.5 rounded-2xl border border-navy-200 bg-navy-50 p-4 sm:p-5 shadow-2xs hover:border-brand-200 transition-colors"
             >
-              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-[#2a6e4e] text-xs font-bold text-white shadow-xs">
+              <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-brand-500 text-xs font-bold text-white shadow-xs">
                 {num}
               </div>
               <div className="text-sm text-[#2d2d2a] leading-relaxed pt-0.5">
@@ -192,9 +192,9 @@ function renderContentBlock(text: string) {
           return (
             <div
               key={idx}
-              className="flex items-start gap-3 rounded-xl border border-[#e8e6e1]/70 bg-white p-3.5 shadow-2xs"
+              className="flex items-start gap-3 rounded-xl border border-navy-200/70 bg-white p-3.5 shadow-2xs"
             >
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-[#2a6e4e] mt-0.5" />
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-500 mt-0.5" />
               <div className="text-sm text-[#2d2d2a] leading-relaxed">
                 {renderInlineFormatting(cleanLine)}
               </div>
@@ -218,7 +218,7 @@ function renderInlineFormatting(text: string) {
   return parts.map((part, index) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={index} className="font-semibold text-[#1a1a18]">
+        <strong key={index} className="font-semibold text-navy-900">
           {part.slice(2, -2)}
         </strong>
       );
@@ -227,7 +227,7 @@ function renderInlineFormatting(text: string) {
       return (
         <code
           key={index}
-          className="rounded-md bg-[#f0eee8] px-1.5 py-0.5 font-mono text-xs text-[#2a6e4e] border border-[#e8e6e1]"
+          className="rounded-md bg-[#f0eee8] px-1.5 py-0.5 font-mono text-xs text-brand-500 border border-navy-200"
         >
           {part.slice(1, -1)}
         </code>
@@ -237,7 +237,7 @@ function renderInlineFormatting(text: string) {
       return (
         <span
           key={index}
-          className="font-serif italic font-medium text-[#1a1a18] px-1 bg-[#f7f6f2] rounded-md"
+          className="rounded-md bg-navy-100 px-1.5 py-0.5 font-medium text-navy-900 [font-variant-numeric:tabular-nums]"
         >
           {part.slice(1, -1)}
         </span>
@@ -383,48 +383,48 @@ export default async function BlogPostPage(props: {
       />
 
       {/* Article Header Hero */}
-      <header className="space-y-6 border-b border-[#e8e6e1] pb-10">
+      <header className="space-y-6 border-b border-navy-200 pb-10">
         <div className="flex flex-wrap items-center gap-3 text-xs">
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-[#c7ded2] bg-[#f4f8f5] px-3 py-1 font-semibold text-[#235c41]">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-brand-200 bg-brand-50 px-3 py-1 font-semibold text-brand-600">
             {getCategoryIcon(post.category)}
             <span>{post.category}</span>
           </span>
-          <span className="flex items-center gap-1 font-medium text-[#737067]">
+          <span className="flex items-center gap-1 font-medium text-navy-500">
             <Clock className="h-3.5 w-3.5" />
             {post.readTime}
           </span>
           <span className="text-[#d8d5cd]">•</span>
-          <span className="flex items-center gap-1 font-medium text-[#737067]">
+          <span className="flex items-center gap-1 font-medium text-navy-500">
             <Calendar className="h-3.5 w-3.5" />
             Updated {post.updatedAt}
           </span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#1a1a18] tracking-tight leading-[1.18]">
+        <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-navy-900 tracking-tight leading-[1.18]">
           {post.title}
         </h1>
 
-        <p className="text-base sm:text-lg text-[#54524b] leading-relaxed max-w-4xl font-normal">
+        <p className="text-base sm:text-lg text-navy-600 leading-relaxed max-w-4xl font-normal">
           {post.summary}
         </p>
 
         {/* Author & Reviewer Line */}
         <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#f0eee8]">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#2a6e4e]/10 text-sm font-bold text-[#2a6e4e] border border-[#2a6e4e]/20">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-500/10 text-sm font-bold text-brand-500 border border-brand-500/20">
               {post.author.name
                 .split(' ')
                 .map((n) => n[0])
                 .join('')}
             </div>
             <div>
-              <div className="text-sm font-bold text-[#1a1a18]">{post.author.name}</div>
-              <div className="text-xs text-[#737067]">{post.author.role}</div>
+              <div className="text-sm font-bold text-navy-900">{post.author.name}</div>
+              <div className="text-xs text-navy-500">{post.author.role}</div>
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2 text-xs text-[#235c41] bg-[#f4f8f5] px-3.5 py-1.5 rounded-xl border border-[#c7ded2]">
-            <ShieldCheck className="h-4 w-4 text-[#2a6e4e]" />
+          <div className="inline-flex items-center gap-2 text-xs text-brand-600 bg-brand-50 px-3.5 py-1.5 rounded-xl border border-brand-200">
+            <ShieldCheck className="h-4 w-4 text-brand-500" />
             <span>Edited by <strong>{post.reviewer.name}</strong></span>
           </div>
         </div>
@@ -433,13 +433,13 @@ export default async function BlogPostPage(props: {
       {/* Featured Snippet / Direct Answer Callout */}
       <section
         aria-labelledby="direct-answer-heading"
-        className="relative overflow-hidden rounded-3xl border-2 border-[#2a6e4e]/30 bg-gradient-to-br from-[#f4f8f5] via-white to-[#fcfbf9] p-6 sm:p-8 space-y-3 shadow-xs"
+        className="relative overflow-hidden rounded-3xl border-2 border-brand-500/30 bg-gradient-to-br from-brand-50 via-white to-navy-50 p-6 sm:p-8 space-y-3 shadow-xs"
       >
-        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#2a6e4e]">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-500">
           <Sparkles className="h-4 w-4" />
           <span id="direct-answer-heading">Direct Answer (Quick Summary)</span>
         </div>
-        <p className="text-sm sm:text-base font-medium text-[#1a1a18] leading-relaxed">
+        <p className="text-sm sm:text-base font-medium text-navy-900 leading-relaxed">
           {post.quickAnswer}
         </p>
       </section>
@@ -451,10 +451,10 @@ export default async function BlogPostPage(props: {
           {/* Mobile/Tablet Inline Table of Contents */}
           <nav
             aria-label="Table of Contents Mobile"
-            className="lg:hidden rounded-2xl border border-[#e8e6e1] bg-[#fcfbf9] p-5 space-y-3"
+            className="lg:hidden rounded-2xl border border-navy-200 bg-navy-50 p-5 space-y-3"
           >
-            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1a1a18]">
-              <Layers className="h-4 w-4 text-[#2a6e4e]" />
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-navy-900">
+              <Layers className="h-4 w-4 text-brand-500" />
               <span>In This Article (Table of Contents)</span>
             </div>
             <ul className="space-y-2 text-xs pt-1">
@@ -462,9 +462,9 @@ export default async function BlogPostPage(props: {
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="flex items-start gap-2 text-[#54524b] hover:text-[#2a6e4e] transition-colors"
+                    className="flex items-start gap-2 text-navy-600 hover:text-brand-500 transition-colors"
                   >
-                    <span className="font-mono text-[#737067] text-[11px]">{idx + 1}.</span>
+                    <span className="font-mono text-navy-500 text-[11px]">{idx + 1}.</span>
                     <span>{section.title}</span>
                   </a>
                 </li>
@@ -472,9 +472,9 @@ export default async function BlogPostPage(props: {
               <li>
                 <a
                   href="#frequently-asked-questions"
-                  className="flex items-start gap-2 text-[#54524b] hover:text-[#2a6e4e] transition-colors"
+                  className="flex items-start gap-2 text-navy-600 hover:text-brand-500 transition-colors"
                 >
-                  <span className="font-mono text-[#737067] text-[11px]">{post.sections.length + 1}.</span>
+                  <span className="font-mono text-navy-500 text-[11px]">{post.sections.length + 1}.</span>
                   <span>People Also Ask (FAQs)</span>
                 </a>
               </li>
@@ -482,24 +482,24 @@ export default async function BlogPostPage(props: {
           </nav>
 
           {/* Interactive Tool Banner Card */}
-          <div className="rounded-3xl border border-[#c7ded2] bg-gradient-to-br from-[#f4f8f5] to-white p-6 sm:p-7 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div className="rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-50 to-white p-6 sm:p-7 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
             <div className="space-y-2 max-w-xl">
               <div className="flex items-center gap-2">
-                <span className="rounded-md bg-[#2a6e4e] px-2.5 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">
+                <span className="rounded-md bg-brand-500 px-2.5 py-0.5 text-[10px] font-bold text-white uppercase tracking-wider">
                   Live Interactive Tool
                 </span>
-                <span className="text-xs text-[#235c41] font-medium">Free & Client-Side</span>
+                <span className="text-xs text-brand-600 font-medium">Free & Client-Side</span>
               </div>
-              <h2 className="text-lg font-bold text-[#1a1a18]">
+              <h2 className="text-lg font-bold text-navy-900">
                 {post.relatedTool.name}
               </h2>
-              <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed">
+              <p className="text-xs sm:text-sm text-navy-600 leading-relaxed">
                 {post.relatedTool.description}
               </p>
             </div>
             <Link
               href={`/tools/${post.relatedTool.slug}`}
-              className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-[#2a6e4e] px-5 py-3 text-xs font-bold text-white hover:bg-[#235c41] shadow-xs transition-all hover:translate-x-0.5"
+              className="shrink-0 inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-3 text-xs font-bold text-white hover:bg-brand-600 shadow-xs transition-all hover:translate-x-0.5"
             >
               <span>{post.relatedTool.ctaText}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -517,10 +517,10 @@ export default async function BlogPostPage(props: {
               >
                 {/* Section Header with index badge */}
                 <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-xs font-bold text-[#2a6e4e] bg-[#f4f8f5] px-2 py-0.5 rounded-md border border-[#c7ded2]">
+                  <span className="font-mono text-xs font-bold text-brand-500 bg-brand-50 px-2 py-0.5 rounded-md border border-brand-200">
                     {String(sIdx + 1).padStart(2, '0')}
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-serif font-bold text-[#1a1a18] tracking-tight">
+                  <h2 className="text-xl sm:text-2xl font-serif font-bold text-navy-900 tracking-tight">
                     {section.title}
                   </h2>
                 </div>
@@ -539,21 +539,21 @@ export default async function BlogPostPage(props: {
                       section.callout.type === 'warning'
                         ? 'border-amber-200 bg-amber-50/70 text-amber-900'
                         : section.callout.type === 'stat'
-                        ? 'border-[#c7ded2] bg-[#f4f8f5] text-[#1a1a18]'
-                        : 'border-[#c7ded2] bg-[#f4f8f5] text-[#1a1a18]'
+                        ? 'border-brand-200 bg-brand-50 text-navy-900'
+                        : 'border-brand-200 bg-brand-50 text-navy-900'
                     }`}
                   >
                     <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider">
                       {section.callout.type === 'warning' ? (
                         <AlertTriangle className="h-4 w-4 text-amber-600" />
                       ) : section.callout.type === 'stat' ? (
-                        <TrendingUp className="h-4 w-4 text-[#2a6e4e]" />
+                        <TrendingUp className="h-4 w-4 text-brand-500" />
                       ) : (
-                        <Info className="h-4 w-4 text-[#2a6e4e]" />
+                        <Info className="h-4 w-4 text-brand-500" />
                       )}
                       <span>{section.callout.title}</span>
                     </div>
-                    <p className="text-xs sm:text-sm leading-relaxed text-[#54524b]">
+                    <p className="text-xs sm:text-sm leading-relaxed text-navy-600">
                       {section.callout.text}
                     </p>
                   </div>
@@ -561,17 +561,17 @@ export default async function BlogPostPage(props: {
 
                 {/* Data Tables (When Available) */}
                 {section.table && (
-                  <div className="rounded-3xl border border-[#e8e6e1] bg-white p-5 sm:p-7 shadow-2xs space-y-4 my-6">
+                  <div className="rounded-3xl border border-navy-200 bg-white p-5 sm:p-7 shadow-2xs space-y-4 my-6">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#f0eee8] pb-4">
                       <div>
-                        <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#2a6e4e] mb-1">
+                        <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-500 mb-1">
                           <FileSpreadsheet className="h-3.5 w-3.5" />
                           <span>Reference Data Table</span>
                         </div>
-                        <h3 className="text-base font-serif font-bold text-[#1a1a18]">
+                        <h3 className="text-base font-serif font-bold text-navy-900">
                           {section.table.caption || 'Geospatial Benchmark Dataset'}
                         </h3>
-                        <p className="text-xs text-[#737067]">
+                        <p className="text-xs text-navy-500">
                           Verified empirical measurements & benchmark coordinates
                         </p>
                       </div>
@@ -583,9 +583,9 @@ export default async function BlogPostPage(props: {
                       )}
                     </div>
 
-                    <div className="overflow-x-auto rounded-2xl border border-[#e8e6e1]">
+                    <div className="overflow-x-auto rounded-2xl border border-navy-200">
                       <table className="w-full text-left text-xs">
-                        <thead className="bg-[#fcfbf9] text-[#1a1a18] uppercase font-bold text-[11px] border-b border-[#e8e6e1]">
+                        <thead className="bg-navy-50 text-navy-900 uppercase font-bold text-[11px] border-b border-navy-200">
                           <tr>
                             {section.table.headers.map((h, hIdx) => (
                               <th key={hIdx} className="px-4 py-3 font-semibold">
@@ -594,18 +594,18 @@ export default async function BlogPostPage(props: {
                             ))}
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[#f0eee8] text-[#54524b]">
+                        <tbody className="divide-y divide-[#f0eee8] text-navy-600">
                           {section.table.rows.map((row, rIdx) => (
                             <tr
                               key={rIdx}
-                              className="hover:bg-[#fcfbf9] transition-colors"
+                              className="hover:bg-navy-50 transition-colors"
                             >
                               {row.map((cell, cIdx) => (
                                 <td
                                   key={cIdx}
                                   className={`px-4 py-3 ${
                                     cIdx === 0
-                                      ? 'font-medium text-[#1a1a18]'
+                                      ? 'font-medium text-navy-900'
                                       : ''
                                   }`}
                                 >
@@ -630,12 +630,12 @@ export default async function BlogPostPage(props: {
 
           {/* Secondary Tools Grid */}
           {post.secondaryTools && post.secondaryTools.length > 0 && (
-            <section className="rounded-3xl border border-[#e8e6e1] bg-[#fcfbf9] p-6 sm:p-8 space-y-4">
+            <section className="rounded-3xl border border-navy-200 bg-navy-50 p-6 sm:p-8 space-y-4">
               <div className="space-y-1">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#2a6e4e]">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-brand-500">
                   Interactive Calculators
                 </span>
-                <h3 className="text-base sm:text-lg font-serif font-bold text-[#1a1a18]">
+                <h3 className="text-base sm:text-lg font-serif font-bold text-navy-900">
                   Explore Related Spatial Tools
                 </h3>
               </div>
@@ -644,17 +644,17 @@ export default async function BlogPostPage(props: {
                   <Link
                     key={t.slug}
                     href={`/tools/${t.slug}`}
-                    className="rounded-2xl border border-[#e8e6e1] bg-white p-4 sm:p-5 hover:border-[#2a6e4e]/50 hover:shadow-xs transition-all flex items-center justify-between group"
+                    className="rounded-2xl border border-navy-200 bg-white p-4 sm:p-5 hover:border-brand-500/50 hover:shadow-xs transition-all flex items-center justify-between group"
                   >
                     <div>
-                      <span className="text-xs font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors block">
+                      <span className="text-xs font-bold text-navy-900 group-hover:text-brand-500 transition-colors block">
                         {t.name}
                       </span>
-                      <span className="text-[11px] text-[#737067]">
+                      <span className="text-[11px] text-navy-500">
                         Open interactive tool ↗
                       </span>
                     </div>
-                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#f4f8f5] text-[#2a6e4e] group-hover:bg-[#2a6e4e] group-hover:text-white transition-colors">
+                    <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-brand-50 text-brand-500 group-hover:bg-brand-500 group-hover:text-white transition-colors">
                       <ArrowRight className="h-3.5 w-3.5" />
                     </div>
                   </Link>
@@ -674,11 +674,11 @@ export default async function BlogPostPage(props: {
 
           {/* Tags */}
           <div className="flex flex-wrap items-center gap-2 pt-2">
-            <span className="text-xs font-medium text-[#737067]">Topics:</span>
+            <span className="text-xs font-medium text-navy-500">Topics:</span>
             {post.tags.map((tag) => (
               <span
                 key={tag}
-                className="rounded-lg border border-[#e8e6e1] bg-white px-2.5 py-1 text-xs text-[#54524b] shadow-2xs"
+                className="rounded-lg border border-navy-200 bg-white px-2.5 py-1 text-xs text-navy-600 shadow-2xs"
               >
                 #{tag}
               </span>
@@ -686,25 +686,25 @@ export default async function BlogPostPage(props: {
           </div>
 
           {/* Author & Editorial Board Credibility Box (E-E-A-T) */}
-          <section className="rounded-3xl border border-[#e8e6e1] bg-white p-6 sm:p-8 space-y-4 shadow-xs">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#737067]">
+          <section className="rounded-3xl border border-navy-200 bg-white p-6 sm:p-8 space-y-4 shadow-xs">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-navy-500">
               <span>Editorial Standards & Verification</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
-              <div className="space-y-1.5 text-xs text-[#54524b]">
-                <strong className="text-sm font-bold text-[#1a1a18] block">
+              <div className="space-y-1.5 text-xs text-navy-600">
+                <strong className="text-sm font-bold text-navy-900 block">
                   Authored by {post.author.name}
                 </strong>
-                <p className="text-[#737067]">{post.author.role}</p>
+                <p className="text-navy-500">{post.author.role}</p>
                 <p className="leading-relaxed pt-1">
                   Specializing in geodetic algorithms, WGS84 coordinate mathematics, and large-scale spatial mobility studies across North America and Europe.
                 </p>
               </div>
-              <div className="space-y-1.5 text-xs text-[#54524b] border-t md:border-t-0 md:border-l border-[#f0eee8] md:pl-6 pt-4 md:pt-0">
-                <strong className="text-sm font-bold text-[#1a1a18] block">
+              <div className="space-y-1.5 text-xs text-navy-600 border-t md:border-t-0 md:border-l border-[#f0eee8] md:pl-6 pt-4 md:pt-0">
+                <strong className="text-sm font-bold text-navy-900 block">
                   Editorial review by {post.reviewer.name}
                 </strong>
-                <p className="text-[#737067]">{post.reviewer.role}</p>
+                <p className="text-navy-500">{post.reviewer.role}</p>
                 <p className="leading-relaxed pt-1">
                   Reviewed against the calculation method and source limitations documented for each tool. Provider-backed results and real-world conditions can vary.
                 </p>
@@ -718,14 +718,14 @@ export default async function BlogPostPage(props: {
           {/* Table of Contents Card */}
           <nav
             aria-label="Table of Contents Sidebar"
-            className="rounded-3xl border border-[#e8e6e1] bg-[#fcfbf9] p-6 space-y-4 shadow-xs"
+            className="rounded-3xl border border-navy-200 bg-navy-50 p-6 space-y-4 shadow-xs"
           >
-            <div className="flex items-center justify-between border-b border-[#e8e6e1] pb-3">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#1a1a18]">
-                <Layers className="h-4 w-4 text-[#2a6e4e]" />
+            <div className="flex items-center justify-between border-b border-navy-200 pb-3">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-navy-900">
+                <Layers className="h-4 w-4 text-brand-500" />
                 <span>Table of Contents</span>
               </div>
-              <span className="text-[10px] font-mono text-[#737067]">
+              <span className="text-[10px] font-mono text-navy-500">
                 {post.sections.length} parts
               </span>
             </div>
@@ -735,9 +735,9 @@ export default async function BlogPostPage(props: {
                 <li key={section.id}>
                   <a
                     href={`#${section.id}`}
-                    className="group flex items-start gap-2.5 py-1 text-[#54524b] hover:text-[#2a6e4e] transition-colors"
+                    className="group flex items-start gap-2.5 py-1 text-navy-600 hover:text-brand-500 transition-colors"
                   >
-                    <span className="font-mono text-[11px] text-[#8a8880] group-hover:text-[#2a6e4e] transition-colors shrink-0">
+                    <span className="font-mono text-[11px] text-navy-500 group-hover:text-brand-500 transition-colors shrink-0">
                       {String(idx + 1).padStart(2, '0')}.
                     </span>
                     <span className="leading-snug">{section.title}</span>
@@ -747,12 +747,12 @@ export default async function BlogPostPage(props: {
               <li className="pt-2 border-t border-[#f0eee8]">
                 <a
                   href="#frequently-asked-questions"
-                  className="group flex items-start gap-2.5 py-1 text-[#54524b] hover:text-[#2a6e4e] transition-colors"
+                  className="group flex items-start gap-2.5 py-1 text-navy-600 hover:text-brand-500 transition-colors"
                 >
-                  <span className="font-mono text-[11px] text-[#8a8880] group-hover:text-[#2a6e4e] transition-colors shrink-0">
+                  <span className="font-mono text-[11px] text-navy-500 group-hover:text-brand-500 transition-colors shrink-0">
                     {String(post.sections.length + 1).padStart(2, '0')}.
                   </span>
-                  <span className="font-medium text-[#1a1a18] group-hover:text-[#2a6e4e]">
+                  <span className="font-medium text-navy-900 group-hover:text-brand-500">
                     People Also Ask (FAQs)
                   </span>
                 </a>
@@ -761,21 +761,21 @@ export default async function BlogPostPage(props: {
           </nav>
 
           {/* Quick Tool Launcher Widget */}
-          <div className="rounded-3xl border border-[#c7ded2] bg-[#f4f8f5] p-6 space-y-4 shadow-xs">
+          <div className="rounded-3xl border border-brand-200 bg-brand-50 p-6 space-y-4 shadow-xs">
             <div className="space-y-1">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#2a6e4e] block">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-brand-500 block">
                 Recommended Tool
               </span>
-              <h4 className="text-sm font-bold text-[#1a1a18]">
+              <h4 className="text-sm font-bold text-navy-900">
                 {post.relatedTool.name}
               </h4>
-              <p className="text-xs text-[#54524b] leading-relaxed">
+              <p className="text-xs text-navy-600 leading-relaxed">
                 {post.relatedTool.description}
               </p>
             </div>
             <Link
               href={`/tools/${post.relatedTool.slug}`}
-              className="flex items-center justify-center gap-2 w-full rounded-xl bg-[#2a6e4e] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#235c41] shadow-xs transition-colors"
+              className="flex items-center justify-center gap-2 w-full rounded-xl bg-brand-500 px-4 py-2.5 text-xs font-bold text-white hover:bg-brand-600 shadow-xs transition-colors"
             >
               <span>{post.relatedTool.ctaText}</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -783,29 +783,29 @@ export default async function BlogPostPage(props: {
           </div>
 
           {/* Guide Specs Card */}
-          <div className="rounded-2xl border border-[#e8e6e1] bg-white p-5 space-y-3 text-xs shadow-2xs">
-            <div className="font-bold text-[#1a1a18] pb-1 border-b border-[#f0eee8]">
+          <div className="rounded-2xl border border-navy-200 bg-white p-5 space-y-3 text-xs shadow-2xs">
+            <div className="font-bold text-navy-900 pb-1 border-b border-[#f0eee8]">
               Guide Specifications
             </div>
-            <div className="flex items-center justify-between text-[#737067]">
+            <div className="flex items-center justify-between text-navy-500">
               <span>Category:</span>
-              <strong className="text-[#1a1a18] font-semibold">{post.category}</strong>
+              <strong className="text-navy-900 font-semibold">{post.category}</strong>
             </div>
-            <div className="flex items-center justify-between text-[#737067]">
+            <div className="flex items-center justify-between text-navy-500">
               <span>Reading Time:</span>
-              <strong className="text-[#1a1a18] font-semibold">{post.readTime}</strong>
+              <strong className="text-navy-900 font-semibold">{post.readTime}</strong>
             </div>
-            <div className="flex items-center justify-between text-[#737067]">
+            <div className="flex items-center justify-between text-navy-500">
               <span>Author:</span>
-              <strong className="text-[#1a1a18] font-semibold">{post.author.name}</strong>
+              <strong className="text-navy-900 font-semibold">{post.author.name}</strong>
             </div>
-            <div className="flex items-center justify-between text-[#737067]">
+            <div className="flex items-center justify-between text-navy-500">
               <span>Reviewer:</span>
-              <strong className="text-[#1a1a18] font-semibold">{post.reviewer.name}</strong>
+              <strong className="text-navy-900 font-semibold">{post.reviewer.name}</strong>
             </div>
-            <div className="flex items-center justify-between text-[#737067]">
+            <div className="flex items-center justify-between text-navy-500">
               <span>Verification:</span>
-              <span className="text-[#235c41] font-semibold">WGS84 Geodesic</span>
+              <span className="text-brand-600 font-semibold">WGS84 Geodesic</span>
             </div>
           </div>
         </aside>
@@ -813,14 +813,14 @@ export default async function BlogPostPage(props: {
 
       {/* More From Blog Footer */}
       {relatedPosts.length > 0 && (
-        <section className="space-y-6 pt-10 border-t border-[#e8e6e1]">
+        <section className="space-y-6 pt-10 border-t border-navy-200">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-serif font-bold text-[#1a1a18]">
+            <h2 className="text-2xl font-serif font-bold text-navy-900">
               More From the Geospatial Blog
             </h2>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1 text-xs font-bold text-[#2a6e4e] hover:underline"
+              className="inline-flex items-center gap-1 text-xs font-bold text-brand-500 hover:underline"
             >
               <span>View all guides</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -831,23 +831,23 @@ export default async function BlogPostPage(props: {
             {relatedPosts.map((rPost) => (
               <div
                 key={rPost.slug}
-                className="group relative rounded-3xl border border-[#e8e6e1] bg-white p-6 hover:border-[#2a6e4e]/40 hover:shadow-md transition-all space-y-3 flex flex-col justify-between"
+                className="group relative rounded-3xl border border-navy-200 bg-white p-6 hover:border-brand-500/40 hover:shadow-md transition-all space-y-3 flex flex-col justify-between"
               >
                 <div className="space-y-2">
-                  <span className="inline-flex items-center gap-1 rounded-md border border-[#c7ded2] bg-[#f4f8f5] px-2.5 py-0.5 text-[11px] font-semibold text-[#235c41]">
+                  <span className="inline-flex items-center gap-1 rounded-md border border-brand-200 bg-brand-50 px-2.5 py-0.5 text-[11px] font-semibold text-brand-600">
                     {getCategoryIcon(rPost.category)}
                     <span>{rPost.category}</span>
                   </span>
-                  <h3 className="text-sm sm:text-base font-serif font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors line-clamp-2 leading-snug">
+                  <h3 className="text-sm sm:text-base font-serif font-bold text-navy-900 group-hover:text-brand-500 transition-colors line-clamp-2 leading-snug">
                     <Link href={`/blog/${rPost.slug}/`} className="after:absolute after:inset-0">
                       {rPost.title}
                     </Link>
                   </h3>
-                  <p className="text-xs text-[#54524b] line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-navy-600 line-clamp-2 leading-relaxed">
                     {rPost.summary}
                   </p>
                 </div>
-                <div className="pt-3 border-t border-[#f0eee8] text-xs font-bold text-[#2a6e4e] flex items-center justify-between">
+                <div className="pt-3 border-t border-[#f0eee8] text-xs font-bold text-brand-500 flex items-center justify-between">
                   <span>Read Guide</span>
                   <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                 </div>

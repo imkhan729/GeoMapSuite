@@ -35,7 +35,7 @@ export function RegionLocatorMap({ region }: { region: RegionReference }) {
   };
 
   return (
-    <figure className="rounded-2xl border border-[#e8e6e1] bg-white p-3">
+    <figure className="rounded-2xl border border-navy-200 bg-white p-3">
       <svg
         ref={svgRef}
         xmlns="http://www.w3.org/2000/svg"
@@ -86,7 +86,7 @@ export function RegionLocatorMap({ region }: { region: RegionReference }) {
         })}
       </svg>
       <figcaption className="flex flex-wrap items-center justify-between gap-3 pt-3">
-        <span className="max-w-2xl text-xs leading-relaxed text-[#737067]">
+        <span className="max-w-2xl text-xs leading-relaxed text-navy-500">
           Schematic locator map: each numbered marker sits at the approximate coordinates of that
           country or territory’s capital (see tables). It shows relative positions only — it is not
           a coastline or boundary map. For printable outlines, use the blank maps linked below.
@@ -94,7 +94,7 @@ export function RegionLocatorMap({ region }: { region: RegionReference }) {
         <button
           type="button"
           onClick={downloadSvg}
-          className="print-hidden inline-flex items-center gap-2 rounded-xl border border-[#2a6e4e] px-4 py-2.5 text-sm font-semibold text-[#235c41] hover:bg-[#f4f8f5]"
+          className="print-hidden inline-flex items-center gap-2 rounded-xl border border-brand-500 px-4 py-2.5 text-sm font-semibold text-brand-600 hover:bg-brand-50"
         >
           <Download className="h-4 w-4" /> Download SVG
         </button>

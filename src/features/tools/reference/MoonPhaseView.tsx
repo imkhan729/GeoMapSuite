@@ -41,7 +41,7 @@ export function MoonPhaseView() {
             Select Observation Date
           </span>
         </div>
-        <input
+        <input aria-label="Observation date"
           type="date"
           value={dateStr}
           onChange={(e) => setDateStr(e.target.value)}

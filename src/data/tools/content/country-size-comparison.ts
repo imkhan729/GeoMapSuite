@@ -108,7 +108,7 @@ export const countrySizeComparisonContent: ToolContent = {
   methodology: {
     formulaTitle: 'WGS84 Geodesic Surface Area & Mercator Scale Calculus',
     formulaDescription: 'Surface areas are derived from official U.S. Census Bureau, United Nations Statistics Division, and Natural Earth cadastral polygon datasets referenced to the WGS-84 reference ellipsoid. Mercator area distortion at latitude φ is calculated via the differential metric tensor of the conformal Mercator mapping.',
-    mathFormula: 'k(\\varphi) = \\sec(\\varphi) = \\frac{1}{\\cos(\\varphi)}, \\quad \\text{Area Distortion Factor} = k^2(\\varphi) = \\frac{1}{\\cos^2(\\varphi)}',
+    mathFormula: 'k(φ) = sec(φ) = 1 / (cos(φ)), Area Distortion Factor = k²(φ) = 1 / (cos²(φ))',
     datum: 'WGS84 Reference Ellipsoid (EPSG:4326 / EPSG:7030); ISO 3166-1; U.S. Census Bureau TIGER/Line',
     precision: 'Sub-square-kilometer precision across all sovereign nations and administrative divisions.',
     limitations: [

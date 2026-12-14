@@ -148,7 +148,11 @@ export function DistanceBetweenCitiesView() {
     let isCancelled = false;
     async function loadDriving() {
       setDrivingLoading(true);
-      const res = await getCityDrivingRoute(p1, p2, geodesic.distanceMeters);
+      const res = await getCityDrivingRoute(
+        { lat: cityA.lat, lng: cityA.lng },
+        { lat: cityB.lat, lng: cityB.lng },
+        geodesic.distanceMeters,
+      );
       if (!isCancelled) {
         setDrivingRoute(res);
         setDrivingLoading(false);

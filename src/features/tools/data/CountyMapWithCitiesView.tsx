@@ -178,9 +178,9 @@ export function CountyMapWithCitiesView() {
               <Building2 className="w-3.5 h-3.5" />
               US Counties &amp; Municipalities Explorer
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
               County Map with Cities
-            </h1>
+            </h2>
             <p className="text-slate-600 text-sm mt-1">
               Explore all 3,143 US counties alongside their official county seats and constituent incorporated cities across all 50 states.
             </p>
@@ -249,7 +249,7 @@ export function CountyMapWithCitiesView() {
             <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
               1. Filter by US State
             </label>
-            <select
+            <select aria-label="1. Filter by US State"
               value={selectedStateSlug}
               onChange={(e) => {
                 setSelectedStateSlug(e.target.value);
@@ -277,7 +277,7 @@ export function CountyMapWithCitiesView() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Type county name (e.g. Cook, Harris), city (e.g. Dallas, Seattle), or FIPS..."
+                placeholder="Type county name (e.g. Cook, Harris), city (e.g. Dallas, Seattle), or FIPS..." aria-label="Type county name"
                 className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>

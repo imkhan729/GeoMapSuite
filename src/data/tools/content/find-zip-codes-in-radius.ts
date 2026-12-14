@@ -79,7 +79,7 @@ export const findZipCodesInRadiusContent: ToolContent = {
     formulaTitle: 'WGS84 Ellipsoidal Geodesics & Spatial Indexing',
     formulaDescription:
       'Distances from the origin to each ZIP Code representative point in the built-in directory are calculated with WGS84 geodesic math. A ZIP Code is included when its representative point falls inside the radius. The directory is a curated major-metro set, not the complete USPS ZIP Code list, and representative points are not ZCTA centroids or delivery-route boundaries.',
-    mathFormula: 's_{12} = a \\int_{\\sigma_1}^{\\sigma_2} \\sqrt{1 - k^2 \\sin^2 \\sigma} \\, d\\sigma \\quad \\text{where } s_{12} \\le R_{\\text{radius}}',
+    mathFormula: 's₁₂ = a ∫[σ₁ → σ₂] √(1 - k² sin² σ) dσ where s₁₂ ≤ R_radius',
     datum: 'WGS84 (EPSG:4326), built-in ZIP directory representative points',
     precision: 'Straight-line distance to a representative point; a ZIP Code whose area overlaps the circle can be missed if its point falls outside, and vice versa',
     limitations: [

@@ -242,9 +242,9 @@ export function FindCitiesInRadiusView() {
               <Building2 className="w-3.5 h-3.5" />
               Radius City & Metro Finder
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
               Find Cities in Radius
-            </h1>
+            </h2>
             <p className="text-slate-600 text-sm mt-1">
               Identify all incorporated cities, towns, and metropolitan centers within a custom radial distance buffer of any location.
             </p>
@@ -318,7 +318,7 @@ export function FindCitiesInRadiusView() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search city or state (e.g. Dallas, Austin, Chicago)..."
+                placeholder="Search city or state (e.g. Dallas, Austin, Chicago)..." aria-label="Search city or state"
                 className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
               />
             </div>
@@ -401,7 +401,7 @@ export function FindCitiesInRadiusView() {
             </div>
 
             <div className="flex items-center gap-3">
-              <input
+              <input aria-label="Search radius slider"
                 type="range"
                 min="5"
                 max={distanceUnit === 'miles' ? 250 : 400}
@@ -411,7 +411,7 @@ export function FindCitiesInRadiusView() {
                 className="w-full accent-indigo-600 cursor-pointer"
               />
               <div className="w-20">
-                <input
+                <input aria-label="Search radius"
                   type="number"
                   min="1"
                   max="500"
@@ -444,7 +444,7 @@ export function FindCitiesInRadiusView() {
             <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider">
               3. Min Population
             </label>
-            <select
+            <select aria-label="3. Min Population"
               value={minPopulation}
               onChange={(e) => setMinPopulation(Number(e.target.value))}
               className="w-full py-2 px-3 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
@@ -570,7 +570,7 @@ export function FindCitiesInRadiusView() {
             <div className="flex items-center gap-1.5 text-xs">
               <ArrowUpDown className="w-3.5 h-3.5 text-slate-400" />
               <span className="text-slate-500 font-medium">Sort:</span>
-              <select
+              <select aria-label="Sort results by"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
                 className="py-1 px-2 border border-slate-200 rounded-md bg-slate-50 text-slate-700 text-xs font-semibold focus:outline-none"

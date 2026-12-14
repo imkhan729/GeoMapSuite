@@ -78,7 +78,7 @@ export const mapWithCountiesContent: ToolContent = {
     formulaTitle: 'US Census Bureau TIGER/Line & ANSI INCITS 31:2009 Standards',
     formulaDescription:
       'County definitions, land boundaries, and administrative relationships adhere to the United States Census Bureau TIGER/Line geodatabase. FIPS (Federal Information Processing Standard) codes follow the 5-digit ANSI INCITS 31:2009 convention where the first 2 digits denote the state FIPS and the subsequent 3 digits represent the unique county identifier.',
-    mathFormula: 'FIPS_{\\text{Full}} = \\text{FIPS}_{\\text{State (2 digits)}} \\parallel \\text{FIPS}_{\\text{County (3 digits)}} \\quad \\text{and} \\quad \\text{Density} = \\frac{\\text{Population}}{\\text{Land Area (sq mi)}}',
+    mathFormula: 'FIPS_Full = FIPS_State (2 digits) ‖ FIPS_County (3 digits) and Density = Population / (Land Area (sq mi))',
     datum: 'NAD83 / WGS84 (EPSG:4326), US Census Bureau TIGER/Line 2020/2023',
     precision: 'Authoritative administrative boundaries and official decennial census demographic statistics',
     limitations: [

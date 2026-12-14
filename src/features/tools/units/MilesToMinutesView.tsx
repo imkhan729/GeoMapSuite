@@ -110,7 +110,7 @@ export function MilesToMinutesView() {
                 inputMode="decimal"
                 value={paceText}
                 onChange={(e) => setPaceText(e.target.value)}
-                placeholder="9:00 or 9.5"
+                placeholder="9:00 or 9.5" aria-label="9:00 or 9.5"
                 className="w-full rounded-xl border border-[#e0ddd6] bg-white px-4 py-3 text-base text-[#1a1a18] focus:border-[#2a6e4e] focus:outline-none"
               />
               <span className="block text-xs text-[#737067]">Type 9:30 or 9.5 — both mean nine and a half minutes per mile.</span>

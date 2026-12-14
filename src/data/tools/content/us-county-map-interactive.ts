@@ -79,7 +79,7 @@ export const usCountyMapInteractiveContent: ToolContent = {
     formulaTitle: 'US Census Bureau TIGER/Line & Quantile Choropleth Algorithms',
     formulaDescription:
       'County boundaries and demographic datasets are derived from the United States Census Bureau TIGER/Line cadastral database. Thematic heatmaps use a 5-tier quantile distribution algorithm that divides sorted county metrics into five equal-frequency statistical brackets.',
-    mathFormula: 'Q_k = \\left[ x_{\\lfloor (k-1)N/5 \\rfloor}, \\, x_{\\lfloor kN/5 \\rfloor} \\right] \\quad \\text{for tiers } k \\in \\{1,2,3,4,5\\}',
+    mathFormula: 'Q_k = [ x_⌊ (k-1)N/5 ⌋, x_⌊ kN/5 ⌋ ] for tiers k ∈ {1,2,3,4,5}',
     datum: 'NAD83 / WGS84 (EPSG:4326), US Census Bureau ACS 5-Year Data',
     precision: 'Official federal FIPS identifiers and decennial demographic statistics',
     limitations: [

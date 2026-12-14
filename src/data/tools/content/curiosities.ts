@@ -267,7 +267,7 @@ export const geographicCenterContent: ToolContent = {
     }
   ],
   resultExplanation: [
-    { heading: '3D Vector vs. 2D Averaging', body: 'Simple 2D averaging ($(\\text{lat}_1 + \\text{lat}_2)/2$) fails over large distances because lines of longitude converge at the poles. 3D vector normalization projects through the interior of the sphere to find the true surface balance point.' }
+    { heading: '3D Vector vs. 2D Averaging', body: 'Simple 2D averaging ((lat₁ + lat₂)/2) fails over large distances because lines of longitude converge at the poles. 3D vector normalization projects through the interior of the sphere to find the true surface balance point.' }
   ],
   methodology: {
     formulaTitle: '3D Cartesian Center of Mass on Sphere',

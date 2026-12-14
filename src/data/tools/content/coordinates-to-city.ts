@@ -108,7 +108,7 @@ export const coordinatesToCityContent: ToolContent = {
   methodology: {
     formulaTitle: 'WGS84 Geodesic Inversion & Administrative Polygon Intersection',
     formulaDescription: 'Reverse geocoding evaluates the point against hierarchical administrative vector boundaries. When a point falls outside incorporated boundaries, geodesic distance and initial azimuth to the nearest benchmark urban center are solved using the Karney inverse geodesic algorithm.',
-    mathFormula: 'P(\\text{lat}, \\text{lng}) \\in \\text{Polygon}_{\\text{city}}, \\quad s_{12} = \\text{Karney}(P, P_{\\text{city}}), \\quad \\alpha_1 = \\text{Bearing}(P, P_{\\text{city}})',
+    mathFormula: 'P(lat, lng) ∈ Polygon_city, s₁₂ = Karney(P, P_city), α₁ = Bearing(P, P_city)',
     datum: 'WGS84 Reference Ellipsoid (EPSG:4326); OpenStreetMap Nominatim / Photon Administrative Level Tagging (Levels 4, 6, 8)',
     precision: 'Sub-meter coordinate positioning precision; municipal boundary accuracy conforms to official government cadastral filings.',
     limitations: [

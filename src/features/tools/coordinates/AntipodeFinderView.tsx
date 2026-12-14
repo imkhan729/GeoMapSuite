@@ -42,7 +42,7 @@ export function AntipodeFinderView() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Latitude</label>
-            <input
+            <input aria-label="Latitude"
               type="number"
               step="any"
               value={origin.lat}
@@ -52,7 +52,7 @@ export function AntipodeFinderView() {
           </div>
           <div>
             <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Longitude</label>
-            <input
+            <input aria-label="Longitude"
               type="number"
               step="any"
               value={origin.lng}

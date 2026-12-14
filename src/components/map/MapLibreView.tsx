@@ -51,11 +51,8 @@ export const MAP_STYLES: MapStyleOption[] = [
       sources: {
         'osm-tiles': {
           type: 'raster',
-          tiles: [
-            'https://a.tile.openstreetmap.org/{z}/{x}/{y}.png',
-            'https://b.tile.openstreetmap.org/{z}/{x}/{y}.png',
-            'https://c.tile.openstreetmap.org/{z}/{x}/{y}.png',
-          ],
+          // Single host: the a/b/c subdomains are deprecated by OSM.
+          tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
           tileSize: 256,
           attribution: '© OpenStreetMap contributors',
           maxzoom: 19,
@@ -367,12 +364,12 @@ export function MapLibreView({
   }, []);
 
   // Update Center & Zoom dynamically when center coordinates change
+  const targetLat = center?.[0];
+  const targetLng = center?.[1];
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !center) return;
+    if (!map) return;
 
-    const targetLat = center[0];
-    const targetLng = center[1];
     if (typeof targetLat !== 'number' || typeof targetLng !== 'number' || isNaN(targetLat) || isNaN(targetLng)) {
       return;
     }
@@ -392,7 +389,7 @@ export function MapLibreView({
         duration: 800,
       });
     }
-  }, [center?.[0], center?.[1], zoom]);
+  }, [targetLat, targetLng, zoom]);
 
   // Update Markers
   useEffect(() => {
@@ -447,7 +444,7 @@ export function MapLibreView({
   return (
     <div className={`relative w-full rounded-2xl overflow-hidden border border-stone-200 bg-stone-100 shadow-inner ${className}`} style={{ height }}>
       {/* Map Container */}
-      <div ref={mapContainerRef} className="h-full w-full" />
+      <div ref={mapContainerRef} className="h-full w-full" role="region" aria-label="Interactive map" />
 
       {/* Non-blocking subtle tile stream indicator in top corner (never blocks interaction or covers map) */}
       {!isLoaded && !hasError && (
@@ -469,16 +466,22 @@ export function MapLibreView({
       )}
 
       {/* Basemap Style Switcher (Top Left) */}
-      <div className="absolute top-3 left-3 z-10 flex gap-1 rounded-xl bg-white/95 p-1 shadow-md backdrop-blur-xs border border-stone-200">
+      <div
+        role="group"
+        aria-label="Basemap style"
+        className="no-scrollbar absolute left-2.5 top-2.5 z-10 flex max-w-[calc(100%-4rem)] gap-1 overflow-x-auto rounded-xl border border-stone-200 bg-white/95 p-1 shadow-md backdrop-blur-xs"
+      >
         {MAP_STYLES.map((style) => (
           <button
             key={style.id}
+            type="button"
+            aria-pressed={selectedStyleId === style.id}
             onClick={() => {
               setSelectedStyleId(style.id);
               renderedShapeIdsRef.current.clear();
               mapRef.current?.setStyle(style.style);
             }}
-            className={`rounded-lg px-2.5 py-1 text-[11px] font-semibold transition-all ${
+            className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-[11px] font-semibold transition-all ${
               selectedStyleId === style.id
                 ? 'bg-[#2a6e4e] text-white shadow-xs'
                 : 'text-stone-700 hover:bg-stone-100'

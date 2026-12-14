@@ -1,34 +1,22 @@
-FROM node:20-alpine AS base
+# Static export served by Apache, using the same public/.htaccess
+# (redirects, headers, caching) as production.
 
-# Step 1: Dependencies
-FROM base AS deps
+FROM node:22-alpine AS builder
 WORKDIR /app
 COPY package*.json ./
 RUN npm ci
-
-# Step 2: Builder
-FROM base AS builder
-WORKDIR /app
-COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 
-# Step 3: Production Runner
-FROM base AS runner
-WORKDIR /app
-ENV NODE_ENV=production
-ENV NEXT_TELEMETRY_DISABLED=1
-
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
-
-COPY --from=builder /app/public ./public
-COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
-
-USER nextjs
-EXPOSE 3000
-ENV PORT=3000
-
-CMD ["node", "server.js"]
+FROM httpd:2.4-alpine AS runner
+# Enable the modules .htaccess relies on and let it override config.
+RUN sed -i \
+      -e 's/^#\(LoadModule rewrite_module\)/\1/' \
+      -e 's/^#\(LoadModule headers_module\)/\1/' \
+      -e 's/^#\(LoadModule expires_module\)/\1/' \
+      -e 's/^#\(LoadModule deflate_module\)/\1/' \
+      -e 's/AllowOverride None/AllowOverride All/g' \
+      /usr/local/apache2/conf/httpd.conf
+COPY --from=builder /app/out/ /usr/local/apache2/htdocs/
+EXPOSE 80

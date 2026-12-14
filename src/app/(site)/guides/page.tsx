@@ -26,7 +26,7 @@ export default function GuidesHubPage() {
     },
     {
       question: 'How do you calculate the true surface area of a radius ring on a map?',
-      answer: 'While flat geometry uses $A = \\pi r^2$, on the curved Earth this simple formula distorts at high latitudes. Our guides demonstrate how to compute ellipsoidal surface area using 64-vertex geodesic polygons on the WGS84 datum.'
+      answer: 'While flat geometry uses A = πr², on the curved Earth this simple formula distorts at high latitudes. Our guides demonstrate how to compute ellipsoidal surface area using 64-vertex geodesic polygons on the WGS84 datum.'
     },
     {
       question: 'What is the difference between statute miles and nautical miles?',

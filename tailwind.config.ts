@@ -43,9 +43,22 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-        serif: ['Georgia', 'Cambria', '"Times New Roman"', 'serif'],
+        sans: ['var(--font-sans)', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
+        // Legacy alias: headings across the site use `font-serif`.
+        serif: ['var(--font-display)', 'var(--font-sans)', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+      },
+      // Tailwind v4 names used throughout the codebase (v3.4 lacks them, so
+      // ~440 class usages previously compiled to nothing).
+      boxShadow: {
+        '2xs': '0 1px rgb(0 0 0 / 0.05)',
+        xs: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+        card: '0 1px 2px rgb(26 26 24 / 0.04), 0 6px 20px -12px rgb(26 26 24 / 0.12)',
+        lift: '0 2px 4px rgb(26 26 24 / 0.04), 0 18px 36px -18px rgb(26 26 24 / 0.22)',
+      },
+      backdropBlur: {
+        xs: '4px',
       },
       spacing: {
         '4.5': '1.125rem',

@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
-import { ChevronDown, HelpCircle, Plus, Minus } from 'lucide-react';
+import React, { useId, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 
 export interface FaqItem {
   q: string;
@@ -14,6 +14,7 @@ interface HomeFaqAccordionProps {
 }
 
 export function HomeFaqAccordion({ items }: HomeFaqAccordionProps) {
+  const baseId = useId();
   // Track open state of each item (first item open by default)
   const [openIndices, setOpenIndices] = useState<Set<number>>(new Set([0]));
 
@@ -40,13 +41,13 @@ export function HomeFaqAccordion({ items }: HomeFaqAccordionProps) {
   return (
     <div className="space-y-4">
       {/* Accordion Controls Bar */}
-      <div className="flex items-center justify-between text-xs text-[#6b6860] pb-1">
+      <div className="flex items-center justify-between text-xs text-navy-500 pb-1">
         <span>Click any question to expand details</span>
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={expandAll}
-            className="text-[#2a6e4e] hover:underline font-semibold"
+            className="text-brand-500 hover:underline font-semibold"
           >
             Expand All
           </button>
@@ -54,49 +55,47 @@ export function HomeFaqAccordion({ items }: HomeFaqAccordionProps) {
           <button
             type="button"
             onClick={collapseAll}
-            className="text-[#6b6860] hover:text-[#1a1a18] font-medium"
+            className="text-navy-500 hover:text-navy-900 font-medium"
           >
             Collapse All
           </button>
         </div>
       </div>
 
-      {/* Accordion Items List */}
-      <div className="divide-y divide-[#e0ddd6] border border-[#e0ddd6] rounded-2xl bg-white overflow-hidden shadow-2xs">
+      {/* Accordion Items List. Answers stay in the HTML (hidden) so they remain crawlable. */}
+      <div className="divide-y divide-navy-200 overflow-hidden rounded-2xl border border-navy-200/80 bg-white shadow-card">
         {items.map((item, idx) => {
           const isOpen = openIndices.has(idx);
+          const panelId = `${baseId}-a${idx}`;
 
           return (
-            <div key={idx} className="transition-colors">
-              <button
-                type="button"
-                onClick={() => toggleItem(idx)}
-                className="w-full py-4 sm:py-5 px-5 sm:px-6 flex items-start justify-between gap-4 text-left cursor-pointer hover:bg-[#faf9f7] transition-colors focus:outline-none focus-visible:bg-[#f0fdf4]"
-                aria-expanded={isOpen}
-              >
-                <div className="flex items-start gap-3">
-                  <span className="font-mono text-xs font-bold text-[#2a6e4e] shrink-0 mt-0.5">
-                    {String(idx + 1).padStart(2, '0')}
+            <div key={idx} className={isOpen ? 'bg-navy-50/60' : undefined}>
+              <h3>
+                <button
+                  type="button"
+                  onClick={() => toggleItem(idx)}
+                  className="flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-navy-50 sm:px-6 sm:py-5"
+                  aria-expanded={isOpen}
+                  aria-controls={panelId}
+                >
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-bold tabular-nums text-brand-600 ring-1 ring-inset ring-brand-100">
+                    {idx + 1}
                   </span>
-                  <span className="font-serif text-base sm:text-lg font-semibold text-[#1a1a18] leading-snug">
+                  <span className="flex-1 font-display text-base font-semibold leading-snug text-navy-900 sm:text-[17px]">
                     {item.q}
                   </span>
-                </div>
-
-                <div className="shrink-0 mt-1">
                   <ChevronDown
-                    className={`h-4 w-4 text-[#8a8880] transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 text-[#2a6e4e]' : ''
+                    aria-hidden="true"
+                    className={`h-5 w-5 shrink-0 text-navy-400 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 text-brand-500' : ''
                     }`}
                   />
-                </div>
-              </button>
+                </button>
+              </h3>
 
-              {isOpen && (
-                <div className="px-5 sm:px-6 pb-5 pt-1 text-xs sm:text-sm text-[#5c5a55] leading-relaxed pl-11 sm:pl-13">
-                  <p>{item.a}</p>
-                </div>
-              )}
+              <div id={panelId} hidden={!isOpen} className="px-5 pb-5 sm:px-6 sm:pl-[4.25rem] pl-[3.75rem]">
+                <p className="body-copy max-w-[75ch]">{item.a}</p>
+              </div>
             </div>
           );
         })}

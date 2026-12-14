@@ -61,7 +61,7 @@ export function ShareModal({ isOpen, onClose, toolSlug, state }: ShareModalProps
           <div>
             <label className="text-xs font-semibold text-navy-700 block mb-1.5">Shareable URL</label>
             <div className="flex items-center gap-2">
-              <input
+              <input aria-label="Shareable URL"
                 type="text"
                 readOnly
                 value={shareUrl}

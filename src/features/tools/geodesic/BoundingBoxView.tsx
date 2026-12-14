@@ -47,14 +47,14 @@ export function BoundingBoxView() {
         <div className="rounded-2xl border border-navy-200 bg-white p-4 shadow-xs space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-brand-600">Center Coordinates</span>
           <div className="grid grid-cols-2 gap-2">
-            <input
+            <input aria-label="Center Coordinates latitude" placeholder="Latitude"
               type="number"
               step="any"
               value={center.lat}
               onChange={(e) => setCenter({ ...center, lat: parseFloat(e.target.value) || 0 })}
               className="w-full rounded-xl border border-navy-300 bg-navy-50 px-3 py-1.5 text-xs font-mono"
             />
-            <input
+            <input aria-label="Center Coordinates longitude" placeholder="Longitude"
               type="number"
               step="any"
               value={center.lng}
@@ -67,7 +67,7 @@ export function BoundingBoxView() {
         <div className="rounded-2xl border border-navy-200 bg-white p-4 shadow-xs space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-navy-700">Buffer Radius Distance</span>
           <div className="flex items-center gap-2">
-            <input
+            <input aria-label="Buffer Radius Distance"
               type="number"
               step="any"
               min="0.1"
@@ -92,7 +92,7 @@ export function BoundingBoxView() {
               <span className="text-[11px] font-semibold text-navy-500 block">{item.label}</span>
               <span className="font-mono text-xs font-bold text-navy-900 truncate block">{item.val}</span>
             </div>
-            <button
+            <button aria-label="Copy value"
               onClick={() => copyText(item.val, item.key)}
               className="p-2 rounded-xl text-navy-400 hover:text-navy-700 hover:bg-navy-50 shrink-0"
             >

@@ -3,6 +3,11 @@
 @tailwind utilities;
 
 @layer base {
+  /* The hidden attribute must win over display utilities such as `flex`. */
+  [hidden]:where(:not([hidden="until-found"])) {
+    display: none !important;
+  }
+
   :root {
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
@@ -17,11 +22,113 @@
     --font-heading: 'Georgia', 'Cambria', serif;
   }
 
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  html {
+    scroll-padding-top: 5rem; /* keep anchored sections clear of the sticky header */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* One consistent, visible keyboard focus ring site-wide. */
+  :focus-visible {
+    outline: 2px solid #2a6e4e;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline-offset: 0;
+  }
+
+  /* iOS zooms the page when focusing inputs under 16px; avoid it on phones. */
+  @media (max-width: 639px) {
+    input:not([type='checkbox']):not([type='radio']):not([type='range']),
+    select,
+    textarea {
+      font-size: max(16px, 1em);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   body {
     background-color: var(--color-bg);
     color: var(--color-text);
     @apply antialiased font-sans;
     font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Design system: shared section, text and card styles.
+   Sections are open layouts (heading + content) rather than boxes;
+   cards are reserved for grouped items in grids.
+   ------------------------------------------------------------------ */
+@layer components {
+  .section-block {
+    @apply scroll-mt-24 space-y-6;
+  }
+  .section-head {
+    @apply max-w-3xl space-y-2;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-brand-500;
+  }
+  .heading-2 {
+    @apply font-display text-2xl font-bold leading-tight tracking-tight text-navy-900 sm:text-[28px];
+  }
+  .heading-3 {
+    @apply font-display text-[17px] font-semibold leading-snug text-navy-900;
+  }
+  /* Readable paragraphs: 16px, 1.7 line height, ~70 characters wide. */
+  .body-copy {
+    @apply max-w-[70ch] text-[15px] leading-[1.7] text-navy-600 sm:text-base;
+  }
+  .body-copy-sm {
+    @apply text-[15px] leading-[1.65] text-navy-600;
+  }
+
+  .card {
+    @apply rounded-2xl border border-navy-200/80 bg-white p-5 shadow-card sm:p-6;
+  }
+  .card-interactive {
+    @apply transition duration-200 hover:-translate-y-0.5 hover:border-brand-200 hover:shadow-lift motion-reduce:hover:translate-y-0;
+  }
+  .card-soft {
+    @apply rounded-2xl bg-navy-100/70 p-5 sm:p-6;
+  }
+  .card-accent {
+    @apply rounded-2xl border border-brand-200 bg-gradient-to-br from-brand-50 to-white p-5 sm:p-6;
+  }
+  .icon-tile {
+    @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-500 ring-1 ring-inset ring-brand-100;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-navy-200 bg-white px-3 py-1 text-xs font-medium text-navy-600;
+  }
+  .text-link {
+    @apply font-medium text-brand-500 underline decoration-brand-200 decoration-2 underline-offset-[3px] transition-colors hover:text-brand-700 hover:decoration-brand-400;
   }
 }
 
@@ -38,6 +145,13 @@
 
 .animate-fade-in {
   animation: fadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Custom Scrollbar */

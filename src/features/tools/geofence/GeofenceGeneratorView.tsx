@@ -143,13 +143,13 @@ export function GeofenceGeneratorView() {
             value={fenceName}
             onChange={(e) => setFenceName(e.target.value.replace(/\s+/g, '_'))}
             className="w-full text-xs font-semibold bg-white border border-navy-200 rounded-xl px-3 py-1.5 focus:ring-2 focus:ring-brand-500 focus:outline-none"
-            placeholder="Zone_Name"
+            placeholder="Zone_Name" aria-label="Zone_Name"
           />
         </div>
 
         <div>
           <label className="block text-xs font-bold text-navy-700 uppercase tracking-wider mb-1">Trigger Event</label>
-          <select
+          <select aria-label="Trigger Event"
             value={triggerEvent}
             onChange={(e) => setTriggerEvent(e.target.value as any)}
             className="w-full text-xs font-semibold bg-white border border-navy-200 rounded-xl px-3 py-1.5 focus:ring-2 focus:ring-brand-500 focus:outline-none"
@@ -169,7 +169,7 @@ export function GeofenceGeneratorView() {
               <span className="text-xs font-bold text-navy-800">Buffer Radius:</span>
               <span className="text-xs font-mono font-bold text-brand-600">{radiusMeters} meters ({Math.round(radiusMeters * 3.28084)} ft)</span>
             </div>
-            <input
+            <input aria-label="Buffer radius in meters"
               type="range"
               min={50}
               max={10000}

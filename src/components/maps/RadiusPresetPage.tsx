@@ -75,28 +75,28 @@ export function RadiusPresetPage({ preset }: { preset: RadiusPreset }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] text-[#8a8880]">
-        <Link href="/" className="transition-colors hover:text-[#1a1a18]">Home</Link>
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-[13px] text-navy-500">
+        <Link href="/" className="transition-colors hover:text-navy-900">Home</Link>
         <span className="text-[#c5c2ba]">/</span>
-        <Link href="/tools/" className="transition-colors hover:text-[#1a1a18]">Tools</Link>
+        <Link href="/tools/" className="transition-colors hover:text-navy-900">Tools</Link>
         <span className="text-[#c5c2ba]">/</span>
-        <Link href="/tools/map-radius/" className="transition-colors hover:text-[#1a1a18]">Map Radius Tool</Link>
+        <Link href="/tools/map-radius/" className="transition-colors hover:text-navy-900">Map Radius Tool</Link>
         <span className="text-[#c5c2ba]">/</span>
-        <span className="font-medium text-[#1a1a18]">{preset.h1}</span>
+        <span className="font-medium text-navy-900">{preset.h1}</span>
       </nav>
 
       <header className="space-y-3">
-        <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-[#1a1a18] sm:text-4xl">
+        <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-navy-900 sm:text-4xl">
           {preset.h1}
         </h1>
         {preset.intro.map((paragraph) => (
-          <p key={paragraph.slice(0, 32)} className="max-w-3xl text-sm leading-relaxed text-[#5c5a55] sm:text-base">
+          <p key={paragraph.slice(0, 32)} className="max-w-3xl text-sm leading-relaxed text-navy-600 sm:text-base">
             {paragraph}
           </p>
         ))}
-        <p className="text-xs text-[#6b6860]">
+        <p className="text-xs text-navy-500">
           Prepared by the{' '}
-          <Link href="/methodology/" className="font-semibold text-[#2a6e4e] hover:underline">
+          <Link href="/methodology/" className="font-semibold text-brand-500 hover:underline">
             GeoMap Suite Team
           </Link>
           . Circles are geodesic (WGS84); distances are straight-line, not road distance.
@@ -112,15 +112,15 @@ export function RadiusPresetPage({ preset }: { preset: RadiusPreset }) {
       <AdSlot variant="responsive" />
 
       <section className="max-w-[860px] space-y-3">
-        <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#1a1a18]">
+        <h2 className="font-serif text-2xl font-semibold tracking-tight text-navy-900">
           How to draw a {preset.radius} {preset.unitLabel} radius
         </h2>
-        <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-[#5c5a55] sm:text-base">
+        <ol className="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-navy-600 sm:text-base">
           <li>Search for a city, address, or postcode above, use your current location, or click anywhere on the map to place the center.</li>
           <li>The circle opens at exactly {preset.radius} {preset.unitLabel}. Drag the center marker to fine-tune the position.</li>
           <li>Read the diameter, enclosed area, and circumference in the summary cards, or adjust the radius field to compare nearby distances.</li>
           <li>For multiple rings, saved places, and GeoJSON/KML export, open the full{' '}
-            <Link href="/tools/map-radius/" className="font-semibold text-[#2a6e4e] hover:underline">
+            <Link href="/tools/map-radius/" className="font-semibold text-brand-500 hover:underline">
               map radius tool
             </Link>.
           </li>
@@ -128,23 +128,23 @@ export function RadiusPresetPage({ preset }: { preset: RadiusPreset }) {
       </section>
 
       <section className="space-y-3">
-        <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#1a1a18]">
+        <h2 className="font-serif text-2xl font-semibold tracking-tight text-navy-900">
           Radius, diameter, and area table
         </h2>
-        <p className="max-w-3xl text-sm leading-relaxed text-[#5c5a55]">
+        <p className="max-w-3xl text-sm leading-relaxed text-navy-600">
           Area grows with the square of the radius (A = πr²), so doubling the radius quadruples the
           enclosed area. The highlighted row is this page&apos;s preset.
         </p>
-        <div className="overflow-x-auto rounded-xl border border-[#e0ddd6] bg-white">
+        <div className="overflow-x-auto rounded-xl border border-navy-300 bg-white">
           <table className="w-full border-collapse text-left text-xs sm:text-sm">
             <thead>
-              <tr className="border-b border-[#e0ddd6] bg-[#f5f3ee]">
-                <th className="px-4 py-3 font-semibold text-[#1a1a18]">Radius ({preset.unitLabel})</th>
-                <th className="px-4 py-3 font-semibold text-[#1a1a18]">Radius ({otherUnit})</th>
-                <th className="px-4 py-3 font-semibold text-[#1a1a18]">Diameter ({preset.unitLabel})</th>
-                <th className="px-4 py-3 font-semibold text-[#1a1a18]">Circumference ({preset.unitLabel})</th>
-                <th className="px-4 py-3 font-semibold text-[#1a1a18]">Area ({areaUnit})</th>
-                <th className="px-4 py-3 font-semibold text-[#1a1a18]">Area ({otherAreaUnit})</th>
+              <tr className="border-b border-navy-300 bg-[#f5f3ee]">
+                <th className="px-4 py-3 font-semibold text-navy-900">Radius ({preset.unitLabel})</th>
+                <th className="px-4 py-3 font-semibold text-navy-900">Radius ({otherUnit})</th>
+                <th className="px-4 py-3 font-semibold text-navy-900">Diameter ({preset.unitLabel})</th>
+                <th className="px-4 py-3 font-semibold text-navy-900">Circumference ({preset.unitLabel})</th>
+                <th className="px-4 py-3 font-semibold text-navy-900">Area ({areaUnit})</th>
+                <th className="px-4 py-3 font-semibold text-navy-900">Area ({otherAreaUnit})</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#f0eee8]">
@@ -153,12 +153,12 @@ export function RadiusPresetPage({ preset }: { preset: RadiusPreset }) {
                 const isPreset = r === preset.radius;
                 return (
                   <tr key={r} className={isPreset ? 'bg-[#f5f8f6] font-semibold' : ''}>
-                    <td className="px-4 py-3 text-[#1a1a18]">{fmt(r, r % 1 === 0 ? 0 : 1)}</td>
-                    <td className="px-4 py-3 text-[#5c5a55]">{fmt(toOther(r), 2)}</td>
-                    <td className="px-4 py-3 text-[#5c5a55]">{fmt(r * 2, r % 1 === 0 ? 0 : 1)}</td>
-                    <td className="px-4 py-3 text-[#5c5a55]">{fmt(2 * Math.PI * r)}</td>
-                    <td className="px-4 py-3 text-[#5c5a55]">{fmt(area)}</td>
-                    <td className="px-4 py-3 text-[#5c5a55]">{fmt(areaToOther(area))}</td>
+                    <td className="px-4 py-3 text-navy-900">{fmt(r, r % 1 === 0 ? 0 : 1)}</td>
+                    <td className="px-4 py-3 text-navy-600">{fmt(toOther(r), 2)}</td>
+                    <td className="px-4 py-3 text-navy-600">{fmt(r * 2, r % 1 === 0 ? 0 : 1)}</td>
+                    <td className="px-4 py-3 text-navy-600">{fmt(2 * Math.PI * r)}</td>
+                    <td className="px-4 py-3 text-navy-600">{fmt(area)}</td>
+                    <td className="px-4 py-3 text-navy-600">{fmt(areaToOther(area))}</td>
                   </tr>
                 );
               })}
@@ -168,37 +168,37 @@ export function RadiusPresetPage({ preset }: { preset: RadiusPreset }) {
       </section>
 
       <section className="max-w-[860px] space-y-4">
-        <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#1a1a18]">
+        <h2 className="font-serif text-2xl font-semibold tracking-tight text-navy-900">
           What a {preset.radius} {preset.unitLabel} radius is used for
         </h2>
         {preset.useCases.map((useCase) => (
           <div key={useCase.heading}>
-            <h3 className="mb-1 font-serif text-lg font-semibold text-[#1a1a18]">{useCase.heading}</h3>
-            <p className="text-sm leading-relaxed text-[#5c5a55] sm:text-base">{useCase.body}</p>
+            <h3 className="mb-1 font-serif text-lg font-semibold text-navy-900">{useCase.heading}</h3>
+            <p className="text-sm leading-relaxed text-navy-600 sm:text-base">{useCase.body}</p>
           </div>
         ))}
       </section>
 
       <section className="max-w-[860px] space-y-4">
-        <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#1a1a18]">
+        <h2 className="font-serif text-2xl font-semibold tracking-tight text-navy-900">
           Frequently asked questions
         </h2>
         {preset.faqs.map((faq) => (
           <div key={faq.q}>
-            <h3 className="mb-1 text-base font-semibold text-[#1a1a18]">{faq.q}</h3>
-            <p className="text-sm leading-relaxed text-[#5c5a55] sm:text-base">{faq.a}</p>
+            <h3 className="mb-1 text-base font-semibold text-navy-900">{faq.q}</h3>
+            <p className="text-sm leading-relaxed text-navy-600 sm:text-base">{faq.a}</p>
           </div>
         ))}
       </section>
 
       <AdSlot variant="native" />
 
-      <section className="space-y-3 border-t border-[#e0ddd6] pt-6">
-        <h2 className="font-serif text-xl font-semibold text-[#1a1a18]">Other radius presets</h2>
+      <section className="space-y-3 border-t border-navy-300 pt-6">
+        <h2 className="font-serif text-xl font-semibold text-navy-900">Other radius presets</h2>
         <div className="flex flex-wrap gap-2">
           <Link
             href="/tools/map-radius/"
-            className="rounded-full border border-[#2a6e4e] bg-[#f5f8f6] px-4 py-2 text-sm font-semibold text-[#2a6e4e] hover:bg-[#e6f0ea]"
+            className="rounded-full border border-brand-500 bg-[#f5f8f6] px-4 py-2 text-sm font-semibold text-brand-500 hover:bg-[#e6f0ea]"
           >
             Full map radius tool
           </Link>
@@ -206,7 +206,7 @@ export function RadiusPresetPage({ preset }: { preset: RadiusPreset }) {
             <Link
               key={p.slug}
               href={`/tools/${p.slug}/`}
-              className="rounded-full border border-[#e0ddd6] bg-white px-4 py-2 text-sm font-semibold text-[#1a1a18] hover:border-[#2a6e4e] hover:text-[#2a6e4e]"
+              className="rounded-full border border-navy-300 bg-white px-4 py-2 text-sm font-semibold text-navy-900 hover:border-brand-500 hover:text-brand-500"
             >
               {p.h1}
             </Link>

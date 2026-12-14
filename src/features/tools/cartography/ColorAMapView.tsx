@@ -360,7 +360,7 @@ export function ColorAMapView() {
             <label htmlFor="map-title-input" className="block text-xs font-semibold text-[#737067] uppercase tracking-wider mb-1">
               Map Title / Legend Header
             </label>
-            <input
+            <input aria-label="Map title"
               id="map-title-input"
               type="text"
               value={mapTitle}
@@ -432,7 +432,7 @@ export function ColorAMapView() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search state/country to paint..."
+                placeholder="Search state/country to paint..." aria-label="Search state/country to paint"
                 className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#f8f7f4] border border-[#d8d6ce] rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-600"
               />
               <Search className="w-3.5 h-3.5 text-[#737067] absolute left-2.5 top-2.5" />
@@ -643,7 +643,7 @@ export function ColorAMapView() {
                       {isActive && <Check className="w-3.5 h-3.5 stroke-[3]" />}
                     </div>
 
-                    <input
+                    <input aria-label={`Legend label for ${item.color}`}
                       type="text"
                       value={item.label}
                       onChange={(e) => handleUpdateLegendLabel(item.id, e.target.value)}

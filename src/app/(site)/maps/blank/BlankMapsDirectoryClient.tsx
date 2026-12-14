@@ -71,7 +71,7 @@ export function BlankMapsDirectoryClient({ initialMaps }: BlankMapsDirectoryClie
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search 110 printable maps by country, state, continent, or keyword..."
+            placeholder="Search 110 printable maps by country, state, continent, or keyword..." aria-label="Search 110 printable maps by country, state, continent, or keyword"
             className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm rounded-2xl border border-navy-200 bg-white text-navy-950 placeholder-navy-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 shadow-2xs"
           />
           {searchQuery && (
@@ -155,11 +155,11 @@ export function BlankMapsDirectoryClient({ initialMaps }: BlankMapsDirectoryClie
           {filteredMaps.map((mapItem) => (
             <div
               key={mapItem.slug}
-              className="group relative flex flex-col justify-between rounded-3xl border border-navy-200 bg-white p-5 shadow-2xs hover:border-brand-400 hover:shadow-lg transition-all duration-200"
+              className="card card-interactive group relative flex flex-col justify-between !p-5"
             >
               <div>
                 {/* Exact Cartographic SVG Visual Thumbnail preview */}
-                <div className="aspect-[1.6] w-full rounded-xl bg-[#f0ede6] border border-[#e0ddd6] flex items-center justify-center p-2 mb-3.5 group-hover:scale-[1.02] transition-transform overflow-hidden relative">
+                <div className="aspect-[1.6] w-full rounded-xl bg-[#f0ede6] border border-navy-300 flex items-center justify-center p-2 mb-3.5 group-hover:scale-[1.02] transition-transform overflow-hidden relative">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={`/maps/blank/${mapItem.slug}.svg`}
@@ -168,7 +168,7 @@ export function BlankMapsDirectoryClient({ initialMaps }: BlankMapsDirectoryClie
                     loading="lazy"
                   />
                   {mapItem.featured && (
-                    <span className="absolute top-2 right-2 flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider bg-[#2a6e4e] text-white px-2 py-0.5 rounded-full shadow-2xs">
+                    <span className="absolute top-2 right-2 flex items-center gap-1 text-[9px] font-bold uppercase tracking-wider bg-brand-500 text-white px-2 py-0.5 rounded-full shadow-2xs">
                       Popular
                     </span>
                   )}

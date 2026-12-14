@@ -38,7 +38,7 @@ export const GUIDES_REGISTRY: Record<string, GuideItem> = {
       },
       {
         title: '3. Calculating the Surface Area of a Radius Ring',
-        content: 'The enclosed surface area of a planar circle is $A = \\pi r^2$. For example, a 5-mile radius encloses $3.14159 \\times 25 = 78.54\\text{ sq mi}$ (50,265.5 acres). Because the Earth curves, GeoMap Suite calculates surface area directly on the WGS84 ellipsoid using geodesic polygon integration, ensuring accuracy even for large multi-state circles.',
+        content: 'The enclosed surface area of a planar circle is A = πr². For example, a 5-mile radius encloses 3.14159 × 25 = 78.54 sq mi (50,265.5 acres). Because the Earth curves, GeoMap Suite calculates surface area directly on the WGS84 ellipsoid using geodesic polygon integration, ensuring accuracy even for large multi-state circles.',
       },
       {
         title: '4. Web Mercator Distortion and the Geodesic Correction',
@@ -62,11 +62,11 @@ export const GUIDES_REGISTRY: Record<string, GuideItem> = {
       },
       {
         title: '2. The Detour Factor Formula',
-        content: 'The Detour Factor (or circuity index) is defined as $D_f = \\text{Driving Distance} / \\text{Geodesic Distance}$. Because a straight line is the shortest distance between two points, the Detour Factor is always greater than or equal to 1.0.',
+        content: 'The Detour Factor (or circuity index) is defined as D_f = Driving Distance / Geodesic Distance. Because a straight line is the shortest distance between two points, the Detour Factor is always greater than or equal to 1.0.',
       },
       {
         title: '3. Real-World Urban Detour Benchmarks',
-        content: 'In strictly planned Cartesian grid cities (like Salt Lake City or Phoenix), urban detour factors average between 1.20 and 1.28 (close to the theoretical Manhattan metric $\\sqrt{2} \\approx 1.414$ average). In topographically constrained cities with rivers, bays, and hills (like Seattle, San Francisco, or Pittsburgh), detour factors frequently reach 1.45 to 1.70.',
+        content: 'In strictly planned Cartesian grid cities (like Salt Lake City or Phoenix), urban detour factors average between 1.20 and 1.28 (close to the theoretical Manhattan metric √2 ≈ 1.414 average). In topographically constrained cities with rivers, bays, and hills (like Seattle, San Francisco, or Pittsburgh), detour factors frequently reach 1.45 to 1.70.',
       },
       {
         title: '4. Practical Implications for Logistics and Commuting',
@@ -86,19 +86,19 @@ export const GUIDES_REGISTRY: Record<string, GuideItem> = {
     sections: [
       {
         title: '1. Decimal Degrees (DD)',
-        content: 'Decimal Degrees express latitude and longitude as standard signed floating-point numbers. Northern latitudes and Eastern longitudes are positive; Southern latitudes and Western longitudes are negative. Example: $37.774929, -122.419416$. This is the universal standard for web mapping APIs, databases (PostGIS), and GPS receivers.',
+        content: 'Decimal Degrees express latitude and longitude as standard signed floating-point numbers. Northern latitudes and Eastern longitudes are positive; Southern latitudes and Western longitudes are negative. Example: 37.774929, -122.419416. This is the universal standard for web mapping APIs, databases (PostGIS), and GPS receivers.',
       },
       {
         title: '2. Degrees Minutes Seconds (DMS)',
-        content: 'DMS divides each degree into 60 minutes (\') and each minute into 60 seconds ("). Example: $37^\\circ 46\' 29.74"\\text{ N}, 122^\\circ 25\' 09.90"\\text{ W}$. DMS is the traditional format used in marine navigation, aviation charts, and property deeds.',
+        content: 'DMS divides each degree into 60 minutes (\') and each minute into 60 seconds ("). Example: 37° 46\' 29.74" N, 122° 25\' 09.90" W. DMS is the traditional format used in marine navigation, aviation charts, and property deeds.',
       },
       {
         title: '3. Degrees Decimal Minutes (DMM)',
-        content: 'DMM retains degrees as integers but expresses minutes with decimals. Example: $37^\\circ 46.4957\'\\text{ N}, 122^\\circ 25.1650\'\\text{ W}$. DMM is the standard output format on handheld Garmin GPS receivers and maritime marine VHF radios.',
+        content: 'DMM retains degrees as integers but expresses minutes with decimals. Example: 37° 46.4957\' N, 122° 25.1650\' W. DMM is the standard output format on handheld Garmin GPS receivers and maritime marine VHF radios.',
       },
       {
         title: '4. Universal Transverse Mercator (UTM)',
-        content: 'UTM projects the globe into 60 metric zones, measuring coordinates in Easting (X) and Northing (Y) meters from a central meridian. Example: $10\\text{S } 551121\\text{mE } 4180963\\text{mN}$. UTM eliminates angular trigonometry for land surveyors.',
+        content: 'UTM projects the globe into 60 metric zones, measuring coordinates in Easting (X) and Northing (Y) meters from a central meridian. Example: 10S 551121mE 4180963mN. UTM eliminates angular trigonometry for land surveyors.',
       },
       {
         title: '5. Decimal Precision Rules of Thumb',
@@ -170,7 +170,7 @@ export const GUIDES_REGISTRY: Record<string, GuideItem> = {
     sections: [
       {
         title: '1. The Purpose of UTM',
-        content: 'Geographic latitude and longitude are angular measurements (degrees), which makes computing distances and parcel surface areas mathematically complex. The Universal Transverse Mercator (UTM) system projects the curved Earth into flat 2D Cartesian metric grids where Euclidean geometry ($d = \\sqrt{\\Delta x^2 + \\Delta y^2}$) can be used directly.',
+        content: 'Geographic latitude and longitude are angular measurements (degrees), which makes computing distances and parcel surface areas mathematically complex. The Universal Transverse Mercator (UTM) system projects the curved Earth into flat 2D Cartesian metric grids where Euclidean geometry (d = √(Δx² + Δy²)) can be used directly.',
       },
       {
         title: '2. Zone Division and Central Meridians',
@@ -178,7 +178,7 @@ export const GUIDES_REGISTRY: Record<string, GuideItem> = {
       },
       {
         title: '3. Scale Factor and Distortion Limits',
-        content: 'To keep distortion below 1 part in 1,000 across the entire 6-degree strip, the scale factor at the central meridian is set to $k_0 = 0.9996$. Scale factor is 1.0000 along two secant lines approximately 180 km on either side of the central meridian.',
+        content: 'To keep distortion below 1 part in 1,000 across the entire 6-degree strip, the scale factor at the central meridian is set to k₀ = 0.9996. Scale factor is 1.0000 along two secant lines approximately 180 km on either side of the central meridian.',
       },
     ],
   },
@@ -194,15 +194,15 @@ export const GUIDES_REGISTRY: Record<string, GuideItem> = {
     sections: [
       {
         title: '1. The Reference Ellipsoid (h)',
-        content: 'Global Positioning System (GPS) satellites calculate position in 3D Cartesian coordinates $(X,Y,Z)$ and convert them into height above the WGS84 mathematical reference ellipsoid ($h$). Because the ellipsoid is a smooth geometric model that ignores Earth irregular gravity, ellipsoidal height can differ from sea level by up to 100 meters.',
+        content: 'Global Positioning System (GPS) satellites calculate position in 3D Cartesian coordinates $(X,Y,Z)$ and convert them into height above the WGS84 mathematical reference ellipsoid (h). Because the ellipsoid is a smooth geometric model that ignores Earth irregular gravity, ellipsoidal height can differ from sea level by up to 100 meters.',
       },
       {
         title: '2. The Gravitational Geoid (N)',
-        content: 'The Geoid is the equipotential gravitational surface of the Earth that coincides with global mean sea level if the oceans were at rest. The geoid undulation ($N$) represents the vertical distance between the geoid and the WGS84 ellipsoid (modeled by global grids like EGM96 and EGM2008).',
+        content: 'The Geoid is the equipotential gravitational surface of the Earth that coincides with global mean sea level if the oceans were at rest. The geoid undulation (N) represents the vertical distance between the geoid and the WGS84 ellipsoid (modeled by global grids like EGM96 and EGM2008).',
       },
       {
         title: '3. Orthometric Elevation Formula (H)',
-        content: 'True ground elevation above mean sea level is Orthometric Height ($H$), calculated by subtracting geoid undulation from ellipsoidal height: $H = h - N$. Digital Elevation Models (DEMs) sample orthometric height across high-resolution satellite radar grids.',
+        content: 'True ground elevation above mean sea level is Orthometric Height (H), calculated by subtracting geoid undulation from ellipsoidal height: H = h - N. Digital Elevation Models (DEMs) sample orthometric height across high-resolution satellite radar grids.',
       },
     ],
   },
@@ -218,11 +218,11 @@ export const GUIDES_REGISTRY: Record<string, GuideItem> = {
     sections: [
       {
         title: '1. The Failure of Planar Shoelace Formulas',
-        content: 'The standard Gauss shoelace formula ($A = \\frac{1}{2}\\sum (x_i y_{i+1} - x_{i+1} y_i)$) assumes a flat 2D plane. When applied to geographic coordinates (degrees), planar formulas produce errors exceeding 30% to 50% for state-sized or continental polygons because meridians converge toward the poles.',
+        content: 'The standard Gauss shoelace formula (A = ½Σ (xᵢ yᵢ₊₁ - xᵢ₊₁ yᵢ)) assumes a flat 2D plane. When applied to geographic coordinates (degrees), planar formulas produce errors exceeding 30% to 50% for state-sized or continental polygons because meridians converge toward the poles.',
       },
       {
         title: '2. Spherical Excess (Girard\'s Theorem)',
-        content: 'On a sphere of radius $R$, the interior angle sum of a polygon exceeds $(n-2)\\pi$ by an amount called the spherical excess ($E$). The enclosed surface area is directly proportional to spherical excess: $A = R^2 \\times E$.',
+        content: 'On a sphere of radius R, the interior angle sum of a polygon exceeds (n-2)π by an amount called the spherical excess (E). The enclosed surface area is directly proportional to spherical excess: A = R² × E.',
       },
       {
         title: '3. Karney Ellipsoidal Line Integrals',
@@ -314,7 +314,7 @@ export const GUIDES_REGISTRY: Record<string, GuideItem> = {
     sections: [
       {
         title: '1. The Haversine Formula (1805 / 1984)',
-        content: 'Haversine computes Great-Circle distance assuming Earth is a perfect sphere of radius $R = 6,371.0088\\text{ km}$. While fast, it ignores Earth 21.38 km polar flattening, introducing errors up to 0.5% (approx 28 km on antipodal routes).',
+        content: 'Haversine computes Great-Circle distance assuming Earth is a perfect sphere of radius R = 6,371.0088 km. While fast, it ignores Earth 21.38 km polar flattening, introducing errors up to 0.5% (approx 28 km on antipodal routes).',
       },
       {
         title: '2. Vincenty\'s Inverse Method (1975)',

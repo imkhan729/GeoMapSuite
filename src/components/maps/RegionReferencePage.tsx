@@ -68,23 +68,23 @@ export function RegionReferencePage({
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] text-[#8a8880]">
-        <Link href="/" className="transition-colors hover:text-[#1a1a18]">Home</Link>
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[13px] text-navy-500">
+        <Link href="/" className="transition-colors hover:text-navy-900">Home</Link>
         <span className="text-[#c5c2ba]">/</span>
-        <Link href="/maps/blank/" className="transition-colors hover:text-[#1a1a18]">Maps</Link>
+        <Link href="/maps/blank/" className="transition-colors hover:text-navy-900">Maps</Link>
         <span className="text-[#c5c2ba]">/</span>
-        <span className="font-medium text-[#1a1a18]">{region.name}</span>
+        <span className="font-medium text-navy-900">{region.name}</span>
       </nav>
 
       <header className="space-y-4">
-        <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-[#1a1a18] sm:text-4xl">
+        <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-navy-900 sm:text-4xl">
           {h1}
         </h1>
-        <div className="rounded-2xl border border-[#c7ded2] bg-[#f4f8f5] p-5">
-          <p className="text-sm leading-relaxed text-[#1a1a18] sm:text-base">{directAnswer}</p>
+        <div className="rounded-2xl border border-brand-200 bg-brand-50 p-5">
+          <p className="text-sm leading-relaxed text-navy-900 sm:text-base">{directAnswer}</p>
         </div>
         {intro.map((paragraph) => (
-          <p key={paragraph.slice(0, 32)} className="max-w-3xl text-sm leading-relaxed text-[#5c5a55] sm:text-base">
+          <p key={paragraph.slice(0, 32)} className="max-w-3xl text-sm leading-relaxed text-navy-600 sm:text-base">
             {paragraph}
           </p>
         ))}
@@ -99,13 +99,13 @@ export function RegionReferencePage({
 
       {groups.map((group) => (
         <section key={group.heading} className="space-y-3">
-          <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#1a1a18]">
+          <h2 className="font-serif text-2xl font-semibold tracking-tight text-navy-900">
             {group.heading} ({group.rows.length})
           </h2>
-          <div className="overflow-x-auto rounded-xl border border-[#e8e6e1]">
+          <div className="overflow-x-auto rounded-xl border border-navy-200">
             <table className="w-full text-left text-sm border-collapse">
               <thead>
-                <tr className="bg-[#fcfbf9] border-b border-[#e8e6e1] text-[#737067] font-semibold">
+                <tr className="bg-navy-50 border-b border-navy-200 text-navy-500 font-semibold">
                   <th className="py-3 px-4">#</th>
                   <th className="py-3 px-4">Country / territory</th>
                   <th className="py-3 px-4">Capital</th>
@@ -113,11 +113,11 @@ export function RegionReferencePage({
                   <th className="py-3 px-4">Notes</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#f0eee8] text-[#54524b]">
+              <tbody className="divide-y divide-[#f0eee8] text-navy-600">
                 {group.rows.map(({ index, place }) => (
                   <tr key={place.name}>
-                    <td className="py-2.5 px-4 font-mono font-semibold text-[#2a6e4e]">{index}</td>
-                    <td className="py-2.5 px-4 font-medium text-[#1a1a18]">{place.name}</td>
+                    <td className="py-2.5 px-4 font-mono font-semibold text-brand-500">{index}</td>
+                    <td className="py-2.5 px-4 font-medium text-navy-900">{place.name}</td>
                     <td className="py-2.5 px-4">{place.capital}</td>
                     <td className="py-2.5 px-4">
                       {Math.abs(place.lat).toFixed(2)}° {place.lat >= 0 ? 'N' : 'S'},{' '}
@@ -134,9 +134,9 @@ export function RegionReferencePage({
 
       {sections.map((section) => (
         <section key={section.heading} className="space-y-3">
-          <h2 className="font-serif text-2xl font-semibold tracking-tight text-[#1a1a18]">{section.heading}</h2>
+          <h2 className="font-serif text-2xl font-semibold tracking-tight text-navy-900">{section.heading}</h2>
           {section.paragraphs.map((paragraph) => (
-            <p key={paragraph.slice(0, 32)} className="max-w-3xl text-sm leading-relaxed text-[#5c5a55] sm:text-base">
+            <p key={paragraph.slice(0, 32)} className="max-w-3xl text-sm leading-relaxed text-navy-600 sm:text-base">
               {paragraph}
             </p>
           ))}
@@ -147,22 +147,22 @@ export function RegionReferencePage({
 
       <FaqSection faqs={faqs} />
 
-      <section className="print-hidden space-y-3 border-t border-[#e0ddd6] pt-6">
-        <h2 className="font-serif text-xl font-semibold text-[#1a1a18]">Related maps and tools</h2>
+      <section className="print-hidden space-y-3 border-t border-navy-300 pt-6">
+        <h2 className="font-serif text-xl font-semibold text-navy-900">Related maps and tools</h2>
         <div className="flex flex-wrap gap-2">
           {relatedLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
-              className="rounded-full border border-[#e0ddd6] bg-white px-4 py-2 text-sm font-semibold text-[#1a1a18] hover:border-[#2a6e4e] hover:text-[#2a6e4e]"
+              className="rounded-full border border-navy-300 bg-white px-4 py-2 text-sm font-semibold text-navy-900 hover:border-brand-500 hover:text-brand-500"
             >
               {link.label}
             </Link>
           ))}
         </div>
-        <p className="text-xs text-[#737067]">
+        <p className="text-xs text-navy-500">
           Prepared by the{' '}
-          <Link href="/methodology/" className="font-semibold text-[#2a6e4e] hover:underline">GeoMap Suite Team</Link>.
+          <Link href="/methodology/" className="font-semibold text-brand-500 hover:underline">GeoMap Suite Team</Link>.
           Capital coordinates are rounded approximations for location reference, not survey data.
         </p>
       </section>

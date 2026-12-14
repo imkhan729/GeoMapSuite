@@ -210,9 +210,9 @@ export function PopulationWithinRadiusView() {
               <Users className="w-3.5 h-3.5" />
               US Census Demographic Radius Estimator
             </div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
+            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">
               Population Within Radius
-            </h1>
+            </h2>
             <p className="text-slate-600 text-sm mt-1">
               Estimate the total resident population, demographic density, and constituent municipal breakdown living inside any distance radius in the United States.
             </p>
@@ -292,7 +292,7 @@ export function PopulationWithinRadiusView() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search city or state (e.g. New York, Dallas, Seattle)..."
+                placeholder="Search city or state (e.g. New York, Dallas, Seattle)..." aria-label="Search city or state"
                 className="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
               />
             </div>
@@ -370,7 +370,7 @@ export function PopulationWithinRadiusView() {
             </div>
 
             <div className="flex items-center gap-3">
-              <input
+              <input aria-label="Radius in miles slider"
                 type="range"
                 min="1"
                 max="100"
@@ -380,7 +380,7 @@ export function PopulationWithinRadiusView() {
                 className="w-full accent-purple-600 cursor-pointer"
               />
               <div className="w-24">
-                <input
+                <input aria-label="Radius in miles"
                   type="number"
                   min="1"
                   max="150"

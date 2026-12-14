@@ -126,8 +126,8 @@ export function RadiusPresetView({ initialRadius, unit, unitLabel }: RadiusPrese
     <div className="space-y-5">
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-4">
-          <form onSubmit={handleSearch} className="rounded-2xl border border-[#e0ddd6] bg-white p-5 shadow-xs">
-            <label htmlFor="radius-preset-search" className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#6b6860]">
+          <form onSubmit={handleSearch} className="rounded-2xl border border-navy-300 bg-white p-5 shadow-xs">
+            <label htmlFor="radius-preset-search" className="mb-2 block text-xs font-bold uppercase tracking-wider text-navy-500">
               Center location
             </label>
             <div className="flex gap-2">
@@ -137,12 +137,12 @@ export function RadiusPresetView({ initialRadius, unit, unitLabel }: RadiusPrese
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="City, address, or postcode"
-                className="w-full rounded-xl border border-[#d8d5cc] px-3.5 py-2 text-sm text-[#1a1a18] focus:border-[#2a6e4e] focus:outline-none"
+                className="w-full rounded-xl border border-navy-300 px-3.5 py-2 text-sm text-navy-900 focus:border-brand-500 focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={isSearching}
-                className="flex items-center gap-1.5 rounded-xl bg-[#2a6e4e] px-3.5 py-2 text-sm font-semibold text-white hover:bg-[#235c41] disabled:opacity-60"
+                className="flex items-center gap-1.5 rounded-xl bg-brand-500 px-3.5 py-2 text-sm font-semibold text-white hover:bg-brand-600 disabled:opacity-60"
               >
                 <Search className="h-4 w-4" />
                 {isSearching ? 'Searching…' : 'Search'}
@@ -151,17 +151,17 @@ export function RadiusPresetView({ initialRadius, unit, unitLabel }: RadiusPrese
             <button
               type="button"
               onClick={handleUseLocation}
-              className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-[#2a6e4e] hover:underline"
+              className="mt-3 flex items-center gap-1.5 text-sm font-semibold text-brand-500 hover:underline"
             >
               <MapPin className="h-4 w-4" />
               Use my current location
             </button>
-            <p className="mt-2 text-xs text-[#6b6860]">{centerLabel}</p>
+            <p className="mt-2 text-xs text-navy-500">{centerLabel}</p>
             {searchError && <p className="mt-2 text-xs font-medium text-red-700">{searchError}</p>}
           </form>
 
-          <div className="rounded-2xl border border-[#e0ddd6] bg-white p-5 shadow-xs">
-            <label htmlFor="radius-preset-value" className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#6b6860]">
+          <div className="rounded-2xl border border-navy-300 bg-white p-5 shadow-xs">
+            <label htmlFor="radius-preset-value" className="mb-2 block text-xs font-bold uppercase tracking-wider text-navy-500">
               Radius ({unitLabel})
             </label>
             <div className="flex items-center gap-3">
@@ -172,17 +172,17 @@ export function RadiusPresetView({ initialRadius, unit, unitLabel }: RadiusPrese
                 step="0.5"
                 value={radiusValue}
                 onChange={(e) => setRadiusValue(Math.max(0.1, parseFloat(e.target.value) || initialRadius))}
-                className="w-28 rounded-xl border border-[#d8d5cc] px-3.5 py-2 text-sm font-semibold text-[#1a1a18] focus:border-[#2a6e4e] focus:outline-none"
+                className="w-28 rounded-xl border border-navy-300 px-3.5 py-2 text-sm font-semibold text-navy-900 focus:border-brand-500 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setRadiusValue(initialRadius)}
-                className="text-sm font-semibold text-[#2a6e4e] hover:underline"
+                className="text-sm font-semibold text-brand-500 hover:underline"
               >
                 Reset to {initialRadius} {unitLabel}
               </button>
             </div>
-            <p className="mt-2 text-xs text-[#6b6860]">
+            <p className="mt-2 text-xs text-navy-500">
               Center: {center.lat.toFixed(5)}, {center.lng.toFixed(5)}. Click the map or drag the marker to move it.
             </p>
           </div>
@@ -190,8 +190,8 @@ export function RadiusPresetView({ initialRadius, unit, unitLabel }: RadiusPrese
           <dl className="grid grid-cols-2 gap-3">
             {stats.map((stat) => (
               <div key={stat.label} className="rounded-xl border border-[#cfe3d8] bg-[#f5f8f6] p-3.5">
-                <dt className="text-[11px] font-semibold uppercase tracking-wider text-[#6b6860]">{stat.label}</dt>
-                <dd className="mt-0.5 font-mono text-sm font-bold text-[#1a1a18]">{stat.value}</dd>
+                <dt className="text-[11px] font-semibold uppercase tracking-wider text-navy-500">{stat.label}</dt>
+                <dd className="mt-0.5 font-mono text-sm font-bold text-navy-900">{stat.value}</dd>
               </div>
             ))}
           </dl>
@@ -222,7 +222,7 @@ export function RadiusPresetView({ initialRadius, unit, unitLabel }: RadiusPrese
               setCenterLabel('Point selected on the map');
             }}
             height="520px"
-            className="overflow-hidden rounded-2xl border border-[#e0ddd6]"
+            className="overflow-hidden rounded-2xl border border-navy-300"
           />
         </div>
       </div>

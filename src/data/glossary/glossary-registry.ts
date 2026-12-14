@@ -30,8 +30,8 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     term: 'Geodesic Distance',
     category: 'Geodesy & Datums',
     directAnswer: 'Geodesic distance is the shortest physical path between two points along the curved surface of an oblate ellipsoid (such as Earth). On Earth modeled by the WGS84 ellipsoid, geodesics account for polar flattening and the geodesic math itself has very small numerical error, which matters for aviation, satellite navigation, and surveying when input coordinates are exact.',
-    technicalDetails: 'Unlike Euclidean planar distance ($d = \\sqrt{\\Delta x^2 + \\Delta y^2}$) or spherical Great-Circle distance ($d = R \\cdot \\Delta \\sigma$), geodesic curves require integrating differential equations along an oblate spheroid. Charles Karney algorithm (2013) solves the inverse geodesic problem using 6th-order series expansions accurate to 15 nanometers globally.',
-    formula: 's_{12} = b \\int_{\\sigma_1}^{\\sigma_2} \\sqrt{1 + k^2 \\sin^2 \\sigma}\\, d\\sigma',
+    technicalDetails: 'Unlike Euclidean planar distance (d = √(Δx² + Δy²)) or spherical Great-Circle distance (d = R · Δσ), geodesic curves require integrating differential equations along an oblate spheroid. Charles Karney algorithm (2013) solves the inverse geodesic problem using 6th-order series expansions accurate to 15 nanometers globally.',
+    formula: 's₁₂ = b ∫[σ₁ → σ₂] √(1 + k² sin² σ) dσ',
     relatedToolSlug: 'coordinate-distance-calculator',
     relatedToolName: 'Coordinate Distance Calculator',
     relatedTerms: [
@@ -47,7 +47,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Geodesy & Datums',
     directAnswer: 'Great-circle distance is the shortest path between two points on the surface of a perfect sphere, formed by the intersection of the spherical surface with a plane passing through the center of the sphere.',
     technicalDetails: 'Calculated using the Haversine formula or the spherical law of cosines. While computationally simpler than ellipsoidal geodesics, assuming a spherical Earth induces errors of up to 0.5% (up to 20 kilometers on intercontinental arcs) because the Earth is flattened at the poles by 21.385 km.',
-    formula: 'd = 2 R \\arcsin \\left( \\sqrt{ \\sin^2(\\Delta\\phi/2) + \\cos \\phi_1 \\cos \\phi_2 \\sin^2(\\Delta\\lambda/2) } \\right)',
+    formula: 'd = 2 R arcsin (√(sin²(Δφ/2) + cos φ₁ cos φ₂ sin²(Δλ/2)))',
     relatedToolSlug: 'distance-between-places',
     relatedToolName: 'Distance Between Places Tool',
     relatedTerms: [
@@ -62,7 +62,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Geodesy & Datums',
     directAnswer: 'A rhumb line (or loxodrome) is a line on Earth surface that crosses all meridians of longitude at the same constant angle or compass bearing.',
     technicalDetails: 'On a Mercator projection map, a rhumb line plots as a straight line, making it historically essential for maritime navigation since a ship could steer a constant compass heading. However, rhumb lines are longer than geodesic paths; on transoceanic voyages, steering a rhumb line rather than a great circle adds hundreds of nautical miles.',
-    formula: '\\Delta \\psi = \\ln \\left( \\tan\\left(\\frac{\\pi}{4} + \\frac{\\phi_2}{2}\\right) / \\tan\\left(\\frac{\\pi}{4} + \\frac{\\phi_1}{2}\\right) \\right)',
+    formula: 'Δψ = ln (tan(π/4 + φ₂/2) / tan(π/4 + φ₁/2))',
     relatedToolSlug: 'bearing-calculator',
     relatedToolName: 'Bearing & Azimuth Calculator',
     relatedTerms: [
@@ -76,8 +76,8 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     term: 'World Geodetic System 1984 (WGS84)',
     category: 'Geodesy & Datums',
     directAnswer: 'WGS84 (EPSG:4326) is the international geodetic reference system and datum maintained by the US National Geospatial-Intelligence Agency (NGA) and used globally by GPS satellites, smartphones, and web GIS.',
-    technicalDetails: 'Defined with its origin at the Earth center of mass, semi-major axis $a = 6,378,137.0\\text{ m}$, inverse flattening $1/f = 298.257223563$, and geocentric gravitational constant $GM = 3.986004418 \\times 10^{14}\\text{ m}^3/\\text{s}^2$.',
-    formula: 'b = a(1 - f) = 6356752.314245\\text{ m}',
+    technicalDetails: 'Defined with its origin at the Earth center of mass, semi-major axis a = 6,378,137.0 m, inverse flattening 1/f = 298.257223563, and geocentric gravitational constant GM = 3.986004418 × 10¹⁴ m³/s².',
+    formula: 'b = a(1 - f) = 6356752.314245 m',
     relatedToolSlug: 'latitude-longitude-finder',
     relatedToolName: 'Latitude Longitude Finder',
     relatedTerms: [
@@ -92,7 +92,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Geodesy & Datums',
     directAnswer: 'NAD83 (EPSG:4269) is the horizontal control datum for the United States, Canada, Mexico, and Central America, based on the GRS80 reference ellipsoid.',
     technicalDetails: 'While WGS84 and NAD83 were nearly identical when created in the 1980s, tectonic plate motion has caused the North American plate to drift, resulting in a 1 to 2-meter physical offset between NAD83 and WGS84 coordinates across the continental US.',
-    formula: '\\Delta x, \\Delta y, \\Delta z\\text{ Helmert 7-parameter coordinate transformation}',
+    formula: 'Δx, Δy, Δz Helmert 7-parameter coordinate transformation',
     relatedToolSlug: 'gps-coordinate-converter',
     relatedToolName: 'Coordinate Converter',
     relatedTerms: [
@@ -121,7 +121,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Projections & Grids',
     directAnswer: 'Web Mercator (EPSG:3857, formerly EPSG:900913) is the projected coordinate system used by virtually all commercial interactive web map tile providers (Google Maps, OpenStreetMap, MapLibre, Apple Maps).',
     technicalDetails: 'It projects spherical WGS84 coordinates into a square 2D planar surface where north is always up and local angles are preserved (conformal). However, it exhibits extreme area distortion at high latitudes: Greenland appears as large as Africa, even though Africa is actually 14 times larger in land area.',
-    formula: 'x = a \\cdot \\lambda,\\quad y = a \\cdot \\ln\\left(\\tan\\left(\\frac{\\pi}{4} + \\frac{\\phi}{2}\\right)\\right)',
+    formula: 'x = a · λ, y = a · ln(tan(π/4 + φ/2))',
     relatedToolSlug: 'map-radius',
     relatedToolName: 'Map Radius Tool',
     relatedTerms: [
@@ -135,8 +135,8 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     term: 'Universal Transverse Mercator (UTM)',
     category: 'Projections & Grids',
     directAnswer: 'UTM is a global projected grid coordinate system that divides the world into 60 six-degree longitudinal zones, measuring positions in metric Cartesian units (Easting and Northing).',
-    technicalDetails: 'Zones are numbered 1 to 60 from 180W eastward. Each zone employs a Transverse Mercator secant cylinder projection with a central scale factor of $k_0 = 0.9996$ and a False Easting of 500,000 meters to avoid negative values.',
-    formula: 'x = 500,000 + x\',\\quad y = y\' \\text{ (North) or } 10,000,000 + y\' \\text{ (South)}',
+    technicalDetails: 'Zones are numbered 1 to 60 from 180W eastward. Each zone employs a Transverse Mercator secant cylinder projection with a central scale factor of k₀ = 0.9996 and a False Easting of 500,000 meters to avoid negative values.',
+    formula: 'x = 500,000 + x\', y = y\' (North) or 10,000,000 + y\' (South)',
     relatedToolSlug: 'utm-converter',
     relatedToolName: 'UTM Coordinate Converter',
     relatedTerms: [
@@ -152,7 +152,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Projections & Grids',
     directAnswer: 'MGRS is the standard geographic coordinate format used by NATO militaries, search and rescue teams, and tactical disaster response agencies for unambiguous ground location reporting.',
     technicalDetails: 'An MGRS string combines the UTM/UPS Grid Zone Designator (e.g. 18T), a 100,000-meter square identification (e.g. WL), and an even number of Easting/Northing digits representing resolution from 10 kilometers (2 digits) down to 1 meter (10 digits).',
-    formula: '\\text{Example: } 18\\text{TWL}8721345678 \\implies 1\\text{m precision}',
+    formula: 'Example: 18TWL8721345678 ⇒ 1m precision',
     relatedToolSlug: 'mgrs-converter',
     relatedToolName: 'MGRS Coordinate Converter',
     relatedTerms: [
@@ -167,7 +167,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Projections & Grids',
     directAnswer: 'Geohash is a public domain hierarchical spatial data structure that encodes a 2D latitude/longitude bounding box into a short string of letters and numbers using Base32.',
     technicalDetails: 'Created by Gustavo Niemeyer in 2008. The algorithm alternates interleaving binary bits of latitude and longitude, subdividing the globe recursively. A key feature is prefix locality: points sharing a common Geohash prefix lie within the same rectangular spatial cell.',
-    formula: '\\text{Length 5 } (\\approx 4.9\\text{km} \\times 4.9\\text{km}),\\quad \\text{Length 7 } (\\approx 150\\text{m} \\times 150\\text{m})',
+    formula: 'Length 5 (≈ 4.9km × 4.9km), Length 7 (≈ 150m × 150m)',
     relatedToolSlug: 'geohash-converter',
     relatedToolName: 'Geohash Converter',
     relatedTerms: [
@@ -180,8 +180,8 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     term: 'Plus Code (Open Location Code)',
     category: 'Projections & Grids',
     directAnswer: 'A Plus Code (Open Location Code / OLC) is an open-source, alphanumeric street address substitute developed by Google to give any spot on Earth a reliable postal code, especially in unaddressed rural or developing areas.',
-    technicalDetails: 'Codes are derived from latitude and longitude using a Base20 character set (23456789CFGHJMPQRVWX) that intentionally excludes vowels to prevent accidental spelling of words. An 8-character code covers an area of $\\approx 275\\text{ m} \\times 275\\text{ m}$; a 10-character code reaches $14\\text{ m} \\times 14\\text{ m}$.',
-    formula: '\\text{Example: } 87G8Q222+X8 \\implies 14\\text{m precision at NYC Central Park}',
+    technicalDetails: 'Codes are derived from latitude and longitude using a Base20 character set (23456789CFGHJMPQRVWX) that intentionally excludes vowels to prevent accidental spelling of words. An 8-character code covers an area of ≈ 275 m × 275 m; a 10-character code reaches 14 m × 14 m.',
+    formula: 'Example: 87G8Q222+X8 ⇒ 14m precision at NYC Central Park',
     relatedToolSlug: 'plus-code-converter',
     relatedToolName: 'Plus Code Converter',
     relatedTerms: [
@@ -224,7 +224,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Astronomy & Solar',
     directAnswer: 'The subsolar point is the exact geographic coordinate on Earth surface where the Sun is directly overhead at the zenith (90 altitude angle) at any given moment.',
     technicalDetails: 'The latitude of the subsolar point equals the Sun declination (oscillating between +23.44 at the June solstice and -23.44 at the December solstice). The longitude is determined by the Greenwich Hour Angle derived from Universal Coordinated Time (UTC).',
-    formula: '\\phi_{\\odot} = \\delta_{\\odot},\\quad \\lambda_{\\odot} = -15^\\circ \\times (\\text{UTC Hour} + \\text{Min}/60 - 12) - \\frac{\\text{EqT}}{4}',
+    formula: 'φ_☉ = δ_☉, λ_☉ = -15° × (UTC Hour + Min/60 - 12) - EqT/4',
     relatedToolSlug: 'sun-position-calculator',
     relatedToolName: 'Sun Position Calculator',
     relatedTerms: [
@@ -239,7 +239,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Astronomy & Solar',
     directAnswer: 'The solar terminator is the moving boundary line on Earth that separates the daylight hemisphere from the dark nighttime hemisphere.',
     technicalDetails: 'Geometrically, the terminator is a great circle centered exactly 90 degrees away from the subsolar point. Because of atmospheric refraction and the physical angular diameter of the Sun, the illuminated portion of Earth is slightly greater than 50% (approx. 50.4%).',
-    formula: '\\cos(\\Delta\\sigma) = \\sin\\phi_1\\sin\\phi_2 + \\cos\\phi_1\\cos\\phi_2\\cos(\\Delta\\lambda) = 0',
+    formula: 'cos(Δσ) = sinφ₁sinφ₂ + cosφ₁cosφ₂cos(Δλ) = 0',
     relatedToolSlug: 'day-night-map',
     relatedToolName: 'Day/Night Terminator Map',
     relatedTerms: [
@@ -254,7 +254,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Astronomy & Solar',
     directAnswer: 'The solar zenith angle is the angular distance between the Sun center and the local celestial zenith (directly overhead). It is the complement of solar elevation (90 - elevation).',
     technicalDetails: 'At solar noon with the sun directly overhead, the zenith angle is 0. At sunrise and sunset, the true geometric solar zenith angle is 90 (or 90.833 accounting for atmospheric refraction and solar disc semi-diameter).',
-    formula: '\\cos \\theta_z = \\sin \\phi \\sin \\delta + \\cos \\phi \\cos \\delta \\cos h',
+    formula: 'cos θ_z = sin φ sin δ + cos φ cos δ cos h',
     relatedToolSlug: 'sun-position-calculator',
     relatedToolName: 'Sun Position Calculator',
     relatedTerms: [
@@ -269,7 +269,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Astronomy & Solar',
     directAnswer: 'The solar azimuth angle is the compass direction from which sunlight comes, measured in degrees clockwise from true geographic North (0 = North, 90 = East, 180 = South, 270 = West).',
     technicalDetails: 'In solar energy engineering, azimuth is critical for optimizing photovoltaic panel tilt and azimuth orientation to maximize daily and seasonal kilowatt-hour yield.',
-    formula: '\\cos \\gamma_s = \\frac{\\sin \\delta \\cos \\phi - \\cos \\delta \\sin \\phi \\cos h}{\\sin \\theta_z}',
+    formula: 'cos γ_s = (sin δ cos φ - cos δ sin φ cos h) / (sin θ_z)',
     relatedToolSlug: 'sun-position-calculator',
     relatedToolName: 'Sun Position Calculator',
     relatedTerms: [
@@ -284,7 +284,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Spatial Analysis',
     directAnswer: 'An antipode is the geographic location on Earth surface diametrically opposite to a given position. A straight line connecting two antipodal points passes directly through the Earth center of mass.',
     technicalDetails: 'To calculate an antipode: invert the latitude sign and offset the longitude by 180 degrees. Because oceans cover 71% of Earth, only about 4% of terrestrial land has an antipode that is also on land.',
-    formula: '\\phi_{\\text{anti}} = -\\phi,\\quad \\lambda_{\\text{anti}} = (\\lambda + 180^\\circ) \\pmod{360^\\circ} - 180^\\circ',
+    formula: 'φ_anti = -φ, λ_anti = (λ + 180°) mod 360° - 180°',
     relatedToolSlug: 'antipode-finder',
     relatedToolName: 'Antipode Finder',
     relatedTerms: [
@@ -299,7 +299,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Geodesy & Datums',
     directAnswer: 'The geoid is the equipotential surface of the Earth gravity field that best fits global mean sea level, serving as the fundamental reference surface for physical elevations.',
     technicalDetails: 'Because mass (mountains, ocean trenches, dense mantle rocks) is unevenly distributed within Earth, the geoid contains irregular undulations. The separation between the geoid and the mathematical WGS84 reference ellipsoid is called the geoid undulation (N), ranging from -107 meters in the Indian Ocean to +85 meters in New Guinea.',
-    formula: 'h = H + N \\quad (\\text{Ellipsoidal Height } h = \\text{Orthometric Height } H + \\text{Geoid Height } N)',
+    formula: 'h = H + N (Ellipsoidal Height h = Orthometric Height H + Geoid Height N)',
     relatedToolSlug: 'elevation-finder',
     relatedToolName: 'Elevation Finder',
     relatedTerms: [
@@ -328,8 +328,8 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     term: 'Reference Ellipsoid (Oblate Spheroid)',
     category: 'Geodesy & Datums',
     directAnswer: 'A reference ellipsoid is a mathematically defined oblate surface formed by rotating an ellipse around its minor (polar) axis, approximating the geometric shape of the Earth.',
-    technicalDetails: 'The Earth polar radius ($b \\approx 6356.75\\text{ km}$) is 21.38 km shorter than its equatorial radius ($a \\approx 6378.14\\text{ km}$) due to centrifugal forces generated by Earth daily rotation.',
-    formula: 'f = \\frac{a - b}{a},\\quad e^2 = \\frac{a^2 - b^2}{a^2} = 2f - f^2',
+    technicalDetails: 'The Earth polar radius (b ≈ 6356.75 km) is 21.38 km shorter than its equatorial radius (a ≈ 6378.14 km) due to centrifugal forces generated by Earth daily rotation.',
+    formula: 'f = (a - b) / a, e² = (a² - b²) / a² = 2f - f²',
     relatedToolSlug: 'coordinate-distance-calculator',
     relatedToolName: 'Coordinate Distance Calculator',
     relatedTerms: [
@@ -344,7 +344,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Projections & Grids',
     directAnswer: 'False Easting and False Northing are arbitrary linear values added to planar coordinates in map projections to ensure all (x, y) coordinate values remain positive across the entire mapped territory.',
     technicalDetails: 'In UTM, the central meridian is assigned a False Easting of 500,000 meters. In the Southern Hemisphere, the equator is assigned a False Northing of 10,000,000 meters.',
-    formula: 'X_{\\text{projected}} = X_{\\text{origin}} + \\text{False Easting}',
+    formula: 'X_projected = X_origin + False Easting',
     relatedToolSlug: 'utm-converter',
     relatedToolName: 'UTM Coordinate Converter',
     relatedTerms: [
@@ -359,7 +359,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Projections & Grids',
     directAnswer: 'The central meridian is the line of longitude chosen as the geometric center and axis of symmetry for a projected coordinate system zone.',
     technicalDetails: 'In transverse Mercator projections, distortion is lowest along and adjacent to the central meridian. As distance from the central meridian increases east or west, scale distortion increases proportionally with the secant of the distance.',
-    formula: '\\text{UTM Central Meridian} = (\\text{Zone} \\times 6) - 183^\\circ',
+    formula: 'UTM Central Meridian = (Zone × 6) - 183°',
     relatedToolSlug: 'utm-converter',
     relatedToolName: 'UTM Coordinate Converter',
     relatedTerms: [
@@ -374,7 +374,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Projections & Grids',
     directAnswer: 'Tissot Indicatrix is a mathematical diagram developed by Nicolas Auguste Tissot (1859) that overlays infinitesimal circles on a globe to visually quantify angular, linear, and areal distortion across map projections.',
     technicalDetails: 'When projected onto a 2D map, the original circles deform into ellipses. Conformal projections keep the indicatrix circular but change its area; equal-area projections distort the circle into an elongated ellipse with constant surface area.',
-    formula: 'a \\cdot b = \\text{Area Scale Factor},\\quad a/b = \\text{Maximum Angular Distortion}',
+    formula: 'a · b = Area Scale Factor, a/b = Maximum Angular Distortion',
     relatedToolSlug: 'map-radius',
     relatedToolName: 'Map Radius Tool',
     relatedTerms: [
@@ -403,7 +403,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'GIS & Formats',
     directAnswer: 'GeoJSON is an open standard geospatial data format based on JSON, standardized under IETF RFC 7946, designed for encoding simple geographic features and their non-spatial attributes.',
     technicalDetails: 'RFC 7946 strictly requires coordinate positions to be formatted in order [longitude, latitude, elevation] referenced to WGS84 (EPSG:4326), with polygon outer rings following a counter-clockwise winding order and interior holes following clockwise.',
-    formula: '{\\text{"type": "Feature", "geometry": { "type": "Point", "coordinates": [-122.4194, 37.7749] }}}',
+    formula: '{"type": "Feature", "geometry": {"type": "Point", "coordinates": [-122.4194, 37.7749]}}',
     searchIntent: 'what is GeoJSON, GeoJSON format, GeoJSON coordinates, GeoJSON vs KML',
     commonUses: ['Interactive web maps and JavaScript mapping libraries', 'APIs and lightweight geospatial data exchange', 'Storing feature properties beside geometry'],
     example: 'A Point uses [longitude, latitude] coordinates, such as [-73.9857, 40.7484].',
@@ -518,7 +518,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Spatial Analysis',
     directAnswer: 'The centroid is the arithmetic mean position of all points in a geometric shape or set of geographic coordinates.',
     technicalDetails: 'For points distributed across the curved surface of the Earth, a naive average of latitude and longitude is mathematically incorrect. The true 3D spherical centroid requires converting coordinates to 3D Cartesian vectors (x, y, z), computing their vector average, and projecting the result back onto the ellipsoidal surface.',
-    formula: 'x = \\frac{1}{n}\\sum \\cos\\phi_i\\cos\\lambda_i,\\quad y = \\frac{1}{n}\\sum \\cos\\phi_i\\sin\\lambda_i,\\quad z = \\frac{1}{n}\\sum \\sin\\phi_i',
+    formula: 'x = 1/n Σ cosφᵢcosλᵢ, y = 1/n Σ cosφᵢsinλᵢ, z = 1/n Σ sinφᵢ',
     relatedToolSlug: 'geographic-center-finder',
     relatedToolName: 'Geographic Center Finder',
     relatedTerms: [
@@ -533,7 +533,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Geodesy & Datums',
     directAnswer: 'Azimuth is the horizontal angular direction of a line from a reference meridian, measured clockwise from true North from 000 to 360 degrees.',
     technicalDetails: 'On an ellipsoid, the initial forward azimuth (heading at departure) generally does not equal the reverse back azimuth minus 180 degrees because meridians converge toward the poles along geodesic arcs.',
-    formula: '\\tan \\alpha_1 = \\frac{\\cos \\phi_2 \\sin \\Delta\\lambda}{\\cos \\phi_1 \\sin \\phi_2 - \\sin \\phi_1 \\cos \\phi_2 \\cos \\Delta\\lambda}',
+    formula: 'tan α₁ = (cos φ₂ sin Δλ) / (cos φ₁ sin φ₂ - sin φ₁ cos φ₂ cos Δλ)',
     relatedToolSlug: 'bearing-calculator',
     relatedToolName: 'Bearing Calculator',
     relatedTerms: [
@@ -548,7 +548,7 @@ export const GLOSSARY_REGISTRY: Record<string, GlossaryItem> = {
     category: 'Geodesy & Datums',
     directAnswer: 'Magnetic declination is the angle between magnetic North (the direction the north end of a compass needle points) and true geographic North.',
     technicalDetails: 'Magnetic declination varies continuously by geographic location and drifts over time as Earth molten iron core dynamic magnetic field fluctuates. The World Magnetic Model (WMM) is updated every 5 years by NOAA and the British Geological Survey.',
-    formula: '\\text{True Bearing} = \\text{Magnetic Bearing} + \\text{Declination}',
+    formula: 'True Bearing = Magnetic Bearing + Declination',
     relatedToolSlug: 'bearing-calculator',
     relatedToolName: 'Bearing Calculator',
     relatedTerms: [

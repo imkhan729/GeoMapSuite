@@ -41,7 +41,7 @@ export const findCitiesInRadiusContent: ToolContent = {
       steps: [
         'Establish origin centroid at official Dallas City Hall coordinates: 32.7767° N, 96.7970° W.',
         'Compute WGS84 ellipsoidal geodesic distances to all North Texas incorporated municipal centers.',
-        'Filter candidate cities where geodesic distance $s_{12} \\le 50\\text{ miles}$ and population $\\ge 50,000$.',
+        'Filter candidate cities where geodesic distance s₁₂ ≤ 50 miles and population ≥ 50,000.',
         'Sort matching municipalities by ascending proximity (Irving at 9.1 mi, Garland at 12.8 mi, Plano at 17.6 mi, Fort Worth at 31.0 mi, Denton at 36.3 mi).',
       ],
       output: [
@@ -80,8 +80,8 @@ export const findCitiesInRadiusContent: ToolContent = {
   methodology: {
     formulaTitle: 'WGS84 Ellipsoidal Geodesics & Spatial Proximity Indexing',
     formulaDescription:
-      'Distances between the center origin coordinates and candidate city centroids are computed along the WGS84 reference ellipsoid (semi-major axis $a = 6,378,137\\text{ m}$, flattening $f = 1/298.257223563$) using Charles Karney’s exact geodesic algorithms. Azimuth bearings are calculated as initial forward geodesics.',
-    mathFormula: 's_{12} = a \\int_{\\sigma_1}^{\\sigma_2} \\sqrt{1 - k^2 \\sin^2 \\sigma} \\, d\\sigma \\quad \\text{where } s_{12} \\le R_{\\text{radius}}',
+      'Distances between the center origin coordinates and candidate city centroids are computed along the WGS84 reference ellipsoid (semi-major axis a = 6,378,137 m, flattening f = 1/298.257223563) using Charles Karney’s exact geodesic algorithms. Azimuth bearings are calculated as initial forward geodesics.',
+    mathFormula: 's₁₂ = a ∫[σ₁ → σ₂] √(1 - k² sin² σ) dσ where s₁₂ ≤ R_radius',
     datum: 'WGS84 (EPSG:4326), built-in city catalog representative points',
     precision: 'Straight-line distance to a city representative point; large cities can extend well beyond that point, so edge cases near the radius need a map check',
     limitations: [

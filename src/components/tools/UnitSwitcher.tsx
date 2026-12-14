@@ -15,15 +15,17 @@ export function UnitSwitcher<T extends DistanceUnit | AreaUnit>({
   label = 'Unit',
 }: UnitSwitcherProps<T>) {
   return (
-    <div className="flex flex-col gap-1">
-      {label && <label className="text-xs font-semibold text-navy-700">{label}</label>}
-      <div className="inline-flex rounded-xl border border-navy-200 bg-navy-50/70 p-1">
+    <div className="flex min-w-0 flex-col gap-1">
+      {label && <span className="text-xs font-semibold text-navy-700">{label}</span>}
+      <div role="group" aria-label={label || 'Unit'} className="inline-flex max-w-full flex-wrap gap-0.5 rounded-xl border border-navy-200 bg-navy-50/70 p-1">
         {options.map((opt) => {
           const isSelected = opt === value;
           return (
             <button
               key={opt}
               type="button"
+              aria-pressed={isSelected}
+              title={getUnitLabel(opt)}
               onClick={() => onChange(opt)}
               className={`rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all ${
                 isSelected

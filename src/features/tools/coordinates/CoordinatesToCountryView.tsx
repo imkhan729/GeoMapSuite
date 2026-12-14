@@ -243,7 +243,7 @@ export function CoordinatesToCountryView() {
                   type="text"
                   value={unifiedInput}
                   onChange={(e) => setUnifiedInput(e.target.value)}
-                  placeholder="e.g. 51.5074, -0.1278 or 35° 41' 22&quot; N, 139° 41' 30&quot; E"
+                  placeholder="e.g. 51.5074, -0.1278 or 35° 41' 22&quot; N, 139° 41' 30&quot; E" aria-label="e.g. 51.5074, -0.1278 or 35° 41' 22&quot; N, 139° 41' 30&quot; E"
                   className="w-full pl-10 pr-4 py-2.5 bg-[#f8f7f4] border border-[#e8e6e1] rounded-xl text-sm text-[#1a1a18] placeholder-[#a09e97] focus:outline-none focus:ring-2 focus:ring-[#2a6e4e]/20 focus:border-[#2a6e4e]"
                 />
               </div>
@@ -280,7 +280,7 @@ export function CoordinatesToCountryView() {
                   step="any"
                   value={latInput}
                   onChange={(e) => setLatInput(e.target.value)}
-                  placeholder="e.g. 48.8566"
+                  placeholder="e.g. 48.8566" aria-label="e.g. 48.8566"
                   className="w-full px-3.5 py-2.5 bg-[#f8f7f4] border border-[#e8e6e1] rounded-xl text-sm text-[#1a1a18] focus:outline-none focus:ring-2 focus:ring-[#2a6e4e]/20 focus:border-[#2a6e4e]"
                 />
               </div>
@@ -291,7 +291,7 @@ export function CoordinatesToCountryView() {
                   step="any"
                   value={lngInput}
                   onChange={(e) => setLngInput(e.target.value)}
-                  placeholder="e.g. 2.3522"
+                  placeholder="e.g. 2.3522" aria-label="e.g. 2.3522"
                   className="w-full px-3.5 py-2.5 bg-[#f8f7f4] border border-[#e8e6e1] rounded-xl text-sm text-[#1a1a18] focus:outline-none focus:ring-2 focus:ring-[#2a6e4e]/20 focus:border-[#2a6e4e]"
                 />
               </div>
@@ -387,9 +387,9 @@ export function CoordinatesToCountryView() {
                 {result?.flagEmoji || '🌐'}
               </span>
               <div>
-                <h1 className="text-2xl sm:text-3xl font-bold text-[#1a1a18] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a18] tracking-tight">
                   {result ? result.countryName : 'Resolving Country...'}
-                </h1>
+                </h2>
                 <p className="text-xs text-[#737067] mt-0.5">
                   {result?.countryDetails?.officialName || result?.formattedAddress}
                 </p>

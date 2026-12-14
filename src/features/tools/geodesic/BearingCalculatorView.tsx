@@ -38,7 +38,7 @@ export function BearingCalculatorView() {
           <div className="grid grid-cols-2 gap-2">
             <div>
               <label className="text-[11px] font-semibold text-navy-500 block mb-1">Latitude</label>
-              <input
+              <input aria-label="Latitude"
                 type="number"
                 step="any"
                 value={p1.lat}
@@ -48,7 +48,7 @@ export function BearingCalculatorView() {
             </div>
             <div>
               <label className="text-[11px] font-semibold text-navy-500 block mb-1">Longitude</label>
-              <input
+              <input aria-label="Longitude"
                 type="number"
                 step="any"
                 value={p1.lng}
@@ -64,7 +64,7 @@ export function BearingCalculatorView() {
           <div className="grid grid-cols-2 gap-2">
             <div>
               <label className="text-[11px] font-semibold text-navy-500 block mb-1">Latitude</label>
-              <input
+              <input aria-label="Latitude"
                 type="number"
                 step="any"
                 value={p2.lat}
@@ -74,7 +74,7 @@ export function BearingCalculatorView() {
             </div>
             <div>
               <label className="text-[11px] font-semibold text-navy-500 block mb-1">Longitude</label>
-              <input
+              <input aria-label="Longitude"
                 type="number"
                 step="any"
                 value={p2.lng}

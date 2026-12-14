@@ -147,14 +147,14 @@ export function PinDropMapView() {
                         className="h-3 w-3 rounded-full shrink-0"
                         style={{ backgroundColor: pin.color }}
                       />
-                      <input
+                      <input aria-label="Pin name"
                         type="text"
                         value={pin.title}
                         onChange={(e) => handleUpdatePin(pin.id, { title: e.target.value })}
                         className="text-xs font-bold text-navy-900 bg-transparent border-b border-transparent hover:border-navy-300 focus:border-brand-500 focus:outline-none"
                       />
                     </div>
-                    <button
+                    <button aria-label="Remove"
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
@@ -168,7 +168,7 @@ export function PinDropMapView() {
                   <input
                     type="text"
                     value={pin.description}
-                    placeholder="Add description or notes..."
+                    placeholder="Add description or notes..." aria-label="Add description or notes"
                     onChange={(e) => handleUpdatePin(pin.id, { description: e.target.value })}
                     className="w-full text-[11px] text-navy-600 bg-transparent placeholder:text-navy-400 mt-1 focus:outline-none"
                   />
@@ -189,7 +189,7 @@ export function PinDropMapView() {
                 <Download className="h-3.5 w-3.5" />
                 Export Map Pins
               </button>
-              <button
+              <button aria-label="Share link"
                 type="button"
                 onClick={() => setIsShareOpen(true)}
                 className="flex items-center justify-center rounded-xl border border-navy-200 bg-white px-3 py-2 text-xs font-semibold text-navy-700 hover:bg-navy-50 transition-all shadow-xs"

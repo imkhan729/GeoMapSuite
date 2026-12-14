@@ -1,385 +1,362 @@
 'use client';
 
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { Search, Menu, X, ChevronDown, ArrowRight } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { Search, Menu, X, ChevronDown, ArrowRight, MapPin } from 'lucide-react';
 import { CommandPalette } from './CommandPalette';
 import { TOOLS_MENU, MAPS_MENU } from '@/data/navigation';
-import { getAllTools } from '@/lib/tools/registry';
-import { BLANK_MAP_COUNT } from '@/data/maps/blank-map-count';
 
-export function Header() {
-  const toolCount = getAllTools().length;
-  const [activeDropdown, setActiveDropdown] = useState<'tools' | 'maps' | null>(null);
+type MenuId = 'tools' | 'maps';
+
+interface HeaderProps {
+  /** Passed from the server layout so the full tool registry stays out of the client bundle. */
+  toolCount: number;
+  blankMapCount: number;
+}
+
+const navLinkClass =
+  'rounded-lg px-3 py-2 text-sm font-medium text-navy-600 transition-colors hover:bg-navy-100 hover:text-navy-900';
+
+export function Header({ toolCount, blankMapCount }: HeaderProps) {
+  const pathname = usePathname();
+  const [openMenu, setOpenMenu] = useState<MenuId | null>(null);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [mobileExpandedSection, setMobileExpandedSection] = useState<'tools' | 'maps' | null>('tools');
+  const [mobileSection, setMobileSection] = useState<MenuId>('tools');
+  const [shortcutLabel, setShortcutLabel] = useState('Ctrl K');
 
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const hoverTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const headerRef = useRef<HTMLElement | null>(null);
+  const triggerRefs = useRef<Record<MenuId, HTMLButtonElement | null>>({ tools: null, maps: null });
 
-  const handleMouseEnter = (menu: 'tools' | 'maps') => {
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    setActiveDropdown(menu);
-  };
-
-  const handleMouseLeave = () => {
-    timeoutRef.current = setTimeout(() => {
-      setActiveDropdown(null);
-    }, 180);
-  };
-
-  // Close dropdown on click outside
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
-        setActiveDropdown(null);
-      }
-    }
-    document.addEventListener('click', handleClickOutside);
-    return () => document.removeEventListener('click', handleClickOutside);
+  const closeAll = useCallback(() => {
+    setOpenMenu(null);
+    setIsMobileMenuOpen(false);
   }, []);
+
+  // Close menus on route change.
+  useEffect(() => {
+    closeAll();
+  }, [pathname, closeAll]);
+
+  useEffect(() => {
+    if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) setShortcutLabel('⌘K');
+  }, []);
+
+  // Global shortcuts: ⌘K / Ctrl+K and "/" open search; Escape closes menus.
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const typing =
+        !!target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsSearchOpen((open) => !open);
+        closeAll();
+      } else if (e.key === '/' && !typing) {
+        e.preventDefault();
+        setIsSearchOpen(true);
+        closeAll();
+      } else if (e.key === 'Escape') {
+        setOpenMenu((current) => {
+          if (current) triggerRefs.current[current]?.focus();
+          return null;
+        });
+        setIsMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [closeAll]);
+
+  // Close desktop menu on outside click.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) setOpenMenu(null);
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+
+  // Lock page scroll behind the mobile drawer.
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [isMobileMenuOpen]);
+
+  const hoverOpen = (menu: MenuId) => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    setOpenMenu(menu);
+  };
+  const hoverClose = () => {
+    if (hoverTimer.current) clearTimeout(hoverTimer.current);
+    hoverTimer.current = setTimeout(() => setOpenMenu(null), 180);
+  };
+
+  const isActive = (prefix: string) => pathname?.startsWith(prefix);
+
+  const menuTrigger = (menu: MenuId, label: string, activePrefix: string) => (
+    <button
+      ref={(el) => {
+        triggerRefs.current[menu] = el;
+      }}
+      type="button"
+      aria-expanded={openMenu === menu}
+      aria-controls={`${menu}-menu`}
+      onClick={() => setOpenMenu(openMenu === menu ? null : menu)}
+      className={`inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+        openMenu === menu || isActive(activePrefix)
+          ? 'bg-brand-50 text-brand-600'
+          : 'text-navy-600 hover:bg-navy-100 hover:text-navy-900'
+      }`}
+    >
+      {label}
+      <ChevronDown
+        aria-hidden="true"
+        className={`h-3.5 w-3.5 opacity-70 transition-transform duration-150 ${openMenu === menu ? 'rotate-180' : ''}`}
+      />
+    </button>
+  );
 
   return (
     <>
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        Skip to content
+      </a>
+
       <header
         ref={headerRef}
-        className="sticky top-0 z-50 w-full border-b border-[#e8e6e1] bg-[#fcfbf9]/95 backdrop-blur-md transition-colors"
+        className="sticky top-0 z-50 w-full border-b border-navy-200/80 bg-navy-50/85 backdrop-blur-md supports-[backdrop-filter]:bg-navy-50/75"
       >
-        <div className="mx-auto flex h-[54px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Left: Logo & Brand */}
-          <Link
-            href="/"
-            className="flex shrink-0 items-baseline gap-1 whitespace-nowrap overflow-visible px-0.5 no-underline transition-opacity hover:opacity-90"
-            onClick={() => setActiveDropdown(null)}
-          >
-            <span className="font-serif text-[22px] font-bold text-[#1a1a18]">
-              GeoMap
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          <Link href="/" className="flex shrink-0 items-center gap-2 no-underline" aria-label="GeoMap Suite home">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-500 text-white shadow-sm">
+              <MapPin className="h-4.5 w-4.5" aria-hidden="true" />
             </span>
-            <span className="font-serif text-[22px] font-medium text-[#2a6e4e]">
-              Suite
+            <span className="font-serif text-[21px] leading-none">
+              <span className="font-bold text-navy-900">GeoMap</span>{' '}
+              <span className="font-medium text-brand-500">Suite</span>
             </span>
           </Link>
 
-          {/* Right Side: Navigation Menu (Right-aligned) + Search + Mobile Toggle */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Desktop Navigation Links */}
-            <nav className="hidden md:flex items-center gap-1 mr-1">
-              {/* Tools Dropdown Trigger */}
-              <div
-                onMouseEnter={() => handleMouseEnter('tools')}
-                onMouseLeave={handleMouseLeave}
-                className="relative"
-              >
-                <Link
-                  href="/tools/"
-                  onClick={() => setActiveDropdown(null)}
-                  className={`inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-                    activeDropdown === 'tools'
-                      ? 'text-[#2a6e4e] bg-[#f0eee8]/60'
-                      : 'text-[#4a4843] hover:text-[#1a1a18] hover:bg-[#f0eee8]/50'
-                  }`}
-                >
-                  Tools
-                  <ChevronDown
-                    className={`h-3.5 w-3.5 transition-transform duration-150 opacity-60 ${
-                      activeDropdown === 'tools' ? 'rotate-180 text-[#2a6e4e]' : ''
-                    }`}
-                  />
-                </Link>
-              </div>
+          <nav aria-label="Main" className="hidden items-center gap-0.5 md:flex">
+            <div onMouseEnter={() => hoverOpen('tools')} onMouseLeave={hoverClose}>
+              {menuTrigger('tools', 'Tools', '/tools/')}
+            </div>
+            <div onMouseEnter={() => hoverOpen('maps')} onMouseLeave={hoverClose}>
+              {menuTrigger('maps', 'Maps', '/maps/')}
+            </div>
+            <Link href="/states/" className={navLinkClass} aria-current={isActive('/states/') ? 'page' : undefined}>
+              US States
+            </Link>
+            <Link href="/guides/" className={`${navLinkClass} hidden lg:inline-flex`} aria-current={isActive('/guides/') ? 'page' : undefined}>
+              Guides
+            </Link>
+            <Link href="/blog/" className={navLinkClass} aria-current={isActive('/blog/') ? 'page' : undefined}>
+              Blog
+            </Link>
+          </nav>
 
-              {/* Maps Dropdown Trigger */}
-              <div
-                onMouseEnter={() => handleMouseEnter('maps')}
-                onMouseLeave={handleMouseLeave}
-                className="relative"
-              >
-                <Link
-                  href="/maps/blank/"
-                  onClick={() => setActiveDropdown(null)}
-                  className={`inline-flex items-center gap-1 rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-                    activeDropdown === 'maps'
-                      ? 'text-[#2a6e4e] bg-[#f0eee8]/60'
-                      : 'text-[#4a4843] hover:text-[#1a1a18] hover:bg-[#f0eee8]/50'
-                  }`}
-                >
-                  Maps
-                  <ChevronDown
-                    className={`h-3.5 w-3.5 transition-transform duration-150 opacity-60 ${
-                      activeDropdown === 'maps' ? 'rotate-180 text-[#2a6e4e]' : ''
-                    }`}
-                  />
-                </Link>
-              </div>
-
-              {/* US States Reference */}
-              <Link
-                href="/states/"
-                onClick={() => setActiveDropdown(null)}
-                className="rounded-md px-3 py-1.5 text-sm font-medium text-[#4a4843] hover:text-[#1a1a18] hover:bg-[#f0eee8]/50 transition-colors"
-              >
-                US States
-              </Link>
-
-              {/* Blog Link */}
-              <Link
-                href="/blog/"
-                onClick={() => setActiveDropdown(null)}
-                className="rounded-md px-3 py-1.5 text-sm font-medium text-[#4a4843] hover:text-[#1a1a18] hover:bg-[#f0eee8]/50 transition-colors"
-              >
-                Blog
-              </Link>
-            </nav>
-
-            <div className="h-4 w-px bg-[#e8e6e1] hidden md:block" />
-
-            {/* Right Action / Search trigger */}
+          <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => setIsSearchOpen(true)}
-              className="flex items-center gap-2 rounded-lg border border-[#e8e6e1] bg-white px-3 py-1.5 text-xs font-medium text-[#6b6860] hover:border-[#d8d5cd] hover:text-[#1a1a18] transition-all shadow-2xs"
-              aria-label="Open search dialog"
+              className="flex h-10 items-center gap-2 rounded-xl border border-navy-200 bg-white px-3 text-sm text-navy-500 shadow-xs transition-colors hover:border-navy-300 hover:text-navy-900 md:w-56 lg:w-64"
+              aria-label="Search tools and maps"
+              aria-keyshortcuts="Control+K Meta+K /"
             >
-              <Search className="h-3.5 w-3.5 text-[#8a8880]" />
-              <span className="hidden sm:inline">Search tools...</span>
-              <kbd className="hidden sm:inline rounded bg-[#f5f4f0] px-1.5 py-0.5 text-[10px] font-semibold text-[#6b6860] border border-[#e8e6e1]">
-                ⌘K
+              <Search className="h-4 w-4 shrink-0 text-navy-400" aria-hidden="true" />
+              <span className="hidden flex-1 text-left md:inline">Search tools…</span>
+              <kbd className="hidden rounded-md border border-navy-200 bg-navy-100 px-1.5 py-0.5 font-sans text-[11px] font-semibold text-navy-500 md:inline">
+                {shortcutLabel}
               </kbd>
             </button>
 
-            {/* Mobile menu toggle */}
             <button
+              type="button"
               onClick={() => {
-                setIsMobileMenuOpen(!isMobileMenuOpen);
-                setActiveDropdown(null);
+                setIsMobileMenuOpen((open) => !open);
+                setOpenMenu(null);
               }}
-              className="md:hidden flex h-8 w-8 items-center justify-center rounded-lg border border-[#e8e6e1] text-[#1a1a18] hover:bg-[#f0eee8]"
-              aria-label="Toggle mobile menu"
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-navy-200 bg-white text-navy-900 hover:bg-navy-100 md:hidden"
+              aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-menu"
             >
-              {isMobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              {isMobileMenuOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
             </button>
           </div>
         </div>
 
-        {/* Tools Mega-Menu Dropdown */}
-        {activeDropdown === 'tools' && (
-          <div
-            onMouseEnter={() => handleMouseEnter('tools')}
-            onMouseLeave={handleMouseLeave}
-            className="hidden md:block absolute left-0 right-0 top-[54px] bg-white border-b border-[#e8e6e1] shadow-lg animate-fade-in z-50 max-h-[calc(100vh-64px)] overflow-y-auto"
-          >
-            <div className="mx-auto max-w-7xl px-6 py-6">
-              <div className="grid grid-cols-6 gap-6">
-                {TOOLS_MENU.map((category) => (
-                  <div key={category.label} className="space-y-2">
-                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#2a6e4e]">
-                      {category.label}
-                    </span>
-                    <ul className="space-y-1">
-                      {category.tools.map((tool) => (
-                        <li key={tool.href}>
-                          <Link
-                            href={tool.href}
-                            onClick={() => setActiveDropdown(null)}
-                            className="block py-1 text-[13px] leading-snug text-[#33312e] hover:text-[#2a6e4e] transition-colors"
-                          >
-                            {tool.name}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-
-              {/* Bottom row banner */}
-              <div className="mt-6 pt-4 border-t border-[#f0eee8] flex items-center justify-between">
-                <p className="text-xs text-[#8a8880]">
-                  {toolCount} free in-browser geographic calculators, converters, and cartography tools.
-                </p>
-                <Link
-                  href="/tools/"
-                  onClick={() => setActiveDropdown(null)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2a6e4e] hover:underline"
-                >
-                  <span>View directory with all {toolCount} tools</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
+        {/* Desktop mega menus. Always in the DOM (hidden when closed) so every
+            page links to every tool and key map for crawlers. */}
+        <div
+          id="tools-menu"
+          hidden={openMenu !== 'tools'}
+          onMouseEnter={() => hoverOpen('tools')}
+          onMouseLeave={hoverClose}
+          className="absolute inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-navy-200 bg-white shadow-xl animate-fade-in max-md:!hidden"
+        >
+          <div className="mx-auto max-w-7xl px-6 py-7">
+            <div className="grid grid-cols-3 gap-x-8 gap-y-6 lg:grid-cols-6">
+              {TOOLS_MENU.map((category) => (
+                <div key={category.label}>
+                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-brand-500">{category.label}</p>
+                  <ul className="space-y-0.5">
+                    {category.tools.map((tool) => (
+                      <li key={tool.href}>
+                        <Link
+                          href={tool.href}
+                          className="-mx-2 block rounded-md px-2 py-1.5 text-[13px] leading-snug text-navy-700 transition-colors hover:bg-brand-50 hover:text-brand-600"
+                        >
+                          {tool.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 flex items-center justify-between border-t border-navy-100 pt-4">
+              <p className="text-xs text-navy-500">{toolCount} free geographic calculators, converters and map makers. No sign-up.</p>
+              <Link href="/tools/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-500 hover:underline">
+                All {toolCount} tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
-        )}
+        </div>
 
-        {/* Maps Mega-Menu Dropdown */}
-        {activeDropdown === 'maps' && (
-          <div
-            onMouseEnter={() => handleMouseEnter('maps')}
-            onMouseLeave={handleMouseLeave}
-            className="hidden md:block absolute left-0 right-0 top-[54px] bg-white border-b border-[#e8e6e1] shadow-lg animate-fade-in z-50"
-          >
-            <div className="mx-auto max-w-7xl px-6 py-6">
-              <div className="grid grid-cols-4 gap-8">
-                {MAPS_MENU.map((category) => (
-                  <div key={category.label} className="space-y-2">
-                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-[#2a6e4e]">
-                      {category.label}
-                    </span>
-                    <ul className="space-y-1">
-                      {category.maps.map((mapItem) => (
-                        <li key={mapItem.href}>
-                          <Link
-                            href={mapItem.href}
-                            onClick={() => setActiveDropdown(null)}
-                            className={`block py-1 text-[13px] leading-snug transition-colors ${
-                              mapItem.all
-                                ? 'font-semibold text-[#2a6e4e] hover:underline'
-                                : 'text-[#33312e] hover:text-[#2a6e4e]'
-                            }`}
-                          >
-                            {mapItem.name} {mapItem.all && '→'}
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-              </div>
-
-              {/* Bottom row banner */}
-              <div className="mt-6 pt-4 border-t border-[#f0eee8] flex items-center justify-between">
-                <p className="text-xs text-[#8a8880]">
-                  Printable blank map outlines in vector SVG, PNG, and PDF formats for classroom and cartography.
-                </p>
-                <Link
-                  href="/maps/blank/"
-                  onClick={() => setActiveDropdown(null)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2a6e4e] hover:underline"
-                >
-                  <span>Browse all {BLANK_MAP_COUNT} blank maps</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
+        <div
+          id="maps-menu"
+          hidden={openMenu !== 'maps'}
+          onMouseEnter={() => hoverOpen('maps')}
+          onMouseLeave={hoverClose}
+          className="absolute inset-x-0 top-16 z-50 border-b border-navy-200 bg-white shadow-xl animate-fade-in max-md:!hidden"
+        >
+          <div className="mx-auto max-w-7xl px-6 py-7">
+            <div className="grid grid-cols-4 gap-8">
+              {MAPS_MENU.map((category) => (
+                <div key={category.label}>
+                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-brand-500">{category.label}</p>
+                  <ul className="space-y-0.5">
+                    {category.maps.map((mapItem) => (
+                      <li key={mapItem.href}>
+                        <Link
+                          href={mapItem.href}
+                          className={`-mx-2 block rounded-md px-2 py-1.5 text-[13px] leading-snug transition-colors hover:bg-brand-50 ${
+                            mapItem.all ? 'font-semibold text-brand-500' : 'text-navy-700 hover:text-brand-600'
+                          }`}
+                        >
+                          {mapItem.name}
+                          {mapItem.all && ' →'}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 flex items-center justify-between border-t border-navy-100 pt-4">
+              <p className="text-xs text-navy-500">Printable blank map outlines as SVG, PNG and PDF for classrooms and cartography.</p>
+              <Link href="/maps/blank/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-500 hover:underline">
+                All {blankMapCount} blank maps <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
             </div>
           </div>
-        )}
+        </div>
 
-        {/* Mobile Navigation Drawer */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden border-t border-[#e8e6e1] bg-white px-4 py-4 space-y-4 shadow-xl max-h-[calc(100vh-54px)] overflow-y-auto">
-            {/* Mobile Nav Tabs */}
-            <div className="flex border-b border-[#f0eee8] pb-2 gap-2">
+        {/* Mobile drawer */}
+        <div
+          id="mobile-menu"
+          hidden={!isMobileMenuOpen}
+          className="h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-t border-navy-200 bg-white px-4 pb-10 pt-4 md:!hidden"
+        >
+          <div className="grid grid-cols-2 gap-2 rounded-xl bg-navy-100 p-1" role="tablist" aria-label="Menu sections">
+            {(['tools', 'maps'] as const).map((section) => (
               <button
-                onClick={() => setMobileExpandedSection(mobileExpandedSection === 'tools' ? null : 'tools')}
-                className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-                  mobileExpandedSection === 'tools'
-                    ? 'bg-[#E8F5E9] text-[#2E7D32]'
-                    : 'text-[#6b6860] hover:bg-[#f5f4f0]'
+                key={section}
+                type="button"
+                role="tab"
+                aria-selected={mobileSection === section}
+                onClick={() => setMobileSection(section)}
+                className={`rounded-lg py-2.5 text-sm font-semibold transition-colors ${
+                  mobileSection === section ? 'bg-white text-brand-600 shadow-sm' : 'text-navy-600'
                 }`}
               >
-                Tools ({TOOLS_MENU.reduce((acc, cat) => acc + cat.tools.length, 0)})
+                {section === 'tools' ? `Tools (${toolCount})` : `Maps (${blankMapCount})`}
               </button>
-              <button
-                onClick={() => setMobileExpandedSection(mobileExpandedSection === 'maps' ? null : 'maps')}
-                className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-                  mobileExpandedSection === 'maps'
-                    ? 'bg-[#E8F5E9] text-[#2E7D32]'
-                    : 'text-[#6b6860] hover:bg-[#f5f4f0]'
-                }`}
-              >
-                Maps
-              </button>
-            </div>
+            ))}
+          </div>
 
-            {/* Mobile Tools Category List */}
-            {mobileExpandedSection === 'tools' && (
-              <div className="space-y-4">
-                <Link
-                  href="/tools/"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block text-xs font-bold text-[#2a6e4e] pb-1 border-b border-[#f0eee8]"
-                >
-                  All Tools Directory →
+          <div className="mt-5 space-y-6" role="tabpanel">
+            {mobileSection === 'tools' ? (
+              <>
+                <Link href="/tools/" className="flex items-center justify-between rounded-xl bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-600">
+                  Browse all tools <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-
                 {TOOLS_MENU.map((cat) => (
-                  <div key={cat.label} className="space-y-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#7c6a4f] block">
-                      {cat.label}
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+                  <div key={cat.label}>
+                    <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-accent-tan">{cat.label}</p>
+                    <ul className="divide-y divide-navy-100">
                       {cat.tools.map((t) => (
-                        <Link
-                          key={t.href}
-                          href={t.href}
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          className="py-1.5 text-xs text-[#33312e] hover:text-[#2a6e4e] border-b border-[#f5f4f0]"
-                        >
-                          {t.name}
-                        </Link>
+                        <li key={t.href}>
+                          <Link href={t.href} className="block py-3 text-[15px] text-navy-800">
+                            {t.name}
+                          </Link>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 ))}
-              </div>
-            )}
-
-            {/* Mobile Maps Category List */}
-            {mobileExpandedSection === 'maps' && (
-              <div className="space-y-4">
-                <Link
-                  href="/maps/blank/"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="block text-xs font-bold text-[#2a6e4e] pb-1 border-b border-[#f0eee8]"
-                >
-                  All Blank Maps Library →
+              </>
+            ) : (
+              <>
+                <Link href="/maps/blank/" className="flex items-center justify-between rounded-xl bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-600">
+                  Browse all blank maps <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
-
                 {MAPS_MENU.map((cat) => (
-                  <div key={cat.label} className="space-y-1">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#7c6a4f] block">
-                      {cat.label}
-                    </span>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
-                      {cat.maps.map((m) => (
-                        <Link
-                          key={m.href}
-                          href={m.href}
-                          onClick={() => setIsMobileMenuOpen(false)}
-                          className={`py-1.5 text-xs ${
-                            m.all
-                              ? 'font-bold text-[#2a6e4e]'
-                              : 'text-[#33312e] hover:text-[#2a6e4e]'
-                          } border-b border-[#f5f4f0]`}
-                        >
-                          {m.name}
-                        </Link>
-                      ))}
-                    </div>
+                  <div key={cat.label}>
+                    <p className="mb-1 text-[11px] font-bold uppercase tracking-wider text-accent-tan">{cat.label}</p>
+                    <ul className="divide-y divide-navy-100">
+                      {cat.maps
+                        .filter((m) => !m.all)
+                        .map((m) => (
+                          <li key={m.href}>
+                            <Link href={m.href} className="block py-3 text-[15px] text-navy-800">
+                              {m.name}
+                            </Link>
+                          </li>
+                        ))}
+                    </ul>
                   </div>
                 ))}
-              </div>
+              </>
             )}
-
-            {/* Additional Nav Links */}
-            <div className="pt-3 border-t border-[#f0eee8] flex flex-wrap gap-4 text-xs font-medium text-[#6b6860]">
-              <Link href="/states/" onClick={() => setIsMobileMenuOpen(false)}>
-                US States
-              </Link>
-              <Link href="/blog/" onClick={() => setIsMobileMenuOpen(false)}>
-                Blog
-              </Link>
-              <Link href="/guides/" onClick={() => setIsMobileMenuOpen(false)}>
-                Guides
-              </Link>
-              <Link href="/about/" onClick={() => setIsMobileMenuOpen(false)}>
-                About
-              </Link>
-            </div>
           </div>
-        )}
+
+          <div className="mt-8 grid grid-cols-2 gap-2 border-t border-navy-100 pt-5 text-sm font-medium">
+            {[
+              ['/states/', 'US States'],
+              ['/guides/', 'Guides'],
+              ['/blog/', 'Blog'],
+              ['/about/', 'About'],
+            ].map(([href, label]) => (
+              <Link key={href} href={href} className="rounded-lg border border-navy-200 px-3 py-2.5 text-center text-navy-700">
+                {label}
+              </Link>
+            ))}
+          </div>
+        </div>
       </header>
 
-      {/* Command Palette Modal */}
       <CommandPalette isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </>
   );

@@ -91,21 +91,21 @@ export function StatesDirectoryClient({ states }: Props) {
   return (
     <div className="space-y-6">
       {/* Search, Filter & View Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-3xl border border-[#e8e6e1] shadow-xs">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-3xl border border-navy-200 shadow-xs">
         {/* Search Bar */}
         <div className="relative flex-1 max-w-md">
-          <Search className="absolute left-3.5 top-3 h-4 w-4 text-[#9c9990]" />
+          <Search className="absolute left-3.5 top-3 h-4 w-4 text-navy-400" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search state, abbreviation (e.g. TX, CA), capital, or FIPS..."
-            className="w-full rounded-xl border border-[#d8d5cc] bg-[#fcfbf9] py-2.5 pl-10 pr-3 text-xs sm:text-sm text-[#1a1a18] placeholder-[#9c9990] focus:border-[#2a6e4e] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
+            placeholder="Search state, abbreviation (e.g. TX, CA), capital, or FIPS..." aria-label="Search state, abbreviation"
+            className="w-full rounded-xl border border-navy-300 bg-navy-50 py-2.5 pl-10 pr-3 text-xs sm:text-sm text-navy-900 placeholder-navy-400 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-brand-500"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-3 text-xs text-[#9c9990] hover:text-[#1a1a18]"
+              className="absolute right-3 top-3 text-xs text-navy-400 hover:text-navy-900"
             >
               Clear
             </button>
@@ -122,8 +122,8 @@ export function StatesDirectoryClient({ states }: Props) {
                 onClick={() => setRegionFilter(region)}
                 className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all select-none ${
                   isActive
-                    ? 'bg-[#2a6e4e] text-white shadow-xs'
-                    : 'bg-[#f7f6f2] text-[#54524b] hover:bg-[#eceae4]'
+                    ? 'bg-brand-500 text-white shadow-xs'
+                    : 'bg-navy-100 text-navy-600 hover:bg-navy-200'
                 }`}
               >
                 {region} ({regionCounts[region] || 0})
@@ -133,13 +133,13 @@ export function StatesDirectoryClient({ states }: Props) {
         </div>
 
         {/* View Mode Toggle */}
-        <div className="flex items-center gap-1 bg-[#f7f6f2] p-1 rounded-xl border border-[#e8e6e1] self-start lg:self-auto">
+        <div className="flex items-center gap-1 bg-navy-100 p-1 rounded-xl border border-navy-200 self-start lg:self-auto">
           <button
             onClick={() => setViewMode('grid')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               viewMode === 'grid'
-                ? 'bg-white text-[#1a1a18] font-semibold shadow-xs'
-                : 'text-[#737067] hover:text-[#1a1a18]'
+                ? 'bg-white text-navy-900 font-semibold shadow-xs'
+                : 'text-navy-500 hover:text-navy-900'
             }`}
           >
             <LayoutGrid className="h-3.5 w-3.5" />
@@ -149,8 +149,8 @@ export function StatesDirectoryClient({ states }: Props) {
             onClick={() => setViewMode('table')}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
               viewMode === 'table'
-                ? 'bg-white text-[#1a1a18] font-semibold shadow-xs'
-                : 'text-[#737067] hover:text-[#1a1a18]'
+                ? 'bg-white text-navy-900 font-semibold shadow-xs'
+                : 'text-navy-500 hover:text-navy-900'
             }`}
           >
             <TableIcon className="h-3.5 w-3.5" />
@@ -160,7 +160,7 @@ export function StatesDirectoryClient({ states }: Props) {
       </div>
 
       {/* Results Count & Quick Sort helper */}
-      <div className="flex items-center justify-between text-xs text-[#737067] px-1">
+      <div className="flex items-center justify-between text-xs text-navy-500 px-1">
         <span>
           Showing <strong>{filteredAndSortedStates.length}</strong> of {states.length} US states and jurisdictions
           {searchQuery && ` matching "${searchQuery}"`}
@@ -171,7 +171,7 @@ export function StatesDirectoryClient({ states }: Props) {
             <select
               value={sortField}
               onChange={(e) => handleSort(e.target.value as SortField)}
-              className="rounded-lg border border-[#d8d5cc] bg-white px-2 py-1 text-xs text-[#1a1a18] focus:border-[#2a6e4e] focus:outline-none"
+              className="rounded-lg border border-navy-300 bg-white px-2 py-1 text-xs text-navy-900 focus:border-brand-500 focus:outline-none"
             >
               <option value="name">Name (A-Z)</option>
               <option value="countyCount">County Count</option>
@@ -185,8 +185,8 @@ export function StatesDirectoryClient({ states }: Props) {
 
       {/* Zero State Result */}
       {filteredAndSortedStates.length === 0 && (
-        <div className="rounded-3xl border border-[#e8e6e1] bg-white p-12 text-center space-y-3">
-          <p className="text-sm font-semibold text-[#1a1a18]">
+        <div className="rounded-3xl border border-navy-200 bg-white p-12 text-center space-y-3">
+          <p className="text-sm font-semibold text-navy-900">
             No states found matching &quot;{searchQuery}&quot; in the {regionFilter} region.
           </p>
           <button
@@ -194,7 +194,7 @@ export function StatesDirectoryClient({ states }: Props) {
               setSearchQuery('');
               setRegionFilter('All');
             }}
-            className="text-xs font-medium text-[#2a6e4e] hover:underline"
+            className="text-xs font-medium text-brand-500 hover:underline"
           >
             Reset all filters
           </button>
@@ -207,65 +207,65 @@ export function StatesDirectoryClient({ states }: Props) {
           {filteredAndSortedStates.map((st) => (
             <div
               key={st.slug}
-              className="group rounded-3xl border border-[#e8e6e1] bg-white p-5 shadow-xs transition-all hover:border-[#2a6e4e] hover:shadow-md flex flex-col justify-between"
+              className="card card-interactive group flex flex-col justify-between !p-5"
             >
               <div>
                 {/* Badges Bar */}
                 <div className="flex items-center justify-between mb-3 text-xs">
                   <div className="flex items-center gap-1.5">
-                    <span className="font-mono font-bold px-2 py-0.5 rounded-md bg-[#2a6e4e]/10 text-[#2a6e4e]">
+                    <span className="font-mono font-bold px-2 py-0.5 rounded-md bg-brand-500/10 text-brand-500">
                       {st.postalCode}
                     </span>
-                    <span className="font-mono text-[11px] px-1.5 py-0.5 rounded-md bg-[#f7f6f2] text-[#737067]">
+                    <span className="font-mono text-[11px] px-1.5 py-0.5 rounded-md bg-navy-100 text-navy-500">
                       FIPS {st.fipsCode}
                     </span>
                   </div>
-                  <span className="font-semibold text-[11px] px-2 py-0.5 rounded-full bg-[#f7f6f2] text-[#54524b]">
+                  <span className="font-semibold text-[11px] px-2 py-0.5 rounded-full bg-navy-100 text-navy-600">
                     {st.countyCount} Counties
                   </span>
                 </div>
 
                 {/* State Name */}
                 <Link href={`/states/${st.slug}/counties/`}>
-                  <h2 className="text-xl font-serif font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors">
+                  <h2 className="text-xl font-serif font-bold text-navy-900 group-hover:text-brand-500 transition-colors">
                     {st.name}
                   </h2>
                 </Link>
 
                 {/* State Key Figures */}
-                <div className="mt-3.5 space-y-1.5 text-xs text-[#54524b]">
+                <div className="mt-3.5 space-y-1.5 text-xs text-navy-600">
                   <div className="flex justify-between">
-                    <span className="text-[#737067]">Capital:</span>
-                    <span className="font-semibold text-[#1a1a18]">{st.capital}</span>
+                    <span className="text-navy-500">Capital:</span>
+                    <span className="font-semibold text-navy-900">{st.capital}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#737067]">Population:</span>
-                    <span className="font-semibold text-[#1a1a18] font-mono">{st.population}</span>
+                    <span className="text-navy-500">Population:</span>
+                    <span className="font-semibold text-navy-900 font-mono">{st.population}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#737067]">Land Area:</span>
-                    <span className="font-semibold text-[#1a1a18] font-mono">
+                    <span className="text-navy-500">Land Area:</span>
+                    <span className="font-semibold text-navy-900 font-mono">
                       {st.landAreaSqMiles.toLocaleString('en-US')} sq mi
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#737067]">Region:</span>
-                    <span className="font-semibold text-[#1a1a18]">{st.region}</span>
+                    <span className="text-navy-500">Region:</span>
+                    <span className="font-semibold text-navy-900">{st.region}</span>
                   </div>
                 </div>
               </div>
 
               {/* Action Links */}
-              <div className="mt-5 pt-3.5 border-t border-[#f0eee9] flex items-center justify-between text-xs">
+              <div className="mt-5 pt-3.5 border-t border-navy-200/70 flex items-center justify-between text-xs">
                 <Link
                   href={`/maps/blank/${st.slug}/`}
-                  className="text-[#737067] hover:text-[#2a6e4e] transition-colors font-medium"
+                  className="text-navy-500 hover:text-brand-500 transition-colors font-medium"
                 >
                   Blank Map
                 </Link>
                 <Link
                   href={`/states/${st.slug}/counties/`}
-                  className="inline-flex items-center gap-1 font-semibold text-[#2a6e4e] hover:underline"
+                  className="inline-flex items-center gap-1 font-semibold text-brand-500 hover:underline"
                 >
                   <span>Counties</span>
                   <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
@@ -278,14 +278,14 @@ export function StatesDirectoryClient({ states }: Props) {
 
       {/* View Mode: Sortable Table */}
       {viewMode === 'table' && filteredAndSortedStates.length > 0 && (
-        <div className="rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs overflow-hidden">
-          <div className="overflow-x-auto rounded-2xl border border-[#e8e6e1]">
+        <div className="rounded-3xl border border-navy-200 bg-white p-6 shadow-xs overflow-hidden">
+          <div className="overflow-x-auto rounded-2xl border border-navy-200">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#f7f6f2] text-[#54524b] uppercase font-bold text-[11px] border-b border-[#e8e6e1]">
+              <thead className="bg-navy-100 text-navy-600 uppercase font-bold text-[11px] border-b border-navy-200">
                 <tr>
                   <th
                     onClick={() => handleSort('name')}
-                    className="px-4 py-3 cursor-pointer hover:text-[#2a6e4e] select-none"
+                    className="px-4 py-3 cursor-pointer hover:text-brand-500 select-none"
                   >
                     <div className="flex items-center gap-1">
                       <span>State & Postal</span>
@@ -296,7 +296,7 @@ export function StatesDirectoryClient({ states }: Props) {
                   <th className="px-4 py-3">Region</th>
                   <th
                     onClick={() => handleSort('capital')}
-                    className="px-4 py-3 cursor-pointer hover:text-[#2a6e4e] select-none"
+                    className="px-4 py-3 cursor-pointer hover:text-brand-500 select-none"
                   >
                     <div className="flex items-center gap-1">
                       <span>Capital</span>
@@ -305,7 +305,7 @@ export function StatesDirectoryClient({ states }: Props) {
                   </th>
                   <th
                     onClick={() => handleSort('countyCount')}
-                    className="px-4 py-3 cursor-pointer hover:text-[#2a6e4e] select-none"
+                    className="px-4 py-3 cursor-pointer hover:text-brand-500 select-none"
                   >
                     <div className="flex items-center gap-1">
                       <span>Counties</span>
@@ -314,7 +314,7 @@ export function StatesDirectoryClient({ states }: Props) {
                   </th>
                   <th
                     onClick={() => handleSort('population')}
-                    className="px-4 py-3 cursor-pointer hover:text-[#2a6e4e] select-none"
+                    className="px-4 py-3 cursor-pointer hover:text-brand-500 select-none"
                   >
                     <div className="flex items-center gap-1">
                       <span>2024 Population</span>
@@ -323,7 +323,7 @@ export function StatesDirectoryClient({ states }: Props) {
                   </th>
                   <th
                     onClick={() => handleSort('landAreaSqMiles')}
-                    className="px-4 py-3 cursor-pointer hover:text-[#2a6e4e] select-none"
+                    className="px-4 py-3 cursor-pointer hover:text-brand-500 select-none"
                   >
                     <div className="flex items-center gap-1">
                       <span>Land Area</span>
@@ -333,30 +333,30 @@ export function StatesDirectoryClient({ states }: Props) {
                   <th className="px-4 py-3 text-right">Quick Links</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#e8e6e1] text-[#54524b]">
+              <tbody className="divide-y divide-navy-200 text-navy-600">
                 {filteredAndSortedStates.map((st) => (
-                  <tr key={st.slug} className="hover:bg-[#fbfaf7] transition-colors">
+                  <tr key={st.slug} className="hover:bg-navy-50 transition-colors">
                     <td className="px-4 py-3">
                       <Link
                         href={`/states/${st.slug}/counties/`}
-                        className="font-bold text-[#1a1a18] hover:text-[#2a6e4e] transition-colors flex items-center gap-1.5"
+                        className="font-bold text-navy-900 hover:text-brand-500 transition-colors flex items-center gap-1.5"
                       >
                         <span>{st.name}</span>
-                        <span className="font-mono text-[11px] font-normal text-[#737067]">
+                        <span className="font-mono text-[11px] font-normal text-navy-500">
                           ({st.postalCode})
                         </span>
                       </Link>
                     </td>
-                    <td className="px-4 py-3 font-mono text-[#737067]">
+                    <td className="px-4 py-3 font-mono text-navy-500">
                       {st.fipsCode}
                     </td>
-                    <td className="px-4 py-3 text-[#54524b]">
+                    <td className="px-4 py-3 text-navy-600">
                       {st.region}
                     </td>
-                    <td className="px-4 py-3 text-[#1a1a18] font-medium">
+                    <td className="px-4 py-3 text-navy-900 font-medium">
                       {st.capital}
                     </td>
-                    <td className="px-4 py-3 font-mono font-semibold text-[#2a6e4e]">
+                    <td className="px-4 py-3 font-mono font-semibold text-brand-500">
                       {st.countyCount}
                     </td>
                     <td className="px-4 py-3 font-mono">
@@ -368,14 +368,14 @@ export function StatesDirectoryClient({ states }: Props) {
                     <td className="px-4 py-3 text-right space-x-2">
                       <Link
                         href={`/states/${st.slug}/counties/`}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#2a6e4e] hover:underline"
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-brand-500 hover:underline"
                       >
                         <span>Counties</span>
                         <ArrowRight className="h-3 w-3" />
                       </Link>
                       <Link
                         href={`/maps/blank/${st.slug}/`}
-                        className="inline-flex items-center gap-1 text-[11px] text-[#737067] hover:text-[#1a1a18]"
+                        className="inline-flex items-center gap-1 text-[11px] text-navy-500 hover:text-navy-900"
                       >
                         <span>Map</span>
                       </Link>
