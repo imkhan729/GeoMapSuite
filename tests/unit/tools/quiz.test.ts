@@ -2,14 +2,21 @@ import { describe, it, expect } from 'vitest';
 import {
   answerQuestion,
   buildOptions,
+  challengeQuery,
+  challengeText,
   createQuiz,
   currentQuestion,
   gradeMessage,
   isFinished,
+  itemsForRegion,
   mulberry32,
+  parseChallenge,
+  progressPercent,
+  scoreBand,
   scorePercent,
   shuffled,
 } from '@/lib/tools/quiz';
+import { BLANK_MAP_REGISTRY } from '@/data/maps/blank-maps-registry';
 import { US_STATE_PATHS } from '@/lib/geo/us-state-paths';
 import { getAllStates } from '@/data/states/states-registry';
 
@@ -91,5 +98,103 @@ describe('quiz data integrity', () => {
     expect(byName.get('Illinois')).toBe('Springfield');
     expect(byName.get('Vermont')).toBe('Montpelier');
     expect(byName.get('Washington')).toBe('Olympia');
+  });
+});
+
+describe('quiz streaks and progress', () => {
+  it('tracks current/best first-try streak; a mistake resets it', () => {
+    let quiz = createQuiz(['a', 'b', 'c', 'd', 'e'], 5);
+    expect(quiz.streak).toBe(0);
+    expect(progressPercent(quiz)).toBe(0);
+    quiz = answerQuestion(quiz, true, key);
+    quiz = answerQuestion(quiz, true, key);
+    expect(quiz.streak).toBe(2);
+    expect(quiz.bestStreak).toBe(2);
+    expect(progressPercent(quiz)).toBe(40);
+    quiz = answerQuestion(quiz, false, key);
+    expect(quiz.streak).toBe(0);
+    expect(quiz.bestStreak).toBe(2);
+    // Correct after a mistake does not restart the streak.
+    quiz = answerQuestion(quiz, true, key);
+    expect(quiz.streak).toBe(0);
+    quiz = answerQuestion(quiz, true, key);
+    quiz = answerQuestion(quiz, true, key);
+    expect(isFinished(quiz)).toBe(true);
+    expect(quiz.streak).toBe(2);
+    expect(quiz.bestStreak).toBe(2);
+    expect(progressPercent(quiz)).toBe(100);
+    expect(progressPercent(createQuiz([], 1))).toBe(0);
+  });
+
+  it('scoreBand keeps the analytics bands', () => {
+    expect(scoreBand(100)).toBe('90-100');
+    expect(scoreBand(90)).toBe('90-100');
+    expect(scoreBand(89)).toBe('75-89');
+    expect(scoreBand(75)).toBe('75-89');
+    expect(scoreBand(74)).toBe('50-74');
+    expect(scoreBand(50)).toBe('50-74');
+    expect(scoreBand(49)).toBe('0-49');
+    expect(scoreBand(0)).toBe('0-49');
+  });
+});
+
+describe('region practice', () => {
+  const items = [
+    { code: 'TX', region: 'South' },
+    { code: 'CA', region: 'West' },
+    { code: 'FL', region: 'South' },
+  ];
+  it('filters by region, all/unknown returns everything', () => {
+    expect(itemsForRegion(items, 'South', (i) => i.region).map((i) => i.code)).toEqual(['TX', 'FL']);
+    expect(itemsForRegion(items, 'all', (i) => i.region)).toHaveLength(3);
+    expect(itemsForRegion(items, 'Nowhere', (i) => i.region)).toHaveLength(3);
+    expect(items).toHaveLength(3);
+  });
+
+  it('every state has exactly one Census region (9/12/16/13)', () => {
+    const states = getAllStates().filter((s) => s.postalCode !== 'DC');
+    const counts = new Map<string, number>();
+    for (const s of states) counts.set(s.region, (counts.get(s.region) ?? 0) + 1);
+    expect(counts.get('Northeast')).toBe(9);
+    expect(counts.get('Midwest')).toBe(12);
+    expect(counts.get('South')).toBe(16);
+    expect(counts.get('West')).toBe(13);
+  });
+});
+
+describe('challenge links', () => {
+  it('round-trips score/total and builds share text', () => {
+    expect(challengeQuery(42, 50)).toBe('?score=42&total=50');
+    expect(parseChallenge('?score=42&total=50')).toEqual({ score: 42, total: 50 });
+    expect(parseChallenge('score=0&total=9')).toEqual({ score: 0, total: 9 });
+    expect(challengeText('US States Map Quiz', 42, 50)).toContain('42/50 (84%)');
+  });
+
+  it('rejects nonsense challenge params', () => {
+    expect(parseChallenge('')).toBeNull();
+    expect(parseChallenge('?score=51&total=50')).toBeNull();
+    expect(parseChallenge('?score=-1&total=50')).toBeNull();
+    expect(parseChallenge('?score=4.5&total=50')).toBeNull();
+    expect(parseChallenge('?score=4&total=0')).toBeNull();
+    expect(parseChallenge('?score=abc&total=50')).toBeNull();
+    expect(parseChallenge('?total=50')).toBeNull();
+  });
+});
+
+describe('blank US map capitals', () => {
+  it('all 50 states + DC subdivisions carry real capitals', () => {
+    const us = BLANK_MAP_REGISTRY['united-states'];
+    expect(us.subdivisions).toHaveLength(51);
+    expect(us.svgPaths).toHaveLength(51);
+    for (const sub of us.subdivisions) {
+      expect(sub.capital, `${sub.name} capital`).toBeTruthy();
+      expect(sub.capital).not.toBe('—');
+    }
+    const byCode = new Map(us.subdivisions.map((s) => [s.code, s.capital]));
+    expect(byCode.get('TX')).toBe('Austin');
+    expect(byCode.get('CA')).toBe('Sacramento');
+    expect(byCode.get('NY')).toBe('Albany');
+    expect(byCode.get('DC')).toBe('Washington');
+    expect(new Set(us.subdivisions.map((s) => s.capital)).size).toBe(51);
   });
 });

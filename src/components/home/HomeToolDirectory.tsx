@@ -3,6 +3,8 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { ToolRegistryItem } from '@/lib/tools/registry';
+import { ToolThumb } from '@/components/tools/ToolThumb';
+import { FavoriteButton, recordRecentTool } from './RecentTools';
 import {
   Search,
   LayoutGrid,
@@ -10,18 +12,11 @@ import {
   ArrowRight,
   Sparkles,
   MapPin,
-  Car,
-  CircleDot,
-  Maximize2,
-  Route,
   Compass,
   Mountain,
-  Globe2,
   FileCode,
   Crosshair,
   Ruler,
-  Building2,
-  Sun,
   X,
 } from 'lucide-react';
 
@@ -95,22 +90,22 @@ export function HomeToolDirectory({ tools }: Props) {
   return (
     <div className="space-y-6">
       {/* Search & Filter Header Container */}
-      <div className="rounded-3xl border border-[#e8e6e1] bg-white p-5 sm:p-7 shadow-xs space-y-5">
+      <div className="rounded-panel border border-line bg-surface p-5 sm:p-7 shadow-card space-y-5">
         {/* Top Line: Search Input & View Mode */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="relative flex-1 max-w-xl">
-            <Search className="absolute left-4 top-3.5 h-4 w-4 text-[#9c9990]" />
+            <Search className="absolute left-4 top-3.5 h-4 w-4 text-ink-3" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder={`Search ${tools.length} tools (e.g. radius, what county am i in, drive time, elevation)...`}
-              className="w-full rounded-2xl border border-[#d8d5cc] bg-[#fcfbf9] py-3 pl-11 pr-10 text-xs sm:text-sm text-[#1a1a18] placeholder-[#9c9990] focus:border-[#2a6e4e] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#2a6e4e] transition-all shadow-2xs"
+              className="min-h-[52px] w-full rounded-[12px] border border-line bg-paper py-3 pl-11 pr-12 text-small text-ink placeholder-ink-3 shadow-card transition-all focus:border-brand focus:bg-surface focus:outline-none focus:ring-2 focus:ring-brand/25"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3.5 top-3.5 p-0.5 rounded-full hover:bg-[#e8e6e1] text-[#9c9990] hover:text-[#1a1a18] transition-colors"
+                className="absolute right-1 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-chip text-ink-3 transition-colors hover:bg-line hover:text-ink"
                 title="Clear search"
               >
                 <X className="h-4 w-4" />
@@ -118,14 +113,14 @@ export function HomeToolDirectory({ tools }: Props) {
             )}
           </div>
 
-          <div className="flex items-center gap-1.5 self-start sm:self-auto bg-[#f7f6f2] p-1 rounded-xl border border-[#e8e6e1]">
+          <div className="flex items-center gap-1.5 self-start sm:self-auto bg-paper p-1 rounded-xl border border-line">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`flex min-h-[44px] items-center gap-1.5 rounded-input px-3 text-xs font-semibold transition-all ${
                 viewMode === 'grid'
-                  ? 'bg-white text-[#1a1a18] shadow-xs'
-                  : 'text-[#737067] hover:text-[#1a1a18]'
+                  ? 'bg-surface text-ink shadow-card'
+                  : 'text-ink-3 hover:text-ink'
               }`}
             >
               <LayoutGrid className="h-3.5 w-3.5" />
@@ -134,10 +129,10 @@ export function HomeToolDirectory({ tools }: Props) {
             <button
               type="button"
               onClick={() => setViewMode('compact')}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`flex min-h-[44px] items-center gap-1.5 rounded-input px-3 text-xs font-semibold transition-all ${
                 viewMode === 'compact'
-                  ? 'bg-white text-[#1a1a18] shadow-xs'
-                  : 'text-[#737067] hover:text-[#1a1a18]'
+                  ? 'bg-surface text-ink shadow-card'
+                  : 'text-ink-3 hover:text-ink'
               }`}
             >
               <List className="h-3.5 w-3.5" />
@@ -148,15 +143,15 @@ export function HomeToolDirectory({ tools }: Props) {
 
         {/* Popular Keywords Quick Pill Bar */}
         <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
-          <span className="font-semibold text-[#737067]">Popular Searches:</span>
+          <span className="font-semibold text-ink-3">Popular Searches:</span>
           {popularKeywords.map((item) => (
             <button
               key={item.label}
               onClick={() => setSearchQuery(item.query)}
-              className={`rounded-lg px-2.5 py-1 transition-all select-none ${
+              className={`inline-flex min-h-[44px] select-none items-center rounded-chip px-3 text-small transition-all ${
                 searchQuery.toLowerCase() === item.query.toLowerCase()
-                  ? 'bg-[#2a6e4e] text-white font-semibold shadow-xs'
-                  : 'bg-[#f7f6f2] text-[#54524b] hover:bg-[#eceae4] border border-[#e8e6e1]'
+                  ? 'bg-brand text-white font-semibold shadow-card'
+                  : 'bg-paper text-ink-2 hover:bg-brand-tint border border-line'
               }`}
             >
               {item.label}
@@ -165,7 +160,7 @@ export function HomeToolDirectory({ tools }: Props) {
         </div>
 
         {/* Category Tabs Strip */}
-        <div className="flex flex-wrap items-center gap-2 border-t border-[#f0eee9] pt-4 overflow-x-auto">
+        <div className="flex flex-wrap items-center gap-2 border-t border-line pt-4 overflow-x-auto">
           {(['all', 'location', 'measurement', 'coordinates', 'cartography', 'reference', 'data'] as CategoryTab[]).map(
             (tab) => {
               const info = CATEGORY_LABELS[tab];
@@ -177,17 +172,17 @@ export function HomeToolDirectory({ tools }: Props) {
                 <button
                   key={tab}
                   onClick={() => setActiveCategory(tab)}
-                  className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition-all select-none shrink-0 ${
+                  className={`flex min-h-[44px] shrink-0 select-none items-center gap-1.5 rounded-chip px-3.5 text-xs font-semibold transition-all ${
                     isActive
-                      ? 'bg-[#2a6e4e] text-white shadow-xs'
-                      : 'bg-[#f7f6f2] text-[#54524b] hover:bg-[#eceae4] border border-[#e8e6e1]'
+                      ? 'bg-brand text-white shadow-card'
+                      : 'bg-paper text-ink-2 hover:bg-brand-tint border border-line'
                   }`}
                 >
-                  <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-white' : 'text-[#2a6e4e]'}`} />
+                  <Icon className={`h-3.5 w-3.5 ${isActive ? 'text-white' : 'text-brand'}`} />
                   <span>{info.name}</span>
                   <span
                     className={`ml-1 text-[10px] px-1.5 py-0.5 rounded-full ${
-                      isActive ? 'bg-white/20 text-white' : 'bg-[#e8e6e1] text-[#737067]'
+                      isActive ? 'bg-surface/20 text-white' : 'bg-line text-ink-3'
                     }`}
                   >
                     {count}
@@ -200,7 +195,7 @@ export function HomeToolDirectory({ tools }: Props) {
       </div>
 
       {/* Results Meta Info */}
-      <div className="flex items-center justify-between text-xs text-[#737067] px-1">
+      <div className="flex items-center justify-between text-xs text-ink-3 px-1">
         <span>
           Showing <strong>{filteredTools.length}</strong> of {tools.length} interactive tools
           {searchQuery && ` matching "${searchQuery}"`}
@@ -212,7 +207,7 @@ export function HomeToolDirectory({ tools }: Props) {
               setSearchQuery('');
               setActiveCategory('all');
             }}
-            className="text-[#2a6e4e] font-semibold hover:underline"
+            className="inline-flex min-h-[44px] items-center rounded-input px-2 font-semibold text-brand hover:underline"
           >
             Reset Filters
           </button>
@@ -221,11 +216,11 @@ export function HomeToolDirectory({ tools }: Props) {
 
       {/* Zero Results State */}
       {filteredTools.length === 0 && (
-        <div className="rounded-3xl border border-[#e8e6e1] bg-white p-12 text-center space-y-3 shadow-xs">
-          <p className="text-base font-serif font-semibold text-[#1a1a18]">
+        <div className="rounded-panel border border-line bg-surface p-12 text-center space-y-3 shadow-card">
+          <p className="text-h3 text-ink">
             No map tools found matching &quot;{searchQuery}&quot;.
           </p>
-          <p className="text-xs text-[#737067] max-w-sm mx-auto">
+          <p className="text-xs text-ink-3 max-w-sm mx-auto">
             Try searching for a different keyword like &quot;radius&quot;, &quot;county&quot;, &quot;elevation&quot;, or browse all {tools.length} tools by category.
           </p>
           <button
@@ -233,7 +228,7 @@ export function HomeToolDirectory({ tools }: Props) {
               setSearchQuery('');
               setActiveCategory('all');
             }}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#2a6e4e] px-4 py-2 text-xs font-semibold text-white hover:bg-[#235c41] transition-all shadow-xs"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-input bg-brand px-4 text-small font-bold text-white shadow-card transition-colors hover:bg-brand-hover"
           >
             View All {tools.length} Tools
           </button>
@@ -246,40 +241,51 @@ export function HomeToolDirectory({ tools }: Props) {
           {filteredTools.map((t) => (
             <div
               key={t.slug}
-              className="group relative rounded-3xl border border-[#e8e6e1] bg-white p-5 sm:p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all flex flex-col justify-between"
+              className="group relative flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-card transition-all hover:-translate-y-0.5 hover:border-brand hover:shadow-card-hover"
             >
+              <div className="relative">
+                <ToolThumb slug={t.slug} category={t.category} className="block aspect-[16/7] w-full" />
+                <div className="absolute right-1 top-1 rounded-chip bg-surface/90 shadow-card">
+                  <FavoriteButton slug={t.slug} name={t.name} />
+                </div>
+              </div>
+              <div className="flex flex-1 flex-col p-5">
               <div className="space-y-3">
                 {/* Header row: Badge and category */}
                 <div className="flex items-center justify-between text-xs">
-                  <span className="rounded-md bg-[#2a6e4e]/10 px-2.5 py-1 text-[11px] font-semibold text-[#2a6e4e] capitalize">
+                  <span className="rounded-md bg-brand-tint px-2.5 py-1 text-[11px] font-semibold capitalize text-brand">
                     {t.category.replace(/-/g, ' ')}
                   </span>
                   {t.badge && (
-                    <span className="rounded-md bg-[#f7f6f2] border border-[#e8e6e1] px-2 py-0.5 text-[10px] font-bold text-[#737067] uppercase tracking-wide">
+                    <span className="rounded-md bg-paper border border-line px-2 py-0.5 text-[10px] font-bold text-ink-3 uppercase tracking-wide">
                       {t.badge}
                     </span>
                   )}
                 </div>
 
                 {/* Tool Name */}
-                <h3 className="text-lg font-serif font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors leading-snug">
-                  <Link href={`/tools/${t.slug}/`} className="after:absolute after:inset-0">
+                <h3 className="text-card text-ink transition-colors group-hover:text-brand">
+                  <Link
+                    href={`/tools/${t.slug}/`}
+                    onClick={() => recordRecentTool(t.slug)}
+                    className="after:absolute after:inset-0"
+                  >
                     {t.name}
                   </Link>
                 </h3>
 
                 {/* Readable Description */}
-                <p className="text-xs text-[#54524b] leading-relaxed line-clamp-3">
+                <p className="line-clamp-2 text-small text-ink-2">
                   {t.description}
                 </p>
 
                 {/* Keywords Chips */}
                 {t.secondaryKeywords.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 pt-1">
-                    {t.secondaryKeywords.slice(0, 3).map((kw) => (
+                    {t.secondaryKeywords.slice(0, 2).map((kw) => (
                       <span
                         key={kw}
-                        className="rounded-md bg-[#f7f6f2] px-2 py-0.5 text-[10px] text-[#737067] border border-[#e8e6e1]"
+                        className="rounded-md bg-paper px-2 py-0.5 text-[10px] text-ink-3 border border-line"
                       >
                         {kw}
                       </span>
@@ -287,14 +293,16 @@ export function HomeToolDirectory({ tools }: Props) {
                   </div>
                 )}
               </div>
+              <div className="h-5" aria-hidden="true" />
 
               {/* Bottom Action Footer */}
-              <div className="mt-5 pt-3.5 border-t border-[#f0eee9] flex items-center justify-between text-xs font-semibold text-[#2a6e4e]">
+              <div className="mt-auto flex items-center justify-between border-t border-line pt-3.5 text-xs font-semibold text-brand">
                 <span className="inline-flex items-center gap-1">
                   <span>Open Tool</span>
                   <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
                 </span>
-                <span className="text-[11px] font-normal text-[#8a8880]">Browser · Free</span>
+                <span className="text-[11px] font-normal text-ink-3">Browser · Free</span>
+              </div>
               </div>
             </div>
           ))}
@@ -303,29 +311,33 @@ export function HomeToolDirectory({ tools }: Props) {
 
       {/* View Mode: Compact List */}
       {viewMode === 'compact' && filteredTools.length > 0 && (
-        <div className="rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs overflow-hidden">
-          <div className="divide-y divide-[#e8e6e1]">
+        <div className="rounded-panel border border-line bg-surface p-6 shadow-card overflow-hidden">
+          <div className="divide-y divide-line">
             {filteredTools.map((t) => (
               <div
                 key={t.slug}
-                className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3.5 px-3 rounded-xl hover:bg-[#fbfaf7] transition-colors"
+                className="group relative flex flex-col sm:flex-row sm:items-center justify-between gap-2 py-3.5 px-3 rounded-xl hover:bg-paper transition-colors"
               >
                 <div className="space-y-1 sm:space-y-0 sm:flex sm:items-center sm:gap-4">
-                  <span className="font-serif font-bold text-sm text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors min-w-[240px]">
-                    <Link href={`/tools/${t.slug}/`} className="after:absolute after:inset-0">
+                  <span className="min-w-[240px] text-small font-bold text-ink transition-colors group-hover:text-brand">
+                    <Link
+                      href={`/tools/${t.slug}/`}
+                      onClick={() => recordRecentTool(t.slug)}
+                      className="after:absolute after:inset-0"
+                    >
                       {t.name}
                     </Link>
                   </span>
-                  <p className="text-xs text-[#54524b] line-clamp-1 max-w-xl">
+                  <p className="text-xs text-ink-2 line-clamp-1 max-w-xl">
                     {t.description}
                   </p>
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0 self-end sm:self-auto">
-                  <span className="text-[11px] font-semibold text-[#737067] bg-[#f7f6f2] px-2 py-0.5 rounded-md border border-[#e8e6e1]">
+                  <span className="text-[11px] font-semibold text-ink-3 bg-paper px-2 py-0.5 rounded-md border border-line">
                     {t.category.replace(/-/g, ' ')}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#2a6e4e]">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-brand">
                     <span>Launch</span>
                     <ArrowRight className="h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
                   </span>

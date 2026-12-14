@@ -8,21 +8,9 @@ import {
   ShieldCheck,
   Download,
   HelpCircle,
-  Search,
   Sparkles,
-  Navigation,
   Globe2,
-  FileSpreadsheet,
-  Maximize2,
   Building2,
-  Car,
-  CircleDot,
-  Route,
-  Crosshair,
-  Ruler,
-  Mountain,
-  Layers,
-  CheckCircle2,
   Printer,
   FileCode,
   Lock,
@@ -32,6 +20,10 @@ import { getAllBlankMaps, getPopularBlankMaps } from '@/data/maps/blank-maps-reg
 import { SITE_CONFIG, buildCanonicalUrl } from '@/lib/seo/metadata';
 import { generateFaqJsonLd } from '@/lib/seo/jsonld';
 import { HomeFaqAccordion } from '@/components/home/HomeFaqAccordion';
+import { HeroMapDemo } from '@/components/home/HeroMapDemo';
+import { HeroSearch } from '@/components/home/HeroSearch';
+import { RecentTools } from '@/components/home/RecentTools';
+import { ToolThumb } from '@/components/tools/ToolThumb';
 import { AdSlot } from '@/components/common/AdSlot';
 import { HomeToolDirectory } from '@/components/home/HomeToolDirectory';
 
@@ -131,7 +123,7 @@ export default function HomePage() {
   );
 
   return (
-    <div className="space-y-16 pb-20">
+    <div className="space-y-16 pb-16">
       {/* Schema.org Structured Data */}
       {faqJsonLd && (
         <script
@@ -140,383 +132,204 @@ export default function HomePage() {
         />
       )}
 
-      {/* Hero Section: Clean, Authoritative & Adjusted for Viewport */}
-      <section className="relative overflow-hidden border-b border-[#e8e6e1] bg-[#fcfbf9] py-10 sm:py-14 lg:py-16 text-center">
-        {/* Subtle Watermark World Map Background */}
-        <div
-          className="absolute inset-0 flex items-center justify-center opacity-[0.06] pointer-events-none overflow-hidden select-none"
-          aria-hidden="true"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/maps/blank/world-colored.svg"
-            alt="Colored world map"
-            role="presentation"
-            width={1600}
-            height={800}
-            className="w-[125%] max-w-[1600px] h-auto object-contain"
-          />
-        </div>
+      {/* Hero: split layout with live mini-map demo (blueprint B) */}
+      <section className="gms-graticule relative overflow-hidden border-b border-line bg-paper">
+        <div className="relative z-10 mx-auto grid max-w-container items-center gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[55fr_45fr] lg:gap-12 lg:py-16">
+          <div>
+            <p className="gms-eyebrow text-brand">Free map tools · No sign-up</p>
+            <h1 className="mt-3 text-display tracking-tight text-ink">
+              Free Interactive Map Tools &amp; Printable Blank Maps
+            </h1>
+            <p className="mt-4 max-w-[68ch] text-body text-ink-2 sm:text-[17px]">
+              Color US states and counties, look up ZIP codes, measure distances, and print clean
+              blank maps for class or work — free, in your browser, nothing to install.
+            </p>
 
-        <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6">
-          {/* H1 Main Heading: Compact Serif matching SimpleMapLab typography */}
-          <h1 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-[#1a1a18] leading-[1.18] m-0">
-            Free Interactive Map Tools &amp; Printable Blank Maps
-          </h1>
+            <div className="mt-6">
+              <HeroSearch tools={allTools} blankMapCount={blankMapCount} />
+            </div>
 
-          {/* Readable Subtitle with High-Volume Keywords */}
-          <p className="text-[15px] sm:text-[17px] text-[#6b6860] leading-[1.65] max-w-[640px] mx-auto mt-4 sm:mt-5">
-            {toolCount} interactive geographic tools and {blankMapCount} printable blank maps. Approximate drive-time rings, radius circles,
-            distance calculators, county finders, elevation lookup, and more. All free, no sign-up required.
-          </p>
+            <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible">
+              <span className="shrink-0 text-small font-semibold text-ink-2">I want to…</span>
+              {[
+                { label: 'Color a US map', href: '/tools/us-map-maker/' },
+                { label: 'Print a blank map', href: '/maps/blank/' },
+                { label: 'Find a ZIP code', href: '/tools/what-zip-code-am-i-in/' },
+                { label: 'Quiz myself on states', href: '/tools/us-states-map-quiz/' },
+                { label: 'Measure a distance', href: '/tools/distance-between-places/' },
+              ].map((chip) => (
+                <Link
+                  key={chip.href}
+                  href={chip.href}
+                  className="inline-flex min-h-[44px] shrink-0 items-center rounded-chip border border-line bg-surface px-3.5 text-small font-semibold text-ink-2 transition-colors hover:border-brand hover:text-brand"
+                >
+                  {chip.label}
+                </Link>
+              ))}
+            </div>
 
-          {/* Action Buttons */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:gap-3.5">
-            <Link
-              href="/tools/"
-              className="inline-flex items-center justify-center px-7 py-3 sm:py-3.5 bg-[#2a6e4e] hover:bg-[#235c41] text-white text-[15px] font-semibold rounded-[10px] transition-colors shadow-xs"
-            >
-              Explore All Tools
-            </Link>
-            <Link
-              href="/maps/blank/"
-              className="inline-flex items-center justify-center px-7 py-3 sm:py-3.5 bg-transparent hover:bg-[#f7f6f2] text-[#2a6e4e] border-[1.5px] border-[#2a6e4e] text-[15px] font-semibold rounded-[10px] transition-colors"
-            >
-              Browse Blank Maps
-            </Link>
-            <Link
-              href="/states/"
-              className="inline-flex items-center justify-center px-6 py-3 sm:py-3.5 bg-white hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] text-[15px] font-medium rounded-[10px] transition-colors shadow-2xs"
-            >
-              US States &amp; Counties
-            </Link>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link
+                href="/tools/us-map-maker/"
+                className="inline-flex h-[52px] items-center justify-center rounded-input bg-brand px-7 text-[15px] font-bold text-white shadow-card transition-colors hover:bg-brand-hover"
+              >
+                Make a US map — free
+              </Link>
+              <Link
+                href="/maps/blank/"
+                className="inline-flex h-[52px] items-center justify-center rounded-input border-[1.5px] border-brand bg-surface px-7 text-[15px] font-bold text-brand transition-colors hover:bg-brand-tint"
+              >
+                Browse printable maps
+              </Link>
+            </div>
+
+            <ul className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-caption font-medium text-ink-2">
+              <li className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="h-4 w-4 text-brand" aria-hidden="true" />
+                100% free
+              </li>
+              <li aria-hidden="true" className="text-line">·</li>
+              <li>No sign-up</li>
+              <li aria-hidden="true" className="text-line">·</li>
+              <li className="inline-flex items-center gap-1.5">
+                <MapPin className="h-4 w-4 text-brand" aria-hidden="true" />
+                Census TIGER boundaries
+              </li>
+              <li aria-hidden="true" className="text-line">·</li>
+              <li className="inline-flex items-center gap-1.5">
+                <Printer className="h-4 w-4 text-brand" aria-hidden="true" />
+                SVG &amp; PDF export
+              </li>
+              <li aria-hidden="true" className="text-line">·</li>
+              <li>
+                {toolCount} tools · {blankMapCount} blank maps
+              </li>
+            </ul>
           </div>
 
-          {/* Compact Trust Guarantees Bar */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#737067]">
-            <div className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-[#2a6e4e]" />
-              <span>100% Free, No Sign-Up</span>
-            </div>
-            <span className="hidden sm:inline text-[#d4d1c9]">·</span>
-            <div className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-[#2a6e4e]" />
-              <span>US Census TIGER Data</span>
-            </div>
-            <span className="hidden sm:inline text-[#d4d1c9]">·</span>
-            <div className="inline-flex items-center gap-1.5">
-              <Globe2 className="h-3.5 w-3.5 text-[#2a6e4e]" />
-              <span>WGS84 Geodesics</span>
-            </div>
-            <span className="hidden sm:inline text-[#d4d1c9]">·</span>
-            <div className="inline-flex items-center gap-1.5">
-              <Printer className="h-3.5 w-3.5 text-[#2a6e4e]" />
-              <span>Vector SVG &amp; PDF</span>
-            </div>
-          </div>
+          <HeroMapDemo />
         </div>
       </section>
 
       {/* Main Content Layout Container */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-16">
+      <div className="mx-auto max-w-container px-4 sm:px-6 space-y-16">
+        <RecentTools tools={allTools.map((t) => ({ slug: t.slug, name: t.name, category: t.category }))} />
         {/* Section 1: Flagship High-Volume Search Tools */}
         <section className="space-y-6">
-          <div className="border-b border-[#e8e6e1] pb-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#2a6e4e] uppercase tracking-wider mb-1">
+          <div className="border-b border-line pb-4">
+            <div className="gms-eyebrow mb-1 flex items-center gap-2 text-brand">
               <Sparkles className="h-4 w-4" />
-              <span>High-Volume Core Utilities</span>
+              <span>Start here</span>
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1a1a18]">
+            <h2 className="text-h2 text-ink">
               Most Popular Free Map Tools
             </h2>
-            <p className="text-xs sm:text-sm text-[#54524b] mt-1 max-w-3xl">
+            <p className="mt-1 max-w-[68ch] text-small text-ink-2">
               Engineered for real estate agents, delivery dispatchers, outdoor hikers, researchers,
               and students. Executed directly in your browser with zero latency.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Tool 1: What County Am I In? */}
-            <div
-              className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2a6e4e]/10 text-[#2a6e4e] group-hover:bg-[#2a6e4e] group-hover:text-white transition-colors">
-                    <MapPin className="h-6 w-6" />
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {[
+              {
+                slug: 'what-county-am-i-in',
+                category: 'location',
+                name: 'What County Am I In?',
+                badge: 'GPS or Address',
+                desc: 'Instantly detects your governing US county, 5-digit FIPS code, and county seat using browser GPS or street address search across all 3,143 US county equivalents.',
+                tags: ['Point-in-Polygon', '5-Digit FIPS'],
+                cta: 'Find My County',
+                meta: 'Instant GPS · Free',
+              },
+              {
+                slug: 'drive-time-map',
+                category: 'measurement',
+                name: 'Drive Time Map (Approximate Rings)',
+                badge: 'Travel Isochrones',
+                desc: 'Creates approximate 15, 30, 45, and 60-minute driving, walking, or cycling planning rings from average travel speeds. No account or API key is required.',
+                tags: ['15–60 min Bands', 'Planning Estimate'],
+                cta: 'Generate Drive Time',
+                meta: 'Approximate · Free',
+              },
+              {
+                slug: 'map-radius',
+                category: 'measurement',
+                name: 'Map Radius Tool',
+                badge: 'Distance Buffer',
+                desc: 'Draw accurate 5-mile, 10-mile, or custom kilometer distance circles around any address or point. Computes geodesic area and circumference on the WGS84 ellipsoid.',
+                tags: ['Miles & Km', 'WGS84 Geodesics'],
+                cta: 'Draw Distance Radius',
+                meta: 'Accurate Buffer · Free',
+              },
+              {
+                slug: 'distance-between-places',
+                category: 'measurement',
+                name: 'Distance Between Two Places',
+                badge: 'Great-Circle Path',
+                desc: 'Calculates exact straight-line "as the crow flies" distance, compass headings, flight arc routes, and geographic midpoints between any two cities or coordinates on Earth.',
+                tags: ['Initial Bearing', 'Flight Path Arc'],
+                cta: 'Calculate Distance',
+                meta: 'Flight & Land · Free',
+              },
+              {
+                slug: 'map-area-calculator',
+                category: 'measurement',
+                name: 'Map Area Calculator',
+                badge: 'Acreage Measure',
+                desc: 'Measure property parcels, land areas, and turf coverage by sketching polygons on satellite maps. Displays measurements in acres, square feet, hectares, and square meters.',
+                tags: ['Acres & Sq Feet', 'Satellite Basemap'],
+                cta: 'Measure Land Area',
+                meta: 'Real Estate · Free',
+              },
+              {
+                slug: 'elevation-finder',
+                category: 'reference',
+                name: 'Elevation Finder & My Altitude',
+                badge: 'Copernicus DEM',
+                desc: 'Sample elevation above sea level for any GPS coordinate, address, mountain summit, or trail path using Copernicus GLO-90 global 90-meter digital elevation models.',
+                tags: ['Feet & Meters', 'Copernicus 90m'],
+                cta: 'Lookup Elevation',
+                meta: 'Topographic · Free',
+              },
+            ].map((tool) => (
+              <div
+                key={tool.slug}
+                className="group relative flex flex-col overflow-hidden rounded-card border border-line bg-surface shadow-card transition-all hover:-translate-y-0.5 hover:border-brand hover:shadow-card-hover"
+              >
+                <ToolThumb slug={tool.slug} category={tool.category} className="block aspect-[16/7] w-full" />
+                <div className="flex flex-1 flex-col p-5">
+                  <div className="flex items-center justify-between gap-3">
+                    <h3 className="text-card text-ink transition-colors group-hover:text-brand">
+                      <Link href={`/tools/${tool.slug}/`} className="after:absolute after:inset-0">
+                        {tool.name}
+                      </Link>
+                    </h3>
+                    <span className="shrink-0 rounded-chip bg-brand-tint px-2.5 py-1 text-[11px] font-bold text-brand">
+                      {tool.badge}
+                    </span>
                   </div>
-                  <span className="px-2.5 py-1 text-[11px] font-bold rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-                    GPS or Address
-                  </span>
-                </div>
-
-                <h3 className="font-serif text-xl font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors leading-snug">
-                  <Link href="/tools/what-county-am-i-in/" className="after:absolute after:inset-0">
-                    What County Am I In?
-                  </Link>
-                </h3>
-
-                <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed mt-2">
-                  Instantly detects your governing US county, 5-digit FIPS code, and county seat using
-                  browser GPS or street address search across all 3,143 US county equivalents.
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 pt-3">
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    Point-in-Polygon
-                  </span>
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    5-Digit FIPS
-                  </span>
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    Census Boundaries
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-5 pt-3.5 border-t border-[#f0eee9] flex items-center justify-between text-xs font-semibold text-[#2a6e4e]">
-                <span className="inline-flex items-center gap-1">
-                  <span>Find My County</span>
-                  <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
-                <span className="text-[11px] font-normal text-[#8a8880]">Instant GPS · Free</span>
-              </div>
-            </div>
-
-            {/* Tool 2: Drive Time Map */}
-            <div
-              className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2a6e4e]/10 text-[#2a6e4e] group-hover:bg-[#2a6e4e] group-hover:text-white transition-colors">
-                    <Car className="h-6 w-6" />
+                  <p className="mt-2 line-clamp-2 text-small text-ink-2">{tool.desc}</p>
+                  <div className="flex flex-wrap gap-1.5 pb-4 pt-3">
+                    {tool.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md border border-line bg-paper px-2 py-0.5 text-[10px] font-medium text-ink-3"
+                      >
+                        {tag}
+                      </span>
+                    ))}
                   </div>
-                  <span className="px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                    Travel Isochrones
-                  </span>
-                </div>
-
-                <h3 className="font-serif text-xl font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors leading-snug">
-                  <Link href="/tools/drive-time-map/" className="after:absolute after:inset-0">
-                    Drive Time Map (Approximate Rings)
-                  </Link>
-                </h3>
-
-                <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed mt-2">
-                  Creates approximate 15, 30, 45, and 60-minute driving, walking, or cycling planning rings
-                  from average travel speeds. No account or API key is required.
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 pt-3">
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    15–60 min Bands
-                  </span>
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    OpenStreetMap
-                  </span>
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    Planning Estimate
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-5 pt-3.5 border-t border-[#f0eee9] flex items-center justify-between text-xs font-semibold text-[#2a6e4e]">
-                <span className="inline-flex items-center gap-1">
-                  <span>Generate Drive Time</span>
-                  <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
-                <span className="text-[11px] font-normal text-[#8a8880]">Approximate · Free</span>
-              </div>
-            </div>
-
-            {/* Tool 3: Map Radius Tool */}
-            <div
-              className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2a6e4e]/10 text-[#2a6e4e] group-hover:bg-[#2a6e4e] group-hover:text-white transition-colors">
-                    <CircleDot className="h-6 w-6" />
+                  <div className="mt-auto flex items-center justify-between border-t border-line pt-3.5 text-caption font-bold text-brand">
+                    <span className="inline-flex items-center gap-1">
+                      {tool.cta}
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </span>
+                    <span className="font-normal text-ink-3">{tool.meta}</span>
                   </div>
-                  <span className="px-2.5 py-1 text-[11px] font-bold rounded-full bg-purple-50 text-purple-700 border border-purple-200">
-                    Distance Buffer
-                  </span>
-                </div>
-
-                <h3 className="font-serif text-xl font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors leading-snug">
-                  <Link href="/tools/map-radius/" className="after:absolute after:inset-0">
-                    Map Radius Tool
-                  </Link>
-                </h3>
-
-                <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed mt-2">
-                  Draw accurate 5-mile, 10-mile, or custom kilometer distance circles around any address or
-                  point. Computes geodesic area and circumference on the WGS84 ellipsoid.
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 pt-3">
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    Miles &amp; Km
-                  </span>
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    WGS84 Geodesics
-                  </span>
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    GeoJSON / KML
-                  </span>
                 </div>
               </div>
-
-              <div className="mt-5 pt-3.5 border-t border-[#f0eee9] flex items-center justify-between text-xs font-semibold text-[#2a6e4e]">
-                <span className="inline-flex items-center gap-1">
-                  <span>Draw Distance Radius</span>
-                  <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
-                <span className="text-[11px] font-normal text-[#8a8880]">Accurate Buffer · Free</span>
-              </div>
-            </div>
-
-            {/* Tool 4: Distance Between Two Places */}
-            <div
-              className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2a6e4e]/10 text-[#2a6e4e] group-hover:bg-[#2a6e4e] group-hover:text-white transition-colors">
-                    <Route className="h-6 w-6" />
-                  </div>
-                  <span className="px-2.5 py-1 text-[11px] font-bold rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-                    Great-Circle Path
-                  </span>
-                </div>
-
-                <h3 className="font-serif text-xl font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors leading-snug">
-                  <Link href="/tools/distance-between-places/" className="after:absolute after:inset-0">
-                    Distance Between Two Places
-                  </Link>
-                </h3>
-
-                <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed mt-2">
-                  Calculates exact straight-line &quot;as the crow flies&quot; distance, compass headings,
-                  flight arc routes, and geographic midpoints between any two cities or coordinates on Earth.
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 pt-3">
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    Karney Geodesics
-                  </span>
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    Initial Bearing
-                  </span>
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    Flight Path Arc
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-5 pt-3.5 border-t border-[#f0eee9] flex items-center justify-between text-xs font-semibold text-[#2a6e4e]">
-                <span className="inline-flex items-center gap-1">
-                  <span>Calculate Distance</span>
-                  <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
-                <span className="text-[11px] font-normal text-[#8a8880]">Flight &amp; Land · Free</span>
-              </div>
-            </div>
-
-            {/* Tool 5: Map Area Calculator */}
-            <div
-              className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2a6e4e]/10 text-[#2a6e4e] group-hover:bg-[#2a6e4e] group-hover:text-white transition-colors">
-                    <Maximize2 className="h-6 w-6" />
-                  </div>
-                  <span className="px-2.5 py-1 text-[11px] font-bold rounded-full bg-teal-50 text-teal-800 border border-teal-200">
-                    Acreage Measure
-                  </span>
-                </div>
-
-                <h3 className="font-serif text-xl font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors leading-snug">
-                  <Link href="/tools/map-area-calculator/" className="after:absolute after:inset-0">
-                    Map Area Calculator
-                  </Link>
-                </h3>
-
-                <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed mt-2">
-                  Measure property parcels, land areas, and turf coverage by sketching polygons on satellite
-                  maps. Displays measurements in acres, square feet, hectares, and square meters.
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 pt-3">
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    Acres &amp; Sq Feet
-                  </span>
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    Satellite Basemap
-                  </span>
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    Perimeter Measure
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-5 pt-3.5 border-t border-[#f0eee9] flex items-center justify-between text-xs font-semibold text-[#2a6e4e]">
-                <span className="inline-flex items-center gap-1">
-                  <span>Measure Land Area</span>
-                  <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
-                <span className="text-[11px] font-normal text-[#8a8880]">Real Estate · Free</span>
-              </div>
-            </div>
-
-            {/* Tool 6: Elevation Finder */}
-            <div
-              className="group relative flex flex-col justify-between rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs hover:border-[#2a6e4e] hover:shadow-md transition-all"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-3 mb-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2a6e4e]/10 text-[#2a6e4e] group-hover:bg-[#2a6e4e] group-hover:text-white transition-colors">
-                    <Mountain className="h-6 w-6" />
-                  </div>
-                  <span className="px-2.5 py-1 text-[11px] font-bold rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-                    Copernicus DEM
-                  </span>
-                </div>
-
-                <h3 className="font-serif text-xl font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors leading-snug">
-                  <Link href="/tools/elevation-finder/" className="after:absolute after:inset-0">
-                    Elevation Finder &amp; My Altitude
-                  </Link>
-                </h3>
-
-                <p className="text-xs sm:text-sm text-[#54524b] leading-relaxed mt-2">
-                  Sample elevation above sea level for any GPS coordinate, address, mountain summit, or trail
-                  path using Copernicus GLO-90 global 90-meter digital elevation models.
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 pt-3">
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    Height Above Sea Level
-                  </span>
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    Feet &amp; Meters
-                  </span>
-                  <span className="px-2 py-0.5 text-[10px] font-medium rounded-md bg-[#f7f6f2] text-[#6b6860] border border-[#e8e6e1]">
-                    Copernicus 90m
-                  </span>
-                </div>
-              </div>
-
-              <div className="mt-5 pt-3.5 border-t border-[#f0eee9] flex items-center justify-between text-xs font-semibold text-[#2a6e4e]">
-                <span className="inline-flex items-center gap-1">
-                  <span>Lookup Elevation</span>
-                  <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
-                </span>
-                <span className="text-[11px] font-normal text-[#8a8880]">Topographic · Free</span>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 
@@ -524,15 +337,15 @@ export default function HomePage() {
 
         {/* Section 2: Interactive Live Tool Search & Category Directory */}
         <section className="space-y-6">
-          <div className="border-b border-[#e8e6e1] pb-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#2a6e4e] uppercase tracking-wider mb-1">
+          <div className="border-b border-line pb-4">
+            <div className="gms-eyebrow mb-1 flex items-center gap-2 text-brand">
               <Compass className="h-4 w-4" />
-              <span>Full Geographic Software Catalog</span>
+              <span>All tools</span>
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1a1a18]">
+            <h2 className="text-h2 text-ink">
               Search All {toolCount} Interactive Map Tools
             </h2>
-            <p className="text-xs sm:text-sm text-[#54524b] mt-1 max-w-3xl">
+            <p className="mt-1 max-w-[68ch] text-small text-ink-2">
               Filter by category, search by primary keyword, or switch between detailed cards and a compact
               alphabetical directory.
             </p>
@@ -544,16 +357,16 @@ export default function HomePage() {
 
         {/* Section 3: Printable Blank Maps Showcase */}
         <section className="space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#e8e6e1] pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-line pb-4">
             <div>
-              <div className="flex items-center gap-2 text-xs font-bold text-[#2a6e4e] uppercase tracking-wider mb-1">
+              <div className="gms-eyebrow mb-1 flex items-center gap-2 text-brand">
                 <Printer className="h-4 w-4" />
-                <span>Printable Cartographic Outlines</span>
+                <span>Print at home</span>
               </div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1a1a18]">
+              <h2 className="text-h2 text-ink">
                 Printable Blank Maps Library ({blankMapCount} Maps)
               </h2>
-              <p className="text-xs sm:text-sm text-[#54524b] mt-1 max-w-2xl">
+              <p className="mt-1 max-w-[68ch] text-small text-ink-2">
                 High-resolution vector SVG, print-ready PDF, and PNG maps for classroom quizzes,
                 sales territories, and graphic design. Formatted for US Letter and A4 paper.
               </p>
@@ -561,7 +374,7 @@ export default function HomePage() {
 
             <Link
               href="/maps/blank/"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#2a6e4e] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#235c41] transition-all shadow-xs shrink-0"
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-input bg-brand px-4 text-small font-bold text-white shadow-card transition-colors hover:bg-brand-hover"
             >
               <span>Explore All {blankMapCount} Blank Maps</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -581,25 +394,40 @@ export default function HomePage() {
             ].map((map) => (
               <div
                 key={map.slug}
-                className="group relative rounded-2xl border border-[#e8e6e1] bg-white p-4 shadow-xs hover:border-[#2a6e4e] hover:shadow-sm transition-all flex flex-col justify-between"
+                className="group relative flex flex-col justify-between overflow-hidden rounded-card border border-line bg-surface shadow-card transition-all hover:-translate-y-0.5 hover:border-brand hover:shadow-card-hover"
               >
-                <div>
-                  <span className="text-[10px] font-bold text-[#2a6e4e] uppercase tracking-wide">
+                {/* World/Europe colored SVGs are 0.4-2.6 MB; a motif thumb keeps
+                    the homepage light. Smaller maps use their real preview. */}
+                {map.slug === 'world' || map.slug === 'europe' ? (
+                  <ToolThumb slug={`blank-${map.slug}-map`} className="block aspect-[4/3] w-full" />
+                ) : (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={`/maps/blank/${map.slug}-colored.svg`}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    width={400}
+                    height={300}
+                    className="aspect-[4/3] w-full bg-map-land object-contain p-2"
+                  />
+                )}
+                <div className="p-4">
+                  <span className="text-[10px] font-bold text-brand uppercase tracking-wide">
                     {map.tag}
                   </span>
-                  <h3 className="font-serif text-base font-bold text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors mt-1">
+                  <h3 className="text-card text-ink group-hover:text-brand transition-colors mt-1">
                     <Link href={`/maps/blank/${map.slug}/`} className="after:absolute after:inset-0">
                       {map.name.endsWith('Map') ? `Blank ${map.name}` : `Blank ${map.name} Map`}
                     </Link>
                   </h3>
-                  <p className="text-[11px] text-[#737067] mt-1 leading-snug">
+                  <p className="text-[11px] text-ink-3 mt-1 leading-snug">
                     {map.desc}
                   </p>
-                </div>
-
-                <div className="mt-4 pt-2.5 border-t border-[#f0eee9] flex items-center justify-between text-xs font-semibold text-[#2a6e4e]">
+                <div className="mt-4 flex items-center justify-between border-t border-line pt-2.5 text-xs font-semibold text-brand">
                   <span>Print &amp; SVG</span>
-                  <Download className="h-3.5 w-3.5 group-hover:translate-y-0.5 transition-transform" />
+                  <Download className="h-3.5 w-3.5 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
+                </div>
                 </div>
               </div>
             ))}
@@ -607,16 +435,16 @@ export default function HomePage() {
         </section>
 
         {/* Section 4: US States & Counties Reference Hub Feature */}
-        <section className="rounded-3xl border border-[#e8e6e1] bg-[#f7f6f2] p-6 sm:p-10 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#e8e6e1] pb-6">
+        <section className="rounded-panel border border-line bg-brand-tint/50 p-6 sm:p-10 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-6">
             <div className="space-y-1">
-              <span className="text-xs font-bold text-[#2a6e4e] uppercase tracking-wide">
-                Authoritative Demographic Resource
+              <span className="gms-eyebrow text-brand">
+                States &amp; counties
               </span>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1a1a18]">
+              <h2 className="text-h2 text-ink">
                 United States Reference Hub &amp; Counties Directory
               </h2>
-              <p className="text-xs sm:text-sm text-[#54524b] max-w-2xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-ink-2 max-w-2xl leading-relaxed">
                 Comprehensive reference covering all <strong>50 US States</strong> and the <strong>District of Columbia</strong>.
                 Compare 3,143 counties, 2024 Census populations, land areas, capitals, and FIPS codes.
               </p>
@@ -624,7 +452,7 @@ export default function HomePage() {
 
             <Link
               href="/states/"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[#2a6e4e] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#235c41] transition-all shadow-xs shrink-0"
+              className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-input bg-brand px-4 text-small font-bold text-white shadow-card transition-colors hover:bg-brand-hover"
             >
               <span>Explore All 50 States</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -646,19 +474,19 @@ export default function HomePage() {
             ].map((st) => (
               <div
                 key={st.slug}
-                className="group relative rounded-2xl border border-[#e8e6e1] bg-white p-3.5 shadow-2xs hover:border-[#2a6e4e] hover:shadow-xs transition-all"
+                className="group relative rounded-card border border-line bg-surface p-3.5 shadow-card transition-all hover:-translate-y-0.5 hover:border-brand hover:shadow-card-hover"
               >
                 <div className="flex items-center justify-between text-[11px] mb-1">
-                  <span className="font-mono font-bold text-[#2a6e4e]">{st.code}</span>
-                  <span className="text-[#737067]">{st.counties} Counties</span>
+                  <span className="font-mono font-bold text-brand">{st.code}</span>
+                  <span className="text-ink-3">{st.counties} Counties</span>
                 </div>
-                <div className="font-serif font-bold text-sm text-[#1a1a18] group-hover:text-[#2a6e4e] transition-colors">
+                <div className="text-small font-bold text-ink group-hover:text-brand transition-colors">
                   <Link href={`/states/${st.slug}/counties/`} className="after:absolute after:inset-0">
                     {st.name}
                     <span className="sr-only"> counties list &amp; FIPS</span>
                   </Link>
                 </div>
-                <div className="text-[11px] text-[#737067] mt-0.5">
+                <div className="text-[11px] text-ink-3 mt-0.5">
                   Pop: {st.pop}
                 </div>
               </div>
@@ -668,26 +496,26 @@ export default function HomePage() {
 
         {/* Section 5: Why GeoMap Suite? Core Technical Principles (E-E-A-T Authority) */}
         <section className="space-y-6">
-          <div className="border-b border-[#e8e6e1] pb-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#2a6e4e] uppercase tracking-wider mb-1">
+          <div className="border-b border-line pb-4">
+            <div className="gms-eyebrow mb-1 flex items-center gap-2 text-brand">
               <ShieldCheck className="h-4 w-4" />
-              <span>Scientific Precision &amp; Data Ethics</span>
+              <span>How we build it</span>
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1a1a18]">
+            <h2 className="text-h2 text-ink">
               Why Professionals &amp; Educators Choose GeoMap Suite
             </h2>
-            <p className="text-xs sm:text-sm text-[#54524b] mt-1 max-w-3xl">
+            <p className="mt-1 max-w-[68ch] text-small text-ink-2">
               Engineered from the ground up for cartographic accuracy, user privacy, and cross-platform
               GIS interoperability.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-xs text-[#54524b] leading-relaxed">
-            <div className="rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs space-y-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2a6e4e]/10 text-[#2a6e4e]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 text-xs text-ink-2 leading-relaxed">
+            <div className="rounded-card border border-line bg-surface p-6 shadow-card space-y-2.5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-tint text-brand">
                 <Globe2 className="h-5 w-5" />
               </div>
-              <h3 className="font-serif text-base font-bold text-[#1a1a18]">
+              <h3 className="text-card text-ink">
                 True Geodesic Ellipsoidal Math
               </h3>
               <p>
@@ -696,11 +524,11 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs space-y-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2a6e4e]/10 text-[#2a6e4e]">
+            <div className="rounded-card border border-line bg-surface p-6 shadow-card space-y-2.5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-tint text-brand">
                 <Lock className="h-5 w-5" />
               </div>
-              <h3 className="font-serif text-base font-bold text-[#1a1a18]">
+              <h3 className="text-card text-ink">
                 Browser-Based Calculations, Honest Privacy
               </h3>
               <p>
@@ -710,11 +538,11 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs space-y-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2a6e4e]/10 text-[#2a6e4e]">
+            <div className="rounded-card border border-line bg-surface p-6 shadow-card space-y-2.5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-tint text-brand">
                 <Building2 className="h-5 w-5" />
               </div>
-              <h3 className="font-serif text-base font-bold text-[#1a1a18]">
+              <h3 className="text-card text-ink">
                 Official Public Data Foundations
               </h3>
               <p>
@@ -723,11 +551,11 @@ export default function HomePage() {
               </p>
             </div>
 
-            <div className="rounded-3xl border border-[#e8e6e1] bg-white p-6 shadow-xs space-y-2.5">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#2a6e4e]/10 text-[#2a6e4e]">
+            <div className="rounded-card border border-line bg-surface p-6 shadow-card space-y-2.5">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-tint text-brand">
                 <FileCode className="h-5 w-5" />
               </div>
-              <h3 className="font-serif text-base font-bold text-[#1a1a18]">
+              <h3 className="text-card text-ink">
                 Seamless GIS &amp; Vector Exports
               </h3>
               <p>
@@ -742,15 +570,15 @@ export default function HomePage() {
 
         {/* Section 6: High Search Intent FAQ Section */}
         <section id="faq" className="space-y-6">
-          <div className="border-b border-[#e8e6e1] pb-4">
-            <div className="flex items-center gap-2 text-xs font-bold text-[#2a6e4e] uppercase tracking-wider mb-1">
+          <div className="border-b border-line pb-4">
+            <div className="gms-eyebrow mb-1 flex items-center gap-2 text-brand">
               <HelpCircle className="h-4 w-4" />
-              <span>Questions &amp; Technical Support</span>
+              <span>Common questions</span>
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#1a1a18]">
+            <h2 className="text-h2 text-ink">
               Frequently Asked Questions About GeoMap Suite
             </h2>
-            <p className="text-xs sm:text-sm text-[#54524b] mt-1 max-w-3xl">
+            <p className="mt-1 max-w-[68ch] text-small text-ink-2">
               Answers to common questions regarding our interactive geographic tools, blank map licensing,
               accuracy benchmarks, and supported GIS data formats.
             </p>

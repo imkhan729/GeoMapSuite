@@ -24,10 +24,10 @@ const DEFAULTS: Record<UsMapEditorVariant, UsMapShareState> = {
     title: 'My US Map',
     showLabels: true,
     categories: [
-      { label: 'Category A', color: '#2a6e4e' },
-      { label: 'Category B', color: '#2563eb' },
-      { label: 'Category C', color: '#f59e0b' },
-      { label: 'Category D', color: '#dc2626' },
+      { label: 'West', color: '#2e6fb7' },
+      { label: 'Midwest', color: '#e8a33d' },
+      { label: 'South', color: '#0b5c3f' },
+      { label: 'Northeast', color: '#c65d3b' },
     ],
     assignments: {},
   },
@@ -43,6 +43,47 @@ const DEFAULTS: Record<UsMapEditorVariant, UsMapShareState> = {
   },
 };
 
+/**
+ * Pre-colored SAMPLE shown before the visitor paints anything, so the
+ * tool demonstrates itself instead of opening as a blank beige map.
+ * Maker sample = the four Census regions; visited sample = a handful
+ * of states. The sample lives OUTSIDE `state.assignments`: it is only
+ * merged in for display (see resolveDisplayAssignments), so it can
+ * never reach the share URL or the PNG/SVG export, which read `state`
+ * alone. The first user paint clears the sample flag.
+ */
+export const SAMPLE_ASSIGNMENTS: Record<UsMapEditorVariant, Record<string, number>> = {
+  maker: Object.fromEntries([
+    // West (0)
+    ...['WA', 'OR', 'CA', 'NV', 'ID', 'MT', 'WY', 'UT', 'CO', 'AZ', 'NM', 'AK', 'HI'].map(
+      (code) => [code, 0] as const
+    ),
+    // Midwest (1)
+    ...['ND', 'SD', 'NE', 'KS', 'MN', 'IA', 'MO', 'WI', 'IL', 'MI', 'IN', 'OH'].map(
+      (code) => [code, 1] as const
+    ),
+    // South (2)
+    ...['TX', 'OK', 'AR', 'LA', 'MS', 'AL', 'GA', 'FL', 'SC', 'NC', 'TN', 'KY', 'VA', 'WV', 'MD', 'DE', 'DC'].map(
+      (code) => [code, 2] as const
+    ),
+    // Northeast (3)
+    ...['ME', 'NH', 'VT', 'MA', 'RI', 'CT', 'NY', 'NJ', 'PA'].map((code) => [code, 3] as const),
+  ]),
+  visited: Object.fromEntries([
+    ...['CA', 'NV', 'AZ', 'UT', 'CO'].map((code) => [code, 0] as const),
+    ...['NY', 'FL', 'HI', 'AK'].map((code) => [code, 1] as const),
+  ]),
+};
+
+/** Assignments to DISPLAY: the labeled sample until first paint, then the user's own. */
+export function resolveDisplayAssignments(
+  state: UsMapShareState,
+  variant: UsMapEditorVariant,
+  isSample: boolean
+): Record<string, number> {
+  return isSample ? SAMPLE_ASSIGNMENTS[variant] : state.assignments;
+}
+
 function escapeXml(text: string): string {
   return text.replace(/[<>&'"]/g, (c) =>
     ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c] as string
@@ -53,6 +94,7 @@ function escapeXml(text: string): string {
 export function buildUsMapExportSvg(state: UsMapShareState): string {
   const legendRows = state.categories
     .map((cat, i) => {
+      // Export reads the user's state only — never the display sample.
       const count = US_STATE_PATHS.filter((s) => state.assignments[s.code] === i).length;
       const y = 668 + i * 26;
       return `<rect x="24" y="${y - 13}" width="18" height="18" rx="3" fill="${cat.color}" stroke="${STROKE}"/><text x="52" y="${y + 2}" font-family="Arial, sans-serif" font-size="16" fill="#292524">${escapeXml(cat.label)} (${count})</text>`;
@@ -86,17 +128,27 @@ export function UsStateMapEditor({
   const [activeCategory, setActiveCategory] = useState(0);
   const [eraser, setEraser] = useState(false);
   const [copied, setCopied] = useState(false);
+  // Sample coloring until the first user paint. Embeds never show the
+  // sample: an embedded map must show the owner's map (or blank), not ours.
+  const [isSample, setIsSample] = useState(!embed);
   const hasReadUrl = useRef(false);
 
   useEffect(() => {
     if (hasReadUrl.current || typeof window === 'undefined') return;
     hasReadUrl.current = true;
     const decoded = decodeUsMapShareState(new URLSearchParams(window.location.search), defaults);
-    if (decoded) setState(decoded);
+    if (decoded) {
+      setState(decoded);
+      setIsSample(false);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const displayAssignments = resolveDisplayAssignments(state, variant, isSample);
+
   const applyToState = (code: string) => {
+    // First paint replaces the sample with the user's own map.
+    if (isSample) setIsSample(false);
     setState((prev) => {
       const assignments = { ...prev.assignments };
       if (eraser || assignments[code] === activeCategory) {
@@ -148,6 +200,7 @@ export function UsStateMapEditor({
   };
 
   const reset = () => {
+    setIsSample(false);
     setState({ ...defaults, categories: state.categories, title: state.title });
     setEraser(false);
     setActiveCategory(0);
@@ -198,10 +251,10 @@ export function UsStateMapEditor({
   };
 
   const visitedCount = useMemo(
-    () => (variant === 'visited' ? countFiftyStatesInCategory(state.assignments, 0) : 0),
-    [variant, state.assignments]
+    () => (variant === 'visited' ? countFiftyStatesInCategory(displayAssignments, 0) : 0),
+    [variant, displayAssignments]
   );
-  const coloredCount = Object.keys(state.assignments).length;
+  const coloredCount = Object.keys(displayAssignments).length;
 
   const mapSvg = (
     <svg
@@ -211,7 +264,7 @@ export function UsStateMapEditor({
       aria-label={`${state.title} — click a state to color it`}
     >
       {US_STATE_PATHS.map((s) => {
-        const idx = state.assignments[s.code];
+        const idx = displayAssignments[s.code];
         const fill = idx === undefined ? UNASSIGNED_FILL : state.categories[idx]?.color || UNASSIGNED_FILL;
         return (
           <path
@@ -268,7 +321,7 @@ export function UsStateMapEditor({
         {mapSvg}
         <div className="flex flex-wrap items-center gap-1.5">
           {state.categories.map((cat, i) => {
-            const count = US_STATE_PATHS.filter((s) => state.assignments[s.code] === i).length;
+            const count = US_STATE_PATHS.filter((s) => displayAssignments[s.code] === i).length;
             const isActive = !eraser && activeCategory === i;
             return (
               <button
@@ -336,17 +389,22 @@ export function UsStateMapEditor({
         accuracyMode="50 States + DC + Puerto Rico; AK/HI/PR Insets Not to Scale"
       />
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-4 space-y-5">
+      <div className="flex flex-col gap-6 lg:grid lg:grid-cols-12">
+        <div className="order-2 space-y-5 lg:order-1 lg:col-span-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto lg:pr-1">
           {variant === 'visited' && (
             <div className="rounded-2xl border border-[#2a6e4e]/20 bg-[#f4f7f4] p-6 shadow-xs text-center space-y-2">
+              {isSample && (
+                <span className="inline-block rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+                  Sample
+                </span>
+              )}
               <div className="text-3xl font-extrabold text-stone-900">
                 {visitedCount} of 50 states visited
               </div>
               <p className="text-xs text-stone-600">
                 {((visitedCount / 50) * 100).toFixed(0)}% of the United States
-                {state.assignments['DC'] === 0 ? ' · plus Washington, DC' : ''}
-                {state.assignments['PR'] === 0 ? ' · plus Puerto Rico' : ''}
+                {displayAssignments['DC'] === 0 ? ' · plus Washington, DC' : ''}
+                {displayAssignments['PR'] === 0 ? ' · plus Puerto Rico' : ''}
               </p>
               <div className="h-2.5 w-full overflow-hidden rounded-full bg-stone-200">
                 <div
@@ -355,8 +413,9 @@ export function UsStateMapEditor({
                 />
               </div>
               <p className="text-[11px] text-stone-500">
-                Click each state you have been to. DC and Puerto Rico can be colored too, but the
-                count above is the 50 states only.
+                {isSample
+                  ? 'This is a sample map. Click any state to start your own — the sample is not included in downloads or share links.'
+                  : 'Click each state you have been to. DC and Puerto Rico can be colored too, but the count above is the 50 states only.'}
               </p>
             </div>
           )}
@@ -372,7 +431,7 @@ export function UsStateMapEditor({
                 value={state.title}
                 maxLength={120}
                 onChange={(e) => setState((prev) => ({ ...prev, title: e.target.value }))}
-                className="w-full rounded-xl border border-stone-200 px-3 py-2 text-sm text-stone-900 focus:border-[#2a6e4e] focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
+                className="min-h-11 w-full rounded-xl border border-stone-200 px-3 py-2 text-sm text-stone-900 focus:border-[#2a6e4e] focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
               />
             </div>
 
@@ -382,7 +441,7 @@ export function UsStateMapEditor({
               </span>
               <ul className="space-y-2">
                 {state.categories.map((cat, i) => {
-                  const count = US_STATE_PATHS.filter((s) => state.assignments[s.code] === i).length;
+                  const count = US_STATE_PATHS.filter((s) => displayAssignments[s.code] === i).length;
                   const isActive = !eraser && activeCategory === i;
                   return (
                     <li
@@ -396,7 +455,7 @@ export function UsStateMapEditor({
                         value={cat.color}
                         onChange={(e) => updateCategory(i, { color: e.target.value })}
                         aria-label={`Color for ${cat.label}`}
-                        className="h-7 w-9 shrink-0 cursor-pointer rounded border border-stone-200 bg-white p-0.5"
+                        className="h-11 w-11 shrink-0 cursor-pointer rounded border border-stone-200 bg-white p-0.5"
                       />
                       <input
                         type="text"
@@ -404,7 +463,7 @@ export function UsStateMapEditor({
                         maxLength={60}
                         onChange={(e) => updateCategory(i, { label: e.target.value })}
                         aria-label={`Label for category ${i + 1}`}
-                        className="w-full min-w-0 rounded-lg border border-transparent px-1.5 py-1 text-xs font-semibold text-stone-900 hover:border-stone-200 focus:border-[#2a6e4e] focus:outline-none"
+                        className="min-h-11 w-full min-w-0 rounded-lg border border-transparent px-1.5 py-1 text-xs font-semibold text-stone-900 hover:border-stone-200 focus:border-[#2a6e4e] focus:outline-none"
                       />
                       <span className="shrink-0 text-stone-400">{count}</span>
                       <button
@@ -413,7 +472,7 @@ export function UsStateMapEditor({
                           setActiveCategory(i);
                           setEraser(false);
                         }}
-                        className={`shrink-0 rounded-lg px-2 py-1 text-[11px] font-semibold cursor-pointer ${
+                        className={`min-h-11 shrink-0 rounded-lg px-3 py-1 text-[11px] font-semibold cursor-pointer ${
                           isActive ? 'bg-[#2a6e4e] text-white' : 'bg-stone-100 text-stone-600 hover:bg-stone-200'
                         }`}
                       >
@@ -424,7 +483,7 @@ export function UsStateMapEditor({
                           type="button"
                           onClick={() => removeCategory(i)}
                           aria-label={`Remove ${cat.label}`}
-                          className="shrink-0 rounded-lg p-1 text-stone-400 hover:text-red-600 cursor-pointer"
+                          className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg p-1 text-stone-400 hover:text-red-600 cursor-pointer"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
@@ -438,7 +497,7 @@ export function UsStateMapEditor({
                   <button
                     type="button"
                     onClick={addCategory}
-                    className="inline-flex items-center gap-1 rounded-xl border border-stone-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-stone-700 hover:bg-stone-50 cursor-pointer"
+                    className="inline-flex min-h-11 items-center gap-1 rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-[11px] font-semibold text-stone-700 hover:bg-stone-50 cursor-pointer"
                   >
                     <Plus className="h-3.5 w-3.5" /> Add Category
                   </button>
@@ -446,7 +505,7 @@ export function UsStateMapEditor({
                 <button
                   type="button"
                   onClick={() => setEraser((prev) => !prev)}
-                  className={`inline-flex items-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-semibold cursor-pointer ${
+                  className={`inline-flex min-h-11 items-center gap-1 rounded-xl border px-3 py-1.5 text-[11px] font-semibold cursor-pointer ${
                     eraser
                       ? 'border-[#2a6e4e] bg-[#2a6e4e] text-white'
                       : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-50'
@@ -454,19 +513,21 @@ export function UsStateMapEditor({
                 >
                   <Eraser className="h-3.5 w-3.5" /> Eraser
                 </button>
-                <label className="ml-auto inline-flex items-center gap-1.5 text-[11px] font-semibold text-stone-600">
+                <label className="ml-auto inline-flex min-h-11 items-center gap-1.5 text-[11px] font-semibold text-stone-600">
                   <input
                     type="checkbox"
                     checked={state.showLabels}
                     onChange={(e) => setState((prev) => ({ ...prev, showLabels: e.target.checked }))}
-                    className="h-3.5 w-3.5 accent-[#2a6e4e]"
+                    className="h-5 w-5 accent-[#2a6e4e]"
                   />
                   State labels
                 </label>
               </div>
               <p className="mt-2 text-[11px] leading-relaxed text-stone-500">
-                Click a state to paint it with the selected category. Click it again (or use the
-                eraser) to clear it. {coloredCount} of {US_STATE_PATHS.length} areas colored
+                {isSample
+                  ? 'Sample coloring shown. Click any state to start your own map — the sample never appears in downloads or share links. '
+                  : 'Click a state to paint it with the selected category. Click it again (or use the eraser) to clear it. '}
+                {coloredCount} of {US_STATE_PATHS.length} areas colored
                 (50 states + DC + Puerto Rico).
               </p>
             </div>
@@ -475,7 +536,7 @@ export function UsStateMapEditor({
               <button
                 type="button"
                 onClick={downloadPng}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#2a6e4e] px-3 py-2 text-xs font-semibold text-white hover:bg-[#23583e] cursor-pointer"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-[#2a6e4e] px-4 py-2 text-xs font-semibold text-white hover:bg-[#23583e] cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5" /> PNG
               </button>
@@ -488,14 +549,14 @@ export function UsStateMapEditor({
                     'image/svg+xml'
                   )
                 }
-                className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 cursor-pointer"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 cursor-pointer"
               >
                 <Download className="h-3.5 w-3.5" /> SVG
               </button>
               <button
                 type="button"
                 onClick={copyShareLink}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 cursor-pointer"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 cursor-pointer"
               >
                 {copied ? <Check className="h-3.5 w-3.5 text-[#2a6e4e]" /> : <Link2 className="h-3.5 w-3.5" />}
                 {copied ? 'Link Copied' : 'Copy Share Link'}
@@ -503,7 +564,7 @@ export function UsStateMapEditor({
               <button
                 type="button"
                 onClick={reset}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 cursor-pointer"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-stone-300 bg-white px-4 py-2 text-xs font-semibold text-stone-700 hover:bg-stone-50 cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" /> Reset
               </button>
@@ -511,19 +572,19 @@ export function UsStateMapEditor({
           </div>
 
           <details className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs text-xs">
-            <summary className="cursor-pointer font-bold uppercase tracking-wider text-stone-700 text-[11px]">
+            <summary className="flex min-h-11 cursor-pointer items-center font-bold uppercase tracking-wider text-stone-700 text-[11px]">
               State List (keyboard-friendly alternative)
             </summary>
             <div className="mt-3 grid grid-cols-2 gap-1.5">
               {US_STATE_PATHS.map((s) => {
-                const idx = state.assignments[s.code];
+                const idx = displayAssignments[s.code];
                 return (
                   <button
                     key={s.code}
                     type="button"
                     onClick={() => applyToState(s.code)}
                     aria-pressed={idx !== undefined}
-                    className="flex items-center gap-2 rounded-lg border border-stone-200 px-2 py-1.5 text-left hover:border-[#2a6e4e] cursor-pointer"
+                    className="flex min-h-11 items-center gap-2 rounded-lg border border-stone-200 px-2 py-1.5 text-left hover:border-[#2a6e4e] cursor-pointer"
                   >
                     <span
                       className="h-3.5 w-3.5 shrink-0 rounded-sm border border-stone-300"
@@ -539,21 +600,61 @@ export function UsStateMapEditor({
           </details>
         </div>
 
-        <div className="lg:col-span-8">
+        <div className="order-1 lg:order-2 lg:col-span-8">
           <div className="rounded-2xl border border-stone-200 bg-white p-4 shadow-xs">
             <h2 className="mb-2 text-center text-lg font-extrabold text-stone-900">{state.title}</h2>
             {mapSvg}
-            <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1.5 border-t border-stone-100 pt-3 text-xs text-stone-700">
-              {state.categories.map((cat, i) => (
-                <span key={i} className="inline-flex items-center gap-1.5">
-                  <span
-                    className="h-3.5 w-3.5 rounded-sm border border-stone-300"
-                    style={{ backgroundColor: cat.color }}
-                  />
-                  {cat.label} ({US_STATE_PATHS.filter((s) => state.assignments[s.code] === i).length})
+            <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-stone-100 pt-3 text-xs text-stone-700">
+              {isSample && (
+                <span className="inline-flex min-h-11 items-center rounded-full bg-amber-100 px-3 text-[11px] font-bold uppercase tracking-wider text-amber-800">
+                  Sample
                 </span>
-              ))}
+              )}
+              {state.categories.map((cat, i) => {
+                const isActive = !eraser && activeCategory === i;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => {
+                      setActiveCategory(i);
+                      setEraser(false);
+                    }}
+                    aria-pressed={isActive}
+                    aria-label={`Paint with ${cat.label}`}
+                    className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 font-semibold cursor-pointer ${
+                      isActive
+                        ? 'border-[#2a6e4e] bg-[#f4f7f4] text-stone-900'
+                        : 'border-stone-200 text-stone-600 hover:border-[#2a6e4e]'
+                    }`}
+                  >
+                    <span
+                      className="h-3.5 w-3.5 rounded-sm border border-stone-300"
+                      style={{ backgroundColor: cat.color }}
+                    />
+                    {cat.label} ({US_STATE_PATHS.filter((s) => displayAssignments[s.code] === i).length})
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                onClick={() => setEraser((prev) => !prev)}
+                aria-pressed={eraser}
+                className={`inline-flex min-h-11 items-center gap-1 rounded-full border px-3 font-semibold cursor-pointer ${
+                  eraser
+                    ? 'border-[#2a6e4e] bg-[#2a6e4e] text-white'
+                    : 'border-stone-200 text-stone-600 hover:border-[#2a6e4e]'
+                }`}
+              >
+                <Eraser className="h-3.5 w-3.5" /> Eraser
+              </button>
             </div>
+            {isSample && (
+              <p className="mt-2 text-[11px] leading-relaxed text-stone-500">
+                Sample map — pick a color above and click a state to make it yours. Downloads and
+                share links only ever contain your own coloring.
+              </p>
+            )}
           </div>
           <p className="mt-2 text-[11px] leading-relaxed text-stone-500">
             Alaska, Hawaii, and Puerto Rico are shown as insets and are not to scale. State shapes

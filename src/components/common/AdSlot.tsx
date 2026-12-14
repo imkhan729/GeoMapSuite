@@ -132,13 +132,17 @@ export function AdSlot({
       className={`print-hidden mx-auto w-full max-w-full text-center ${className}`}
       aria-label="Advertisement"
     >
-      <div className="pb-1 text-[10px] font-medium uppercase tracking-widest text-[#a09d94]">
-        Advertisement
-      </div>
-      <div
-        className="flex items-start justify-center overflow-hidden"
-        style={{ minHeight: reservedHeight }}
-      >
+      {/* Fixed-height tinted container: an unfilled slot reads as a
+          deliberate ad space, never as a broken hole in the page.
+          Styling only — units, lazy load, and collapse are unchanged. */}
+      <div className="rounded-2xl border border-[#e3e8dd] bg-[#f4f6f0] px-3 pb-3 pt-2">
+        <div className="pb-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8a978c]">
+          Advertisement
+        </div>
+        <div
+          className="flex items-start justify-center overflow-hidden"
+          style={{ minHeight: reservedHeight }}
+        >
         {variant === 'native' ? (
           <div ref={nativeHostRef} className="w-full max-w-[760px]">
             {nearViewport && <div id={ADSTERRA_UNITS.native.containerId} />}
@@ -154,6 +158,7 @@ export function AdSlot({
             style={{ border: 0, maxWidth: '100%' }}
           />
         ) : null}
+        </div>
       </div>
     </div>
   );

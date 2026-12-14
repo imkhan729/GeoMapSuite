@@ -6,22 +6,135 @@
   :root {
     --background: 0 0% 100%;
     --foreground: 222.2 84% 4.9%;
-    --color-bg: #fcfbf9;
-    --color-text: #1a1a18;
-    --color-text-secondary: #6b6860;
-    --color-text-muted: #8a8880;
-    --color-border: #e8e6e1;
-    --color-border-light: #f0eee8;
-    --color-accent: #2a6e4e;
+    /* Design tokens (Claude blueprint A, 2026-12-14) */
+    --paper: #FBFAF6;
+    --surface: #FFFFFF;
+    --ink: #14231C;
+    --ink-2: #43564C;
+    --ink-3: #61756A;
+    --line: #DFE6DC;
+    --brand: #0B5C3F;
+    --brand-hover: #084A33;
+    --brand-ink: #06301F;
+    --brand-tint: #E7F1E9;
+    --accent: #D97706;
+    --focus: #1D6FEB;
+    --danger: #B42318;
+    /* Cartographic data palette */
+    --map-green: #0B5C3F;
+    --map-amber: #E8A33D;
+    --map-blue: #2E6FB7;
+    --map-clay: #C65D3B;
+    --map-purple: #7A5CA8;
+    --map-teal: #3E9B8F;
+    --map-rose: #B84A6E;
+    --map-olive: #8A7A3A;
+    --land: #F3EFE3;
+    --state-stroke: #9AA79B;
+    --county-stroke: #C9CFC4;
+    --water: #DCE9EE;
+    /* Legacy aliases (existing components) */
+    --color-bg: #FBFAF6;
+    --color-text: #14231C;
+    --color-text-secondary: #43564C;
+    --color-text-muted: #61756A;
+    --color-border: #DFE6DC;
+    --color-border-light: #E9EFE7;
+    --color-accent: #0B5C3F;
     --color-accent-tan: #7c6a4f;
     --font-heading: 'Georgia', 'Cambria', serif;
   }
 
   body {
-    background-color: var(--color-bg);
-    color: var(--color-text);
+    background-color: var(--paper);
+    color: var(--ink);
     @apply antialiased font-sans;
     font-feature-settings: "rlig" 1, "calt" 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Cartographic motifs — decorative only; never behind text under 16px
+     or inside tool canvases. */
+  .gms-graticule {
+    background-image:
+      linear-gradient(to right, rgba(11, 92, 63, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(11, 92, 63, 0.055) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .gms-graticule-dark {
+    background-image:
+      linear-gradient(to right, rgba(234, 243, 236, 0.07) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(234, 243, 236, 0.07) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .gms-contours {
+    background-image: repeating-radial-gradient(
+      circle at 85% -10%,
+      transparent 0,
+      transparent 34px,
+      rgba(234, 243, 236, 0.08) 34px,
+      rgba(234, 243, 236, 0.08) 35px
+    );
+  }
+
+  .gms-contours-light {
+    background-image: repeating-radial-gradient(
+      circle at 100% 0%,
+      transparent 0,
+      transparent 30px,
+      rgba(11, 92, 63, 0.07) 30px,
+      rgba(11, 92, 63, 0.07) 31px
+    );
+  }
+
+  /* Mono coordinate label for map frames (aria-hidden in markup) */
+  .gms-coord {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gms-eyebrow {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Dashed route line (How-it-works / connectors) */
+  .gms-route {
+    background-image: linear-gradient(to right, var(--brand) 55%, transparent 45%);
+    background-size: 12px 2px;
+    background-repeat: repeat-x;
+    background-position: center;
+    height: 2px;
+    opacity: 0.45;
+  }
+
+  /* Hero demo states: visible keyboard focus on the SVG path itself */
+  .gms-hero-state {
+    cursor: pointer;
+    transition: fill 120ms ease;
+  }
+  .gms-hero-state:hover {
+    filter: brightness(1.08);
+  }
+  .gms-hero-state:focus {
+    outline: none;
+  }
+  .gms-hero-state:focus-visible {
+    stroke: var(--focus);
+    stroke-width: 3;
   }
 }
 

@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Sparkles, ShieldCheck, CheckCircle2, Globe2 } from 'lucide-react';
 import { getAllTools, getToolBySlug, ToolRegistryItem } from '@/lib/tools/registry';
-import { generateToolMetadata, buildCanonicalUrl, SITE_CONFIG, TOOL_H1_OVERRIDES } from '@/lib/seo/metadata';
+import { generateToolMetadata, buildCanonicalUrl, TOOL_H1_OVERRIDES } from '@/lib/seo/metadata';
 import { generateToolJsonLd, generateBreadcrumbJsonLd, generateHowToJsonLd, generateFaqJsonLd, selectPageSpecificFaqs } from '@/lib/seo/jsonld';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { WorkedExample } from '@/components/tools/WorkedExample';
@@ -14,6 +14,7 @@ import { RelatedTools } from '@/components/tools/RelatedTools';
 import { RelatedGuides } from '@/components/tools/RelatedGuides';
 import { EmbedCodeBox } from '@/components/tools/EmbedCodeBox';
 import { ToolStartTracker } from '@/components/tools/ToolStartTracker';
+import { RecentToolRecorder } from '@/components/tools/RecentToolRecorder';
 import { getRelatedGuides } from '@/data/guides/related-guides';
 import { getToolContent, ALIAS_MAP } from '@/data/tools/content-registry';
 import { GEOGRAPHY_LINES } from '@/data/tools/geography-lines';
@@ -147,9 +148,12 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
     { pageSpecific: true }
   );
 
+  const profile = getToolProfile(tool, content.methodology);
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-10">
       <ToolStartTracker toolSlug={tool.slug} />
+      <RecentToolRecorder slug={tool.slug} />
       {/* Structured Data Scripts */}
       <script
         type="application/ld+json"
@@ -190,17 +194,17 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
         <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#235c41]">
           <div className="inline-flex items-center gap-1.5 rounded-full border border-[#c7ded2] bg-[#f4f8f5] px-3.5 py-1">
             <Sparkles className="h-3.5 w-3.5 text-[#2a6e4e]" />
-            <span>Free Online GIS Utility</span>
+            <span>{profile.kindLabel}</span>
           </div>
           <span className="text-[#d4d1c9]">·</span>
           <div className="inline-flex items-center gap-1.5 text-[#54524b]">
             <ShieldCheck className="h-3.5 w-3.5 text-[#2a6e4e]" />
-          <span>{['equator', 'tropic-of-cancer', 'tropic-of-capricorn', 'arctic-circle', 'antarctic-circle'].includes(tool.slug) ? 'No account or API key required' : 'Zero Sign-Up & Client-Side Privacy'}</span>
+          <span>{profile.privacyLabel}</span>
           </div>
           <span className="text-[#d4d1c9]">·</span>
           <div className="inline-flex items-center gap-1.5 text-[#54524b]">
             <Globe2 className="h-3.5 w-3.5 text-[#2a6e4e]" />
-          <span>{tool.slug === 'equator' ? 'Interactive 0° latitude reference' : ['tropic-of-cancer', 'tropic-of-capricorn', 'arctic-circle', 'antarctic-circle'].includes(tool.slug) ? 'Interactive latitude-line map' : 'WGS84 Ellipsoidal Geodesics'}</span>
+          <span>{profile.methodLabel}</span>
           </div>
         </div>
 
@@ -250,21 +254,21 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
       <nav aria-label="Tool sections jump navigation" className="py-2 overflow-x-auto no-scrollbar border-y border-[#f0eee8]">
         <div className="flex items-center gap-2 text-xs font-semibold whitespace-nowrap">
           <span className="text-[#737067] pr-1">Jump to:</span>
-          <a href="#specs" className="px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">Specifications</a>
-          <a href="#howto" className="px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">How to Use</a>
+          <a href="#specs" className="inline-flex min-h-11 items-center px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">Specifications</a>
+          <a href="#howto" className="inline-flex min-h-11 items-center px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">How to Use</a>
           {content.examples.length > 0 && (
-            <a href="#examples" className="px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">Worked Examples</a>
+            <a href="#examples" className="inline-flex min-h-11 items-center px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">Worked Examples</a>
           )}
-          <a href="#accuracy" className="px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">{['equator', 'tropic-of-cancer', 'tropic-of-capricorn', 'arctic-circle', 'antarctic-circle'].includes(tool.slug) ? 'Reference accuracy' : 'Accuracy Benchmark'}</a>
+          <a href="#accuracy" className="inline-flex min-h-11 items-center px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">{profile.isGeodesic ? 'Accuracy Benchmark' : 'Accuracy & Limits'}</a>
           {content.resultExplanation.length > 0 && (
-            <a href="#results" className="px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">Understanding Results</a>
+            <a href="#results" className="inline-flex min-h-11 items-center px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">Understanding Results</a>
           )}
           {content.useCases.length > 0 && (
-            <a href="#usecases" className="px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">Use Cases</a>
+            <a href="#usecases" className="inline-flex min-h-11 items-center px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">Use Cases</a>
           )}
-          <a href="#methodology" className="px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">Formulas &amp; Datum</a>
+          <a href="#methodology" className="inline-flex min-h-11 items-center px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">{profile.isGeodesic ? 'Formulas & Datum' : 'Method & Sources'}</a>
           {content.faqs.length > 0 && (
-            <a href="#faqs" className="px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">FAQs</a>
+            <a href="#faqs" className="inline-flex min-h-11 items-center px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">FAQs</a>
           )}
         </div>
       </nav>
@@ -273,9 +277,9 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
       <section id="specs" className="rounded-2xl border border-[#e8e6e1] bg-[#fcfbf9] p-6 sm:p-8 space-y-4 scroll-mt-20">
         <div className="flex items-center justify-between border-b border-[#e8e6e1] pb-3">
           <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#1a1a18]">
-            {tool.slug === 'equator' ? 'Equator Map: Reference Details' : tool.slug === 'tropic-of-cancer' ? 'Tropic of Cancer Map: Reference Details' : tool.slug === 'tropic-of-capricorn' ? 'Tropic of Capricorn Map: Reference Details' : tool.slug === 'arctic-circle' ? 'Arctic Circle Map: Reference Details' : tool.slug === 'antarctic-circle' ? 'Antarctic Circle Map: Reference Details' : `${tool.shortName} Technical Specifications & Standards`}
+            {profile.specsHeading}
           </h2>
-          <span className="text-xs text-[#737067] font-medium hidden sm:inline">{['equator', 'tropic-of-cancer', 'tropic-of-capricorn', 'arctic-circle', 'antarctic-circle'].includes(tool.slug) ? 'Geographic reference' : 'Reference ISO / OGC Standard'}</span>
+          <span className="text-xs text-[#737067] font-medium hidden sm:inline">{profile.specsKicker}</span>
         </div>
         {['equator', 'tropic-of-cancer', 'tropic-of-capricorn', 'arctic-circle', 'antarctic-circle'].includes(tool.slug) ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
@@ -286,26 +290,9 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
         </div>
         ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
-          <div className="rounded-xl border border-[#e8e6e1] bg-white p-5 space-y-1.5 shadow-2xs">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#737067] block">Geodetic Datum</span>
-            <p className="text-sm font-semibold text-[#1a1a18]">{content.methodology.datum.split(',')[0] || 'WGS84 (EPSG:4326)'}</p>
-            <p className="text-xs text-[#737067]">Standard global ellipsoidal coordinate reference system</p>
-          </div>
-          <div className="rounded-xl border border-[#e8e6e1] bg-white p-5 space-y-1.5 shadow-2xs">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#737067] block">Mathematical Engine</span>
-            <p className="text-sm font-semibold text-[#1a1a18]">{content.methodology.formulaTitle.split(' ')[0]} Geodesics</p>
-            <p className="text-xs text-[#737067]">{content.methodology.precision.split('(')[0] || 'Sub-millimeter accuracy'}</p>
-          </div>
-          <div className="rounded-xl border border-[#e8e6e1] bg-white p-5 space-y-1.5 shadow-2xs">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#737067] block">Vector &amp; Data Exports</span>
-            <p className="text-sm font-semibold text-[#1a1a18]">GeoJSON · KML · CSV · SVG</p>
-            <p className="text-xs text-[#737067]">Compatible with QGIS, ArcGIS, Google Earth &amp; CAD</p>
-          </div>
-          <div className="rounded-xl border border-[#e8e6e1] bg-white p-5 space-y-1.5 shadow-2xs">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#737067] block">Privacy &amp; Processing</span>
-            <p className="text-sm font-semibold text-[#235c41]">100% Client-Side</p>
-            <p className="text-xs text-[#737067]">Calculations run in-browser. Zero coordinate logging.</p>
-          </div>
+          {profile.specCards.map((card) => (
+            <SpecCard key={card.label} {...card} />
+          ))}
         </div>
         )}
       </section>
@@ -317,7 +304,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
             How to Use the {tool.name}
           </h2>
           <p className="text-xs sm:text-sm text-[#737067] mt-1">
-            {['equator', 'tropic-of-cancer', 'tropic-of-capricorn', 'arctic-circle', 'antarctic-circle'].includes(tool.slug) ? `Use this free ${tool.name} map to explore longitude, coordinates, and the reference latitude line.` : 'Follow this step-by-step procedure to execute precise spatial measurements and export results.'}
+            {profile.howToIntro}
           </p>
         </div>
 
@@ -348,6 +335,34 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
           {tool.slug === 'equator' ? 'The Equator is the zero-degree parallel: every point on the line has latitude 0°. The circumference shown here is derived from the WGS 84 ellipsoid semi-major axis (a = 6,378,137 m) using C = 2πa, then rounded to 0.001 km.' : tool.slug === 'tropic-of-cancer' ? 'This map uses 23.4364° N as a fixed cartographic reference for the Tropic of Cancer. The astronomical tropic follows changes in Earth’s axial tilt, so this is not a date-specific solar calculation. Its WGS 84 parallel length is a model-derived reference, not a ground-route measurement.' : tool.slug === 'tropic-of-capricorn' ? 'This map uses 23.4364° S as a fixed cartographic reference for the Tropic of Capricorn. The astronomical tropic follows changes in Earth’s axial tilt, so this is not a date-specific solar calculation. Its WGS 84 parallel length is a model-derived reference, not a ground-route measurement.' : tool.slug === 'arctic-circle' ? 'This map uses 66.5636° N as a fixed cartographic reference for the Arctic Circle. Its astronomical latitude follows changes in Earth’s axial tilt, so this is not an epoch-specific polar-circle calculation. The WGS 84 parallel length is a model-derived reference, not a ground-route measurement.' : 'This map uses 66.5636° S as a fixed cartographic reference for the Antarctic Circle. Its astronomical latitude follows changes in Earth’s axial tilt, so this is not an epoch-specific polar-circle calculation. The WGS 84 parallel length is a model-derived reference, not a ground-route measurement. The Antarctic Treaty area begins farther north at 60° S and is not the circle shown here.'} The displayed line and basemap are for geographic reference, not surveying or legal boundary work.
         </p>
       </section>
+      ) : !profile.isGeodesic ? (
+      <section id="accuracy" className="rounded-2xl border border-[#e8e6e1] bg-white p-6 sm:p-8 space-y-4 scroll-mt-20 shadow-xs">
+        <div>
+          <div className="flex items-center gap-2 text-xs font-bold text-[#2a6e4e] uppercase tracking-wider mb-1">
+            <ShieldCheck className="h-4 w-4" />
+            <span>Accuracy &amp; Limitations</span>
+          </div>
+          <h2 className="text-lg sm:text-xl font-serif font-semibold text-[#1a1a18]">
+            How accurate is the {tool.shortName}?
+          </h2>
+          <p className="text-sm text-[#54524b] mt-2 leading-relaxed">{content.methodology.precision}</p>
+        </div>
+        {content.methodology.limitations.length > 0 && (
+          <ul className="space-y-2 text-xs sm:text-sm text-[#54524b] leading-relaxed">
+            {content.methodology.limitations.map((limitation) => (
+              <li key={limitation} className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#2a6e4e]" />
+                <span>{limitation}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {content.methodology.sources.length > 0 && (
+          <p className="text-xs text-[#737067]">
+            Data source: {content.methodology.sources.map((source) => source.name).join(' · ')}
+          </p>
+        )}
+      </section>
       ) : (
       <section id="accuracy" className="rounded-2xl border border-[#e8e6e1] bg-white p-6 sm:p-8 space-y-5 scroll-mt-20 shadow-xs">
         <div>
@@ -366,7 +381,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
         </div>
 
         <div className="overflow-x-auto rounded-xl border border-[#e8e6e1]">
-          <table className="w-full text-left text-xs sm:text-sm border-collapse">
+          <table className="w-full min-w-[640px] text-left text-xs sm:text-sm border-collapse">
             <thead>
               <tr className="bg-[#fcfbf9] border-b border-[#e8e6e1] text-[#737067] font-semibold">
                 <th className="py-3 px-4">Calculation Model</th>
@@ -453,7 +468,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
 
       {/* Technical Methodology & Sources */}
       <div id="methodology" className="scroll-mt-20">
-        <MethodologySection {...content.methodology} />
+        <MethodologySection {...content.methodology} variant={profile.isGeodesic ? 'geodesic' : 'general'} />
       </div>
 
       {/* Troubleshooting Section */}
@@ -539,6 +554,189 @@ function SpecCard({ label, value, detail }: { label: string; value: string; deta
       <p className="text-xs text-[#737067]">{detail}</p>
     </div>
   );
+}
+
+
+/**
+ * Category-gated trust copy for the tool template.
+ *
+ * Geodesic/WGS84 boilerplate (datum cards, competitor accuracy table)
+ * is only accurate for measurement tools that actually compute
+ * ellipsoidal geodesics. Cartography, location, quiz, and reference
+ * tools get specs that describe what they really do: their data
+ * source, their method, and the export formats they actually offer.
+ * Export claims below are per-slug and verified against the tool
+ * components; anything unlisted falls back to a no-claim wording.
+ */
+const QUIZ_SLUGS = new Set(['us-states-map-quiz', 'us-state-capitals-quiz']);
+const NON_GEODESIC_MEASUREMENT = new Set([
+  'area-unit-converter',
+  'distance-unit-converter',
+  'speed-distance-time-calculator',
+  'miles-to-minutes',
+  'drive-time-map',
+]);
+const LATITUDE_LINE_SLUGS = new Set([
+  'equator',
+  'tropic-of-cancer',
+  'tropic-of-capricorn',
+  'arctic-circle',
+  'antarctic-circle',
+]);
+
+/** Verified export formats per slug; absence = make no format claim. */
+const EXPORT_FORMATS: Record<string, { value: string; detail: string }> = {
+  'us-map-maker': { value: 'PNG · SVG · Share link', detail: 'Download your colored map or share it by URL' },
+  'visited-states-map': { value: 'PNG · SVG · Share link', detail: 'Download your visited map or share it by URL' },
+  'color-a-map': { value: 'PNG · SVG', detail: 'Download the finished colored map' },
+  'map-radius': { value: 'GeoJSON · KML · CSV', detail: 'Export the radius boundary for GIS tools' },
+  'radius-circle': { value: 'GeoJSON · KML', detail: 'Export the circle boundary for GIS tools' },
+  'distance-between-places': { value: 'GeoJSON · KML', detail: 'Export the measured line for GIS tools' },
+  'distance-between-two-places': { value: 'GeoJSON · KML', detail: 'Export the measured line for GIS tools' },
+  'crow-flies-distance': { value: 'GeoJSON · KML', detail: 'Export the measured line for GIS tools' },
+  'geofence-generator': { value: 'GeoJSON', detail: 'Boundary payload for apps and IoT platforms' },
+  'buffer-map': { value: 'GeoJSON', detail: 'Export the buffer boundary for GIS tools' },
+  'geojson-to-kml': { value: 'KML', detail: 'Converted file downloads to your device' },
+  'kml-to-geojson': { value: 'GeoJSON', detail: 'Converted file downloads to your device' },
+  'gpx-to-kml': { value: 'KML', detail: 'Converted file downloads to your device' },
+  'kml-to-csv': { value: 'CSV', detail: 'Converted file downloads to your device' },
+  'kml-to-gpx': { value: 'GPX', detail: 'Converted file downloads to your device' },
+  'kml-to-kmz': { value: 'KMZ', detail: 'Converted file downloads to your device' },
+  'kmz-to-kml': { value: 'KML', detail: 'Converted file downloads to your device' },
+};
+
+interface ToolProfile {
+  isGeodesic: boolean;
+  kindLabel: string;
+  privacyLabel: string;
+  methodLabel: string;
+  specsHeading: string;
+  specsKicker: string;
+  howToIntro: string;
+  specCards: { label: string; value: string; detail: string }[];
+}
+
+function getToolProfile(
+  tool: ToolRegistryItem,
+  methodology: {
+    datum: string;
+    formulaTitle: string;
+    precision: string;
+    sources: { name: string; url: string; note?: string }[];
+  }
+): ToolProfile {
+  const isQuiz = QUIZ_SLUGS.has(tool.slug);
+  const isGeodesic =
+    (tool.category === 'measurement' && !NON_GEODESIC_MEASUREMENT.has(tool.slug)) ||
+    tool.slug === 'bounding-box-calculator';
+  const sourceNames = methodology.sources.map((source) => source.name).join(' · ');
+  const exportCard = EXPORT_FORMATS[tool.slug] ?? (isQuiz
+    ? { value: 'Score & review in browser', detail: 'No download needed — results stay on this page' }
+    : tool.category === 'location'
+      ? { value: 'Copy result', detail: 'The answer is shown in your browser, ready to copy' }
+      : { value: 'Result in your browser', detail: 'Export options, where offered, are shown in the tool above' });
+  const privacyCard = tool.requiresGeocoding || tool.category === 'location'
+    ? {
+        label: 'Privacy & Processing',
+        value: 'No sign-up · location on click only',
+        detail: 'Searches and coordinates go to the lookup service only when you use the tool; nothing is detected on page load.',
+      }
+    : {
+        label: 'Privacy & Processing',
+        value: 'No sign-up · runs in your browser',
+        detail: 'Your inputs stay on your device; nothing is uploaded.',
+      };
+
+  const kindLabel = isQuiz
+    ? 'Free Geography Quiz'
+    : tool.category === 'measurement'
+      ? 'Free Measurement Tool'
+      : tool.category === 'cartography'
+        ? 'Free Map Tool'
+        : tool.category === 'location'
+          ? 'Free Location Lookup'
+          : tool.category === 'coordinates'
+            ? 'Free Coordinate Tool'
+            : tool.category === 'data'
+              ? 'Free Data Tool'
+              : 'Free Reference Tool';
+
+  const methodLabel = LATITUDE_LINE_SLUGS.has(tool.slug)
+    ? tool.slug === 'equator'
+      ? 'Interactive 0° latitude reference'
+      : 'Interactive latitude-line map'
+    : isGeodesic
+      ? 'WGS84 Ellipsoidal Geodesics'
+      : tool.category === 'coordinates'
+        ? 'WGS84 Coordinates (EPSG:4326)'
+        : tool.category === 'location'
+          ? 'OpenStreetMap / Photon Lookup'
+          : isQuiz
+            ? '50 States · Instant Scoring'
+            : tool.slug === 'us-map-maker' || tool.slug === 'visited-states-map'
+              ? 'Census Boundaries · PNG & SVG Export'
+              : tool.category === 'cartography'
+                ? 'Made in Your Browser'
+                : 'Reference Data · No Sign-Up';
+
+  const specsHeading = LATITUDE_LINE_SLUGS.has(tool.slug)
+    ? `${tool.shortName} Map: Reference Details`
+    : isGeodesic
+      ? `${tool.shortName} Technical Specifications & Standards`
+      : `${tool.shortName} Details & Data Sources`;
+
+  const specCards = isGeodesic
+    ? [
+        {
+          label: 'Geodetic Datum',
+          value: methodology.datum.split(',')[0] || 'WGS84 (EPSG:4326)',
+          detail: 'Standard global ellipsoidal coordinate reference system',
+        },
+        {
+          label: 'Mathematical Engine',
+          value: methodology.formulaTitle,
+          detail: methodology.precision.split('(')[0] || 'Ellipsoidal geodesic calculation',
+        },
+        { label: 'Exports & Results', ...exportCard },
+        privacyCard,
+      ]
+    : [
+        {
+          label: 'Data Source',
+          value: sourceNames || 'Built-in reference data',
+          detail: 'Full source list in Method & Sources below',
+        },
+        {
+          label: 'How It Works',
+          value: methodology.formulaTitle,
+          detail: methodology.precision.split('.')[0] + '.',
+        },
+        { label: 'Exports & Results', ...exportCard },
+        privacyCard,
+      ];
+
+  return {
+    isGeodesic,
+    kindLabel,
+    privacyLabel: LATITUDE_LINE_SLUGS.has(tool.slug)
+      ? 'No account or API key required'
+      : tool.requiresGeocoding || tool.category === 'location'
+        ? 'No Sign-Up · Location Only on Click'
+        : 'No Sign-Up · Runs in Your Browser',
+    methodLabel,
+    specsHeading,
+    specsKicker: isGeodesic
+      ? 'WGS84 reference ellipsoid'
+      : LATITUDE_LINE_SLUGS.has(tool.slug)
+        ? 'Geographic reference'
+        : 'Data, method & exports',
+    howToIntro: LATITUDE_LINE_SLUGS.has(tool.slug)
+      ? `Use this free ${tool.name} map to explore longitude, coordinates, and the reference latitude line.`
+      : isGeodesic
+        ? 'Follow this step-by-step procedure to execute precise spatial measurements and export results.'
+        : `Follow these steps to use the ${tool.name} — free, in your browser, with nothing to install.`,
+    specCards,
+  };
 }
 
 function renderToolComponent(slug: string) {

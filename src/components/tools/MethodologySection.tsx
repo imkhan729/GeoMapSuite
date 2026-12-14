@@ -10,6 +10,8 @@ export interface MethodologySectionProps {
   precision: string;
   limitations: string[];
   sources: { name: string; url: string; note?: string }[];
+  /** Geodesic tools keep datum/precision framing; others get plain method framing. */
+  variant?: 'geodesic' | 'general';
 }
 
 export function MethodologySection({
@@ -20,6 +22,7 @@ export function MethodologySection({
   precision,
   limitations,
   sources,
+  variant = 'general',
 }: MethodologySectionProps) {
   return (
     <section className="my-8 rounded-2xl border border-[#e8e6e1] bg-white p-6 sm:p-8 space-y-6 shadow-xs">
@@ -28,7 +31,7 @@ export function MethodologySection({
           <BookOpen className="h-4 w-4" />
         </div>
         <h3 className="font-serif text-lg font-semibold text-[#1a1a18]">
-          Mathematical Methodology &amp; Geodetic Accuracy
+          {variant === 'geodesic' ? 'Mathematical Methodology & Geodetic Accuracy' : 'How It Works: Method & Sources'}
         </h3>
       </div>
 
@@ -44,11 +47,11 @@ export function MethodologySection({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
         <div className="rounded-xl bg-[#fcfbf9] p-4 border border-[#e8e6e1]">
-          <span className="font-semibold text-[#1a1a18] block mb-1">Geodetic Datum &amp; Reference Frame</span>
+          <span className="font-semibold text-[#1a1a18] block mb-1">{variant === 'geodesic' ? 'Geodetic Datum & Reference Frame' : 'Data & Reference'}</span>
           <span className="text-[#54524b] font-mono text-xs">{datum}</span>
         </div>
         <div className="rounded-xl bg-[#fcfbf9] p-4 border border-[#e8e6e1]">
-          <span className="font-semibold text-[#1a1a18] block mb-1">Theoretical Computation Precision</span>
+          <span className="font-semibold text-[#1a1a18] block mb-1">{variant === 'geodesic' ? 'Theoretical Computation Precision' : 'Accuracy & Limits'}</span>
           <span className="text-[#54524b] font-mono text-xs">{precision}</span>
         </div>
       </div>

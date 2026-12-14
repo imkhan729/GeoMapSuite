@@ -10,23 +10,57 @@ import {
   currentQuestion,
   gradeMessage,
   isFinished,
+  itemsForRegion,
+  scoreBand,
   scorePercent,
+  type QuizMode,
 } from '@/lib/tools/quiz';
 import { trackQuizComplete } from '@/lib/analytics';
+import {
+  ChallengeBanner,
+  QuizAnimationStyles,
+  QuizEndCard,
+  QuizHud,
+  useChallenge,
+} from './QuizGameChrome';
 
 const STATES = US_STATE_PATHS.filter((s) => s.code !== 'DC' && s.code !== 'PR');
 const INITIAL_SEED = 20261213;
 
+/** Census regions by postal code (matches states-registry region field). */
+const REGION_BY_CODE: Record<string, string> = Object.fromEntries(
+  Object.entries({
+    Northeast: ['CT', 'ME', 'MA', 'NH', 'NJ', 'NY', 'PA', 'RI', 'VT'],
+    Midwest: ['IL', 'IN', 'IA', 'KS', 'MI', 'MN', 'MO', 'NE', 'ND', 'OH', 'SD', 'WI'],
+    South: ['AL', 'AR', 'DE', 'FL', 'GA', 'KY', 'LA', 'MD', 'MS', 'NC', 'OK', 'SC', 'TN', 'TX', 'VA', 'WV'],
+    West: ['AK', 'AZ', 'CA', 'CO', 'HI', 'ID', 'MT', 'NV', 'NM', 'OR', 'UT', 'WA', 'WY'],
+  }).flatMap(([region, codes]) => codes.map((code) => [code, region])),
+);
+const REGIONS = [
+  { id: 'all', label: 'All states', count: STATES.length },
+  ...['Northeast', 'Midwest', 'South', 'West'].map((region) => ({
+    id: region,
+    label: region,
+    count: STATES.filter((s) => REGION_BY_CODE[s.code] === region).length,
+  })),
+];
+
 /**
  * /tools/us-states-map-quiz/ — click (or keyboard-select) the named
- * state on a real Census-derived state outline map. The first question
- * order is seeded so server HTML matches hydration; restart reshuffles.
+ * state on a real Census-derived state outline map. Game layer: progress,
+ * score, streak, Quiz/Learn modes, region practice, challenge links.
+ * The first question order is seeded so server HTML matches hydration;
+ * restart/region changes reshuffle on the client.
  */
 export function UsStatesMapQuizView() {
+  const [mode, setMode] = useState<QuizMode>('quiz');
+  const [region, setRegion] = useState('all');
   const [quiz, setQuiz] = useState(() => createQuiz(STATES, INITIAL_SEED));
   const [feedback, setFeedback] = useState<string | null>(null);
   const [wrongCode, setWrongCode] = useState<string | null>(null);
   const [selectValue, setSelectValue] = useState('');
+  const [learned, setLearned] = useState<UsStatePath | null>(null);
+  const challenge = useChallenge();
 
   const current = currentQuestion(quiz);
   const finished = isFinished(quiz);
@@ -34,8 +68,7 @@ export function UsStatesMapQuizView() {
   useEffect(() => {
     if (finished && !quizCompleteTracked.current) {
       quizCompleteTracked.current = true;
-      const pct = scorePercent(quiz);
-      trackQuizComplete('us-states-map-quiz', pct >= 90 ? '90-100' : pct >= 75 ? '75-89' : pct >= 50 ? '50-74' : '0-49');
+      trackQuizComplete('us-states-map-quiz', scoreBand(scorePercent(quiz)));
     }
     if (!finished) quizCompleteTracked.current = false;
   }, [finished, quiz]);
@@ -44,11 +77,23 @@ export function UsStatesMapQuizView() {
     [quiz],
   );
   const remaining = useMemo(
-    () => STATES.filter((s) => !foundCodes.has(s.code)).sort((a, b) => a.name.localeCompare(b.name)),
-    [foundCodes],
+    () => quiz.order.filter((s) => !foundCodes.has(s.code)).sort((a, b) => a.name.localeCompare(b.name)),
+    [quiz, foundCodes],
   );
 
+  const startRun = (nextRegion: string) => {
+    const items = itemsForRegion(STATES, nextRegion, (s) => REGION_BY_CODE[s.code] ?? '');
+    setQuiz(createQuiz(items, Math.floor(Math.random() * 2 ** 31)));
+    setFeedback(null);
+    setWrongCode(null);
+    setSelectValue('');
+  };
+
   const attempt = (state: UsStatePath) => {
+    if (mode === 'learn') {
+      setLearned(state);
+      return;
+    }
     if (!current || finished) return;
     if (state.code === current.code) {
       setFeedback(
@@ -66,37 +111,64 @@ export function UsStatesMapQuizView() {
     }
   };
 
-  const restart = () => {
-    setQuiz(createQuiz(STATES, Math.floor(Math.random() * 2 ** 31)));
-    setFeedback(null);
-    setWrongCode(null);
-    setSelectValue('');
-  };
+  const restart = () => startRun(region);
 
   return (
     <div className="space-y-5">
+      <QuizAnimationStyles />
+      <ChallengeBanner challenge={challenge} />
+      <QuizHud
+        mode={mode}
+        onModeChange={setMode}
+        answered={quiz.index}
+        total={quiz.order.length}
+        firstTryCorrect={quiz.firstTryCorrect}
+        streak={quiz.streak}
+        bestStreak={quiz.bestStreak}
+        finished={finished}
+        region={region}
+        regions={REGIONS}
+        onRegionChange={(next) => {
+          setRegion(next);
+          setMode('quiz');
+          startRun(next);
+        }}
+      />
+
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-lg font-semibold text-[#1a1a18]" aria-live="polite">
-          {finished ? (
+          {mode === 'learn' ? (
+            <>Learn: <span className="text-[#235c41]">tap any state to see its name</span></>
+          ) : finished ? (
             <>Quiz complete: {quiz.firstTryCorrect} / {quiz.order.length} first-try ({scorePercent(quiz)}%)</>
           ) : (
             <>Find: <span className="text-[#235c41]">{current?.name}</span>
               <span className="ml-3 text-sm font-normal text-[#737067]">
-                {quiz.index + 1} of {quiz.order.length} · {quiz.firstTryCorrect} first-try correct · {quiz.mistakes} mistakes
+                {quiz.mistakes} mistakes
               </span>
             </>
           )}
         </p>
-        <button
-          type="button"
-          onClick={restart}
-          className="rounded-xl bg-[#2a6e4e] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#235c41]"
-        >
-          {finished ? 'Play again (reshuffled)' : 'Restart quiz'}
-        </button>
+        {mode === 'quiz' && (
+          <button
+            type="button"
+            onClick={restart}
+            className="min-h-[44px] rounded-xl bg-[#2a6e4e] px-4 text-sm font-semibold text-white hover:bg-[#235c41]"
+          >
+            {finished ? 'Play again (reshuffled)' : 'Restart quiz'}
+          </button>
+        )}
       </div>
 
-      {feedback && !finished && (
+      {mode === 'learn' && (
+        <p aria-live="polite" className="rounded-xl border border-[#e8e6e1] bg-[#fcfbf9] px-4 py-3 text-sm text-[#1a1a18]">
+          {learned
+            ? <><strong>{learned.name}</strong> ({learned.code}) — {REGION_BY_CODE[learned.code]} region. Tap another state, or switch to Quiz when ready.</>
+            : 'No scoring in Learn mode. Click or Tab to any state to reveal its name and region.'}
+        </p>
+      )}
+
+      {mode === 'quiz' && feedback && !finished && (
         <p aria-live="polite" className="rounded-xl border border-[#e8e6e1] bg-[#fcfbf9] px-4 py-3 text-sm text-[#1a1a18]">
           {feedback}
         </p>
@@ -107,16 +179,21 @@ export function UsStatesMapQuizView() {
           viewBox={US_MAP_VIEW_BOX}
           className="block w-full"
           role="group"
-          aria-label="Map of the 50 US states. Click the state named in the prompt, or use the select list below."
+          aria-label={
+            mode === 'learn'
+              ? 'Map of the 50 US states. Click a state to learn its name, or use the select list below.'
+              : 'Map of the 50 US states. Click the state named in the prompt, or use the select list below.'
+          }
         >
           {STATES.map((state) => {
-            const found = foundCodes.has(state.code);
-            const wrong = wrongCode === state.code;
+            const found = mode === 'quiz' && foundCodes.has(state.code);
+            const wrong = mode === 'quiz' && wrongCode === state.code;
+            const isLearned = mode === 'learn' && learned?.code === state.code;
             return (
               <path
                 key={state.code}
                 d={state.d}
-                tabIndex={finished || found ? -1 : 0}
+                tabIndex={mode === 'quiz' && (finished || found) ? -1 : 0}
                 role="button"
                 aria-label={state.name}
                 onClick={() => attempt(state)}
@@ -126,8 +203,8 @@ export function UsStatesMapQuizView() {
                     attempt(state);
                   }
                 }}
-                className="cursor-pointer focus:outline-none"
-                fill={found ? '#2a6e4e' : wrong ? '#fca5a5' : '#eef2ee'}
+                className={`quiz-path cursor-pointer focus:outline-none${wrong ? ' quiz-shake' : ''}`}
+                fill={found ? '#2a6e4e' : wrong ? '#fca5a5' : isLearned ? '#e8a33d' : '#eef2ee'}
                 stroke="#8a9a8e"
                 strokeWidth={0.7}
               >
@@ -143,7 +220,26 @@ export function UsStatesMapQuizView() {
         </figcaption>
       </figure>
 
-      {!finished && (
+      {mode === 'learn' ? (
+        <label className="block space-y-1.5">
+          <span className="text-sm font-semibold text-[#1a1a18]">
+            Keyboard alternative: choose a state from this list
+          </span>
+          <select
+            value={learned?.code ?? ''}
+            onChange={(e) => {
+              const state = STATES.find((s) => s.code === e.target.value);
+              if (state) setLearned(state);
+            }}
+            className="min-h-[44px] rounded-xl border border-[#e0ddd6] bg-white px-4 text-base text-[#1a1a18] focus:border-[#2a6e4e] focus:outline-none"
+          >
+            <option value="">Select a state…</option>
+            {[...STATES].sort((a, b) => a.name.localeCompare(b.name)).map((s) => (
+              <option key={s.code} value={s.code}>{s.name}</option>
+            ))}
+          </select>
+        </label>
+      ) : !finished && (
         <form
           className="flex flex-wrap items-end gap-3"
           onSubmit={(e) => {
@@ -159,7 +255,7 @@ export function UsStatesMapQuizView() {
             <select
               value={selectValue}
               onChange={(e) => setSelectValue(e.target.value)}
-              className="rounded-xl border border-[#e0ddd6] bg-white px-4 py-3 text-base text-[#1a1a18] focus:border-[#2a6e4e] focus:outline-none"
+              className="min-h-[44px] rounded-xl border border-[#e0ddd6] bg-white px-4 text-base text-[#1a1a18] focus:border-[#2a6e4e] focus:outline-none"
             >
               <option value="">Select a state…</option>
               {remaining.map((s) => (
@@ -170,7 +266,7 @@ export function UsStatesMapQuizView() {
           <button
             type="submit"
             disabled={!selectValue}
-            className="rounded-xl border border-[#2a6e4e] px-4 py-3 text-sm font-semibold text-[#235c41] hover:bg-[#f4f8f5] disabled:opacity-50"
+            className="min-h-[44px] rounded-xl border border-[#2a6e4e] px-4 text-sm font-semibold text-[#235c41] hover:bg-[#f4f8f5] disabled:opacity-50"
           >
             Answer
           </button>
@@ -181,17 +277,28 @@ export function UsStatesMapQuizView() {
         </form>
       )}
 
-      {finished && (
-        <section className="rounded-2xl border border-[#c7ded2] bg-[#f4f8f5] p-5 space-y-3" aria-live="polite">
-          <h2 className="font-serif text-xl font-semibold text-[#1a1a18]">
-            Score: {quiz.firstTryCorrect} / {quiz.order.length} ({scorePercent(quiz)}%)
-          </h2>
+      {mode === 'quiz' && finished && (
+        <QuizEndCard
+          quizTitle="US States Map Quiz"
+          score={quiz.firstTryCorrect}
+          total={quiz.order.length}
+          bestStreak={quiz.bestStreak}
+          missedCodes={new Set(quiz.missed.map((s) => s.code))}
+          includedCodes={new Set(quiz.order.map((s) => s.code))}
+          onPlayAgain={restart}
+        >
           <p className="text-sm text-[#54524b]">{gradeMessage(scorePercent(quiz))}</p>
           {quiz.missed.length > 0 ? (
-            <p className="text-sm text-[#54524b]">
-              <strong className="text-[#1a1a18]">Review these states:</strong>{' '}
-              {quiz.missed.map((s) => s.name).join(', ')}.
-            </p>
+            <div className="text-sm text-[#54524b]">
+              <strong className="text-[#1a1a18]">Review these states:</strong>
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {quiz.missed.map((s) => (
+                  <li key={s.code} className="rounded-full bg-white px-2.5 py-1 text-xs font-medium text-[#8a3a20] ring-1 ring-[#e8c4b4]">
+                    {s.name}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : (
             <p className="text-sm text-[#54524b]">No missed states — flawless map knowledge.</p>
           )}
@@ -201,7 +308,7 @@ export function UsStatesMapQuizView() {
             or print the{' '}
             <Link href="/maps/blank/united-states/worksheet/" className="font-semibold text-[#2a6e4e] hover:underline">US states map worksheet</Link>.
           </p>
-        </section>
+        </QuizEndCard>
       )}
     </div>
   );

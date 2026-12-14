@@ -5,6 +5,7 @@ import { US_STATES_PART_2 } from './data/us-states-data-2';
 import { COUNTRIES_PART_1 } from './data/countries-data-1';
 import { COUNTRIES_PART_2 } from './data/countries-data-2';
 import { US_STATE_PATHS, US_MAP_VIEW_BOX } from '@/lib/geo/us-state-paths';
+import { STATE_CAPITAL_BY_CODE } from '@/data/states/state-capitals';
 
 export * from './types';
 
@@ -29,6 +30,8 @@ const RAW_BLANK_MAP_REGISTRY: Record<string, BlankMapEntry> = {
  *   subdivision geometry is added.
  */
 const usStates = US_STATE_PATHS.filter((s) => s.code !== 'PR');
+/** State capitals keyed by postal code (50 states + DC = Washington). */
+const CAPITAL_BY_CODE = new Map(Object.entries(STATE_CAPITAL_BY_CODE));
 export const BLANK_MAP_REGISTRY: Record<string, BlankMapEntry> = {
   ...RAW_BLANK_MAP_REGISTRY,
   'united-states': {
@@ -40,10 +43,11 @@ export const BLANK_MAP_REGISTRY: Record<string, BlankMapEntry> = {
     description:
       'Download a blank US map with all 50 states and Washington, DC as separate outlines in SVG, print-ready PDF, and PNG. Alaska and Hawaii are shown as insets, not to scale.',
     directAnswer:
-      'This free printable blank United States map shows all 50 states and Washington, DC as separate outlines from US Census Bureau cartographic boundaries, with Alaska and Hawaii as insets. Download blank, labeled, colored, or city versions in SVG, PDF, or PNG for classroom quizzes, election maps, and territory planning.',
+      'This free printable blank United States map shows all 50 states and Washington, DC as separate outlines from US Census Bureau cartographic boundaries, with Alaska and Hawaii as insets. Download blank, labeled, or colored state versions — or the denser cities + counties version — in SVG, PDF, or PNG for classroom quizzes, election maps, and territory planning.',
     subdivisions: usStates.map((s) => ({
       name: s.name,
       code: s.code,
+      capital: CAPITAL_BY_CODE.get(s.code),
       type: s.code === 'DC' ? 'Federal District' : 'State',
     })),
     svgPaths: usStates.map((s) => ({

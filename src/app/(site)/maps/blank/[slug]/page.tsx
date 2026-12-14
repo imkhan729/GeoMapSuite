@@ -203,7 +203,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
   const generalFaqs = [
     {
       q: `Is the blank map of ${withDefiniteArticle(mapItem.name)} really free?`,
-      a: `Yes. Every variant — blank, labeled, colored, and with cities — is 100% free to download in SVG, PNG, and PDF. No signup, no watermark, and no attribution required. The map is released into the public domain under CC0.`,
+      a: `Yes. Every variant — blank, labeled, colored, and ${mapItem.slug === 'united-states' ? 'with cities + counties' : 'with cities'} — is 100% free to download in SVG, PNG, and PDF. No signup, no watermark, and no attribution required. The map is released into the public domain under CC0.`,
     },
     {
       q: `Can I use the ${mapItem.name} map for commercial projects?`,
@@ -219,7 +219,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
     },
     {
       q: `Which variant should I use for a geography quiz?`,
-      a: `Use the "Blank Outlines" variant for quizzes where students fill in the names themselves, and the "Labeled Centroids" variant as the teacher answer key. The "Colored Palette" variant is ideal for visual study guides.`,
+      a: `Use the "Blank" variant for quizzes where students fill in the names themselves, and the "Labeled" variant as the teacher answer key. The "Colored" variant is ideal for visual study guides.${mapItem.slug === 'united-states' ? ' Note the US "With cities + counties" variant shows county outlines, not just the 50 states — the Blank variant is the true 50-states + DC outline.' : ''}`,
     },
     {
       q: `Can I edit the map and add my own custom labels or colors?`,
@@ -486,7 +486,9 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
             {mapItem.name} is home to approximately {mapItem.population} and covers {(mapItem.areaSqKm * 0.386102).toLocaleString('en-US', { maximumFractionDigits: 0 })} mi² ({mapItem.areaSqKm.toLocaleString('en-US')} km²). {mapItem.capital && `The capital is ${mapItem.capital}.`}
           </p>
           <p className="text-sm sm:text-base text-[#5c5a55] leading-relaxed">
-            All four variants are generated from the exact same source geometry, so the borders align exactly between them. You can download the blank version for student worksheets, then print the labeled version as the grading answer key — knowing each polygon will sit in the identical position on paper.
+            {mapItem.slug === 'united-states'
+              ? 'The blank, labeled, and colored variants share the exact same 51 state + DC outlines, so you can download the blank version for student worksheets and print the labeled version as the grading answer key. The fourth variant, "With cities + counties," is a denser map with county-level outlines and major city dots.'
+              : 'You can download the blank version for student worksheets, then print the labeled version as the grading answer key.'}
           </p>
         </section>
 
@@ -612,10 +614,12 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
 
             <div>
               <h3 className="font-serif text-lg font-semibold text-[#1a1a18] mb-1">
-                4. With cities
+                4. {mapItem.slug === 'united-states' ? 'With cities + counties' : 'With cities'}
               </h3>
               <p className="text-sm text-[#5c5a55] leading-relaxed">
-                The outline plus anchor dots and typographic labels for top major metropolitan centers and the capital. Ideal for travel projects, economic corridors, or wherever readers require urban navigational anchors.
+                {mapItem.slug === 'united-states'
+                  ? 'A denser map than the other three variants: 3,193 county-level outlines plus anchor dots and labels for 30 major cities. The blank, labeled, and colored variants above show only the 51 state + DC outlines — pick this one when you need counties, not just states.'
+                  : 'The outline plus anchor dots and typographic labels for top major metropolitan centers and the capital. Ideal for travel projects, economic corridors, or wherever readers require urban navigational anchors.'}
               </p>
             </div>
           </div>
@@ -872,7 +876,7 @@ export default async function BlankMapPage(props: { params: Promise<{ slug: stri
             Colored
           </a>
           <a href={`/maps/blank/${mapItem.slug}-cities.svg`} download className="rounded-lg border border-[#e0ddd6] bg-white px-3.5 py-2 text-sm font-semibold text-[#1a1a18] hover:border-[#2a6e4e] hover:text-[#2a6e4e]">
-            With cities
+            {mapItem.slug === 'united-states' ? 'With cities + counties' : 'With cities'}
           </a>
           <span className="ml-auto">
             <PrintButton label="Print" />

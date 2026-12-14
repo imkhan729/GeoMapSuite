@@ -29,7 +29,8 @@ export function AmazonRecommendations({
   }
 
   return (
-    <section aria-label={heading} className="print-hidden space-y-3 rounded-xl border border-[#e0ddd6] bg-white p-5 sm:p-6">
+    <section aria-label={heading} className="print-hidden space-y-3 rounded-2xl border border-dashed border-[#d8cfc0] bg-[#fbf8f1] p-5 sm:p-6">
+      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9a8b6f]">Affiliate picks</p>
       <h2 className="font-serif text-xl font-semibold text-[#1a1a18]">{heading}</h2>
       <p className="text-xs text-[#6b6860]">
         As an Amazon Associate, GeoMap Suite earns from qualifying purchases.
@@ -41,7 +42,7 @@ export function AmazonRecommendations({
               href={amazonSearchUrl(category.searchQuery)}
               target="_blank"
               rel="sponsored nofollow noopener"
-              className="block rounded-lg border border-[#e0ddd6] p-4 transition-colors hover:border-[#2a6e4e]"
+              className="block min-h-11 rounded-lg border border-[#e6ddcb] bg-white p-4 transition-colors hover:border-[#2a6e4e]"
             >
               <span className="block text-sm font-semibold text-[#1a1a18]">{category.title}</span>
               <span className="mt-1 block text-xs leading-relaxed text-[#5c5a55]">{category.blurb}</span>

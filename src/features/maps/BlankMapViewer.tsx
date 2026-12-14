@@ -22,8 +22,27 @@ const VARIANTS: VariantOption[] = [
   { id: 'blank', label: 'Blank', suffix: '', desc: 'Outlines only — no labels, no fill' },
   { id: 'labeled', label: 'Labeled', suffix: '-labeled', desc: 'Outlines with region names' },
   { id: 'colored', label: 'Colored', suffix: '-colored', desc: 'Filled with a 12-color palette' },
-  { id: 'cities', label: 'With cities', suffix: '-cities', desc: 'Outlines + major city dots' },
+  { id: 'cities', label: 'With cities', suffix: '-cities', desc: 'Outlines + major city dots and labels' },
 ];
+
+/**
+ * Honest per-map variant labels. The US "cities" file is not the 51-state
+ * map plus dots: it carries 3,193 county-level outlines plus 30 city
+ * dots/labels, while blank/labeled/colored are the true 51 state + DC
+ * outlines. Label it as such so the thumbnail density is no surprise.
+ * (Checked 2026-12-14: united-states is the only map whose cities file
+ * adds subdivision geometry; every other cities file matches its blank
+ * outline path count.)
+ */
+function variantsForSlug(slug: string): VariantOption[] {
+  if (slug !== 'united-states') return VARIANTS;
+  return [
+    { id: 'blank', label: 'Blank', suffix: '', desc: '51 outlines — 50 states + DC. No counties, labels, or fill' },
+    { id: 'labeled', label: 'Labeled', suffix: '-labeled', desc: 'The same 51 state + DC outlines, with state names' },
+    { id: 'colored', label: 'Colored', suffix: '-colored', desc: 'The same 51 state + DC outlines, filled with a 12-color palette' },
+    { id: 'cities', label: 'With cities + counties', suffix: '-cities', desc: 'Denser map: 3,193 county-level outlines + 30 major city dots and labels' },
+  ];
+}
 
 interface ResolutionOption {
   id: PngResolutionId;
@@ -57,7 +76,8 @@ export function BlankMapViewer({ mapItem }: BlankMapViewerProps) {
   const [pdfSize, setPdfSize] = useState<PdfSizeId>('letter');
   const [isExportingPng, setIsExportingPng] = useState(false);
 
-  const currentVariantObj = VARIANTS.find((v) => v.id === activeVariant) || VARIANTS[0];
+  const variants = variantsForSlug(mapItem.slug);
+  const currentVariantObj = variants.find((v) => v.id === activeVariant) || variants[0];
   const currentResObj = RESOLUTIONS.find((r) => r.id === resolution) || RESOLUTIONS[1];
   const currentPdfObj = PDF_SIZES.find((p) => p.id === pdfSize) || PDF_SIZES[0];
 
@@ -150,7 +170,7 @@ export function BlankMapViewer({ mapItem }: BlankMapViewerProps) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={currentSvgPath}
-          alt={`Blank map of ${mapItem.name}`}
+          alt={`${currentVariantObj.label} map of ${mapItem.name} — ${currentVariantObj.desc}`}
           className="w-full h-full object-contain block select-none"
         />
 
@@ -181,7 +201,7 @@ export function BlankMapViewer({ mapItem }: BlankMapViewerProps) {
             </div>
 
             <div className="grid grid-cols-2 gap-2 mb-3">
-              {VARIANTS.map((v) => {
+              {variants.map((v) => {
                 const isSelected = activeVariant === v.id;
                 const thumbUrl = `/maps/blank/${mapItem.slug}${v.suffix}.svg`;
 
@@ -196,8 +216,10 @@ export function BlankMapViewer({ mapItem }: BlankMapViewerProps) {
                         : 'border-[#e0ddd6] bg-white hover:border-[#cbd5e1]'
                     }`}
                     aria-pressed={isSelected}
+                    aria-label={`${v.label} variant: ${v.desc}`}
+                    title={`${v.label} — ${v.desc}`}
                   >
-                    <div 
+                    <div
                       className="rounded bg-[#f0ede6] overflow-hidden flex items-center justify-center p-1"
                       style={{ aspectRatio: '1.6' }}
                     >

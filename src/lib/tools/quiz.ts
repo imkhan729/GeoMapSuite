@@ -40,7 +40,14 @@ export interface QuizState<T> {
   currentHadMistake: boolean;
   /** Items missed at least once (for the review list). */
   missed: T[];
+  /** Consecutive first-try correct answers right now. */
+  streak: number;
+  /** Longest first-try streak this run. */
+  bestStreak: number;
 }
+
+/** Quiz = scored questions; Learn = unscored study (answers revealed). */
+export type QuizMode = 'quiz' | 'learn';
 
 export function createQuiz<T>(items: readonly T[], seed: number): QuizState<T> {
   return {
@@ -50,6 +57,8 @@ export function createQuiz<T>(items: readonly T[], seed: number): QuizState<T> {
     mistakes: 0,
     currentHadMistake: false,
     missed: [],
+    streak: 0,
+    bestStreak: 0,
   };
 }
 
@@ -80,8 +89,10 @@ export function answerQuestion<T>(
       mistakes: state.mistakes + 1,
       currentHadMistake: true,
       missed: alreadyMissed ? state.missed : [...state.missed, current],
+      streak: 0,
     };
   }
+  const streak = state.currentHadMistake ? 0 : state.streak + 1;
   return {
     ...state,
     index: state.index + 1,
@@ -89,6 +100,8 @@ export function answerQuestion<T>(
       ? state.firstTryCorrect
       : state.firstTryCorrect + 1,
     currentHadMistake: false,
+    streak,
+    bestStreak: Math.max(state.bestStreak, streak),
   };
 }
 
@@ -128,4 +141,65 @@ export function buildOptions<T>(
     distractors.push(candidate);
   }
   return shuffled([correct, ...distractors], rng);
+}
+
+/** Answered share of the quiz as a whole-number percentage (progress bar). */
+export function progressPercent<T>(state: QuizState<T>): number {
+  if (state.order.length === 0) return 0;
+  return Math.round((Math.min(state.index, state.order.length) / state.order.length) * 100);
+}
+
+/** Analytics score band for a percentage; bands unchanged since launch. */
+export function scoreBand(percent: number): '90-100' | '75-89' | '50-74' | '0-49' {
+  if (percent >= 90) return '90-100';
+  if (percent >= 75) return '75-89';
+  if (percent >= 50) return '50-74';
+  return '0-49';
+}
+
+/**
+ * Region-practice subset: items whose region matches, or every item for
+ * 'all'/unknown regions. Order is preserved; createQuiz shuffles.
+ */
+export function itemsForRegion<T>(
+  items: readonly T[],
+  region: string,
+  regionOf: (item: T) => string,
+): T[] {
+  if (!region || region === 'all') return [...items];
+  const subset = items.filter((item) => regionOf(item) === region);
+  return subset.length > 0 ? subset : [...items];
+}
+
+export interface ChallengeScore {
+  score: number;
+  total: number;
+}
+
+/** `?score=42&total=50` challenge-link query for a finished run. */
+export function challengeQuery(score: number, total: number): string {
+  return `?score=${Math.max(0, Math.trunc(score))}&total=${Math.max(0, Math.trunc(total))}`;
+}
+
+/**
+ * Parse a challenge score from a query string. Returns null unless both
+ * params are integers with 0 <= score <= total and 1 <= total <= 500, so
+ * hand-edited links can never render nonsense challenges.
+ */
+export function parseChallenge(search: string): ChallengeScore | null {
+  const params = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
+  const scoreRaw = params.get('score');
+  const totalRaw = params.get('total');
+  if (scoreRaw === null || totalRaw === null) return null;
+  if (!/^\d+$/.test(scoreRaw) || !/^\d+$/.test(totalRaw)) return null;
+  const score = Number(scoreRaw);
+  const total = Number(totalRaw);
+  if (total < 1 || total > 500 || score > total) return null;
+  return { score, total };
+}
+
+/** Share/challenge copy paired with the challenge link. */
+export function challengeText(quizTitle: string, score: number, total: number): string {
+  const percent = total > 0 ? Math.round((score / total) * 100) : 0;
+  return `I scored ${score}/${total} (${percent}%) on the ${quizTitle}. Can you beat it?`;
 }

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import dynamic from 'next/dynamic';
-import { MapPin, Search, Globe2, Building2, ShieldCheck, CheckCircle2, Loader2, AlertCircle } from 'lucide-react';
+import { MapPin, Search, Globe2, Building2, Loader2, AlertCircle } from 'lucide-react';
 import { LatLng } from '@/lib/geo';
 import { TrustStrip } from '@/components/tools/TrustStrip';
 import { LocationPrivacyNote } from '@/components/tools/LocationPrivacyNote';
@@ -257,8 +257,8 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
   return (
     <div className="space-y-6">
       <TrustStrip
-        dataSource="WGS84 EPSG:4326 Datum & OpenStreetMap Administrative Boundaries"
-        accuracyMode="Official Multi-Tier Administrative Lookup"
+        dataSource="OpenStreetMap data via Photon geocoding"
+        accuracyMode="Administrative lookup — boundaries from OpenStreetMap"
       />
 
       {detectError && (
@@ -282,12 +282,12 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search city, address, or landmark..."
-                className="w-full rounded-xl border border-stone-200 px-3 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:border-[#2a6e4e] focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
+                className="min-h-11 w-full min-w-0 rounded-xl border border-stone-200 px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#2a6e4e] focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="rounded-xl bg-[#2a6e4e] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#23583e] transition-all shrink-0 flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+                className="inline-flex min-h-11 items-center rounded-xl bg-[#2a6e4e] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[#23583e] transition-all shrink-0 gap-1.5 cursor-pointer disabled:opacity-50"
               >
                 {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Search className="h-3.5 w-3.5" />}
                 <span>Search</span>
@@ -297,7 +297,7 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
               type="button"
               onClick={handleUseLocation}
               disabled={isDetecting}
-              className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#2a6e4e] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#23583e] transition-all cursor-pointer disabled:opacity-50"
+              className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[#2a6e4e] px-3.5 py-2.5 text-sm font-semibold text-white hover:bg-[#23583e] transition-all cursor-pointer disabled:opacity-50"
             >
               {isDetecting ? (
                 <>
@@ -318,7 +318,7 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
               <span className="text-xs font-bold uppercase tracking-wider text-stone-700 block mb-2">
                 Or Enter Coordinates Manually
               </span>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <input
                   type="text"
                   inputMode="decimal"
@@ -326,7 +326,7 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
                   onChange={(e) => setLatInput(e.target.value)}
                   placeholder="Latitude, e.g. 30.2672"
                   aria-label="Latitude"
-                  className="w-full rounded-xl border border-stone-200 px-3 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:border-[#2a6e4e] focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
+                  className="min-h-11 w-full min-w-0 flex-1 basis-28 rounded-xl border border-stone-200 px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#2a6e4e] focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
                 />
                 <input
                   type="text"
@@ -335,13 +335,13 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
                   onChange={(e) => setLngInput(e.target.value)}
                   placeholder="Longitude, e.g. -97.7431"
                   aria-label="Longitude"
-                  className="w-full rounded-xl border border-stone-200 px-3 py-2 text-xs text-stone-900 placeholder:text-stone-400 focus:border-[#2a6e4e] focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
+                  className="min-h-11 w-full min-w-0 flex-1 basis-28 rounded-xl border border-stone-200 px-3 py-2 text-sm text-stone-900 placeholder:text-stone-400 focus:border-[#2a6e4e] focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
                 />
                 <button
                   type="button"
                   onClick={handleManualCoords}
                   disabled={loading}
-                  className="rounded-xl border border-[#2a6e4e] px-3.5 py-2 text-xs font-semibold text-[#2a6e4e] hover:bg-[#f4f7f4] transition-all shrink-0 cursor-pointer disabled:opacity-50"
+                  className="inline-flex min-h-11 items-center rounded-xl border border-[#2a6e4e] px-3.5 py-2 text-xs font-semibold text-[#2a6e4e] hover:bg-[#f4f7f4] transition-all shrink-0 cursor-pointer disabled:opacity-50"
                 >
                   Look Up
                 </button>
@@ -361,7 +361,17 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
               {addressData ? `Detected ${type.toUpperCase()}` : `Your ${type.toUpperCase()}`}
             </span>
             <div className="text-2xl sm:text-3xl font-extrabold text-stone-900 break-words leading-tight">
-              {getPrimaryAnswer()}
+              {addressData || isDetecting
+                ? getPrimaryAnswer()
+                : type === 'zip'
+                  ? 'Find your ZIP code'
+                  : type === 'county'
+                    ? 'Find your county'
+                    : type === 'state'
+                      ? 'Find your state'
+                      : type === 'city'
+                        ? 'Find your city'
+                        : 'Find your country'}
             </div>
             {addressData?.displayName ? (
               <p className="text-xs text-stone-600 max-w-sm mx-auto leading-relaxed">
@@ -371,8 +381,8 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
               <p className="text-xs text-stone-500">Querying global administrative database...</p>
             ) : (
               <p className="text-xs text-stone-500">
-                Nothing is detected automatically. Tap the button above, search for a place, enter
-                coordinates, or click the map.
+                Nothing is detected automatically. Tap &ldquo;Use my current location&rdquo; above,
+                search for a place, enter coordinates, or click the map.
               </p>
             )}
             {coords && (
@@ -387,63 +397,93 @@ export function LocationIdentityView({ type }: LocationIdentityProps) {
                   // Copy as text so ZIP Codes keep leading zeros (e.g. 02108).
                   void navigator.clipboard?.writeText(String(getPrimaryAnswer()));
                 }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#2a6e4e]/30 bg-white px-3 py-1 text-[11px] font-semibold text-[#2a6e4e] hover:bg-[#f4f7f4] cursor-pointer"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-[#2a6e4e]/30 bg-white px-4 py-1 text-xs font-semibold text-[#2a6e4e] hover:bg-[#f4f7f4] cursor-pointer"
               >
                 Copy result
               </button>
             )}
           </div>
 
-          {/* Administrative Hierarchy Breakdown */}
-          <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs space-y-3 text-xs">
-            <h3 className="font-bold uppercase tracking-wider text-stone-700 text-[11px] flex items-center gap-1.5">
-              <Building2 className="h-3.5 w-3.5 text-[#2a6e4e]" />
-              Administrative Hierarchy
-            </h3>
-            <div className="flex justify-between items-center border-b border-stone-100 pb-2">
-              <span className="text-stone-500">Country</span>
-              <span className="font-semibold text-stone-900 text-right">
-                {addressData ? getCountryDisplay() : '--'}
-              </span>
-            </div>
-            <div className="flex justify-between items-center border-b border-stone-100 pb-2">
-              <span className="text-stone-500">State / Province</span>
-              <span className="font-semibold text-stone-900 text-right">
-                {addressData?.state || addressData?.province || '--'}
-              </span>
-            </div>
-            <div className="flex justify-between items-center border-b border-stone-100 pb-2">
-              <span className="text-stone-500">County / Parish</span>
-              <span className="font-semibold text-stone-900 text-right">
-                {addressData?.county ||
-                  (addressData?.road && /county|parish|borough/i.test(addressData.road) ? addressData.road : null) ||
-                  (addressData?.displayName?.match(/([^,]+(?:County|Parish|Borough))/i)?.[1]?.trim()) ||
-                  (addressData?.countryCode && addressData.countryCode !== 'US'
-                    ? 'N/A (No US county system)'
-                    : '--')}
-              </span>
-            </div>
-            {(addressData?.district || addressData?.municipality) && (
-              <div className="flex justify-between items-center border-b border-stone-100 pb-2">
-                <span className="text-stone-500">District / Municipality</span>
-                <span className="font-semibold text-stone-900 text-right">
-                  {[addressData.district, addressData.municipality].filter(Boolean).join(', ')}
+          {/* Example card (empty state only) — clearly labeled, never
+              presented as the visitor's own location. */}
+          {!addressData && !isDetecting && (
+            <div className="rounded-2xl border border-dashed border-stone-300 bg-[#fcfbf9] p-5 shadow-xs space-y-3 text-xs">
+              <h3 className="font-bold uppercase tracking-wider text-stone-700 text-[11px] flex items-center gap-1.5">
+                <Building2 className="h-3.5 w-3.5 text-[#2a6e4e]" />
+                Example
+                <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-amber-800">
+                  Example — not your location
                 </span>
-              </div>
-            )}
-            <div className="flex justify-between items-center border-b border-stone-100 pb-2">
-              <span className="text-stone-500">City / Locality</span>
-              <span className="font-semibold text-stone-900 text-right">
-                {addressData?.city || addressData?.town || addressData?.village || '--'}
-              </span>
+              </h3>
+              <p className="text-stone-500 leading-relaxed">
+                Here is what a result looks like. Yours will appear here after you tap the location
+                button, search, or click the map.
+              </p>
+              <dl className="space-y-2">
+                {[
+                  ['Country', 'United States'],
+                  ['State / Province', 'California'],
+                  ['County / Parish', 'Los Angeles County'],
+                  ['City / Locality', 'Beverly Hills'],
+                  ['Postal / ZIP Code', '90210'],
+                ].map(([label, value]) => (
+                  <div
+                    key={label}
+                    className="flex flex-wrap justify-between gap-x-3 gap-y-0.5 border-b border-stone-100 pb-2 last:border-0 last:pb-0"
+                  >
+                    <dt className="text-stone-500">{label}</dt>
+                    <dd className="font-semibold text-stone-700 text-right">{value}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <div className="flex justify-between items-center">
-              <span className="text-stone-500">Postal / ZIP Code</span>
-              <span className="font-semibold text-stone-900 text-right">
-                {addressData?.postcode || '--'}
-              </span>
+          )}
+
+          {/* Administrative Hierarchy Breakdown — only once there is a
+              real result; no dash rows in the empty state. */}
+          {addressData && (
+            <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs space-y-3 text-xs">
+              <h3 className="font-bold uppercase tracking-wider text-stone-700 text-[11px] flex items-center gap-1.5">
+                <Building2 className="h-3.5 w-3.5 text-[#2a6e4e]" />
+                Administrative Hierarchy
+              </h3>
+              <dl className="space-y-2">
+                {(
+                  [
+                    ['Country', getCountryDisplay()],
+                    ['State / Province', addressData.state || addressData.province],
+                    [
+                      'County / Parish',
+                      addressData.county ||
+                        (addressData.road && /county|parish|borough/i.test(addressData.road)
+                          ? addressData.road
+                          : null) ||
+                        addressData.displayName?.match(/([^,]+(?:County|Parish|Borough))/i)?.[1]?.trim() ||
+                        (addressData.countryCode && addressData.countryCode !== 'US'
+                          ? 'N/A (No US county system)'
+                          : null),
+                    ],
+                    [
+                      'District / Municipality',
+                      [addressData.district, addressData.municipality].filter(Boolean).join(', ') || null,
+                    ],
+                    ['City / Locality', addressData.city || addressData.town || addressData.village],
+                    ['Postal / ZIP Code', addressData.postcode],
+                  ] as [string, string | null | undefined][]
+                )
+                  .filter(([, value]) => Boolean(value))
+                  .map(([label, value]) => (
+                    <div
+                      key={label}
+                      className="flex flex-wrap justify-between gap-x-3 gap-y-0.5 border-b border-stone-100 pb-2 last:border-0 last:pb-0"
+                    >
+                      <dt className="text-stone-500">{label}</dt>
+                      <dd className="font-semibold text-stone-900 text-right">{value}</dd>
+                    </div>
+                  ))}
+              </dl>
             </div>
-          </div>
+          )}
         </div>
 
         {/* Right Column Interactive Map */}
