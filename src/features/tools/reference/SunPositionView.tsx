@@ -31,7 +31,7 @@ export function SunPositionView() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-navy-50 p-5 rounded-2xl border border-navy-200">
         <div>
           <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Latitude</label>
-          <input
+          <input aria-label="Latitude"
             type="number"
             step="any"
             value={coords.lat}
@@ -41,7 +41,7 @@ export function SunPositionView() {
         </div>
         <div>
           <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Longitude</label>
-          <input
+          <input aria-label="Longitude"
             type="number"
             step="any"
             value={coords.lng}
@@ -51,7 +51,7 @@ export function SunPositionView() {
         </div>
         <div>
           <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Date & Time</label>
-          <input
+          <input aria-label="Date & Time"
             type="datetime-local"
             value={dateTimeStr}
             onChange={(e) => setDateTimeStr(e.target.value)}

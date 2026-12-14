@@ -1,4 +1,5 @@
 import { LatLng } from './types';
+import { fetchWithTimeout } from '@/lib/net/fetch-with-timeout';
 
 export interface ZipCodeLocation {
   zip: string;
@@ -91,7 +92,7 @@ export async function resolveZipCode(input: string): Promise<ZipCodeLocation> {
 
   // Query Zippopotam API (Fast open US Census ZCTA centroids)
   try {
-    const res = await fetch(`https://api.zippopotam.us/us/${cleanZip}`);
+    const res = await fetchWithTimeout(`https://api.zippopotam.us/us/${cleanZip}`);
     if (res.ok) {
       const data = await res.json();
       if (data.places && data.places.length > 0) {
@@ -116,7 +117,7 @@ export async function resolveZipCode(input: string): Promise<ZipCodeLocation> {
   // Territory fallback: Puerto Rico
   if (cleanZip.startsWith('006') || cleanZip.startsWith('007') || cleanZip.startsWith('009')) {
     try {
-      const res = await fetch(`https://api.zippopotam.us/PR/${cleanZip}`);
+      const res = await fetchWithTimeout(`https://api.zippopotam.us/PR/${cleanZip}`);
       if (res.ok) {
         const data = await res.json();
         if (data.places && data.places.length > 0) {
@@ -139,7 +140,7 @@ export async function resolveZipCode(input: string): Promise<ZipCodeLocation> {
 
   // Final fallback: Photon geocoder
   try {
-    const res = await fetch(`https://photon.komoot.io/api/?q=${cleanZip}+USA&limit=3`);
+    const res = await fetchWithTimeout(`https://photon.komoot.io/api/?q=${cleanZip}+USA&limit=3`);
     if (res.ok) {
       const data = await res.json();
       const match = (data.features || []).find((f: any) => {

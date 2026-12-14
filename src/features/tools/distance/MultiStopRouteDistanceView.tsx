@@ -68,10 +68,14 @@ export function MultiStopRouteDistanceView() {
       return;
     }
 
+    // Abort the previous request when the query changes, so a slow
+    // earlier response can never overwrite newer results.
+    const controller = new AbortController();
     const timer = setTimeout(async () => {
       setIsSearching(true);
       try {
-        const results = await searchPlaces(searchQuery.trim());
+        const results = await searchPlaces(searchQuery.trim(), controller.signal);
+        if (controller.signal.aborted) return;
         setSearchResults(
           results.slice(0, 5).map((r) => ({
             name: r.displayName,
@@ -80,13 +84,17 @@ export function MultiStopRouteDistanceView() {
           }))
         );
       } catch {
-        setSearchResults([]);
+        if (!controller.signal.aborted) setSearchResults([]);
       } finally {
-        setIsSearching(false);
+        if (!controller.signal.aborted) setIsSearching(false);
       }
     }, 280);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+      setIsSearching(false);
+    };
   }, [searchQuery]);
 
   // Recalculate route whenever stops, routingMode, or isRoundTrip changes
@@ -520,7 +528,7 @@ export function MultiStopRouteDistanceView() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search city, address, or landmark to add..."
+                  placeholder="Search city, address, or landmark to add..." aria-label="Search city, address, or landmark to add"
                   className="w-full px-3 py-2 text-xs border border-[#d3d0c7] rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2a6e4e]/30 focus:border-[#2a6e4e]"
                 />
                 {isSearching && (

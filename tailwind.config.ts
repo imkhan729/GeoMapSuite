@@ -47,6 +47,15 @@ const config: Config = {
         serif: ['Georgia', 'Cambria', '"Times New Roman"', 'serif'],
         mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
+      // Tailwind v4 names used throughout the codebase (v3.4 lacks them, so
+      // ~440 class usages previously compiled to nothing).
+      boxShadow: {
+        '2xs': '0 1px rgb(0 0 0 / 0.05)',
+        xs: '0 1px 2px 0 rgb(0 0 0 / 0.05)',
+      },
+      backdropBlur: {
+        xs: '4px',
+      },
       spacing: {
         '4.5': '1.125rem',
         '5.5': '1.375rem',

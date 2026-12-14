@@ -55,7 +55,7 @@ export function CoordinateDistanceCalculatorView() {
           <div className="grid grid-cols-2 gap-2">
             <div>
               <label className="block text-[10px] font-bold text-navy-600 uppercase">Latitude</label>
-              <input
+              <input aria-label="Latitude"
                 type="number"
                 step="any"
                 value={point1.lat}
@@ -65,7 +65,7 @@ export function CoordinateDistanceCalculatorView() {
             </div>
             <div>
               <label className="block text-[10px] font-bold text-navy-600 uppercase">Longitude</label>
-              <input
+              <input aria-label="Longitude"
                 type="number"
                 step="any"
                 value={point1.lng}
@@ -85,7 +85,7 @@ export function CoordinateDistanceCalculatorView() {
           <div className="grid grid-cols-2 gap-2">
             <div>
               <label className="block text-[10px] font-bold text-navy-600 uppercase">Latitude</label>
-              <input
+              <input aria-label="Latitude"
                 type="number"
                 step="any"
                 value={point2.lat}
@@ -95,7 +95,7 @@ export function CoordinateDistanceCalculatorView() {
             </div>
             <div>
               <label className="block text-[10px] font-bold text-navy-600 uppercase">Longitude</label>
-              <input
+              <input aria-label="Longitude"
                 type="number"
                 step="any"
                 value={point2.lng}
@@ -126,7 +126,7 @@ export function CoordinateDistanceCalculatorView() {
             <span className="text-sm sm:text-base font-extrabold font-mono text-navy-900">
               {calculations.karney.distanceKilometers.toLocaleString('en-US', { maximumFractionDigits: 3 })}
             </span>
-            <button
+            <button aria-label="Copy km value"
               onClick={() => copyToClipboard(calculations.karney.distanceKilometers.toFixed(4), 'km')}
               className="absolute top-2 right-2 text-navy-400 hover:text-navy-700"
             >
@@ -139,7 +139,7 @@ export function CoordinateDistanceCalculatorView() {
             <span className="text-sm sm:text-base font-extrabold font-mono text-navy-900">
               {calculations.karney.distanceMiles.toLocaleString('en-US', { maximumFractionDigits: 3 })}
             </span>
-            <button
+            <button aria-label="Copy mi value"
               onClick={() => copyToClipboard(calculations.karney.distanceMiles.toFixed(4), 'mi')}
               className="absolute top-2 right-2 text-navy-400 hover:text-navy-700"
             >
@@ -152,7 +152,7 @@ export function CoordinateDistanceCalculatorView() {
             <span className="text-sm sm:text-base font-extrabold font-mono text-navy-900">
               {calculations.karney.distanceNauticalMiles.toLocaleString('en-US', { maximumFractionDigits: 3 })}
             </span>
-            <button
+            <button aria-label="Copy nm value"
               onClick={() => copyToClipboard(calculations.karney.distanceNauticalMiles.toFixed(4), 'nm')}
               className="absolute top-2 right-2 text-navy-400 hover:text-navy-700"
             >
@@ -165,7 +165,7 @@ export function CoordinateDistanceCalculatorView() {
             <span className="text-sm sm:text-base font-extrabold font-mono text-navy-900">
               {Math.round(calculations.karney.distanceMeters).toLocaleString('en-US')}
             </span>
-            <button
+            <button aria-label="Copy m value"
               onClick={() => copyToClipboard(calculations.karney.distanceMeters.toFixed(2), 'm')}
               className="absolute top-2 right-2 text-navy-400 hover:text-navy-700"
             >
@@ -178,7 +178,7 @@ export function CoordinateDistanceCalculatorView() {
             <span className="text-sm sm:text-base font-extrabold font-mono text-navy-900">
               {Math.round(calculations.karney.distanceMeters * 3.28084).toLocaleString('en-US')}
             </span>
-            <button
+            <button aria-label="Copy ft value"
               onClick={() => copyToClipboard((calculations.karney.distanceMeters * 3.28084).toFixed(1), 'ft')}
               className="absolute top-2 right-2 text-navy-400 hover:text-navy-700"
             >
@@ -191,7 +191,7 @@ export function CoordinateDistanceCalculatorView() {
             <span className="text-sm sm:text-base font-extrabold font-mono text-navy-900">
               {Math.round(calculations.karney.distanceMeters * 1.09361).toLocaleString('en-US')}
             </span>
-            <button
+            <button aria-label="Copy yd value"
               onClick={() => copyToClipboard((calculations.karney.distanceMeters * 1.09361).toFixed(1), 'yd')}
               className="absolute top-2 right-2 text-navy-400 hover:text-navy-700"
             >

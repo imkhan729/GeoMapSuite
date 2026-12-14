@@ -132,7 +132,7 @@ export function GeohashConverterView() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Latitude</label>
-                <input
+                <input aria-label="Latitude"
                   type="number"
                   step="any"
                   value={lat}
@@ -142,7 +142,7 @@ export function GeohashConverterView() {
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Longitude</label>
-                <input
+                <input aria-label="Longitude"
                   type="number"
                   step="any"
                   value={lng}
@@ -152,7 +152,7 @@ export function GeohashConverterView() {
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Precision Length ({precision} chars)</label>
-                <input
+                <input aria-label="Geohash precision length"
                   type="range"
                   min={1}
                   max={12}
@@ -217,7 +217,7 @@ export function GeohashConverterView() {
               type="text"
               value={hashInput}
               onChange={(e) => setHashInput(e.target.value.trim().toLowerCase())}
-              placeholder="e.g. 9q8yyk8yv"
+              placeholder="e.g. 9q8yyk8yv" aria-label="e.g. 9q8yyk8yv"
               className="w-full text-base font-mono font-bold bg-white border border-navy-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:outline-none"
             />
           </div>

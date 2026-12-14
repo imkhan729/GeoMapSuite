@@ -280,7 +280,7 @@ export function FindZipCodesInRadiusView() {
               </span>
             </div>
             <div className="flex items-center gap-3">
-              <input
+              <input aria-label="Search radius"
                 id="radius-slider"
                 type="range"
                 min={1}

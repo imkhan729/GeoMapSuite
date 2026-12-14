@@ -104,7 +104,7 @@ export function HomeToolDirectory({ tools }: Props) {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={`Search ${tools.length} tools (e.g. radius, what county am i in, drive time, elevation)...`}
+              placeholder={`Search ${tools.length} tools (e.g. radius, what county am i in, drive time, elevation)...`} aria-label={`Search ${tools.length} tools (e.g. radius, what county am i in, drive time, elevation)...`}
               className="w-full rounded-2xl border border-[#d8d5cc] bg-[#fcfbf9] py-3 pl-11 pr-10 text-xs sm:text-sm text-[#1a1a18] placeholder-[#9c9990] focus:border-[#2a6e4e] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#2a6e4e] transition-all shadow-2xs"
             />
             {searchQuery && (

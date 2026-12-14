@@ -113,7 +113,7 @@ export function GeoJsonValidatorView() {
             onChange={(e) => setInputText(e.target.value)}
             rows={14}
             className="w-full text-xs font-mono bg-navy-950 text-navy-200 p-3 rounded-xl border border-navy-800 focus:outline-none focus:ring-2 focus:ring-brand-500 scrollbar-thin"
-            placeholder="Paste GeoJSON to validate RFC 7946 conformance..."
+            placeholder="Paste GeoJSON to validate RFC 7946 conformance..." aria-label="Paste GeoJSON to validate RFC 7946 conformance"
           />
         </div>
 

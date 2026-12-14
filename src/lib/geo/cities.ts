@@ -1,5 +1,6 @@
 import { LatLng } from './types';
 import { searchPlaces } from '@/lib/providers/browser-geo';
+import { fetchWithTimeout } from '@/lib/net/fetch-with-timeout';
 
 export interface CityLocation {
   id: string;
@@ -175,7 +176,7 @@ export async function getCityDrivingRoute(
 
   try {
     const url = `https://router.project-osrm.org/route/v1/driving/${cityA.lng},${cityA.lat};${cityB.lng},${cityB.lat}?overview=false`;
-    const res = await fetch(url);
+    const res = await fetchWithTimeout(url);
     if (!res.ok) return null;
     const data = await res.json();
     if (data.routes && data.routes.length > 0) {

@@ -110,7 +110,7 @@ export function PlusCodeConverterView() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Latitude</label>
-                <input
+                <input aria-label="Latitude"
                   type="number"
                   step="any"
                   value={lat}
@@ -120,7 +120,7 @@ export function PlusCodeConverterView() {
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Longitude</label>
-                <input
+                <input aria-label="Longitude"
                   type="number"
                   step="any"
                   value={lng}
@@ -130,7 +130,7 @@ export function PlusCodeConverterView() {
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Code Precision</label>
-                <select
+                <select aria-label="Code Precision"
                   value={codeLength}
                   onChange={(e) => setCodeLength(parseInt(e.target.value))}
                   className="w-full text-sm font-bold bg-white border border-navy-200 rounded-xl px-4 py-2.5 focus:ring-2 focus:ring-brand-500 focus:outline-none"
@@ -195,7 +195,7 @@ export function PlusCodeConverterView() {
               type="text"
               value={plusCodeInput}
               onChange={(e) => setPlusCodeInput(e.target.value.trim().toUpperCase())}
-              placeholder="e.g. 849VCWC8+R9"
+              placeholder="e.g. 849VCWC8+R9" aria-label="e.g. 849VCWC8+R9"
               className="w-full text-base font-mono font-bold bg-white border border-navy-200 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:outline-none"
             />
           </div>

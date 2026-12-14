@@ -403,7 +403,7 @@ export function StateCountyDirectoryView({ stateData, isCountiesSubroute = false
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by county, seat, or FIPS..."
+              placeholder="Search by county, seat, or FIPS..." aria-label="Search by county, seat, or FIPS"
               className="w-full rounded-xl border border-[#d8d5cc] bg-[#fcfbf9] py-2 pl-9 pr-3 text-xs text-[#1a1a18] placeholder-[#9c9990] focus:border-[#2a6e4e] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
             />
           </div>

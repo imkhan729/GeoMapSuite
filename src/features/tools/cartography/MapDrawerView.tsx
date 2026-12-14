@@ -177,11 +177,22 @@ export function MapDrawerView() {
             <h3 className="text-xs font-bold uppercase tracking-wider text-navy-700">
               Stroke & Fill Color
             </h3>
-            <div className="flex items-center gap-2">
-              {['#2a6e4e', '#2563eb', '#dc2626', '#d97706', '#7c3aed', '#111827'].map((c) => (
+            <div className="flex items-center gap-2" role="group" aria-label="Drawing color">
+              {(
+                [
+                  ['#2a6e4e', 'Green'],
+                  ['#2563eb', 'Blue'],
+                  ['#dc2626', 'Red'],
+                  ['#d97706', 'Amber'],
+                  ['#7c3aed', 'Purple'],
+                  ['#111827', 'Black'],
+                ] as const
+              ).map(([c, colorName]) => (
                 <button
                   key={c}
                   type="button"
+                  aria-label={colorName}
+                  aria-pressed={activeColor === c}
                   onClick={() => setActiveColor(c)}
                   className={`h-7 w-7 rounded-full border-2 transition-transform ${
                     activeColor === c ? 'scale-110 border-navy-950 shadow-xs' : 'border-transparent'
@@ -227,7 +238,7 @@ export function MapDrawerView() {
                 <Download className="h-3.5 w-3.5" />
                 Export Geometries
               </button>
-              <button
+              <button aria-label="Share link"
                 type="button"
                 onClick={() => setIsShareOpen(true)}
                 className="flex items-center justify-center rounded-xl border border-navy-200 bg-white px-3 py-2 text-xs font-semibold text-navy-700 hover:bg-navy-50 transition-all shadow-xs"

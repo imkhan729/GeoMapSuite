@@ -73,7 +73,7 @@ export function DistanceUnitConverterView() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="sm:col-span-2">
             <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Linear Distance</label>
-            <input
+            <input aria-label="Linear Distance"
               type="number"
               min={0}
               step="any"
@@ -84,7 +84,7 @@ export function DistanceUnitConverterView() {
           </div>
           <div>
             <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Source Unit</label>
-            <select
+            <select aria-label="Source Unit"
               value={inputUnit}
               onChange={(e) => setInputUnit(e.target.value)}
               className="w-full text-sm font-bold bg-white border border-navy-200 rounded-xl px-3 py-3 focus:ring-2 focus:ring-brand-500 focus:outline-none"
@@ -121,7 +121,7 @@ export function DistanceUnitConverterView() {
                 <span className="text-sm font-extrabold font-mono text-navy-900 block mt-0.5">
                   {formatted}
                 </span>
-                <button
+                <button aria-label="Copy value"
                   onClick={() => copyText(String(val), key)}
                   className="absolute top-3 right-3 text-navy-400 hover:text-navy-700"
                 >

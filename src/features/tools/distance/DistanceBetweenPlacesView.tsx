@@ -200,7 +200,7 @@ export function DistanceBetweenPlacesView() {
                 <Download className="h-3.5 w-3.5" />
                 Export Route
               </button>
-              <button
+              <button aria-label="Share link"
                 type="button"
                 onClick={() => setIsShareOpen(true)}
                 className="flex items-center justify-center rounded-xl border border-navy-200 bg-white px-3 py-2 text-xs font-semibold text-navy-700 hover:bg-navy-50 transition-all shadow-xs"

@@ -102,7 +102,7 @@ export function GeoJsonViewerView() {
             </button>
           </div>
 
-          <textarea
+          <textarea aria-label="GeoJSON input"
             value={jsonText}
             onChange={(e) => handleJsonChange(e.target.value)}
             rows={14}

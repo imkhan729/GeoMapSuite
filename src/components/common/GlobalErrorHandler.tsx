@@ -12,12 +12,9 @@ export function GlobalErrorHandler() {
   useEffect(() => {
     const handleRejection = (event: PromiseRejectionEvent) => {
       const reason = event.reason;
-      if (
-        reason?.name === 'AbortError' ||
-        (typeof reason?.message === 'string' &&
-          (reason.message.toLowerCase().includes('aborted') ||
-            reason.message.toLowerCase().includes('aborterror')))
-      ) {
+      // Only intentional cancellations (unmount, superseded search, timeout).
+      // Matching on the error *name* keeps genuine failures visible.
+      if (reason?.name === 'AbortError' || reason?.name === 'TimeoutError') {
         // Prevent Next.js runtime error overlay from popping up for intentional request cancellations
         event.preventDefault();
       }

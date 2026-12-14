@@ -31,14 +31,14 @@ export function MidpointCalculatorView() {
         <div className="rounded-2xl border border-navy-200 bg-white p-4 shadow-xs space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-brand-600">Location 1</span>
           <div className="grid grid-cols-2 gap-2">
-            <input
+            <input aria-label="Location 1 latitude" placeholder="Latitude"
               type="number"
               step="any"
               value={p1.lat}
               onChange={(e) => setP1({ ...p1, lat: parseFloat(e.target.value) || 0 })}
               className="w-full rounded-xl border border-navy-300 bg-navy-50 px-3 py-1.5 text-xs font-mono"
             />
-            <input
+            <input aria-label="Location 1 longitude" placeholder="Longitude"
               type="number"
               step="any"
               value={p1.lng}
@@ -51,14 +51,14 @@ export function MidpointCalculatorView() {
         <div className="rounded-2xl border border-navy-200 bg-white p-4 shadow-xs space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-purple-600">Location 2</span>
           <div className="grid grid-cols-2 gap-2">
-            <input
+            <input aria-label="Location 2 latitude" placeholder="Latitude"
               type="number"
               step="any"
               value={p2.lat}
               onChange={(e) => setP2({ ...p2, lat: parseFloat(e.target.value) || 0 })}
               className="w-full rounded-xl border border-navy-300 bg-navy-50 px-3 py-1.5 text-xs font-mono"
             />
-            <input
+            <input aria-label="Location 2 longitude" placeholder="Longitude"
               type="number"
               step="any"
               value={p2.lng}

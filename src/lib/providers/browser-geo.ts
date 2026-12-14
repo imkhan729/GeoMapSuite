@@ -1,4 +1,5 @@
 import { generateGeodesicCircle } from '@/lib/geo';
+import { fetchWithTimeout } from '@/lib/net/fetch-with-timeout';
 
 export interface GeoSearchResult {
   id: string;
@@ -26,8 +27,8 @@ export interface ReverseGeoResult {
   countryCode?: string;
 }
 
-export async function searchPlaces(query: string): Promise<GeoSearchResult[]> {
-  const response = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(query.trim())}&limit=5`);
+export async function searchPlaces(query: string, signal?: AbortSignal): Promise<GeoSearchResult[]> {
+  const response = await fetchWithTimeout(`https://photon.komoot.io/api/?q=${encodeURIComponent(query.trim())}&limit=5`, { signal });
   if (!response.ok) throw new Error('Location search is temporarily unavailable.');
   const data = await response.json();
   return (data.features || []).map((feature: any) => {
@@ -49,7 +50,7 @@ export async function searchPlaces(query: string): Promise<GeoSearchResult[]> {
 }
 
 export async function reverseGeocodePoint(lat: number, lng: number): Promise<ReverseGeoResult> {
-  const response = await fetch(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lng}`);
+  const response = await fetchWithTimeout(`https://photon.komoot.io/reverse?lat=${lat}&lon=${lng}`);
   if (!response.ok) throw new Error('Address lookup is temporarily unavailable.');
   const data = await response.json();
   const props = data.features?.[0]?.properties || {};
@@ -82,7 +83,7 @@ export async function reverseGeocodePoint(lat: number, lng: number): Promise<Rev
 }
 
 export async function lookupElevation(lat: number, lng: number) {
-  const response = await fetch(`https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`);
+  const response = await fetchWithTimeout(`https://api.open-meteo.com/v1/elevation?latitude=${lat}&longitude=${lng}`);
   if (!response.ok) throw new Error('Elevation lookup is temporarily unavailable.');
   const data = await response.json();
   const elevationMeters = Array.isArray(data.elevation) ? data.elevation[0] : data.elevation;

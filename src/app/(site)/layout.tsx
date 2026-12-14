@@ -5,10 +5,13 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { GlobalErrorHandler } from '@/components/common/GlobalErrorHandler';
 import { AdsterraPopunder } from '@/components/common/AdsterraPopunder';
+import { Analytics } from '@/components/common/Analytics';
+import { getAllTools } from '@/lib/tools/registry';
+import { BLANK_MAP_COUNT } from '@/data/maps/blank-map-count';
 import { SITE_CONFIG } from '@/lib/seo/metadata';
 import { generateSiteJsonLd } from '@/lib/seo/jsonld';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 
 const OG_IMAGE = {
   url: 'https://geomapsuite.com/og-image.png',
@@ -74,29 +77,18 @@ export default function RootLayout({
   return (
     <html lang="en-US" className={inter.variable}>
       <head>
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-1GTRYQ05CC" />
-        <script
-          dangerouslySetInnerHTML={{
-            // GA4 loads directly (no consent banner/gate, user order 2026-12-13).
-            __html: [
-              'window.dataLayer = window.dataLayer || [];',
-              'function gtag(){dataLayer.push(arguments);}',
-              "gtag('js', new Date());",
-              "gtag('config', 'G-1GTRYQ05CC');",
-            ].join('\n'),
-          }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
         />
       </head>
-      <body className="flex min-h-screen flex-col bg-[#fcfbf9] text-[#1a1a18] antialiased selection:bg-[#7c6a4f] selection:text-white">
+      <body className="flex min-h-dvh flex-col bg-[#fcfbf9] text-[#1a1a18] antialiased selection:bg-[#7c6a4f] selection:text-white">
         <GlobalErrorHandler />
-        <Header />
-        <main className="flex-1">{children}</main>
+        <Header toolCount={getAllTools().length} blankMapCount={BLANK_MAP_COUNT} />
+        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">{children}</main>
         <Footer />
         <AdsterraPopunder />
+        <Analytics />
       </body>
     </html>
   );

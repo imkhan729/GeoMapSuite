@@ -116,7 +116,7 @@ export function UtmConverterView() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Latitude (-80° to +84°)</label>
-                <input
+                <input aria-label="Latitude (-80° to +84°)"
                   type="number"
                   step="any"
                   value={lat}
@@ -126,7 +126,7 @@ export function UtmConverterView() {
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Longitude (-180° to +180°)</label>
-                <input
+                <input aria-label="Longitude (-180° to +180°)"
                   type="number"
                   step="any"
                   value={lng}
@@ -196,7 +196,7 @@ export function UtmConverterView() {
             <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
               <div>
                 <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Zone (1 - 60)</label>
-                <input
+                <input aria-label="Zone (1 - 60)"
                   type="number"
                   min={1}
                   max={60}
@@ -207,7 +207,7 @@ export function UtmConverterView() {
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Hemisphere</label>
-                <select
+                <select aria-label="Hemisphere"
                   value={utmHemisphere}
                   onChange={(e) => setUtmHemisphere(e.target.value as any)}
                   className="w-full text-sm font-bold bg-white border border-navy-200 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-brand-500 focus:outline-none"
@@ -218,7 +218,7 @@ export function UtmConverterView() {
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Easting (Meters)</label>
-                <input
+                <input aria-label="Easting (Meters)"
                   type="number"
                   value={easting}
                   onChange={(e) => setEasting(parseFloat(e.target.value) || 0)}
@@ -227,7 +227,7 @@ export function UtmConverterView() {
               </div>
               <div>
                 <label className="block text-[10px] font-bold text-navy-600 uppercase mb-1">Northing (Meters)</label>
-                <input
+                <input aria-label="Northing (Meters)"
                   type="number"
                   value={northing}
                   onChange={(e) => setNorthing(parseFloat(e.target.value) || 0)}

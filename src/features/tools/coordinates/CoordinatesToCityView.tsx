@@ -252,7 +252,7 @@ export function CoordinatesToCityView() {
                   type="text"
                   value={unifiedInput}
                   onChange={(e) => setUnifiedInput(e.target.value)}
-                  placeholder="e.g. 40.7128, -74.0060 or 40° 42' 46&quot; N, 74° 0' 21&quot; W"
+                  placeholder="e.g. 40.7128, -74.0060 or 40° 42' 46&quot; N, 74° 0' 21&quot; W" aria-label="e.g. 40.7128, -74.0060 or 40° 42' 46&quot; N, 74° 0' 21&quot; W"
                   className="w-full pl-10 pr-4 py-2.5 bg-[#f8f7f4] border border-[#e8e6e1] rounded-xl text-sm text-[#1a1a18] placeholder-[#a09e97] focus:outline-none focus:ring-2 focus:ring-[#2a6e4e]/20 focus:border-[#2a6e4e]"
                 />
               </div>
@@ -289,7 +289,7 @@ export function CoordinatesToCityView() {
                   step="any"
                   value={latInput}
                   onChange={(e) => setLatInput(e.target.value)}
-                  placeholder="e.g. 37.7749"
+                  placeholder="e.g. 37.7749" aria-label="e.g. 37.7749"
                   className="w-full px-3.5 py-2.5 bg-[#f8f7f4] border border-[#e8e6e1] rounded-xl text-sm text-[#1a1a18] focus:outline-none focus:ring-2 focus:ring-[#2a6e4e]/20 focus:border-[#2a6e4e]"
                 />
               </div>
@@ -300,7 +300,7 @@ export function CoordinatesToCityView() {
                   step="any"
                   value={lngInput}
                   onChange={(e) => setLngInput(e.target.value)}
-                  placeholder="e.g. -122.4194"
+                  placeholder="e.g. -122.4194" aria-label="e.g. -122.4194"
                   className="w-full px-3.5 py-2.5 bg-[#f8f7f4] border border-[#e8e6e1] rounded-xl text-sm text-[#1a1a18] focus:outline-none focus:ring-2 focus:ring-[#2a6e4e]/20 focus:border-[#2a6e4e]"
                 />
               </div>
@@ -382,9 +382,9 @@ export function CoordinatesToCityView() {
             </div>
 
             <div className="mb-4">
-              <h1 className="text-2xl sm:text-3xl font-bold text-[#1a1a18] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a18] tracking-tight">
                 {result ? result.cityName : 'Detecting City...'}
-              </h1>
+              </h2>
               <p className="text-sm text-[#737067] mt-1">
                 {[result?.district, result?.county, result?.state, result?.country].filter(Boolean).join(', ')}
               </p>
@@ -437,7 +437,7 @@ export function CoordinatesToCityView() {
                   <span>
                     {result ? `${result.coordinates.lat.toFixed(6)}, ${result.coordinates.lng.toFixed(6)}` : '...'}
                   </span>
-                  <button
+                  <button aria-label="Copy value"
                     onClick={() =>
                       handleCopy(
                         `${result?.coordinates.lat.toFixed(6)}, ${result?.coordinates.lng.toFixed(6)}`,

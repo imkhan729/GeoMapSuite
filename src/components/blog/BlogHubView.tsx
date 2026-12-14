@@ -226,7 +226,7 @@ export function BlogHubView({ posts, featuredPost }: BlogHubViewProps) {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Filter by keyword or topic..."
+              placeholder="Filter by keyword or topic..." aria-label="Filter by keyword or topic"
               className="w-full rounded-xl border border-[#e8e6e1] bg-white pl-9 pr-3.5 py-1.5 text-xs text-[#1a1a18] placeholder-[#8a8880] focus:border-[#2a6e4e] focus:outline-hidden focus:ring-1 focus:ring-[#2a6e4e]"
             />
           </div>

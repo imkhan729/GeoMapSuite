@@ -99,7 +99,7 @@ export function StatesDirectoryClient({ states }: Props) {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search state, abbreviation (e.g. TX, CA), capital, or FIPS..."
+            placeholder="Search state, abbreviation (e.g. TX, CA), capital, or FIPS..." aria-label="Search state, abbreviation"
             className="w-full rounded-xl border border-[#d8d5cc] bg-[#fcfbf9] py-2.5 pl-10 pr-3 text-xs sm:text-sm text-[#1a1a18] placeholder-[#9c9990] focus:border-[#2a6e4e] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#2a6e4e]"
           />
           {searchQuery && (

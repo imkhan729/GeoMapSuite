@@ -347,7 +347,7 @@ export function HorizonDistanceView() {
               </div>
 
               <div className="flex items-center gap-3">
-                <input
+                <input aria-label="Observer height"
                   type="number"
                   min="0"
                   step="0.1"
@@ -358,7 +358,7 @@ export function HorizonDistanceView() {
               </div>
 
               {/* Slider for quick tactile exploration */}
-              <input
+              <input aria-label="Observer height slider"
                 type="range"
                 min="0"
                 max={observerUnit === 'feet' ? 100 : observerUnit === 'meters' ? 30 : 1000}

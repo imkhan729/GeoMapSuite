@@ -119,10 +119,10 @@ export function MapRadiusView() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search address, city, or ZIP..."
+                placeholder="Search address, city, or ZIP..." aria-label="Search address, city, or ZIP"
                 className="w-full rounded-xl border border-navy-200 px-3.5 py-2.5 text-xs text-navy-900 placeholder:text-navy-400 focus:border-brand-500 focus:outline-none"
               />
-              <button
+              <button aria-label="Search"
                 type="submit"
                 disabled={isSearching}
                 className="rounded-xl bg-brand-600 px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-brand-700 transition-all shrink-0"
@@ -153,7 +153,7 @@ export function MapRadiusView() {
                   {radiusValue} {distanceUnit}
                 </span>
               </div>
-              <input
+              <input aria-label="Radius Distance"
                 type="range"
                 min="0.5"
                 max="150"
@@ -163,7 +163,7 @@ export function MapRadiusView() {
                 className="w-full accent-brand-600 cursor-pointer"
               />
               <div className="mt-2.5 flex gap-2">
-                <input
+                <input aria-label="Custom radius value"
                   type="number"
                   min="0.1"
                   step="0.1"
@@ -251,7 +251,7 @@ export function MapRadiusView() {
                 <Download className="h-3.5 w-3.5" />
                 Export Data
               </button>
-              <button
+              <button aria-label="Share link"
                 type="button"
                 onClick={() => setIsShareOpen(true)}
                 className="flex items-center justify-center rounded-xl border border-navy-200 bg-white px-3 py-2 text-xs font-semibold text-navy-700 hover:bg-navy-50 transition-all shadow-xs"

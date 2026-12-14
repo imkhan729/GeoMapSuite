@@ -124,3 +124,27 @@ export function trackCalculatorModeSelect(toolSlug: string, mode: string): void 
     calculator_mode: safeParam(mode),
   });
 }
+
+/** Query parameters that are safe to keep on page views (campaign tags only). */
+const SAFE_QUERY_PARAMS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid'];
+
+/**
+ * Page URL as reported to GA4. Tools keep their state in the query string
+ * (?lat=…&lng=…, ?zip=…, shared map state), so everything except campaign
+ * tags is dropped — coordinates and ZIP codes never reach analytics. The
+ * hash is dropped too.
+ */
+export function sanitizePageLocation(href: string): string {
+  try {
+    const url = new URL(href);
+    const kept = new URLSearchParams();
+    for (const key of SAFE_QUERY_PARAMS) {
+      const value = url.searchParams.get(key);
+      if (value) kept.set(key, value);
+    }
+    const query = kept.toString();
+    return `${url.origin}${url.pathname}${query ? `?${query}` : ''}`;
+  } catch {
+    return '';
+  }
+}

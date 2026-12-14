@@ -79,7 +79,7 @@ export function CoordinateConverterView() {
                 type="text"
                 value={latInput}
                 onChange={(e) => setLatInput(e.target.value)}
-                placeholder="e.g. 37.774929"
+                placeholder="e.g. 37.774929" aria-label="e.g. 37.774929"
                 className="w-full rounded-xl border border-navy-200 px-3.5 py-2 font-mono text-sm text-navy-900 focus:border-brand-500 focus:outline-none"
               />
             </div>
@@ -91,7 +91,7 @@ export function CoordinateConverterView() {
                 type="text"
                 value={lngInput}
                 onChange={(e) => setLngInput(e.target.value)}
-                placeholder="e.g. -122.419416"
+                placeholder="e.g. -122.419416" aria-label="e.g. -122.419416"
                 className="w-full rounded-xl border border-navy-200 px-3.5 py-2 font-mono text-sm text-navy-900 focus:border-brand-500 focus:outline-none"
               />
             </div>
@@ -106,7 +106,7 @@ export function CoordinateConverterView() {
                 type="text"
                 value={dmsLatInput}
                 onChange={(e) => setDmsLatInput(e.target.value)}
-                placeholder="e.g. 37° 46' 29.74&quot; N"
+                placeholder="e.g. 37° 46' 29.74&quot; N" aria-label="e.g. 37° 46' 29.74&quot; N"
                 className="w-full rounded-xl border border-navy-200 px-3.5 py-2 font-mono text-sm text-navy-900 focus:border-brand-500 focus:outline-none"
               />
             </div>
@@ -118,7 +118,7 @@ export function CoordinateConverterView() {
                 type="text"
                 value={dmsLngInput}
                 onChange={(e) => setDmsLngInput(e.target.value)}
-                placeholder="e.g. 122° 25' 09.90&quot; W"
+                placeholder="e.g. 122° 25' 09.90&quot; W" aria-label="e.g. 122° 25' 09.90&quot; W"
                 className="w-full rounded-xl border border-navy-200 px-3.5 py-2 font-mono text-sm text-navy-900 focus:border-brand-500 focus:outline-none"
               />
             </div>
@@ -146,7 +146,7 @@ export function CoordinateConverterView() {
                 <span className="font-bold text-navy-500 text-[11px] block">Decimal Degrees (DD)</span>
                 <span className="font-mono text-sm font-bold text-navy-950">{formatted.decimalDegrees.formatted}</span>
               </div>
-              <button
+              <button aria-label="Copy dd value"
                 onClick={() => handleCopy(formatted.decimalDegrees.formatted, 'dd')}
                 className="p-1.5 rounded-lg text-navy-500 hover:text-brand-600 hover:bg-navy-50"
               >
@@ -160,7 +160,7 @@ export function CoordinateConverterView() {
                 <span className="font-bold text-navy-500 text-[11px] block">Degrees Minutes Seconds (DMS)</span>
                 <span className="font-mono text-sm font-bold text-navy-950">{formatted.degreesMinutesSeconds.formatted}</span>
               </div>
-              <button
+              <button aria-label="Copy dms value"
                 onClick={() => handleCopy(formatted.degreesMinutesSeconds.formatted, 'dms')}
                 className="p-1.5 rounded-lg text-navy-500 hover:text-brand-600 hover:bg-navy-50"
               >
@@ -174,7 +174,7 @@ export function CoordinateConverterView() {
                 <span className="font-bold text-navy-500 text-[11px] block">Degrees Decimal Minutes (DMM)</span>
                 <span className="font-mono text-sm font-bold text-navy-950">{formatted.degreesDecimalMinutes.formatted}</span>
               </div>
-              <button
+              <button aria-label="Copy dmm value"
                 onClick={() => handleCopy(formatted.degreesDecimalMinutes.formatted, 'dmm')}
                 className="p-1.5 rounded-lg text-navy-500 hover:text-brand-600 hover:bg-navy-50"
               >
@@ -189,7 +189,7 @@ export function CoordinateConverterView() {
                   <span className="font-bold text-navy-500 text-[11px] block">Universal Transverse Mercator (UTM)</span>
                   <span className="font-mono text-sm font-bold text-navy-950">{formatted.utm.formatted}</span>
                 </div>
-                <button
+                <button aria-label="Copy utm value"
                   onClick={() => handleCopy(formatted.utm!.formatted, 'utm')}
                   className="p-1.5 rounded-lg text-navy-500 hover:text-brand-600 hover:bg-navy-50"
                 >
@@ -205,7 +205,7 @@ export function CoordinateConverterView() {
                   <span className="font-bold text-navy-500 text-[11px] block">Military Grid Reference (MGRS)</span>
                   <span className="font-mono text-sm font-bold text-navy-950">{formatted.mgrs}</span>
                 </div>
-                <button
+                <button aria-label="Copy mgrs value"
                   onClick={() => handleCopy(formatted.mgrs!, 'mgrs')}
                   className="p-1.5 rounded-lg text-navy-500 hover:text-brand-600 hover:bg-navy-50"
                 >
@@ -221,7 +221,7 @@ export function CoordinateConverterView() {
                   <span className="font-bold text-navy-500 text-[11px] block">Google Plus Code</span>
                   <span className="font-mono text-sm font-bold text-navy-950">{formatted.plusCode}</span>
                 </div>
-                <button
+                <button aria-label="Copy plus value"
                   onClick={() => handleCopy(formatted.plusCode!, 'plus')}
                   className="p-1.5 rounded-lg text-navy-500 hover:text-brand-600 hover:bg-navy-50"
                 >
@@ -237,7 +237,7 @@ export function CoordinateConverterView() {
                   <span className="font-bold text-navy-500 text-[11px] block">Geohash (9-char precision)</span>
                   <span className="font-mono text-sm font-bold text-navy-950">{formatted.geohash}</span>
                 </div>
-                <button
+                <button aria-label="Copy geohash value"
                   onClick={() => handleCopy(formatted.geohash!, 'geohash')}
                   className="p-1.5 rounded-lg text-navy-500 hover:text-brand-600 hover:bg-navy-50"
                 >

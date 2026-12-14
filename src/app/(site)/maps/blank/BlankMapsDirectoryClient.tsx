@@ -71,7 +71,7 @@ export function BlankMapsDirectoryClient({ initialMaps }: BlankMapsDirectoryClie
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search 110 printable maps by country, state, continent, or keyword..."
+            placeholder="Search 110 printable maps by country, state, continent, or keyword..." aria-label="Search 110 printable maps by country, state, continent, or keyword"
             className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm rounded-2xl border border-navy-200 bg-white text-navy-950 placeholder-navy-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 shadow-2xs"
           />
           {searchQuery && (

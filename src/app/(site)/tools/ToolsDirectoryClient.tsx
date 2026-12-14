@@ -73,7 +73,7 @@ export function ToolsDirectoryClient({ sections }: ToolsDirectoryClientProps) {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search tools by name, function, or keyword..."
+            placeholder="Search tools by name, function, or keyword..." aria-label="Search tools by name, function, or keyword"
             className="w-full pl-10 pr-10 py-2.5 bg-white border border-[#e8e6e1] rounded-xl text-sm text-[#1a1a18] placeholder-[#8a8880] focus:outline-none focus:border-[#7c6a4f] focus:ring-1 focus:ring-[#7c6a4f] shadow-2xs transition-all"
           />
           {searchQuery && (

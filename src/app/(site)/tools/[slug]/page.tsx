@@ -16,97 +16,10 @@ import { EmbedCodeBox } from '@/components/tools/EmbedCodeBox';
 import { ToolStartTracker } from '@/components/tools/ToolStartTracker';
 import { getRelatedGuides } from '@/data/guides/related-guides';
 import { getToolContent, ALIAS_MAP } from '@/data/tools/content-registry';
-import { GEOGRAPHY_LINES } from '@/data/tools/geography-lines';
-import { GeographyMapView } from '@/features/tools/geography/GeographyMapView';
-import { EquatorMapView } from '@/features/tools/geography/EquatorMapView';
-import { TropicOfCancerMapView } from '@/features/tools/geography/TropicOfCancerMapView';
-import { TropicOfCapricornMapView } from '@/features/tools/geography/TropicOfCapricornMapView';
-import { ArcticCircleMapView } from '@/features/tools/geography/ArcticCircleMapView';
-import { AntarcticCircleMapView } from '@/features/tools/geography/AntarcticCircleMapView';
-import { PrimeMeridianMapView } from '@/features/tools/geography/PrimeMeridianMapView';
-import { InternationalDateLineMapView } from '@/features/tools/geography/InternationalDateLineMapView';
-import { GoogleMapsEmbedGeneratorView } from '@/features/tools/cartography/GoogleMapsEmbedGeneratorView';
-import { MapWithLegendMakerView } from '@/features/tools/cartography/MapWithLegendMakerView';
-import { UsTimeZoneMapView } from '@/features/tools/reference/UsTimeZoneMapView';
-import { WorldTimeZoneMapView } from '@/features/tools/reference/WorldTimeZoneMapView';
-
-// Dedicated Tool Interactive Feature Components
-import { MapRadiusView } from '@/features/tools/radius/MapRadiusView';
-import { RadiusCircleView } from '@/features/tools/radius/RadiusCircleView';
-import { ZipCodeMapView } from '@/features/tools/cartography/ZipCodeMapView';
-import { UsMapMakerView } from '@/features/tools/cartography/UsMapMakerView';
-import { VisitedStatesMapView } from '@/features/tools/cartography/VisitedStatesMapView';
-import { HowFarDidIRunView } from '@/features/tools/distance/HowFarDidIRunView';
-import { MilesToMinutesView } from '@/features/tools/units/MilesToMinutesView';
-import { WhereAmIView } from '@/features/tools/location/WhereAmIView';
-import { UsStatesMapQuizView } from '@/features/tools/quiz/UsStatesMapQuizView';
-import { UsStateCapitalsQuizView } from '@/features/tools/quiz/UsStateCapitalsQuizView';
-import { MapAreaView } from '@/features/tools/area/MapAreaView';
-import { DistanceBetweenPlacesView } from '@/features/tools/distance/DistanceBetweenPlacesView';
-import { DistanceBetweenZipCodesView } from '@/features/tools/distance/DistanceBetweenZipCodesView';
-import { DistanceBetweenCitiesView } from '@/features/tools/distance/DistanceBetweenCitiesView';
-import { MultiStopRouteDistanceView } from '@/features/tools/distance/MultiStopRouteDistanceView';
-import { DistanceMatrixView } from '@/features/tools/distance/DistanceMatrixView';
-import { HorizonDistanceView } from '@/features/tools/distance/HorizonDistanceView';
-import { LatLongFinderView } from '@/features/tools/coordinates/LatLongFinderView';
-import { AddressToCoordinatesView } from '@/features/tools/coordinates/AddressToCoordinatesView';
-import { CoordinatesToAddressView } from '@/features/tools/coordinates/CoordinatesToAddressView';
-import { CoordinatesToCityView } from '@/features/tools/coordinates/CoordinatesToCityView';
-import { CoordinatesToCountryView } from '@/features/tools/coordinates/CoordinatesToCountryView';
-import { CoordinatesToStateView } from '@/features/tools/coordinates/CoordinatesToStateView';
-import { CoordinateConverterView } from '@/features/tools/coordinates/CoordinateConverterView';
-import { ElevationFinderView } from '@/features/tools/elevation/ElevationFinderView';
-import { DriveTimeMapView } from '@/features/tools/isochrone/DriveTimeMapView';
-import { PinDropMapView } from '@/features/tools/cartography/PinDropMapView';
-import { CsvToMapView } from '@/features/tools/data/CsvToMapView';
-import { FindZipCodesInRadiusView } from '@/features/tools/data/FindZipCodesInRadiusView';
-import { FindCitiesInRadiusView } from '@/features/tools/data/FindCitiesInRadiusView';
-import { PopulationWithinRadiusView } from '@/features/tools/data/PopulationWithinRadiusView';
-import { CountyMapWithCitiesView } from '@/features/tools/data/CountyMapWithCitiesView';
-import { FindNearestNationalParkView } from '@/features/tools/data/FindNearestNationalParkView';
-import { MapDrawerView } from '@/features/tools/cartography/MapDrawerView';
-import { ColorAMapView } from '@/features/tools/cartography/ColorAMapView';
-import { CountrySizeComparisonView } from '@/features/tools/cartography/CountrySizeComparisonView';
-import { MapWithCountiesView } from '@/features/tools/cartography/MapWithCountiesView';
-import { MapWithZipCodesView } from '@/features/tools/cartography/MapWithZipCodesView';
-import { UsCountyMapInteractiveView } from '@/features/tools/cartography/UsCountyMapInteractiveView';
-import { KmlViewerView } from '@/features/tools/gis/KmlViewerView';
-import { KmlEditorView } from '@/features/tools/gis/KmlEditorView';
-import { KmlValidatorView } from '@/features/tools/gis/KmlValidatorView';
-import { KmlToKmzView } from '@/features/tools/gis/KmlToKmzView';
-import { KmzToKmlView } from '@/features/tools/gis/KmzToKmlView';
 import { KmlToolsHubView } from '@/features/tools/gis/KmlToolsHubView';
-import { GpxViewerView } from '@/features/tools/gis/GpxViewerView';
-import { GeoJsonViewerView } from '@/features/tools/gis/GeoJsonViewerView';
-import { BearingCalculatorView } from '@/features/tools/geodesic/BearingCalculatorView';
-import { MidpointCalculatorView } from '@/features/tools/geodesic/MidpointCalculatorView';
-import { DestinationPointView } from '@/features/tools/geodesic/DestinationPointView';
-import { BoundingBoxView } from '@/features/tools/geodesic/BoundingBoxView';
-import { AstronomyView } from '@/features/tools/reference/AstronomyView';
-import { LocationIdentityView } from '@/features/tools/location/LocationIdentityView';
-import { GeofenceGeneratorView } from '@/features/tools/geofence/GeofenceGeneratorView';
-import { BufferMapView } from '@/features/tools/buffer/BufferMapView';
-import { CoordinateDistanceCalculatorView } from '@/features/tools/coordinates/CoordinateDistanceCalculatorView';
-import { UtmConverterView } from '@/features/tools/converters/UtmConverterView';
-import { MgrsConverterView } from '@/features/tools/converters/MgrsConverterView';
-import { GeohashConverterView } from '@/features/tools/converters/GeohashConverterView';
-import { PlusCodeConverterView } from '@/features/tools/converters/PlusCodeConverterView';
-import { FormatConverterView } from '@/features/tools/gis/FormatConverterView';
-import { ShapefileViewerView } from '@/features/tools/gis/ShapefileViewerView';
-import { GeoJsonValidatorView } from '@/features/tools/gis/GeoJsonValidatorView';
-import { CoordinateParserView } from '@/features/tools/coordinates/CoordinateParserView';
-import { AreaUnitConverterView } from '@/features/tools/units/AreaUnitConverterView';
-import { DistanceUnitConverterView } from '@/features/tools/units/DistanceUnitConverterView';
-import { SpeedDistanceTimeView } from '@/features/tools/units/SpeedDistanceTimeView';
-import { SunPositionView } from '@/features/tools/reference/SunPositionView';
-import { DayNightMapView } from '@/features/tools/reference/DayNightMapView';
-import { MoonPhaseView } from '@/features/tools/reference/MoonPhaseView';
-import { AntipodeFinderView } from '@/features/tools/coordinates/AntipodeFinderView';
-import { RandomLocationView } from '@/features/tools/coordinates/RandomLocationView';
-import { GeographicCenterView } from '@/features/tools/coordinates/GeographicCenterView';
-import { TimeZoneFinderView } from '@/features/tools/reference/TimeZoneFinderView';
-import { TimeDifferenceCalculatorView } from '@/features/tools/reference/TimeDifferenceCalculatorView';
-import { MoonPositionMapView } from '@/features/tools/reference/MoonPositionMapView';
+import { ToolViewLoader } from '@/features/tools/ToolViewLoader';
+import { resolveToolView } from '@/features/tools/tool-view-resolver';
+
 
 export async function generateStaticParams() {
   return getAllTools()
@@ -148,7 +61,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 space-y-10">
+    <>
       <ToolStartTracker toolSlug={tool.slug} />
       {/* Structured Data Scripts */}
       <script
@@ -176,6 +89,7 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
         />
       )}
 
+    <div className="mx-auto max-w-7xl space-y-8 px-4 py-5 sm:space-y-10 sm:px-6 sm:py-8 lg:px-8">
       {/* Breadcrumbs */}
       <Breadcrumbs
         items={[
@@ -184,52 +98,47 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
         ]}
       />
 
-      {/* Header & Direct Answer (Server-Rendered for SEO/AEO) */}
-      <header className="space-y-4" id="overview">
-        {/* Authority & Privacy Badge Row */}
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#235c41]">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-[#c7ded2] bg-[#f4f8f5] px-3.5 py-1">
-            <Sparkles className="h-3.5 w-3.5 text-[#2a6e4e]" />
-            <span>Free Online GIS Utility</span>
-          </div>
-          <span className="text-[#d4d1c9]">·</span>
-          <div className="inline-flex items-center gap-1.5 text-[#54524b]">
-            <ShieldCheck className="h-3.5 w-3.5 text-[#2a6e4e]" />
-          <span>{['equator', 'tropic-of-cancer', 'tropic-of-capricorn', 'arctic-circle', 'antarctic-circle'].includes(tool.slug) ? 'No account or API key required' : 'Zero Sign-Up & Client-Side Privacy'}</span>
-          </div>
-          <span className="text-[#d4d1c9]">·</span>
-          <div className="inline-flex items-center gap-1.5 text-[#54524b]">
-            <Globe2 className="h-3.5 w-3.5 text-[#2a6e4e]" />
-          <span>{tool.slug === 'equator' ? 'Interactive 0° latitude reference' : ['tropic-of-cancer', 'tropic-of-capricorn', 'arctic-circle', 'antarctic-circle'].includes(tool.slug) ? 'Interactive latitude-line map' : 'WGS84 Ellipsoidal Geodesics'}</span>
-          </div>
-        </div>
-
-        {/* H1 Main Heading: High-Intent SERP Keywords */}
-        <h1 className="text-3xl sm:text-4xl lg:text-[40px] font-serif font-semibold tracking-tight text-[#1a1a18] leading-[1.2]">
+      {/* Title block: compact so the tool itself is on the first screen on phones. */}
+      <header className="space-y-3" id="overview">
+        <h1 className="font-serif text-[28px] font-semibold leading-[1.15] tracking-tight text-navy-900 sm:text-4xl lg:text-[42px]">
           {TOOL_H1_OVERRIDES[tool.slug] ?? (tool.slug === 'equator' ? 'Interactive Equator Map at 0° Latitude' : tool.slug === 'tropic-of-cancer' ? 'Interactive Tropic of Cancer Map' : tool.slug === 'tropic-of-capricorn' ? 'Interactive Tropic of Capricorn Map' : tool.slug === 'arctic-circle' ? 'Interactive Arctic Circle Map' : tool.slug === 'antarctic-circle' ? 'Interactive Antarctic Circle Map at 66.56° S' : tool.name)}
         </h1>
-
-        {/* Subtitle */}
-        <p className="text-sm sm:text-base text-[#54524b] max-w-4xl leading-relaxed">
+        <p className="max-w-3xl text-[15px] leading-relaxed text-navy-600 sm:text-base">
           {tool.description}
         </p>
-
-        {/* Direct Answer Block (Google Featured Snippet / AEO Position 0 Target) */}
-        <div className="rounded-2xl border border-[#c7ded2] bg-[#f4f8f5] p-5 sm:p-6 space-y-2 shadow-2xs">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#235c41] uppercase tracking-wider">
-            <Sparkles className="h-3.5 w-3.5 text-[#2a6e4e]" />
-            <span>Direct Answer &amp; Core Functionality</span>
-          </div>
-          <p className="text-sm sm:text-base leading-relaxed text-[#1a1a18]">
-            {renderLinkedText(content.directAnswer)}
-          </p>
-        </div>
+        <ul className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-navy-600" aria-label="Tool features">
+          <li className="inline-flex items-center gap-1.5">
+            <Sparkles className="h-3.5 w-3.5 text-brand-500" aria-hidden="true" />
+            Free, no sign-up
+          </li>
+          <li className="inline-flex items-center gap-1.5">
+            <ShieldCheck className="h-3.5 w-3.5 text-brand-500" aria-hidden="true" />
+            Runs in your browser
+          </li>
+          <li className="hidden items-center gap-1.5 sm:inline-flex">
+            <Globe2 className="h-3.5 w-3.5 text-brand-500" aria-hidden="true" />
+            <span>{tool.slug === 'equator' ? 'Interactive 0° latitude reference' : ['tropic-of-cancer', 'tropic-of-capricorn', 'arctic-circle', 'antarctic-circle'].includes(tool.slug) ? 'Interactive latitude-line map' : 'WGS84 Ellipsoidal Geodesics'}</span>
+          </li>
+        </ul>
       </header>
 
-      {/* Interactive Tool Component */}
-      <div id="tool" className="rounded-3xl border border-[#e8e6e1] bg-white p-4 sm:p-6 shadow-xs scroll-mt-20">
+      {/* Interactive tool */}
+      <section
+        id="tool"
+        aria-label={tool.name}
+        className="-mx-4 border-y border-navy-200 bg-white px-3 py-4 shadow-xs sm:mx-0 sm:rounded-3xl sm:border sm:p-6"
+      >
         {renderToolComponent(tool.slug)}
-      </div>
+      </section>
+
+      {/* Direct answer (featured-snippet target), kept server-rendered. */}
+      <section aria-labelledby="quick-answer-heading" className="rounded-2xl border border-brand-200 bg-brand-50 p-5 sm:p-6">
+        <h2 id="quick-answer-heading" className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-600">
+          <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          Quick answer
+        </h2>
+        <p className="text-[15px] leading-relaxed text-navy-900 sm:text-base">{renderLinkedText(content.directAnswer)}</p>
+      </section>
 
       {tool.slug === 'visited-states-map' && (
         <EmbedCodeBox
@@ -247,24 +156,24 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
       <AdSlot variant="responsive" />
 
       {/* Fast In-Page Anchor Jump Bar */}
-      <nav aria-label="Tool sections jump navigation" className="py-2 overflow-x-auto no-scrollbar border-y border-[#f0eee8]">
+      <nav aria-label="On this page" className="no-scrollbar sticky top-16 z-30 -mx-4 overflow-x-auto border-y border-navy-200 bg-navy-50/90 px-4 py-2.5 backdrop-blur-md sm:mx-0 sm:rounded-xl sm:border sm:px-3">
         <div className="flex items-center gap-2 text-xs font-semibold whitespace-nowrap">
-          <span className="text-[#737067] pr-1">Jump to:</span>
-          <a href="#specs" className="px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">Specifications</a>
-          <a href="#howto" className="px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">How to Use</a>
+          <span className="pr-1 text-navy-500">On this page:</span>
+          <a href="#specs" className="rounded-full border border-navy-200 bg-white px-3.5 py-2 text-navy-600 transition-colors hover:border-brand-300 hover:text-brand-600">Specifications</a>
+          <a href="#howto" className="rounded-full border border-navy-200 bg-white px-3.5 py-2 text-navy-600 transition-colors hover:border-brand-300 hover:text-brand-600">How to Use</a>
           {content.examples.length > 0 && (
-            <a href="#examples" className="px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">Worked Examples</a>
+            <a href="#examples" className="rounded-full border border-navy-200 bg-white px-3.5 py-2 text-navy-600 transition-colors hover:border-brand-300 hover:text-brand-600">Worked Examples</a>
           )}
-          <a href="#accuracy" className="px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">{['equator', 'tropic-of-cancer', 'tropic-of-capricorn', 'arctic-circle', 'antarctic-circle'].includes(tool.slug) ? 'Reference accuracy' : 'Accuracy Benchmark'}</a>
+          <a href="#accuracy" className="rounded-full border border-navy-200 bg-white px-3.5 py-2 text-navy-600 transition-colors hover:border-brand-300 hover:text-brand-600">{['equator', 'tropic-of-cancer', 'tropic-of-capricorn', 'arctic-circle', 'antarctic-circle'].includes(tool.slug) ? 'Reference accuracy' : 'Accuracy Benchmark'}</a>
           {content.resultExplanation.length > 0 && (
-            <a href="#results" className="px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">Understanding Results</a>
+            <a href="#results" className="rounded-full border border-navy-200 bg-white px-3.5 py-2 text-navy-600 transition-colors hover:border-brand-300 hover:text-brand-600">Understanding Results</a>
           )}
           {content.useCases.length > 0 && (
-            <a href="#usecases" className="px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">Use Cases</a>
+            <a href="#usecases" className="rounded-full border border-navy-200 bg-white px-3.5 py-2 text-navy-600 transition-colors hover:border-brand-300 hover:text-brand-600">Use Cases</a>
           )}
-          <a href="#methodology" className="px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">Formulas &amp; Datum</a>
+          <a href="#methodology" className="rounded-full border border-navy-200 bg-white px-3.5 py-2 text-navy-600 transition-colors hover:border-brand-300 hover:text-brand-600">Formulas &amp; Datum</a>
           {content.faqs.length > 0 && (
-            <a href="#faqs" className="px-3 py-1.5 rounded-lg bg-[#fcfbf9] hover:bg-[#f7f6f2] text-[#54524b] hover:text-[#1a1a18] border border-[#e8e6e1] transition-colors">FAQs</a>
+            <a href="#faqs" className="rounded-full border border-navy-200 bg-white px-3.5 py-2 text-navy-600 transition-colors hover:border-brand-300 hover:text-brand-600">FAQs</a>
           )}
         </div>
       </nav>
@@ -507,17 +416,31 @@ export default async function ToolPage(props: { params: Promise<{ slug: string }
         <RelatedTools toolSlugs={tool.relatedTools} />
       </div>
     </div>
+    </>
   );
 }
 
 
 /** Render plain content text, turning internal /tools/... and /maps/... paths into links. */
+/** Human-readable text for an internal path, e.g. /tools/radius-circle → "Radius Circle". */
+function linkLabel(path: string): string {
+  const [, section, slug] = path.split('/');
+  if (section === 'tools') {
+    const linked = getToolBySlug(ALIAS_MAP[slug] || slug);
+    if (linked) return linked.shortName;
+  }
+  return slug
+    .split('-')
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(' ');
+}
+
 function renderLinkedText(text: string): React.ReactNode {
   const parts = text.split(/(\/(?:tools|maps|states)\/[a-z0-9-]+(?:\/[a-z0-9-]+)?\/?)/g);
   return parts.map((part, i) =>
     /^\/(?:tools|maps|states)\//.test(part) ? (
       <a key={i} href={part.endsWith('/') ? part : `${part}/`} className="font-medium text-[#2a6e4e] underline decoration-[#c7ded2] underline-offset-2 hover:text-[#1c4d36]">
-        {part}
+        {linkLabel(part)}
       </a>
     ) : (
       part
@@ -541,234 +464,9 @@ function SpecCard({ label, value, detail }: { label: string; value: string; deta
   );
 }
 
+
 function renderToolComponent(slug: string) {
-  if (slug === 'equator') return <EquatorMapView />;
-  if (slug === 'tropic-of-cancer') return <TropicOfCancerMapView />;
-  if (slug === 'tropic-of-capricorn') return <TropicOfCapricornMapView />;
-  if (slug === 'arctic-circle') return <ArcticCircleMapView />;
-  if (slug === 'antarctic-circle') return <AntarcticCircleMapView />;
-  if (slug === 'prime-meridian') return <PrimeMeridianMapView />;
-  if (slug === 'international-date-line') return <InternationalDateLineMapView />;
-  if (slug === 'google-maps-embed-code-generator') return <GoogleMapsEmbedGeneratorView />;
-  if (slug === 'map-with-legend-maker') return <MapWithLegendMakerView />;
-  if (slug === 'us-time-zone-map') return <UsTimeZoneMapView />;
-  if (slug === 'world-time-zone-map') return <WorldTimeZoneMapView />;
-
-  // Check geographic lines first
-  if (GEOGRAPHY_LINES[slug]) {
-    return (
-      <GeographyMapView
-        lineCoordinates={GEOGRAPHY_LINES[slug].lineCoordinates}
-        slug={slug}
-      />
-    );
-  }
-
-  const normalizedSlug = ALIAS_MAP[slug] || slug;
-
-  switch (normalizedSlug) {
-    // Core Measurement & Buffer
-    case 'map-radius':
-    case 'map-radius-tool':
-      return <MapRadiusView />;
-    case 'map-area-calculator':
-      return <MapAreaView />;
-    case 'distance-between-places':
-    case 'distance-between-two-places':
-    case 'crow-flies-distance':
-      return <DistanceBetweenPlacesView />;
-    case 'distance-between-zip-codes':
-      return <DistanceBetweenZipCodesView />;
-    case 'distance-between-cities':
-      return <DistanceBetweenCitiesView />;
-    case 'multi-stop-route-distance':
-      return <MultiStopRouteDistanceView />;
-    case 'distance-matrix-calculator':
-      return <DistanceMatrixView />;
-    case 'horizon-distance-calculator':
-      return <HorizonDistanceView />;
-    case 'coordinate-distance-calculator':
-      return <CoordinateDistanceCalculatorView />;
-    case 'drive-time-map':
-      return <DriveTimeMapView />;
-    case 'geofence-generator':
-      return <GeofenceGeneratorView />;
-    case 'buffer-map':
-      return <BufferMapView />;
-
-    // Coordinate Inspection & Converters
-    case 'latitude-longitude-finder':
-    case 'latitude-longitude-map':
-      return <LatLongFinderView />;
-    case 'address-to-coordinates':
-      return <AddressToCoordinatesView />;
-    case 'coordinates-to-address':
-      return <CoordinatesToAddressView />;
-    case 'coordinates-to-city':
-      return <CoordinatesToCityView />;
-    case 'coordinates-to-country':
-      return <CoordinatesToCountryView />;
-    case 'coordinates-to-state':
-      return <CoordinatesToStateView />;
-    case 'gps-coordinate-converter':
-      return <CoordinateConverterView />;
-    case 'utm-converter':
-    case 'utm-to-lat-long':
-      return <UtmConverterView />;
-    case 'mgrs-converter':
-      return <MgrsConverterView />;
-    case 'geohash-converter':
-      return <GeohashConverterView />;
-    case 'plus-code-converter':
-      return <PlusCodeConverterView />;
-    case 'coordinate-parser':
-      return <CoordinateParserView />;
-
-    // Geodesic Mathematics
-    case 'bearing-calculator':
-      return <BearingCalculatorView />;
-    case 'midpoint-calculator':
-    case 'halfway-between-two-places':
-      return <MidpointCalculatorView />;
-    case 'destination-point-calculator':
-      return <DestinationPointView />;
-    case 'bounding-box-calculator':
-      return <BoundingBoxView />;
-    case 'geographic-center-finder':
-      return <GeographicCenterView />;
-
-    // GIS File Tools & Converters
-    case 'kml-viewer':
-      return <KmlViewerView />;
-    case 'gpx-viewer':
-      return <GpxViewerView />;
-    case 'geojson-viewer':
-      return <GeoJsonViewerView />;
-    case 'shapefile-viewer':
-      return <ShapefileViewerView />;
-    case 'geojson-validator':
-      return <GeoJsonValidatorView />;
-    case 'geojson-to-kml':
-      return <FormatConverterView initialMode="geojson_to_kml" />;
-    case 'kml-to-geojson':
-      return <FormatConverterView initialMode="kml_to_geojson" />;
-    case 'gpx-to-kml':
-      return <FormatConverterView initialMode="gpx_to_kml" />;
-    case 'kml-to-csv':
-      return <FormatConverterView initialMode="kml_to_csv" />;
-    case 'kml-to-gpx':
-      return <FormatConverterView initialMode="kml_to_gpx" />;
-    case 'kml-editor':
-      return <KmlEditorView />;
-    case 'kml-validator':
-      return <KmlValidatorView />;
-    case 'kml-to-kmz':
-      return <KmlToKmzView />;
-    case 'kmz-to-kml':
-      return <KmzToKmlView />;
-    case 'kml-tools':
-      return <KmlToolsHubView />;
-    case 'csv-to-map':
-      return <CsvToMapView />;
-    case 'map-drawer':
-    case 'embed-map':
-    case 'map-with-legend':
-      return <MapDrawerView />;
-    case 'color-a-map':
-      return <ColorAMapView />;
-    case 'country-size-comparison':
-      return <CountrySizeComparisonView />;
-    case 'map-with-counties':
-      return <MapWithCountiesView />;
-    case 'map-with-zip-codes':
-      return <MapWithZipCodesView />;
-    case 'us-county-map-interactive':
-      return <UsCountyMapInteractiveView />;
-    case 'pin-drop-map':
-      return <PinDropMapView />;
-
-    // Unit Converters & Speed/Time
-    case 'area-unit-converter':
-      return <AreaUnitConverterView />;
-    case 'distance-unit-converter':
-      return <DistanceUnitConverterView />;
-    case 'speed-distance-time-calculator':
-      return <SpeedDistanceTimeView />;
-    case 'time-difference-calculator':
-      return <TimeDifferenceCalculatorView />;
-
-    // Location Identity Lookups
-    case 'what-county-am-i-in':
-    case 'address-to-county-lookup':
-      return <LocationIdentityView type="county" />;
-    case 'county-map-with-cities':
-      return <CountyMapWithCitiesView />;
-    case 'what-state-am-i-in':
-      return <LocationIdentityView type="state" />;
-    case 'what-city-am-i-in':
-      return <LocationIdentityView type="city" />;
-    case 'what-zip-code-am-i-in':
-      return <LocationIdentityView type="zip" />;
-    case 'what-country-am-i-in':
-      return <LocationIdentityView type="country" />;
-    case 'find-zip-codes-in-radius':
-      return <FindZipCodesInRadiusView />;
-    case 'find-cities-in-radius':
-      return <FindCitiesInRadiusView />;
-    case 'population-within-radius':
-      return <PopulationWithinRadiusView />;
-    case 'find-nearest-national-park':
-      return <FindNearestNationalParkView />;
-
-    // Elevation, Astronomy & Curiosities
-    case 'elevation-finder':
-    case 'elevation-profile':
-      return <ElevationFinderView />;
-    case 'what-is-my-elevation':
-    case 'my-elevation':
-      return <ElevationFinderView autoLocate={true} />;
-    case 'sunrise-sunset-calculator':
-    case 'us-time-zone-map':
-    case 'world-time-zone-map':
-      return <AstronomyView />;
-    case 'time-zone-finder':
-      return <TimeZoneFinderView />;
-    case 'sun-position-calculator':
-      return <SunPositionView />;
-    case 'day-night-map':
-      return <DayNightMapView />;
-    case 'moon-phase-calendar':
-      return <MoonPhaseView />;
-    case 'moon-position-map':
-      return <MoonPositionMapView />;
-    case 'antipode-finder':
-    case 'earth-tunnel-map':
-    case 'map-tunnel':
-      return <AntipodeFinderView />;
-    case 'random-location-generator':
-      return <RandomLocationView />;
-
-    case 'zip-code-map':
-      return <ZipCodeMapView />;
-    case 'how-far-did-i-run':
-      return <HowFarDidIRunView variant="run" />;
-    case 'miles-to-minutes':
-      return <MilesToMinutesView />;
-    case 'where-am-i':
-      return <WhereAmIView />;
-    case 'us-states-map-quiz':
-      return <UsStatesMapQuizView />;
-    case 'us-state-capitals-quiz':
-      return <UsStateCapitalsQuizView />;
-    case 'mileage-calculator':
-      return <HowFarDidIRunView variant="mileage" />;
-    case 'radius-circle':
-      return <RadiusCircleView />;
-    case 'us-map-maker':
-      return <UsMapMakerView />;
-    case 'visited-states-map':
-      return <VisitedStatesMapView />;
-    default:
-      return <MapRadiusView />;
-  }
+  const resolved = resolveToolView(slug);
+  if (resolved.view === 'server:KmlToolsHubView') return <KmlToolsHubView />;
+  return <ToolViewLoader view={resolved.view} props={resolved.props} />;
 }

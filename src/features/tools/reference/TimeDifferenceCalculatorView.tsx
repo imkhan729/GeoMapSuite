@@ -191,15 +191,15 @@ export function TimeDifferenceCalculatorView() {
         </div>
         <div className="flex items-center gap-4 text-slate-500">
           <span className="flex items-center gap-1">
-            <svg className="w-3.5 h-3.5 text-indigo-500" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/></svg>
+            <svg className="w-3.5 h-3.5 text-indigo-500" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/></svg>
             Live Ticking Clock
           </span>
           <span className="flex items-center gap-1">
-            <svg className="w-3.5 h-3.5 text-indigo-500" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/></svg>
+            <svg className="w-3.5 h-3.5 text-indigo-500" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/></svg>
             DST Aware
           </span>
           <span className="flex items-center gap-1">
-            <svg className="w-3.5 h-3.5 text-indigo-500" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/></svg>
+            <svg className="w-3.5 h-3.5 text-indigo-500" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd"/></svg>
             Free · No Sign-up
           </span>
         </div>
@@ -276,7 +276,7 @@ export function TimeDifferenceCalculatorView() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Type a city name…"
+                placeholder="Type a city name…" aria-label="Type a city name"
                 className="flex-1 px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400"
               />
               <button type="submit" disabled={isSearching} className="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg disabled:opacity-50">
@@ -455,7 +455,7 @@ export function TimeDifferenceCalculatorView() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search city to add…"
+              placeholder="Search city to add…" aria-label="Search city to add"
               className="flex-1 px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-400"
             />
             <button type="submit" disabled={isSearching} className="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg disabled:opacity-50">
@@ -590,7 +590,7 @@ function ZonePicker({ label, iana, locationLabel, result, accentColor, onPresetC
   return (
     <div className="space-y-3">
       <div className={`text-xs font-bold uppercase tracking-wider ${text}`}>{label}</div>
-      <select
+      <select aria-label={`${label} time zone`}
         value={iana}
         onChange={(e) => {
           const preset = CITY_PRESETS.find((p) => p.ianaId === e.target.value);
@@ -748,7 +748,7 @@ function MeetingTimeFinder({ zoneA, zoneB, zoneALabel, zoneBLabel }: { zoneA: Ti
       <div className="flex flex-wrap items-center gap-4">
         <div className="flex items-center gap-2">
           <span className="text-xs font-medium text-slate-600 whitespace-nowrap">If it&apos;s</span>
-          <select
+          <select aria-label="Hour"
             value={inputHour}
             onChange={(e) => setInputHour(Number(e.target.value))}
             className="text-sm font-semibold border border-slate-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-400"
@@ -759,7 +759,7 @@ function MeetingTimeFinder({ zoneA, zoneB, zoneALabel, zoneBLabel }: { zoneA: Ti
               return <option key={h} value={h}>{d} {s}</option>;
             })}
           </select>
-          <select
+          <select aria-label="Minute"
             value={inputMinute}
             onChange={(e) => setInputMinute(Number(e.target.value))}
             className="text-sm font-semibold border border-slate-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-400"

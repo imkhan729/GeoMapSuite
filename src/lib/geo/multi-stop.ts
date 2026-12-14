@@ -1,5 +1,6 @@
 import { LatLng } from './types';
 import { calculateGeodesic, generateGeodesicArc, calculateBearing } from './geodesic';
+import { fetchWithTimeout } from '@/lib/net/fetch-with-timeout';
 
 export interface RouteStop {
   id: string;
@@ -209,7 +210,7 @@ export async function calculateDrivingMultiStopRoute(
   const url = `https://router.project-osrm.org/route/v1/driving/${coordsParam}?overview=full&geometries=geojson&steps=false`;
 
   try {
-    const res = await fetch(url, {
+    const res = await fetchWithTimeout(url, {
       headers: { Accept: 'application/json' },
     });
 

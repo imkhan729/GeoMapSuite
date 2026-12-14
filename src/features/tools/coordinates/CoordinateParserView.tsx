@@ -103,7 +103,7 @@ Auxiliary Point: -33.8688, 151.2093 (Sydney Station)`);
           onChange={(e) => setRawText(e.target.value)}
           rows={7}
           className="w-full text-xs font-mono bg-navy-50 text-navy-900 p-3 rounded-xl border border-navy-200 focus:outline-none focus:ring-2 focus:ring-brand-500"
-          placeholder="Paste emails, field logs, messy notes with coordinates..."
+          placeholder="Paste emails, field logs, messy notes with coordinates..." aria-label="Paste emails, field logs, messy notes with coordinates"
         />
       </div>
 

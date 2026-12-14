@@ -1,5 +1,6 @@
 import { LatLng } from './types';
 import { calculateGeodesic } from './geodesic';
+import { fetchWithTimeout } from '@/lib/net/fetch-with-timeout';
 
 export interface MatrixLocation {
   id: string;
@@ -184,7 +185,7 @@ export async function calculateDrivingMatrix(locations: MatrixLocation[]): Promi
   const url = `https://router.project-osrm.org/table/v1/driving/${coordsParam}?annotations=distance,duration`;
 
   try {
-    const res = await fetch(url, { headers: { Accept: 'application/json' } });
+    const res = await fetchWithTimeout(url, { headers: { Accept: 'application/json' } });
     if (!res.ok) return fallback;
 
     const data = await res.json();

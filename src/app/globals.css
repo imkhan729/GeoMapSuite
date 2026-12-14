@@ -17,6 +17,43 @@
     --font-heading: 'Georgia', 'Cambria', serif;
   }
 
+  html {
+    scroll-padding-top: 5rem; /* keep anchored sections clear of the sticky header */
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* One consistent, visible keyboard focus ring site-wide. */
+  :focus-visible {
+    outline: 2px solid #2a6e4e;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline-offset: 0;
+  }
+
+  /* iOS zooms the page when focusing inputs under 16px; avoid it on phones. */
+  @media (max-width: 639px) {
+    input:not([type='checkbox']):not([type='radio']):not([type='range']),
+    select,
+    textarea {
+      font-size: max(16px, 1em);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   body {
     background-color: var(--color-bg);
     color: var(--color-text);
@@ -38,6 +75,13 @@
 
 .animate-fade-in {
   animation: fadeIn 0.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* Custom Scrollbar */
