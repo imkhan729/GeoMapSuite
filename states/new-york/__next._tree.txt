@@ -1,4 +1,4 @@
 :HL["/_next/static/chunks/0jw4y-hyp15lu.css","style"]
 :HL["/_next/static/chunks/3xtr8q5gs12gb.css","style"]
 :HL["/_next/static/media/83afe278b6a6bb3c-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"(site)","param":null,"prefetchHints":4144,"slots":{"children":{"name":"states","param":null,"prefetchHints":4160,"slots":{"children":{"name":"state","param":{"type":"d","key":"new-york","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}}}},"staleTime":300,"buildId":"2OIT98-cqBShHHc7mLhLk"}
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"(site)","param":null,"prefetchHints":4144,"slots":{"children":{"name":"states","param":null,"prefetchHints":4160,"slots":{"children":{"name":"state","param":{"type":"d","key":"new-york","siblings":[]},"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}}}}}},"staleTime":300,"buildId":"3pAK78_9Rt8TaEpOKSJFH"}
